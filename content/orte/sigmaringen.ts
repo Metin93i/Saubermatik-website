@@ -32,7 +32,7 @@ export const sigmaringen: CityContent = {
             { href: "/leistungen/unterhaltsreinigung", title: "Regelmäßige Reinigung", line: "Büro, Praxis und Gewerbe nach festem Plan." },
             { href: "/leistungen/treppenhausreinigung", title: "Treppenhaus", line: "Jede Woche oder alle zwei Wochen." },
             { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge, Mülltonnen und kleine Arbeiten." },
-            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Mit Rahmen, auch in der Höhe." },
+            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch in der Höhe, auf Wunsch mit Rahmen." },
           ],
         },
       ],

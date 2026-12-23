@@ -29,7 +29,7 @@ export function Einsatzgebiet({ highlight, title = "Zollernalbkreis und Nachbars
         <h2 id="gebiet">{title}</h2>
         <h3 className="mt-9">Regelmäßige Reinigung</h3>
         <Orte cities={REGULAR_CITIES} here={highlight} />
-        <h3 className="mt-8">Einzelne Aufträge</h3>
+        <h3 className="mt-8">Größere Aufträge</h3>
         <p className="mt-1 text-grau">Zum Beispiel Glas, Raffstore, Fassade oder Grundreinigung.</p>
         <Orte cities={PROJECT_CITIES} here={highlight} />
         <p className="mt-8 max-w-[30rem]">
@@ -37,7 +37,7 @@ export function Einsatzgebiet({ highlight, title = "Zollernalbkreis und Nachbars
           <Link href="/kontakt" className="link">
             Fragen Sie uns
           </Link>
-          , wir sagen Ihnen ehrlich, ob es passt.
+          , wir sagen Ihnen, ob es passt.
         </p>
       </div>
       <div className="gebiet__karte">

@@ -61,7 +61,7 @@ export const treppenhaus: ServiceContent = {
             { title: "Regeln prüfen", text: "Sehen Sie nach, was in Hausordnung und Mietverträgen zur Reinigung steht." },
             { title: "Umfang festlegen", text: "Wir sehen uns das Haus an und machen ein Angebot mit Plan und Turnus." },
             { title: "Entscheiden", text: "In einer Eigentümergemeinschaft entscheiden die Eigentümer. Im Mietshaus entscheidet der Vermieter im Rahmen der Verträge." },
-            { title: "Bewohner informieren", text: "Ein Aushang reicht oft: wer reinigt, an welchem Tag und wohin man sich wendet." },
+            { title: "Bewohner informieren", text: "Oft reicht ein Aushang: wer reinigt, an welchem Tag und wohin man sich wendet. Auf Wunsch bringen wir ihn mit." },
           ],
         },
         {
@@ -106,7 +106,7 @@ export const treppenhaus: ServiceContent = {
           head: ["Punkt", "Warum er zählt"],
           rows: [
             ["Etagen und Stufen", "Jede Etage bedeutet mehr Fläche und mehr Weg."],
-            ["Turnus", "Jede Woche oder alle zwei Wochen macht den größten Unterschied."],
+            ["Turnus", "Wie oft wir kommen, macht den größten Unterschied."],
             ["Belag", "Glatter Stein geht schneller als rauer Beton oder Holz."],
             ["Nebenflächen", "Keller, Waschraum, Fahrradraum und Fenster kommen dazu, wenn Sie es möchten."],
             ["Mehrere Häuser", "Häuser in derselben Straße lassen sich gut zusammen anfahren."],
@@ -135,7 +135,7 @@ export const treppenhaus: ServiceContent = {
     },
     {
       question: "Wer ist mein Ansprechpartner?",
-      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich.",
+      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
     },
   ],
   related: {

@@ -12,7 +12,7 @@ export const hausmeister: ServiceContent = {
   crumb: "Hausmeisterservice",
   h1: "Hausmeisterservice",
   lead:
-    "Wir kümmern uns um Wohnanlagen und Gewerbeobjekte, die keinen eigenen Hausmeister haben. Wir gehen regelmäßig durch das Objekt, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden. Was dazugehört, steht in einem schriftlichen Plan. Arbeiten an Elektrik, Sanitär, Brandschutz und Sicherheitstechnik bleiben bei Fachbetrieben.",
+    "Wir kümmern uns um Wohnanlagen und Gewerbeobjekte im Zollernalbkreis und in der Nachbarschaft, die keinen eigenen Hausmeister haben. Wir gehen regelmäßig durch das Objekt, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden. Was dazugehört, steht in einem schriftlichen Plan. Arbeiten an Elektrik, Sanitär, Brandschutz und Sicherheitstechnik bleiben bei Fachbetrieben.",
   bild: { scene: "objekt-hausmeister" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG und Gewerbe" },
@@ -83,7 +83,7 @@ export const hausmeister: ServiceContent = {
           kind: "schritte",
           items: [
             { title: "Rundgang", text: "Wir gehen mit Ihnen durch Haus und Außenanlage. Das ist kostenlos." },
-            { title: "Plan", text: "Wir halten Aufgaben, Abstände und Meldewege schriftlich fest." },
+            { title: "Plan", text: "Wir halten Aufgaben, Abstände, Meldewege und Vertretung schriftlich fest." },
             { title: "Übergabe", text: "Wir übernehmen Schlüssel und Kontakte. Die Bewohner erfahren, an wen sie sich wenden." },
             { title: "Laufender Betrieb", text: "Wir arbeiten nach Plan und melden, was auffällt. Auf Wunsch bekommen Sie Protokolle als PDF." },
           ],
@@ -97,7 +97,7 @@ export const hausmeister: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Ein voller Container, ein Ölfleck, eine klemmende Tür: Wer so etwas bemerkt, ruft meist die Verwaltung an. Die Verwaltung ruft dann uns an. Das kostet alle Zeit.",
+            "Ein voller Container, ein Ölfleck, eine klemmende Tür: Wer so etwas bemerkt, ruft meist die Verwaltung an. Die Verwaltung ruft dann uns an. Das kostet alle Beteiligten Zeit.",
             "Mit dem QR-Code im Haus geht es direkt. Scannen, kurz beschreiben, absenden. Ohne App und ohne Anmeldung. Sie sehen im [Kundenportal SecureOps](/secureops), was offen und was erledigt ist.",
           ],
         },
@@ -109,14 +109,14 @@ export const hausmeister: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt davon ab, was wir übernehmen und wie oft wir kommen. Diese Punkte zählen:",
+          text: "Das hängt davon ab, was wir übernehmen und wie oft wir kommen.",
         },
         {
           kind: "tabelle",
           caption: "Was den Preis des Hausmeisterservice bestimmt",
           head: ["Punkt", "Warum er zählt"],
           rows: [
-            ["Aufgaben", "Nur Mülltonnen ist wenig. Kontrollgänge und kleine Arbeiten kommen dazu."],
+            ["Aufgaben", "Nur Mülltonnen bereitstellen macht wenig Arbeit. Kontrollgänge und kleine Arbeiten brauchen mehr Zeit."],
             ["Abstand der Besuche", "Jede Woche, alle zwei Wochen oder einmal im Monat."],
             ["Größe der Anlage", "Mehrere Häuser und lange Wege brauchen mehr Zeit."],
             ["Kombination", "Treppenhaus, Grünpflege und Winterdienst lassen sich mit einer Anfahrt verbinden."],

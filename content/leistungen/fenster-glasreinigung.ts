@@ -7,7 +7,7 @@ export const fenster: ServiceContent = {
   meta: {
     title: "Fenster- und Glasreinigung im Zollernalbkreis",
     description:
-      "Fenster, Rahmen und Glasfassaden reinigen lassen: außen mit Teleskopstange und entmineralisiertem Wasser, innen von Hand. Besichtigung und Angebot kostenlos.",
+      "Fenster und Glasfassaden reinigen lassen: außen mit Teleskopstange und entmineralisiertem Wasser, innen von Hand, auf Wunsch mit Rahmen. Angebot kostenlos.",
   },
   crumb: "Fenster- und Glasreinigung",
   h1: "Fenster- und Glasreinigung",
@@ -15,9 +15,9 @@ export const fenster: ServiceContent = {
     "Wir reinigen Fenster, Schaufenster und Glasfassaden an Firmengebäuden, Praxen, Wohnanlagen und Privathäusern. Außen arbeiten wir mit Teleskopstange und entmineralisiertem Wasser, oft direkt vom Boden aus. Innen reinigen wir von Hand mit Einwascher und Abzieher. Rahmen, Falze und Fensterbänke nehmen wir auf Wunsch mit.",
   bild: { scene: "objekt-fenster" },
   facts: [
-    { term: "Außen", text: "Teleskopstange und entmineralisiertes Wasser" },
-    { term: "Innen", text: "Einwascher und Abzieher" },
+    { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
@@ -92,6 +92,7 @@ export const fenster: ServiceContent = {
             ["Praxis und Kanzlei", "Alle vier bis zwölf Wochen"],
             ["Bürogebäude", "Etwa einmal im Quartal"],
             ["Halle und Werkstatt", "Etwa zweimal im Jahr"],
+            ["Wohnhaus", "Zwei- bis viermal im Jahr"],
           ],
         },
         { kind: "text", text: "An einer viel befahrenen Straße oder neben einer Baustelle darf es öfter sein." },
@@ -113,7 +114,7 @@ export const fenster: ServiceContent = {
             ["Glasfläche und Teilung", "Eine große Scheibe geht schneller als viele kleine mit Sprossen."],
             ["Höhe und Zugang", "Freier Boden vor dem Fenster spart Zeit. Beete, Dächer und Treppen kosten Zeit."],
             ["Nur außen oder auch innen", "Innen müssen oft erst Möbel oder Pflanzen zur Seite."],
-            ["Rahmen und Falze", "Sie brauchen Handarbeit. Oft reicht es, sie seltener zu reinigen als das Glas."],
+            ["Rahmen und Falze", "Das ist Handarbeit. Oft reicht es, sie seltener zu reinigen als das Glas."],
             ["Turnus", "Regelmäßig gereinigtes Glas ist schneller sauber."],
           ],
         },
@@ -128,7 +129,7 @@ export const fenster: ServiceContent = {
     {
       question: "Muss jemand da sein, wenn Sie kommen?",
       answer:
-        "Für die Außenseiten meist nicht. Die Fenster müssen geschlossen sein und wir müssen ans Gebäude kommen. Für die Innenseiten vereinbaren wir einen Termin oder eine Schlüsselübergabe.",
+        "Für die Außenseiten meist nicht. Die Fenster müssen geschlossen sein und wir müssen ans Gebäude kommen. Ein Wasseranschluss am Gebäude hilft. Für die Innenseiten vereinbaren wir einen Termin oder eine Schlüsselübergabe.",
     },
     {
       question: "Was passiert bei schlechtem Wetter?",
@@ -136,7 +137,12 @@ export const fenster: ServiceContent = {
     },
     {
       question: "Gibt es feste Termine über das Jahr?",
-      answer: "Ja. Wir legen die Abstände mit Ihnen fest und halten sie im Angebot fest. Sie müssen dann nicht mehr daran denken.",
+      answer: "Ja. Wir stimmen die Abstände mit Ihnen ab und schreiben sie ins Angebot. Sie müssen dann nicht mehr daran denken.",
+    },
+    {
+      question: "Kommen Sie auch für ein einzelnes Haus?",
+      answer:
+        "Ja, im Zollernalbkreis und in der Nachbarschaft. Haben Sie Raffstores oder Jalousien, reinigen wir sie am besten am selben Termin.",
     },
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",

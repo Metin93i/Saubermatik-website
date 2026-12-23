@@ -1,6 +1,7 @@
 /**
  * Alle Leistungen in fester Reihenfolge. Eine Quelle für Menü, Fuß, Formular und Seiten.
  * Die Texte der Leistungsseiten liegen in `content/leistungen/`.
+ * `fern: true` heißt: Größere Aufträge übernehmen wir auch in den Orten weiter weg, zum Beispiel in Stuttgart.
  */
 export type ServiceGroup = "glas" | "innen" | "objekt";
 
@@ -16,62 +17,72 @@ export const SERVICES = [
     title: "Unterhaltsreinigung",
     line: "Regelmäßige Reinigung von Büro, Praxis und Gewerbe",
     group: "innen",
+    fern: false,
   },
   {
     slug: "fenster-glasreinigung",
     title: "Fenster- und Glasreinigung",
-    line: "Fenster, Rahmen und Glasflächen, auch in der Höhe",
+    line: "Fenster und Glasflächen, auch in der Höhe",
     group: "glas",
+    fern: true,
   },
   {
     slug: "raffstore-lamellenreinigung",
     title: "Raffstore- und Lamellenreinigung",
     line: "Außenliegender Sonnenschutz, Lamelle für Lamelle",
     group: "glas",
+    fern: true,
   },
   {
     slug: "grundreinigung",
     title: "Grundreinigung",
-    line: "Gründlich nach Umbau, Auszug oder vor dem Start",
+    line: "Einmal gründlich, zum Beispiel nach Umbau oder Auszug",
     group: "innen",
+    fern: true,
   },
   {
     slug: "treppenhausreinigung",
     title: "Treppenhausreinigung",
     line: "Für Hausverwaltungen und Eigentümergemeinschaften",
     group: "innen",
+    fern: false,
   },
   {
     slug: "hausmeisterservice",
     title: "Hausmeisterservice",
     line: "Regelmäßige Kontrolle und kleine Arbeiten am Objekt",
     group: "objekt",
+    fern: false,
   },
   {
     slug: "gruenanlagenpflege",
     title: "Grünanlagenpflege",
     line: "Rasen, Hecken, Beete und Wege",
     group: "objekt",
+    fern: false,
   },
   {
     slug: "winterdienst",
     title: "Winterdienst",
     line: "Räumen und Streuen nach schriftlicher Vereinbarung",
     group: "objekt",
+    fern: false,
   },
   {
     slug: "fassadenreinigung",
     title: "Fassadenreinigung",
     line: "Schonende Reinigung von Fassadenflächen",
     group: "glas",
+    fern: true,
   },
   {
     slug: "entruempelung",
     title: "Entrümpelung",
     line: "Räumen und besenrein übergeben",
     group: "objekt",
+    fern: true,
   },
-] as const satisfies readonly { slug: string; title: string; line: string; group: ServiceGroup }[];
+] as const satisfies readonly { slug: string; title: string; line: string; group: ServiceGroup; fern: boolean }[];
 
 export type Service = (typeof SERVICES)[number];
 export type ServiceSlug = Service["slug"];

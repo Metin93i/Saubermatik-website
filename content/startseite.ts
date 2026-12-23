@@ -13,7 +13,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Wie schnell bekomme ich eine Antwort?",
     answer:
-      "In der Regel innerhalb eines Werktags. Sie erreichen uns Montag bis Samstag von 8 bis 22 Uhr per Formular, Telefon oder WhatsApp.",
+      "In der Regel innerhalb eines Werktags. Per Telefon und WhatsApp erreichen Sie uns Montag bis Samstag von 8 bis 22 Uhr. Das Formular können Sie jederzeit senden.",
   },
   {
     question: "Wer ist mein Ansprechpartner?",
@@ -22,7 +22,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Wo sind Sie im Einsatz?",
     answer:
-      "Regelmäßige Reinigung übernehmen wir im Zollernalbkreis und in der Nachbarschaft, zum Beispiel in Sigmaringen, Rottweil, Hechingen und Tübingen. Einzelne Aufträge wie Glas, Fassade oder Raffstore übernehmen wir auch weiter weg, zum Beispiel in Stuttgart oder am Bodensee.",
+      "Regelmäßige Reinigung übernehmen wir im Zollernalbkreis und in der Nachbarschaft, zum Beispiel in Sigmaringen, Rottweil, Hechingen und Tübingen. Größere Aufträge wie Glas, Fassade oder Raffstore übernehmen wir auch weiter weg, zum Beispiel in Stuttgart oder am Bodensee.",
   },
   {
     question: "Reinigen Sie auch Raffstores an Privathäusern?",

@@ -40,7 +40,7 @@ export default async function OrtPage({ params }: Props) {
           description: content.meta.description,
           path: content.path,
           serviceType: "Gebäudereinigung",
-          city: content.crumb,
+          orte: [{ name: content.crumb }],
         }),
       ]}
     />

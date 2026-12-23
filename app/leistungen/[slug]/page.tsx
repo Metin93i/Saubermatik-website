@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
 import { SERVICE_CONTENT } from "@/content/leistungen";
-import { SERVICES, isServiceSlug } from "@/lib/config/services";
+import { CITIES, REGULAR_CITIES } from "@/lib/config/cities";
 import { requestHref } from "@/lib/config/navigation";
+import { SERVICES, getService, isServiceSlug } from "@/lib/config/services";
 import { serviceNode } from "@/lib/seo/jsonld";
 import { contentMeta } from "@/lib/seo/meta";
 
@@ -40,6 +41,7 @@ export default async function LeistungPage({ params }: Props) {
           description: content.meta.description,
           path: content.path,
           serviceType: content.serviceType,
+          orte: getService(content.slug).fern ? CITIES : REGULAR_CITIES,
         }),
       ]}
     />

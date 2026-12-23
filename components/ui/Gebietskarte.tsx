@@ -20,7 +20,7 @@ export function Gebietskarte({ highlight, nah = false, className = "" }: { highl
       aria-label={
         nah
           ? "Vereinfachte Karte: Meßstetten liegt auf der Schwäbischen Alb, südlich von Balingen und Albstadt."
-          : "Vereinfachte Karte: Regelmäßige Reinigung rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Einzelne Aufträge bis Stuttgart und an den Bodensee."
+          : "Vereinfachte Karte: Regelmäßige Reinigung rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Größere Aufträge bis Stuttgart und an den Bodensee."
       }
       style={{ "--sitz-x": `${MAP_HOME.x}px`, "--sitz-y": `${MAP_HOME.y}px` } as CSSProperties}
     >

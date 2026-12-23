@@ -13,6 +13,7 @@ export type JsonLdNode = Record<string, unknown>;
 
 export const orgId = () => `${getSiteOrigin()}/#organization`;
 const websiteId = () => `${getSiteOrigin()}/#website`;
+const staedte = (orte: readonly { name: string }[]) => orte.map((o) => ({ "@type": "City", name: o.name }));
 export const absoluteUrl = (path: string) => `${getSiteOrigin()}${path === "/" ? "/" : path}`;
 
 export function organizationNode(): JsonLdNode {
@@ -36,7 +37,7 @@ export function organizationNode(): JsonLdNode {
       addressRegion: SITE_OFFICE.region,
       addressCountry: "DE",
     },
-    areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })),
+    areaServed: staedte(CITIES),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: SITE_HOURS.days,
@@ -78,8 +79,8 @@ export function serviceNode(input: {
   description: string;
   path: string;
   serviceType: string;
-  /** Nur ein Ort statt des ganzen Einsatzgebiets. */
-  city?: string;
+  /** Wo es diese Leistung gibt. Muss zur Tabelle auf /standorte passen. */
+  orte: readonly { name: string }[];
 }): JsonLdNode {
   return {
     "@type": "Service",
@@ -89,7 +90,7 @@ export function serviceNode(input: {
     serviceType: input.serviceType,
     url: absoluteUrl(input.path),
     provider: { "@id": orgId() },
-    areaServed: input.city ? { "@type": "City", name: input.city } : CITIES.map((c) => ({ "@type": "City", name: c.name })),
+    areaServed: staedte(input.orte),
   };
 }
 

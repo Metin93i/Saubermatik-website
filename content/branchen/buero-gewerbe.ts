@@ -13,7 +13,7 @@ export const buero: AudienceContent = {
   crumb: "Büro und Gewerbe",
   h1: "Büroreinigung und Gewerbereinigung",
   lead:
-    "Ihre Räume sind Ihr Aushängeschild. Wir halten Büros, Kanzleien, Läden und Gewerbeflächen zuverlässig sauber. Dafür kommen wir in Randzeiten, früh morgens oder nach Feierabend. Was gereinigt wird, steht in einem Plan, den wir gemeinsam aufstellen. Wünsche und Änderungen klären Sie direkt mit dem Inhaber.",
+    "Wir reinigen Büros, Kanzleien, Läden und Gewerbeflächen im Zollernalbkreis und in der Nachbarschaft. In der Regel kommen wir in Randzeiten, früh morgens oder nach Feierabend. Was gereinigt wird, steht in einem Plan, den wir gemeinsam aufstellen. Wünsche und Änderungen klären Sie direkt mit dem Inhaber.",
   bild: { scene: "objekt-innen" },
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
@@ -35,7 +35,7 @@ export const buero: AudienceContent = {
             ["Arbeitsplätze", "Wir reinigen freie Flächen. Unterlagen bleiben liegen, wie sie sind."],
             ["Besprechungsräume", "Tische, Stühle, Griffspuren und Papierkörbe. Damit der nächste Termin gut beginnt."],
             ["Teeküche", "Spüle, Arbeitsfläche und Griffe. Mit eigenen Tüchern nur für diesen Bereich."],
-            ["Sanitärräume", "Sie werden an jedem Reinigungstag gereinigt."],
+            ["Sanitärräume", "Hier reinigen wir an jedem Reinigungstag."],
             ["Böden", "Saugen oder wischen, je nach Belag. Laufwege öfter als Ecken."],
           ],
         },
@@ -115,13 +115,21 @@ export const buero: AudienceContent = {
         "Das hängt von Fläche, Ausstattung und Turnus ab. Nach einer kurzen Besichtigung bekommen Sie ein klares, unverbindliches Angebot. Welche Punkte zählen, steht auf der Seite [Unterhaltsreinigung](/leistungen/unterhaltsreinigung#kosten).",
     },
     {
+      question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
+      answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
+    },
+    {
+      question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
+      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+    },
+    {
       question: "Gibt es einen Vertrag mit langer Laufzeit?",
-      answer: "Die Vertragsdetails besprechen wir offen im Angebot. Uns ist wichtiger, dass Sie wegen der Qualität bleiben, nicht wegen der Laufzeit.",
+      answer: "Laufzeit und Kündigung stehen im Angebot. Uns ist wichtiger, dass Sie wegen der Qualität bleiben, nicht wegen der Laufzeit.",
     },
     {
       question: "Bekommen wir einen Nachweis über die Reinigung?",
       answer:
-        "Auf Wunsch ja. Wir dokumentieren Einsätze als Protokoll (PDF). Meldungen, Status und Dokumente finden Sie in unserem [Kundenportal SecureOps](/secureops). Den Umfang entscheiden Sie.",
+        "Auf Wunsch ja. Wir dokumentieren Einsätze als Protokoll (PDF). Meldungen, Status und Dokumente finden Sie in unserem [Kundenportal SecureOps](/secureops). Den Umfang vereinbaren wir je Objekt.",
     },
   ],
   related: {

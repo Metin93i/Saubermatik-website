@@ -34,7 +34,7 @@ export const unterhalt: ServiceContent = {
           caption: "Beispiel für einen Reinigungsplan im Büro",
           head: ["Wie oft", "Was wir tun"],
           rows: [
-            ["An jedem Reinigungstag", "Papierkörbe leeren, Sanitärräume und Teeküche reinigen, Laufwege wischen oder saugen"],
+            ["An jedem Reinigungstag", "Papierkörbe leeren, Eingang mit Glastür und Matte, Sanitärräume und Teeküche reinigen, Laufwege wischen oder saugen"],
             ["Jede Woche", "Schreibtische und freie Flächen abwischen, Griffspuren an Türen und Glas entfernen, alle Böden reinigen"],
             ["Jeden Monat", "Fußleisten, Heizkörper, Fensterbänke und Lampen abstauben, Spinnweben entfernen"],
             ["Bei Bedarf", "[Fenster und Glas](/leistungen/fenster-glasreinigung), [Grundreinigung](/leistungen/grundreinigung) der Böden"],
@@ -101,7 +101,7 @@ export const unterhalt: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt von Ihren Räumen ab. Zwei Büros mit gleicher Fläche können sehr verschieden viel Arbeit machen. Diese Punkte zählen:",
+          text: "Das hängt von Ihren Räumen ab. Zwei Büros mit gleicher Fläche können sehr unterschiedlich viel Arbeit machen.",
         },
         {
           kind: "tabelle",
@@ -109,10 +109,10 @@ export const unterhalt: ServiceContent = {
           head: ["Punkt", "Warum er zählt"],
           rows: [
             ["Fläche und Aufteilung", "Ein großer offener Raum geht schneller als viele kleine."],
-            ["Turnus", "Jeden Tag, zweimal pro Woche oder einmal pro Woche macht den größten Unterschied."],
-            ["Sanitärräume und Küchen", "Sie brauchen je Quadratmeter die meiste Zeit."],
+            ["Turnus", "Wie oft wir kommen, macht den größten Unterschied."],
+            ["Sanitärräume und Küchen", "Diese Räume brauchen je Quadratmeter die meiste Zeit."],
             ["Bodenbelag", "Teppich, Holz und Fliesen werden verschieden gereinigt."],
-            ["Zeiten", "Feste, gut erreichbare Zeiten machen die Planung leichter."],
+            ["Zeiten", "Feste Zeiten machen die Planung leichter."],
           ],
         },
       ],
@@ -136,6 +136,10 @@ export const unterhalt: ServiceContent = {
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
       answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+    },
+    {
+      question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
+      answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
       question: "Übernehmen Sie auch kleine Büros?",

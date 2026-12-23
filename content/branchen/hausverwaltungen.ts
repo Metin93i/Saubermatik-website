@@ -13,7 +13,7 @@ export const hausverwaltungen: AudienceContent = {
   crumb: "Hausverwaltungen und WEG",
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
-    "Treppenhaus, Mülltonnen, Hecken, Schnee: Jedes Haus bringt viele kleine Aufgaben mit. Wir übernehmen sie als ein Betrieb mit einem Ansprechpartner. Für jedes Objekt gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus. Wer im Haus etwas zur Reinigung melden möchte, scannt einen QR-Code und schreibt uns direkt.",
+    "Treppenhaus, Mülltonnen, Hecken, Schnee: Jedes Haus bringt viele kleine Aufgaben mit. Im Zollernalbkreis und in der Nachbarschaft übernehmen wir sie als ein Betrieb mit einem Ansprechpartner. Für jedes Objekt gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus. Wer im Haus etwas zur Reinigung melden möchte, scannt einen QR-Code und schreibt uns direkt.",
   bild: { scene: "objekt-melden" },
   facts: [
     { term: "Leistungen", text: "Innen, außen und im Winter" },
@@ -34,18 +34,18 @@ export const hausverwaltungen: AudienceContent = {
             { href: "/leistungen/gruenanlagenpflege", title: "Außenanlagen", line: "Rasen, Hecken, Beete und Laub." },
             { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Räumen und Streuen nach schriftlicher Vereinbarung." },
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch im Treppenhaus und an Eingängen." },
-            { href: "/leistungen/entruempelung", title: "Nach dem Auszug", line: "Räumen, reinigen und besenrein übergeben." },
+            { href: "/leistungen/entruempelung", title: "Nach dem Auszug", line: "Räumen und besenrein übergeben, auf Wunsch danach gründlich reinigen." },
           ],
         },
       ],
     },
     {
       id: "meldungen",
-      title: "Weniger Anrufe auf Ihrem Tisch",
+      title: "Weniger Anrufe für Sie",
       blocks: [
         {
           kind: "text",
-          text: "Ein voller Container oder ein übersehener Bereich landet sonst bei Ihnen. Sie rufen dann uns an und geben später Rückmeldung. Mit dem QR-Code im Haus geht es ohne Umweg:",
+          text: "Beschwerden über einen vollen Container oder einen übersehenen Bereich landen sonst bei Ihnen. Sie rufen dann uns an und geben später Rückmeldung. Mit dem QR-Code im Haus geht es ohne Umweg:",
         },
         {
           kind: "schritte",
@@ -68,7 +68,7 @@ export const hausverwaltungen: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Wege, Treppen und Zufahrten müssen sicher sein, besonders bei Eis und Laub. Verantwortlich sind zuerst Eigentümer und Verwaltung. Aufgaben lassen sich übertragen, aber nur mit klaren Regeln. Deshalb steht im Vertrag, welche Flächen dazugehören, wann wir ausrücken und welches Streumittel wir nutzen.",
+          text: "Wege, Treppen und Zufahrten müssen sicher sein, besonders bei Eis und Laub. Verantwortlich ist zuerst der Eigentümer, in einer WEG die Gemeinschaft der Eigentümer. Die Verwaltung organisiert das für sie. Aufgaben lassen sich übertragen, aber nur mit klaren Regeln. Deshalb steht im Vertrag, welche Flächen dazugehören, wann wir ausrücken und welches Streumittel wir nutzen.",
         },
         {
           kind: "hinweis",
@@ -105,7 +105,7 @@ export const hausverwaltungen: AudienceContent = {
             { title: "Liste schicken", text: "Adressen, Etagen, Wohnungen und was übernommen werden soll. Stichworte reichen." },
             { title: "Ansehen", text: "Wir gehen gemeinsam durch die Objekte. Kostenlos und unverbindlich." },
             { title: "Angebot je Objekt", text: "Sie sehen für jedes Haus, was wir tun und was es kostet." },
-            { title: "Übergabe", text: "Wir hängen einen Aushang auf und übernehmen Schlüssel und Kontakte." },
+            { title: "Übergabe", text: "Wir übernehmen Schlüssel und Kontakte. Auf Wunsch bringen wir einen Aushang für die Bewohner mit." },
           ],
         },
       ],
@@ -127,7 +127,7 @@ export const hausverwaltungen: AudienceContent = {
     },
     {
       question: "Wer schreibt den Aushang für das Haus?",
-      answer: "Den bringen wir mit. Darauf steht, wer reinigt, an welchem Tag und wie man etwas meldet.",
+      answer: "Auf Wunsch machen wir das. Darauf steht, wer reinigt, an welchem Tag und wie man etwas meldet.",
     },
   ],
   related: {

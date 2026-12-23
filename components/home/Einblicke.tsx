@@ -10,8 +10,7 @@ export function Einblicke() {
           <div className="max-lg:order-1">
             <h2 id="einblicke">So sieht unsere Arbeit aus</h2>
             <p className="mt-4 max-w-[34rem]">
-              Diese Fotos zeigen echte Einsätze. Symbolbilder verwenden wir nicht. Viele Fenster und Glasflächen erreichen wir mit der
-              Teleskopstange vom Boden aus.
+              Diese Fotos zeigen echte Einsätze. Gekaufte Fotos verwenden wir nicht.
             </p>
           </div>
           <div className="grid grid-cols-2 items-start gap-4 max-lg:order-3 sm:gap-6">

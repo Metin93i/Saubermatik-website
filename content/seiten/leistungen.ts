@@ -54,7 +54,7 @@ export const LEISTUNGEN: PageContent = {
   faq: [
     {
       question: "Kann ich mehrere Leistungen verbinden?",
-      answer: "Ja. Sie bekommen ein Angebot, in dem jede Leistung einzeln steht. So können Sie später leicht etwas dazunehmen oder streichen.",
+      answer: "Ja. Auf Wunsch weisen wir im Angebot jede Leistung einzeln aus. So können Sie später leicht etwas dazunehmen oder streichen.",
     },
     {
       question: "Übernehmen Sie auch einmalige Aufträge?",
@@ -62,7 +62,7 @@ export const LEISTUNGEN: PageContent = {
     },
     {
       question: "Meine Aufgabe steht nicht in der Liste. Was jetzt?",
-      answer: "Beschreiben Sie uns kurz, worum es geht. Wir sagen Ihnen ehrlich, ob wir es übernehmen können.",
+      answer: "Beschreiben Sie uns kurz, worum es geht. Wir sagen Ihnen, ob wir es übernehmen können.",
     },
     {
       question: "Was kostet eine Besichtigung?",

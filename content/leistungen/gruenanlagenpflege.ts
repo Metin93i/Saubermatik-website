@@ -12,7 +12,7 @@ export const gruen: ServiceContent = {
   crumb: "Grünanlagenpflege",
   h1: "Grünanlagenpflege",
   lead:
-    "Wir pflegen die Außenanlagen von Wohnanlagen und Firmen über das ganze Jahr: Rasen, Hecken, Beete, Wege und Laub. Grundlage ist ein Jahresplan, den wir mit Ihnen abstimmen. So wissen Sie, was wann gemacht wird. Auf Wunsch übernehmen wir im Winter auch das Räumen und Streuen.",
+    "Wir pflegen die Außenanlagen von Wohnanlagen und Firmen im Zollernalbkreis und in der Nachbarschaft: Rasen, Hecken, Beete, Wege und Laub. Grundlage ist ein Jahresplan, den wir mit Ihnen abstimmen. So wissen Sie, was wann gemacht wird. Auf Wunsch übernehmen wir im Winter auch das Räumen und Streuen.",
   bild: { scene: "objekt-gruen" },
   facts: [
     { term: "Für wen", text: "Wohnanlagen, Hausverwaltungen und Firmen" },
@@ -49,7 +49,7 @@ export const gruen: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Starker Rückschnitt ist nur von Oktober bis Februar erlaubt. Der Grund sind brütende Vögel. So steht es in § 39 des Bundesnaturschutzgesetzes.",
+            "Starker Rückschnitt ist nur von Oktober bis Februar erlaubt. So steht es in § 39 des Bundesnaturschutzgesetzes. Die Regel schützt vor allem brütende Vögel.",
             "Vom 1. März bis 30. September sind nur schonende Form- und Pflegeschnitte möglich. Wir planen den großen Schnitt deshalb in den Winter und halten die Hecke im Sommer nur in Form.",
           ],
         },
@@ -76,8 +76,8 @@ export const gruen: ServiceContent = {
           items: [
             { title: "Ansehen", text: "Wir gehen über die Anlage und nehmen Flächen, Hecken und Beete auf." },
             { title: "Jahresplan", text: "Sie bekommen ein Angebot mit den Arbeiten für das ganze Jahr." },
-            { title: "Pflege", text: "Wir kommen in den vereinbarten Abständen. Nach Wetter schieben wir auch einmal um ein paar Tage." },
-            { title: "Jahresgespräch", text: "Einmal im Jahr besprechen wir, was gut lief und was sich ändern soll." },
+            { title: "Pflege", text: "Wir kommen in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage." },
+            { title: "Jahresgespräch", text: "Auf Wunsch besprechen wir einmal im Jahr, was gut lief und was sich ändern soll." },
           ],
         },
       ],
@@ -88,7 +88,7 @@ export const gruen: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt von der Anlage und vom gewünschten Bild ab. Diese Punkte zählen:",
+          text: "Das hängt von der Anlage ab und davon, wie gepflegt sie aussehen soll.",
         },
         {
           kind: "tabelle",
@@ -113,7 +113,7 @@ export const gruen: ServiceContent = {
     {
       question: "Kann ich Grünpflege und Winterdienst zusammen vergeben?",
       answer:
-        "Ja. Beides lässt sich in einer Vereinbarung bündeln. So überschneiden sich Laub und Räumen nicht. Die Übernahme der Räum- und Streupflicht regeln wir schriftlich.",
+        "Ja. Beides lässt sich in einer Vereinbarung bündeln. So kommen sich Laubarbeiten und Schneeräumen nicht in die Quere. Die Übernahme der Räum- und Streupflicht regeln wir schriftlich.",
     },
     {
       question: "Was passiert mit Rasenschnitt und Laub?",

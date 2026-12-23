@@ -12,13 +12,13 @@ export const fassade: ServiceContent = {
   crumb: "Fassadenreinigung",
   h1: "Fassadenreinigung",
   lead:
-    "Staub, Ruß, Algen und Moos lassen eine Fassade alt aussehen. Wir reinigen Flächen aus Glas, Metall, Klinker und Putz an Firmengebäuden und Wohnanlagen. Das Material bestimmt das Verfahren. Deshalb sehen wir uns die Fassade zuerst an und testen an einer kleinen Stelle. Danach bekommen Sie ein schriftliches Angebot.",
+    "Staub, Ruß, Algen und Moos lassen eine Fassade alt aussehen. Wir reinigen Flächen aus Glas, Metall, Klinker und Putz an Firmengebäuden und Wohnanlagen. Das Material bestimmt das Verfahren. Deshalb sehen wir uns die Fassade zuerst an. Danach bekommen Sie ein schriftliches Angebot. Bevor wir anfangen, testen wir an einer kleinen Stelle.",
   bild: { photo: "glasfassade", position: "50% 92%" },
   facts: [
     { term: "Flächen", text: "Glas, Metall, Klinker und Putz" },
     { term: "Vorgehen", text: "Ansehen, testen, dann reinigen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
-    { term: "Gebiet", text: "Zollernalbkreis, Projekte auch weiter weg" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
   ],
   sections: [
     {
@@ -46,9 +46,9 @@ export const fassade: ServiceContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Ansehen", text: "Wir prüfen Material, Schäden, Höhe und Zugang." },
+            { title: "Ansehen", text: "Wir prüfen Material, Schäden, Höhe und Zugang. Danach bekommen Sie ein schriftliches Angebot." },
             { title: "Testen", text: "An einer kleinen Stelle sehen Sie vorher, was möglich ist." },
-            { title: "Schützen", text: "Pflanzen, Fenster und Wege unter der Fläche decken wir ab oder sperren sie." },
+            { title: "Schützen", text: "Pflanzen und Fenster decken wir ab. Wege unter der Fläche sperren wir, wenn es nötig ist." },
             { title: "Reinigen", text: "Wir arbeiten in Bahnen von oben nach unten und spülen nach." },
           ],
         },
@@ -86,7 +86,7 @@ export const fassade: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Einen Preis nennen wir nach der Besichtigung. Diese Punkte zählen:",
+          text: "Einen Preis nennen wir nach der Besichtigung. Er hängt vor allem vom Material und vom Zugang ab.",
         },
         {
           kind: "tabelle",
@@ -94,7 +94,7 @@ export const fassade: ServiceContent = {
           head: ["Punkt", "Warum er zählt"],
           rows: [
             ["Fläche und Höhe", "Hohe Flächen brauchen mehr Vorbereitung."],
-            ["Material", "Empfindliche Flächen gehen nur langsam."],
+            ["Material", "Empfindliche Flächen brauchen mehr Zeit."],
             ["Verschmutzung", "Staub ist schnell weg. Algen und alte Ränder brauchen mehrere Durchgänge."],
             ["Zugang", "Parkplätze, Beete und Gehwege vor der Fassade müssen frei oder gesichert sein."],
           ],
@@ -105,7 +105,8 @@ export const fassade: ServiceContent = {
   faq: [
     {
       question: "Arbeiten Sie mit Hochdruck?",
-      answer: "Nicht jede Fassade verträgt Hochdruck. Das Verfahren legen wir erst fest, wenn wir das Material gesehen und getestet haben.",
+      answer:
+        "Nur dort, wo das Material es verträgt. Putz und andere empfindliche Flächen reinigen wir mit wenig Druck. Das Verfahren legen wir fest, wenn wir das Material gesehen und getestet haben.",
     },
     {
       question: "Reinigen Sie auch Fenster und Raffstores mit?",
@@ -118,7 +119,7 @@ export const fassade: ServiceContent = {
     },
     {
       question: "Kommen Sie auch nach Stuttgart oder an den Bodensee?",
-      answer: "Ja, für einzelne Aufträge. Unser festes Gebiet ist der Zollernalbkreis mit der Nachbarschaft.",
+      answer: "Ja, für größere Aufträge. Unser festes Gebiet ist der Zollernalbkreis mit der Nachbarschaft.",
     },
   ],
   related: {
@@ -128,6 +129,6 @@ export const fassade: ServiceContent = {
       { href: "/leistungen/gruenanlagenpflege", title: "Grünanlagenpflege", line: "Damit auch der Bereich davor gepflegt ist." },
     ],
   },
-  cta: { title: "Sollen wir an einer Stelle testen?", text: "Wir sehen uns die Fassade an. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2026-12-23",
 };

@@ -10,7 +10,7 @@ export const SECUREOPS: PageContent = {
   crumb: "SecureOps",
   h1: "SecureOps, unser Kundenportal",
   lead:
-    "SecureOps ersetzt keine Reinigung. Es macht sie nachvollziehbar. Wer im Haus etwas bemerkt, scannt einen QR-Code und schreibt uns direkt. Als Kunde sehen Sie Ihre Anfragen mit Status und finden Ihre Dokumente an einem Ort. Das Portal gehört zu unserer Leistung und kostet nicht extra.",
+    "SecureOps ist unser Kundenportal für Meldungen, Anfragen und Dokumente. Wer im Haus etwas bemerkt, scannt einen QR-Code und schreibt uns direkt. Als Kunde sehen Sie Ihre Anfragen mit Status und finden Ihre Dokumente an einem Ort. Das Portal gehört zu unserer Leistung und kostet nicht extra.",
   sections: [
     {
       id: "funktionen",
@@ -38,7 +38,7 @@ export const SECUREOPS: PageContent = {
           kind: "text",
           text: [
             "Beschwerden über die Reinigung landen meist bei der Verwaltung. Die muss nachfragen, weiterleiten und wieder Bescheid geben. Oft weiß am Ende niemand mehr, was wirklich war.",
-            "Wir wollten das anders. Wer etwas zu melden hat, zum Beispiel einen übersehenen Bereich, einen vollen Container oder einen Schaden, schreibt uns direkt. Die Meldung ist erfasst und geht nicht verloren.",
+            "Wir wollten das anders. Wer etwas zu melden hat, zum Beispiel einen übersehenen Bereich, einen vollen Container oder einen Schaden, schreibt uns direkt. Die Meldung ist erfasst und bleibt mit ihrem Status nachvollziehbar.",
           ],
         },
       ],
@@ -54,7 +54,7 @@ export const SECUREOPS: PageContent = {
           rows: [
             ["[Hausverwaltungen und WEG](/zielgruppen/hausverwaltungen)", "Meldungen zur Reinigung kommen direkt zu uns. Für die Eigentümerversammlung gibt es bei Bedarf Unterlagen als PDF."],
             ["[Büro und Gewerbe](/zielgruppen/buero-gewerbe)", "Eine Bitte an die Reinigung braucht keinen Zettel und keinen Anruf mehr."],
-            ["[Praxen](/zielgruppen/praxen-gesundheitswesen)", "Protokolle für das Qualitätsmanagement liegen an einem Ort."],
+            ["[Praxen](/zielgruppen/praxen-gesundheitswesen)", "Auf Wunsch liegen Protokolle für das Qualitätsmanagement an einem Ort."],
           ],
         },
       ],
@@ -65,7 +65,7 @@ export const SECUREOPS: PageContent = {
       blocks: [
         {
           kind: "text",
-          text: "SecureOps ist kein Überwachungssystem und soll keines sein. Es ersetzt auch nicht das Gespräch. Sie haben bei uns einen festen Ansprechpartner statt Callcenter.",
+          text: "SecureOps ist kein Überwachungssystem und soll keines sein. Es ersetzt auch nicht das Gespräch. Sie haben bei uns einen festen Ansprechpartner und kein Callcenter.",
         },
         {
           kind: "umfang",
@@ -103,7 +103,7 @@ export const SECUREOPS: PageContent = {
     },
     {
       question: "Wer kann auf meine Objektdaten zugreifen?",
-      answer: "Ihr Zugang ist persönlich und auf Ihre Objekte beschränkt. Andere Kunden sehen Ihre Daten nicht.",
+      answer: "Ihr Zugang ist persönlich und auf Ihre Objekte beschränkt.",
     },
     {
       question: "Wird jemand überwacht?",

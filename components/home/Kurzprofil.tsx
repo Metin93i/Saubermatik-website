@@ -5,7 +5,7 @@ import { SITE_HOURS } from "@/lib/config/site";
 const FAKTEN: Fakt[] = [
   { term: "Ansprechpartner", text: "Der Inhaber persönlich, vom Angebot bis zum laufenden Betrieb." },
   { term: "Sitz", text: "Meßstetten auf der Schwäbischen Alb." },
-  { term: "Erreichbar", text: `${SITE_HOURS.text}. Per Telefon, WhatsApp oder Formular.` },
+  { term: "Erreichbar", text: `${SITE_HOURS.text}, per Telefon und WhatsApp. Das Formular können Sie jederzeit senden.` },
   { term: "Antwort", text: "In der Regel innerhalb eines Werktags." },
   { term: "Vertretung", text: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich." },
   { term: "Nachweis", text: "Auf Wunsch ein Protokoll als PDF. Den Umfang legen wir je Objekt fest." },
@@ -21,7 +21,7 @@ export function Kurzprofil() {
         <div className="lg:col-span-4">
           <h2 id="kurzprofil">Ein Betrieb, ein Ansprechpartner</h2>
           <p className="mt-4 max-w-[30rem]">
-            Saubermatik ist inhabergeführt. Sie sprechen immer mit derselben Person. Was wir vereinbaren, steht schriftlich im Angebot.
+            Saubermatik ist inhabergeführt. Sie sprechen direkt mit dem Inhaber. Was wir vereinbaren, steht schriftlich im Angebot.
           </p>
           <p className="mt-4">
             <Link href="/ueber-uns" className="link font-semibold">

@@ -5,14 +5,14 @@ export const grund: ServiceContent = {
   path: "/leistungen/grundreinigung",
   serviceType: "Grundreinigung und Baureinigung",
   meta: {
-    title: "Grundreinigung und Baureinigung",
+    title: "Grund- und Baureinigung im Zollernalbkreis",
     description:
       "Grundreinigung nach Umbau, Auszug oder vor dem Einzug: Baustaub, alte Pflegefilme und festsitzender Schmutz. Abgestimmt auf Ihren Boden. Angebot kostenlos.",
   },
   crumb: "Grundreinigung",
   h1: "Grundreinigung und Baureinigung",
   lead:
-    "Eine Grundreinigung holt heraus, was die normale Reinigung nicht mehr schafft: Baustaub, alte Pflegefilme und festsitzenden Schmutz. Sie lohnt sich nach einem Umbau, vor dem Einzug, nach dem Auszug oder vor dem Start einer regelmäßigen Reinigung. Verfahren und Mittel stimmen wir auf Ihren Boden ab.",
+    "Eine Grundreinigung holt heraus, was die normale Reinigung nicht mehr schafft: Baustaub, alte Pflegefilme und festsitzenden Schmutz. Sie lohnt sich nach einem Umbau, vor dem Einzug, nach dem Auszug oder vor dem Start einer regelmäßigen Reinigung. Verfahren und Mittel stimmen wir auf Ihren Boden ab. Wir arbeiten im Zollernalbkreis und in der Nachbarschaft.",
   bild: { scene: "objekt-grund" },
   facts: [
     { term: "Wann", text: "Nach Umbau, vor Einzug, nach Auszug" },
@@ -99,7 +99,7 @@ export const grund: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das entscheidet der Zustand der Räume. Deshalb sehen wir sie uns vorher an. Diese Punkte zählen:",
+          text: "Das entscheidet der Zustand der Räume. Deshalb sehen wir sie uns vorher an.",
         },
         {
           kind: "tabelle",

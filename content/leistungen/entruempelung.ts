@@ -12,7 +12,7 @@ export const entruempelung: ServiceContent = {
   crumb: "Entrümpelung",
   h1: "Entrümpelung und Haushaltsauflösung",
   lead:
-    "Wir räumen Wohnungen, Häuser, Keller und Gewerberäume und übergeben sie besenrein. Vorher gehen wir mit Ihnen durch und klären, was bleibt und was weg kann. Wertstoffe, Sperrmüll und Restmüll trennen wir. Container und Termine mit Entsorgern stimmen wir ab. Auf Wunsch reinigen wir die Räume danach gründlich.",
+    "Wir räumen Wohnungen, Häuser, Keller und Gewerberäume im Zollernalbkreis und in der Nachbarschaft und übergeben sie besenrein. Vorher gehen wir mit Ihnen durch die Räume und klären, was bleibt und was wegkann. Wertstoffe, Sperrmüll und Restmüll trennen wir. Container und Termine mit Entsorgern stimmen wir ab. Auf Wunsch reinigen wir die Räume danach gründlich.",
   bild: { scene: "objekt-raeumen" },
   facts: [
     { term: "Räume", text: "Wohnung, Haus, Keller und Gewerbe" },
@@ -89,15 +89,15 @@ export const entruempelung: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das sehen wir erst vor Ort. Ein Foto reicht selten, weil viel in Schränken steckt. Diese Punkte zählen:",
+          text: "Das sehen wir erst vor Ort. Ein Foto reicht selten, weil viel in Schränken steckt.",
         },
         {
           kind: "tabelle",
           caption: "Was den Preis der Entrümpelung bestimmt",
           head: ["Punkt", "Warum er zählt"],
           rows: [
-            ["Menge", "Sie bestimmt Zeit und Größe des Containers."],
-            ["Art der Sachen", "Holz, Metall und Restmüll kosten bei der Entsorgung verschieden viel."],
+            ["Menge", "Sie bestimmt, wie lange es dauert und wie groß der Container sein muss."],
+            ["Art der Sachen", "Die Entsorgung von Holz, Metall und Restmüll kostet unterschiedlich viel."],
             ["Stockwerk", "Ohne Aufzug wird jedes Stück getragen."],
             ["Ausbau", "Einbauschränke, Teppichböden und Küchen brauchen extra Zeit."],
             ["Reinigung danach", "Eine [Grundreinigung](/leistungen/grundreinigung) kommt auf Wunsch dazu."],

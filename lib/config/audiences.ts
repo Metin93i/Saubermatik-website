@@ -22,6 +22,6 @@ export const AUDIENCES = [
     slug: "privathaushalte",
     href: "/leistungen/raffstore-lamellenreinigung",
     title: "Privathaushalte",
-    line: "Raffstore, Lamellen und Fenster an Ihrem Haus.",
+    line: "Raffstores, Fenster und Entrümpelung an Ihrem Haus.",
   },
 ] as const;

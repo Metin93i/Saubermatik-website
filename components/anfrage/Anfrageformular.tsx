@@ -188,8 +188,8 @@ export function Anfrageformular() {
         </div>
 
         <div className="schritt" data-aktiv={schritt === 2 || undefined}>
-          {kopf(2, "Wie groß ist die Aufgabe?")}
-          <p className="formular__text">Alles auf dieser Seite ist freiwillig. Was Sie nicht wissen, klären wir bei der Besichtigung.</p>
+          {kopf(2, "Erzählen Sie uns etwas mehr")}
+          <p className="formular__text">Alles in diesem Schritt ist freiwillig. Was Sie nicht wissen, klären wir bei der Besichtigung.</p>
           {passt(FUER.flaeche) ? <Auswahl name="flaeche" typ="radio" label="Wie groß ist die Fläche ungefähr?" wahl={FLAECHEN} spalten={3} /> : null}
           {passt(FUER.haus) ? (
             <div className="formular__paar formular__paar--kurz">

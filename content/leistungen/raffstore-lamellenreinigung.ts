@@ -12,7 +12,7 @@ export const raffstore: ServiceContent = {
   crumb: "Raffstore- und Lamellenreinigung",
   h1: "Raffstore reinigen lassen",
   lead:
-    "Wir reinigen Raffstores, Außenjalousien und Lamellen direkt am Gebäude. Jede Lamelle wird einzeln gebürstet, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Das geht am Bürogebäude und am Privathaus. Regelmäßig arbeiten wir im Zollernalbkreis und in der Nachbarschaft, für größere Aufträge auch in Stuttgart und am Bodensee.",
+    "Raffstores sind unsere Spezialität. Wir reinigen Raffstores, Außenjalousien und Lamellen direkt am Gebäude, bei Firmen und an Privathäusern. Jede Lamelle reinigen wir einzeln mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Regelmäßig arbeiten wir im Zollernalbkreis und in der Nachbarschaft, für größere Aufträge auch in Stuttgart und am Bodensee.",
   bild: { scene: "raffstore", live: true },
   facts: [
     { term: "Verfahren", text: "Weiche Bürsten und entmineralisiertes Wasser" },
@@ -29,7 +29,7 @@ export const raffstore: ServiceContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Prüfen", text: "Vor dem Start sehen wir uns Lamellen, Bänder und Führungen an. Sichtbare Schäden sprechen wir mit Ihnen ab." },
+            { title: "Prüfen", text: "Vor dem Start sehen wir uns Lamellen, Bänder und Führungen an. Sichtbare Schäden besprechen wir mit Ihnen." },
             { title: "Bürsten", text: "Wir reinigen jede Lamelle einzeln. Die Bürsten sind weich, das Wasser läuft mit." },
             { title: "Abspülen", text: "Das entmineralisierte Wasser nimmt den gelösten Schmutz mit. Es trocknet in der Regel ohne Kalkflecken ab." },
             { title: "Nachsehen", text: "Wir prüfen das Ergebnis selbst und arbeiten nach, wo es nötig ist." },
@@ -51,7 +51,7 @@ export const raffstore: ServiceContent = {
         {
           kind: "liste",
           items: [
-            "Saubere Führungen laufen leichter. Das schont den Antrieb.",
+            "In sauberen Führungen laufen die Lamellen leichter. Das schont den Antrieb.",
             "Saubere Lamellen lassen das Haus gepflegt aussehen.",
             "Raffstores sind teuer. Regelmäßige Pflege hilft, sie lange zu nutzen.",
           ],
@@ -95,12 +95,12 @@ export const raffstore: ServiceContent = {
           },
           nein: {
             title: "Das schadet der Anlage",
-            items: ["Hochdruckreiniger und Dampf", "Scharfe oder scheuernde Mittel", "Auf der Leiter lehnen oder an der Anlage ziehen"],
+            items: ["Hochdruckreiniger und Dampf", "Scharfe oder scheuernde Mittel", "Eine Leiter an den Raffstore lehnen oder an den Lamellen ziehen"],
           },
         },
         {
           kind: "text",
-          text: "Bei vielen Behängen oder oberen Stockwerken lassen Sie besser uns ran. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
+          text: "Bei vielen Raffstores oder in oberen Stockwerken übernehmen besser wir das. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
         },
       ],
     },
@@ -117,7 +117,7 @@ export const raffstore: ServiceContent = {
           caption: "Was den Preis der Raffstore-Reinigung bestimmt",
           head: ["Punkt", "Warum er zählt"],
           rows: [
-            ["Anzahl und Größe", "Mehr Lamellen brauchen mehr Zeit. Viele Behänge an einem Termin lohnen sich, weil wir nur einmal anfahren und aufbauen."],
+            ["Anzahl und Größe", "Mehr Lamellen brauchen mehr Zeit. Viele Raffstores an einem Termin lohnen sich, weil wir nur einmal anfahren und aufbauen."],
             ["Höhe und Zugang", "Im Erdgeschoss geht es schneller als im dritten Stock über einem Glasdach."],
             ["Verschmutzung", "Ein Belag aus mehreren Jahren braucht mehr als einen Durchgang."],
             ["Turnus", "Wer regelmäßig reinigen lässt, hat weniger festen Schmutz."],
@@ -147,6 +147,10 @@ export const raffstore: ServiceContent = {
   ],
   faq: [
     {
+      question: "Haben Sie Erfahrung mit Raffstores?",
+      answer: "Ja. Dieses Verfahren haben wir bereits bei mehreren Objekten eingesetzt.",
+    },
+    {
       question: "Müssen die Raffstores abgebaut werden?",
       answer: "Nein. Wir reinigen sie am Gebäude.",
     },
@@ -158,7 +162,7 @@ export const raffstore: ServiceContent = {
     {
       question: "Können die Lamellen dabei kaputtgehen?",
       answer:
-        "Das Verfahren ist schonend. Wir arbeiten ohne Hochdruck und mit weichen Bürsten. Vor dem Start prüfen wir die Anlage auf sichtbare Schäden und sprechen sie mit Ihnen ab.",
+        "Das Verfahren ist schonend. Wir arbeiten ohne Hochdruck und mit weichen Bürsten. Vor dem Start prüfen wir die Anlage auf sichtbare Schäden und besprechen sie mit Ihnen.",
     },
     {
       question: "Reinigen Sie auch die Fenster dahinter?",
@@ -168,7 +172,7 @@ export const raffstore: ServiceContent = {
     {
       question: "Kommen Sie auch für ein einzelnes Haus?",
       answer:
-        "Ja, im Zollernalbkreis und in der Nachbarschaft. In Stuttgart oder am Bodensee übernehmen wir vor allem größere Aufträge. Fragen Sie einfach an, wir sagen Ihnen ehrlich, ob es passt.",
+        "Ja, im Zollernalbkreis und in der Nachbarschaft. In Stuttgart oder am Bodensee übernehmen wir vor allem größere Aufträge. Fragen Sie einfach an.",
     },
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",

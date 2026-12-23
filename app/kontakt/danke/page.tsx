@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo/meta";
 import "./danke.css";
 
 export const metadata: Metadata = pageMeta({
-  title: "Danke, wir haben Ihre Nachricht",
+  title: "Danke, Ihre Nachricht ist angekommen",
   description: "Ihre Nachricht ist bei Saubermatik angekommen.",
   path: "/kontakt/danke",
   noindex: true,
@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMeta({
 
 const TEXTE = {
   anfrage: { h1: "Danke, Ihre Anfrage ist angekommen", text: "Wir melden uns in der Regel innerhalb eines Werktags." },
-  rueckruf: { h1: "Danke, wir rufen Sie zurück", text: "In der Regel innerhalb eines Werktags und möglichst dann, wann es Ihnen passt." },
+  rueckruf: { h1: "Danke, wir rufen Sie zurück", text: "In der Regel innerhalb eines Werktags und möglichst dann, wenn es Ihnen passt." },
   bewerbung: { h1: "Danke für Ihre Bewerbung", text: "Wir lesen sie in Ruhe und melden uns dann bei Ihnen." },
 } as const;
 

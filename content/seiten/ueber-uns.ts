@@ -28,7 +28,7 @@ export const UEBER_UNS: PageContent = {
   sections: [
     {
       id: "haltung",
-      title: "Verlässlich ist besser als laut",
+      title: "So verstehen wir unsere Arbeit",
       blocks: [
         {
           kind: "text",
@@ -70,7 +70,7 @@ export const UEBER_UNS: PageContent = {
             { term: "Leistungen", text: `${SERVICES.map((s) => s.title).join(", ")}` },
             { term: "Spezialität", text: "[Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung)" },
             { term: "Regelmäßige Reinigung", text: names(REGULAR_CITIES) },
-            { term: "Einzelne Aufträge", text: `${names(PROJECT_CITIES)} und Bodensee` },
+            { term: "Größere Aufträge", text: `${names(PROJECT_CITIES)} und Bodensee` },
             { term: "Erreichbar", text: `Montag bis Samstag, 8 bis 22 Uhr. Telefon und WhatsApp: [${phone.display}](${phone.telHref})` },
             { term: "Antwort", text: "In der Regel innerhalb eines Werktags" },
             { term: "Kosten", text: "Besichtigung und Angebot sind kostenlos und unverbindlich" },
@@ -90,7 +90,7 @@ export const UEBER_UNS: PageContent = {
       blocks: [
         {
           kind: "text",
-          text: "Auch das gehört zu einer ehrlichen Vorstellung.",
+          text: "Auch das sollten Sie vorher wissen.",
         },
         {
           kind: "liste",

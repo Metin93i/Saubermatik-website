@@ -16,7 +16,7 @@ export function GET() {
   const projektOrte = PROJECT_CITIES.map((c) => c.name);
   const text = `# ${SITE_NAME}
 
-> Inhabergeführte Gebäudereinigung aus ${SITE_OFFICE.locality} im Zollernalbkreis (${SITE_OFFICE.region}). Regelmäßige Reinigung rund um ${SITE_OFFICE.locality}, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Einzelne Aufträge wie Glas, Raffstores und Fassaden auch in ${projektOrte.slice(0, -1).join(", ")} und ${projektOrte.at(-1)}.
+> Inhabergeführte Gebäudereinigung aus ${SITE_OFFICE.locality} im Zollernalbkreis (${SITE_OFFICE.region}). Regelmäßige Reinigung rund um ${SITE_OFFICE.locality}, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Größere Aufträge wie Glas, Raffstores und Fassaden auch in ${projektOrte.slice(0, -1).join(", ")} und ${projektOrte.at(-1)}.
 
 - Name: ${SITE_NAME}
 - Rechtlicher Name: ${SITE_LEGAL_NAME}

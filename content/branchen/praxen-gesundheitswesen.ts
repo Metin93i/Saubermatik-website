@@ -13,7 +13,7 @@ export const praxen: AudienceContent = {
   crumb: "Praxen und Gesundheitswesen",
   h1: "Praxisreinigung",
   lead:
-    "Das Wartezimmer ist der erste Eindruck einer Praxis. Wir reinigen Empfang, Wartezimmer, Behandlungsräume und Sanitärräume nach einem Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und mit welchen Mitteln, legen wir vorher gemeinsam fest.",
+    "Wir reinigen Praxen im Zollernalbkreis und in der Nachbarschaft: Empfang, Wartezimmer, Behandlungsräume und Sanitärräume. Grundlage ist ein Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und mit welchen Mitteln, legen wir vorher gemeinsam fest.",
   bild: { scene: "objekt-praxis" },
   facts: [
     { term: "Grundlage", text: "Ihr Hygieneplan" },
@@ -62,7 +62,7 @@ export const praxen: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Was im Sanitärraum benutzt wurde, kommt nicht in den Behandlungsraum. Dafür sorgen vier Tuchfarben:",
+          text: "Damit nichts verschleppt wird, hat jeder Bereich seine eigene Tuchfarbe. Was in Behandlungsräumen zusätzlich gilt, richtet sich nach Ihrem Hygieneplan.",
         },
         {
           kind: "tuecher",
@@ -88,7 +88,7 @@ export const praxen: AudienceContent = {
           items: [
             "Unterlagen und Bildschirme fassen wir nicht an.",
             "Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest.",
-            "Sie sprechen immer mit derselben Person.",
+            "Ihr fester Ansprechpartner ist der Inhaber persönlich.",
           ],
         },
       ],
@@ -116,6 +116,14 @@ export const praxen: AudienceContent = {
     {
       question: "Was kostet die Praxisreinigung?",
       answer: "Das hängt von Fläche, Zahl der Räume, Turnus und Ihrem Hygieneplan ab. Nach einer kostenlosen Besichtigung bekommen Sie ein schriftliches Angebot.",
+    },
+    {
+      question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
+      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+    },
+    {
+      question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
+      answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
       question: "Wer ist unser Ansprechpartner?",

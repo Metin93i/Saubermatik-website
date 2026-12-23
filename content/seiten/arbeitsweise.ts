@@ -10,7 +10,7 @@ export const ARBEITSWEISE: PageContent = {
   crumb: "So arbeiten wir",
   h1: "So arbeiten wir",
   lead:
-    "Gute Reinigung ist kein Zufall. Sie beginnt mit einem klaren Plan. Wir halten schriftlich fest, was wir reinigen und wie oft. Danach prüfen wir unsere Arbeit selbst und bessern nach, wenn etwas nicht passt. Auf Wunsch bekommen Sie zu den Einsätzen ein Protokoll als PDF.",
+    "Wir halten schriftlich fest, was wir reinigen und wie oft. Danach prüfen wir unsere Arbeit selbst und bessern nach, wenn etwas nicht passt. Auf Wunsch bekommen Sie zu den Einsätzen ein Protokoll als PDF.",
   sections: [
     {
       id: "ablauf",

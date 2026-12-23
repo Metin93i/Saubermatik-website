@@ -2,7 +2,7 @@
  * Einsatzgebiet. Eine Quelle für Karte, Tabelle, Ortsseiten und strukturierte Daten.
  *
  * `regelmaessig`: regelmäßige Reinigung und Projekte.
- * `projekt`: einzelne Aufträge wie Glas, Raffstore, Fassade oder Grundreinigung.
+ * `projekt`: größere Aufträge wie Glas, Raffstore, Fassade oder Grundreinigung.
  * Einstufung vom Inhaber (Tübingen: 2026-08-21, wöchentliche Aufträge).
  * `page: true` heißt: Der Ort hat eine eigene Seite mit echten Angaben zum Ort.
  */
@@ -46,7 +46,7 @@ export type CityPageSlug = Extract<(typeof CITIES)[number], { page: true }>["slu
 export const REGULAR_CITIES = CITIES.filter((c) => c.tier === "regelmaessig");
 export const PROJECT_CITIES = CITIES.filter((c) => c.tier === "projekt");
 
-/** Pflichtabsatz für Orte, in denen wir nur einzelne Aufträge übernehmen. Wortlaut nicht ändern. */
+/** Pflichtabsatz für Orte, in denen wir nur größere Aufträge übernehmen. Wortlaut nicht ändern. */
 export const PROJEKT_ABSATZ = [
   "Unser Kernradius für die regelmäßige Unterhaltsreinigung liegt rund um Meßstetten auf der Schwäbischen Alb.",
   `In Reutlingen, Stuttgart, Villingen-Schwenningen und Überlingen übernehmen wir Projekt- und Sonderaufträge, zum Beispiel Glas- und Fensterreinigung, Raffstore-Reinigung, Grund- und Fassadenreinigung.`,

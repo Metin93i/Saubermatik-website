@@ -117,7 +117,7 @@ export function MeldeProbe() {
               <ul className="anfragen">
                 {stufe !== null ? <Anfrage key="neu" text={meldung.text} ort={meldung.ort} stufe={stufe} neu /> : null}
                 <Anfrage text="Fenster im Treppenhaus reinigen" ort="Alle Stockwerke" stufe={1} />
-                <Anfrage text="Lampe im Keller defekt" ort="Kellerflur" stufe={2} />
+                <Anfrage text="Fahrradraum fegen" ort="Untergeschoss" stufe={2} />
               </ul>
               <h3>Dokumente</h3>
               <ul className="dokumente">

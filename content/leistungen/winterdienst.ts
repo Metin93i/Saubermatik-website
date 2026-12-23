@@ -12,7 +12,7 @@ export const winter: ServiceContent = {
   crumb: "Winterdienst",
   h1: "Winterdienst",
   lead:
-    "Wir räumen und streuen Gehwege, Zufahrten, Eingänge und Parkflächen für Hausverwaltungen und Firmen. Wann wir ausrücken, welche Flächen zuerst dran sind und welches Streumittel wir nutzen, steht vorher in einem schriftlichen Plan. Die Räum- und Streupflicht übernehmen wir nach schriftlicher Vereinbarung.",
+    "Wir räumen und streuen Gehwege, Zufahrten, Eingänge und Parkflächen für Hausverwaltungen und Firmen im Zollernalbkreis und in der Nachbarschaft. Wann wir ausrücken, welche Flächen zuerst dran sind und welches Streumittel wir nutzen, steht vorher in einem schriftlichen Plan. Die Räum- und Streupflicht übernehmen wir nach schriftlicher Vereinbarung.",
   bild: { scene: "objekt-winter" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG und Firmen" },
@@ -69,8 +69,8 @@ export const winter: ServiceContent = {
           items: [
             { title: "Anfragen", text: "Nennen Sie uns die Adresse und die Flächen. Am besten im Spätsommer oder Herbst." },
             { title: "Ansehen", text: "Wir prüfen Wege, Gefälle, Engstellen und Platz für den Schnee." },
-            { title: "Vereinbaren", text: "Plan, Kriterien und Zeiten halten wir schriftlich fest." },
-            { title: "Räumen und streuen", text: "Bei Schnee und Glätte arbeiten wir nach Plan und halten die Einsätze fest." },
+            { title: "Vereinbaren", text: "Plan, Kriterien, Zeiten und Vertretung halten wir schriftlich fest." },
+            { title: "Räumen und streuen", text: "Bei Schnee und Glätte arbeiten wir nach dem vereinbarten Plan. Auf Wunsch bekommen Sie ein Protokoll als PDF." },
           ],
         },
       ],
@@ -81,7 +81,7 @@ export const winter: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Winterdienst besteht aus zwei Teilen: Wir halten uns bereit und wir kommen, wenn es schneit oder glatt ist. Wie das abgerechnet wird, steht im Angebot. Diese Punkte zählen:",
+          text: "Winterdienst hat zwei Teile: die Bereitschaft in den vereinbarten Einsatzfenstern und die Einsätze selbst. Wie beides abgerechnet wird, steht im Angebot.",
         },
         {
           kind: "tabelle",
@@ -109,8 +109,17 @@ export const winter: ServiceContent = {
         "Nein. Einsatzfenster und Fertigstellungszeiten vereinbaren wir je Objekt schriftlich. So wissen beide Seiten, wann die Wege frei sein sollen.",
     },
     {
+      question: "Räumen Sie auch an Sonn- und Feiertagen?",
+      answer:
+        "Die Räumpflicht gilt auch an diesen Tagen, meist ab einer späteren Uhrzeit. Ob und wann wir dann kommen, legen wir in den Einsatzfenstern fest. Sagen Sie uns gleich in der Anfrage, was Sie brauchen.",
+    },
+    {
+      question: "Was ist, wenn jemand krank wird?",
+      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+    },
+    {
       question: "Kann ich auch mitten im Winter anfragen?",
-      answer: "Ja. Ob es klappt, hängt von Lage und freier Kapazität ab. Das sagen wir Ihnen offen.",
+      answer: "Ja. Ob es klappt, hängt von Lage und freier Kapazität ab. Das sagen wir Ihnen gleich.",
     },
     {
       question: "Womit wird gestreut?",

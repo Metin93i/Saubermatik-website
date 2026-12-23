@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-/** Hält „E-Mail“ und „112-198“ in einer Zeile. Das unsichtbare Zeichen U+2060 verbietet den Umbruch nach dem Strich. */
-const fest = (text: string) => text.replace(/\b(E|112)-(?=Mail|198)/g, "$1-\u2060");
+/**
+ * Hält in einer Zeile, was zusammengehört: „E-Mail“, „112-198“, „§ 2“, „DIN EN 13549“, „22 Uhr“.
+ * U+2060 verbietet den Umbruch nach einem Strich, U+00A0 ist ein Leerzeichen ohne Umbruch.
+ */
+const fest = (text: string) =>
+  text
+    .replace(/\b(E|112)-(?=Mail|198)/g, "$1-\u2060")
+    .replace(/\bDIN EN (?=\d)/g, "DIN\u00a0EN\u00a0")
+    .replace(/(§|\bAbs\.|\bArt\.|\bDGUV) (?=\d)/g, "$1\u00a0")
+    .replace(/(\d) (?=(?:Uhr|Euro|Prozent|Meter|Zentimeter)\b)/g, "$1\u00a0");
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
@@ -18,11 +26,11 @@ export function Satz({ children }: { children: string }) {
     // Fremde Seiten, Telefon und E-Mail sind einfache Links.
     return /^[a-z]+:/.test(href) ? (
       <a key={i} href={href} rel={href.startsWith("http") ? "noopener" : undefined} className={href.startsWith("tel:") ? "link whitespace-nowrap" : "link"}>
-        {part}
+        {fest(part)}
       </a>
     ) : (
       <Link key={i} href={href} className="link">
-        {part}
+        {fest(part)}
       </Link>
     );
   });

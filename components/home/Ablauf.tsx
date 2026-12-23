@@ -22,7 +22,7 @@ export function Ablauf() {
     <section className="abschnitt bg-weiss" aria-labelledby="ablauf">
       <div className="wrap">
         <h2 id="ablauf" className="max-w-[16em]">
-          In drei Schritten zum sauberen Objekt
+          In drei Schritten zum Angebot
         </h2>
         <Schritte items={SCHRITTE} breit className="mt-10 lg:mt-16" />
       </div>

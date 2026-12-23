@@ -45,7 +45,7 @@ export const reinwasser: GuideContent = {
             ["Gut geeignet für", "Fenster und Fassaden außen, auch weiter oben", "Fenster innen, nach Bauarbeiten, fettige Scheiben"],
             ["Wasser", "Entmineralisiert, in der Regel ohne Reinigungsmittel", "Wasser mit etwas Reinigungsmittel"],
             ["Abziehen", "In der Regel nicht nötig", "Ja, jede Scheibe von Hand"],
-            ["Rahmen", "Werden mit abgebürstet und gespült", "Werden getrennt abgewischt"],
+            ["Rahmen", "Lassen sich mit abbürsten und spülen", "Werden getrennt abgewischt"],
             ["Arbeitsplatz", "Oft vom Boden aus", "Direkt an der Scheibe"],
           ],
         },

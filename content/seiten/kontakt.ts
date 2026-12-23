@@ -29,16 +29,16 @@ export const KONTAKT_FAQ: readonly FaqItem[] = [
   {
     question: "Kann ich vorher Fotos schicken?",
     answer:
-      "Ja, gern. Im Formular können Sie bis zu fünf Fotos oder PDF anhängen. Oder Sie schicken die Fotos per WhatsApp. Am besten ein Bild vom ganzen Gebäude und eines aus der Nähe.",
+      "Ja, gern. Im Formular können Sie bis zu fünf Fotos oder PDFs anhängen. Oder Sie schicken die Fotos per WhatsApp. Am besten ein Bild vom ganzen Gebäude und eines aus der Nähe.",
   },
   {
     question: "Kann ich ein Leistungsverzeichnis hochladen?",
     answer:
-      "Ja. Als Hausverwaltung oder Betrieb können Sie Ihr Leistungsverzeichnis als PDF anhängen. Wir rechnen dann genau das, was darin steht. Fällt uns etwas auf, sagen wir es Ihnen.",
+      "Ja. Als Hausverwaltung oder Betrieb können Sie Ihr Leistungsverzeichnis als PDF anhängen. Dann rechnen wir auf dieser Grundlage. Fällt uns etwas auf, sagen wir es Ihnen.",
   },
   {
     question: "Was ist, wenn mein Ort weiter weg liegt?",
     answer:
-      "Schicken Sie die Anfrage trotzdem. Regelmäßig reinigen wir rund um Meßstetten. Einzelne Aufträge übernehmen wir bis Stuttgart und an den Bodensee. Wir sagen Ihnen offen, ob es passt. Die Liste steht unter [Einsatzgebiet](/standorte).",
+      "Schicken Sie die Anfrage trotzdem. Regelmäßig reinigen wir rund um Meßstetten. Größere Aufträge übernehmen wir auch in Stuttgart und am Bodensee. Wir sagen Ihnen, ob es passt. Die Liste steht unter [Einsatzgebiet](/standorte).",
   },
 ];

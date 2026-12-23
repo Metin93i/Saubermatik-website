@@ -13,12 +13,12 @@ export const EINSATZGEBIET: PageContent = {
   meta: {
     title: "Einsatzgebiet: Zollernalbkreis und Umgebung",
     description:
-      "Wo wir reinigen: regelmäßig rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Einzelne Aufträge bis Stuttgart und Bodensee.",
+      "Wo wir reinigen: regelmäßig rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Größere Aufträge bis Stuttgart und Bodensee.",
   },
   crumb: "Einsatzgebiet",
   h1: "Gebäudereinigung rund um Meßstetten",
   lead:
-    "Unser Betrieb sitzt in Meßstetten auf der Schwäbischen Alb. Regelmäßige Reinigung übernehmen wir im Zollernalbkreis und in der Nachbarschaft, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Für einzelne Aufträge wie Glas, Raffstores oder Fassaden kommen wir auch nach Stuttgart und an den Bodensee.",
+    "Unser Betrieb sitzt in Meßstetten auf der Schwäbischen Alb. Regelmäßige Reinigung übernehmen wir im Zollernalbkreis und in der Nachbarschaft, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Für größere Aufträge wie Glas, Raffstores oder Fassaden kommen wir auch nach Stuttgart und an den Bodensee.",
   bild: { karte: "messstetten" },
   sections: [
     {
@@ -39,7 +39,7 @@ export const EINSATZGEBIET: PageContent = {
             [
               "Einzelne Aufträge",
               "Fenster und Glas, Raffstores, Fassaden, Grundreinigung und Entrümpelung",
-              `In allen Orten oben. Dazu ${namen(PROJECT_CITIES)}.`,
+              `In allen Orten oben. Größere Aufträge auch in ${namen(PROJECT_CITIES)}.`,
             ],
           ],
         },
@@ -65,15 +65,15 @@ export const EINSATZGEBIET: PageContent = {
     },
     {
       id: "projekte",
-      title: "Weiter weg: einzelne Aufträge",
+      title: "Weiter weg: größere Aufträge",
       blocks: [
         { kind: "text", text: [PROJEKT_ABSATZ[0], `${PROJEKT_ABSATZ[1]} ${PROJEKT_ABSATZ[2]}`] },
         {
           kind: "links",
           items: [
-            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Viele Behänge an einem Termin lohnen die Anfahrt." },
+            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Für viele Raffstores an einem Termin lohnt sich die Anfahrt." },
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten und schwer erreichbare Flächen." },
-            { href: "/leistungen/fassadenreinigung", title: "Fassaden", line: "Mit wenig Druck und passend zum Material." },
+            { href: "/leistungen/fassadenreinigung", title: "Fassaden", line: "Schonend und passend zum Material." },
           ],
         },
       ],
@@ -82,14 +82,14 @@ export const EINSATZGEBIET: PageContent = {
   faq: [
     {
       question: "Mein Ort steht nicht in der Liste. Kommen Sie trotzdem?",
-      answer: "Oft ja. Nennen Sie uns den Ort und die Aufgabe. Wir sagen Ihnen ehrlich, ob es passt.",
+      answer: "Oft ja. Nennen Sie uns den Ort und die Aufgabe. Wir sagen Ihnen, ob es passt.",
     },
     {
       question: "Haben Sie Niederlassungen in den Städten?",
       answer: "Nein. Unser einziger Standort ist Meßstetten. Zur Besichtigung und zur Arbeit kommen wir zu Ihnen.",
     },
     {
-      question: "Warum übernehmen Sie in Stuttgart nur einzelne Aufträge?",
+      question: "Warum übernehmen Sie in Stuttgart nur größere Aufträge?",
       answer:
         "Regelmäßige Reinigung klappt am besten, wenn der Weg kurz ist. Für einen Termin mit vielen Fenstern oder Raffstores lohnt sich auch eine weitere Anfahrt.",
     },

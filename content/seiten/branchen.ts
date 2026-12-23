@@ -18,7 +18,7 @@ export const BRANCHEN: PageContent = {
   crumb: "Branchen",
   h1: "Für wen wir arbeiten",
   lead:
-    "Ein Wohnhaus braucht etwas anderes als eine Arztpraxis. Im Wohnhaus zählen kurze Wege und klare Kosten. In der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken. Deshalb haben wir für jede Gruppe eine eigene Seite.",
+    "Ein Wohnhaus braucht etwas anderes als eine Arztpraxis. Im Wohnhaus zählen kurze Wege und klare Kosten. In der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken. Hier steht, was wir für wen tun.",
   sections: [
     {
       id: "gruppen",

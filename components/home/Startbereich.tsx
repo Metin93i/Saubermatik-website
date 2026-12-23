@@ -99,7 +99,7 @@ export function Startbereich() {
       </Kapitel>
       <Kapitel id="melden" station={5} title="Etwas fällt auf? Code scannen.">
         <p>
-          Im Objekt hängt ein Schild mit QR-Code. Wer etwas bemerkt, scannt den Code und schickt eine Meldung. Ohne App, ohne Anmeldung. Sie
+          Auf Wunsch hängt im Objekt ein Schild mit QR-Code. Wer etwas bemerkt, scannt den Code und schickt eine Meldung. Ohne App, ohne Anmeldung. Sie
           sehen, was offen und was erledigt ist.
         </p>
         <p>Das gehört zu SecureOps, unserem Kundenportal. Es ist Teil unserer Leistung.</p>
