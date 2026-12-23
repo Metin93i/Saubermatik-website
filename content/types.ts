@@ -12,7 +12,8 @@ export type Schritt = { title: string; text: Satz };
 
 /** Bausteine der Inhaltsseiten. Die Darstellung liegt in components/ui/Bloecke.tsx. */
 export type Block =
-  | { kind: "text"; text: Satz | readonly Satz[] }
+  /** `lang` nur für Sätze in einer anderen Sprache. */
+  | { kind: "text"; text: Satz | readonly Satz[]; lang?: "en" }
   | { kind: "schritte"; items: readonly Schritt[] }
   | { kind: "liste"; items: readonly Satz[] }
   /** Was dazugehört und was nicht. */

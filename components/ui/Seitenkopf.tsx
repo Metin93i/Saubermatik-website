@@ -59,6 +59,8 @@ type Props = {
   title: string;
   lead: ReactNode;
   bild?: Bild;
+  /** Eigener Inhalt an der Stelle des Bildes. */
+  fenster?: ReactNode;
   facts?: readonly Angabe[];
   /** Ziel des Hauptknopfs. `false`: kein Knopf. */
   cta?: string | false;
@@ -68,10 +70,10 @@ type Props = {
 };
 
 /** Kopf jeder Unterseite: Pfad, Titel über die ganze Breite, darunter Antwort links und Fenster rechts. */
-export function Seitenkopf({ crumbs, title, lead, bild, facts, cta = REQUEST_HREF, size = "gross", children }: Props) {
+export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = REQUEST_HREF, size = "gross", children }: Props) {
   const phone = getBusinessPhone();
   return (
-    <header className="skopf" data-bild={bild ? "ja" : "nein"}>
+    <header className="skopf" data-bild={bild || fenster ? "ja" : "nein"}>
       <div className="wrap">
         <Seitenpfad items={crumbs} />
         <h1 className="skopf__titel" data-size={size}>
@@ -91,7 +93,7 @@ export function Seitenkopf({ crumbs, title, lead, bild, facts, cta = REQUEST_HRE
           ) : null}
           {children}
         </div>
-        {bild ? <Fenster bild={bild} /> : null}
+        {fenster ?? (bild ? <Fenster bild={bild} /> : null)}
       </div>
       {facts?.length ? (
         <div className="wrap">

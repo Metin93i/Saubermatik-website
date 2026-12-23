@@ -13,7 +13,7 @@ export const hausverwaltungen: AudienceContent = {
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
     "Treppenhaus, Mülltonnen, Hecken, Schnee: Jedes Haus bringt viele kleine Aufgaben mit. Wir übernehmen sie als ein Betrieb mit einem Ansprechpartner. Für jedes Objekt gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus. Wer im Haus etwas zur Reinigung melden möchte, scannt einen QR-Code und schreibt uns direkt.",
-  bild: { scene: "objekt" },
+  bild: { scene: "objekt-melden" },
   facts: [
     { term: "Leistungen", text: "Innen, außen und im Winter" },
     { term: "Kosten", text: "Getrennt nach Objekt und Leistung" },

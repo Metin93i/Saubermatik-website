@@ -12,9 +12,9 @@ export function Satz({ children }: { children: string }) {
     if (i % 3 === 0) return <Fragment key={i}>{part}</Fragment>;
     if (i % 3 === 2) return null;
     const href = parts[i + 1];
-    const external = /^https?:/.test(href);
-    return external ? (
-      <a key={i} href={href} rel="noopener" className="link">
+    // Fremde Seiten, Telefon und E-Mail sind einfache Links.
+    return /^[a-z]+:/.test(href) ? (
+      <a key={i} href={href} rel={href.startsWith("http") ? "noopener" : undefined} className="link">
         {part}
       </a>
     ) : (

@@ -36,17 +36,19 @@ type Props = {
   /** Weitere strukturierte Daten. */
   nodes?: readonly JsonLdNode[];
   size?: "gross" | "lang";
+  /** Eigener Inhalt im Seitenkopf statt eines Bildes. */
+  fenster?: ReactNode;
   /** Eigene Abschnitte nach den Inhalten, zum Beispiel eine Karte. */
   children?: ReactNode;
 };
 
 /** Gemeinsamer Aufbau von Leistungen, Branchen, Orten und Ratgeber. */
-export function Inhaltsseite({ content, parents = [], request = REQUEST_HREF, nodes = [], size, children }: Props) {
+export function Inhaltsseite({ content, parents = [], request = REQUEST_HREF, nodes = [], size, fenster, children }: Props) {
   const crumbs: Crumb[] = [{ name: "Startseite", path: "/" }, ...parents, { name: content.crumb, path: content.path }];
   const { sections, faq, related } = content;
   return (
     <div className="inhaltsseite">
-      <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} facts={content.facts} cta={request} size={size} />
+      <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={request} size={size} />
       {sections.map((section, i) => (
         <InhaltsAbschnitt key={section.id} section={section} weiss={i % 2 === 0} />
       ))}

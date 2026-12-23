@@ -16,7 +16,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
   switch (block.kind) {
     case "text":
       return (
-        <div className="absatz">
+        <div className="absatz" lang={block.lang}>
           {(typeof block.text === "string" ? [block.text] : block.text).map((t) => (
             <p key={t.slice(0, 60)}>
               <Satz>{t}</Satz>

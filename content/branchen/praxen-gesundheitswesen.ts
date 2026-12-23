@@ -12,7 +12,7 @@ export const praxen: AudienceContent = {
   crumb: "Praxen und Gesundheitswesen",
   h1: "Praxisreinigung",
   lead:
-    "Patienten schließen vom Wartezimmer auf die Behandlung. Wir reinigen Empfang, Wartezimmer, Behandlungsräume und Sanitärräume nach einem Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und mit welchen Mitteln, legen wir vorher gemeinsam fest.",
+    "Das Wartezimmer ist der erste Eindruck einer Praxis. Wir reinigen Empfang, Wartezimmer, Behandlungsräume und Sanitärräume nach einem Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und mit welchen Mitteln, legen wir vorher gemeinsam fest.",
   bild: { scene: "objekt-praxis" },
   facts: [
     { term: "Grundlage", text: "Ihr Hygieneplan" },

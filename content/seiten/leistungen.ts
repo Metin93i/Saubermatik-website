@@ -19,7 +19,7 @@ export const LEISTUNGEN: PageContent = {
   h1: "Reinigung innen, außen und im Winter",
   lead:
     "Saubermatik reinigt und betreut Gebäude im Zollernalbkreis und in der Nachbarschaft. Sie können eine einzelne Leistung beauftragen oder mehrere verbinden. Der Vorteil: Sie haben einen Ansprechpartner, einen Plan und weniger Abstimmung. Ihr Ansprechpartner ist der Inhaber persönlich.",
-  bild: { photo: "fensterfront", position: "50% 40%" },
+  bild: { scene: "objekt" },
   sections: [
     { id: "glas", title: "Glas und Fassade", blocks: [group("glas")] },
     { id: "innen", title: "Innenräume", blocks: [group("innen")] },
