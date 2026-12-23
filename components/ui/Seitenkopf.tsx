@@ -1,12 +1,12 @@
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { SceneFrame } from "@/components/three/SceneFrame";
 import { SCENES, type SceneId } from "@/components/three/scenes";
+import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
 import { Satz } from "@/components/ui/Satz";
 import { Seitenpfad } from "@/components/ui/Seitenpfad";
-import type { Angabe, Bild } from "@/content/types";
+import type { Angabe, Bild as BildAngabe } from "@/content/types";
 import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
 import { PHOTOS } from "@/lib/config/photos";
 import { getBusinessPhone } from "@/lib/phone";
@@ -26,7 +26,7 @@ const GRUND_INNEN = "#e4e4de";
 
 const SIZES = "(min-width: 64rem) 60vw, 100vw";
 
-function Fenster({ bild }: { bild: Bild }) {
+function Fenster({ bild }: { bild: BildAngabe }) {
   if ("karte" in bild) {
     return (
       <div className="skopf__bild skopf__bild--karte">
@@ -38,7 +38,7 @@ function Fenster({ bild }: { bild: Bild }) {
     const p = PHOTOS[bild.photo];
     return (
       <div className="skopf__bild">
-        <Image src={p.src} alt={p.alt} fill sizes={SIZES} preload className="object-cover" style={{ objectPosition: bild.position }} />
+        <Bild src={p.src} alt={p.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: bild.position }} />
       </div>
     );
   }
@@ -48,7 +48,7 @@ function Fenster({ bild }: { bild: Bild }) {
       {bild.live ? (
         <SceneFrame scene={bild.scene} alt={s.alt} sizes={SIZES} priority />
       ) : (
-        <Image src={s.poster} alt={s.alt} fill sizes={SIZES} preload className="object-cover object-left" />
+        <Bild src={s.poster} alt={s.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover object-left" />
       )}
     </div>
   );
@@ -58,7 +58,7 @@ type Props = {
   crumbs: readonly Crumb[];
   title: string;
   lead?: ReactNode;
-  bild?: Bild;
+  bild?: BildAngabe;
   /** Eigener Inhalt an der Stelle des Bildes. */
   fenster?: ReactNode;
   facts?: readonly Angabe[];

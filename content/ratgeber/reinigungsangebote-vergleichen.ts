@@ -33,7 +33,7 @@ export const angeboteVergleichen: GuideContent = {
       ],
     },
     {
-      id: "inhalt",
+      id: "leistungsverzeichnis",
       title: "Was in einem guten Angebot steht",
       blocks: [
         {

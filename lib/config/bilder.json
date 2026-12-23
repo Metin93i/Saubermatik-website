@@ -1,0 +1,215 @@
+{
+  "/3d/objekt-fenster.webp": {
+    "name": "objekt-fenster-e7337a31",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-glas.webp": {
+    "name": "objekt-glas-7ae2ba4d",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-gruen.webp": {
+    "name": "objekt-gruen-6a6f792b",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-grund.webp": {
+    "name": "objekt-grund-8bb1f70c",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-hausmeister.webp": {
+    "name": "objekt-hausmeister-67c9e1d4",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-innen.webp": {
+    "name": "objekt-innen-40b29374",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-melden.webp": {
+    "name": "objekt-melden-180b20a3",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-praxis.webp": {
+    "name": "objekt-praxis-9a717183",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-raeumen.webp": {
+    "name": "objekt-raeumen-4fdf1513",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-treppenhaus.webp": {
+    "name": "objekt-treppenhaus-ee4d8732",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-unterhalt.webp": {
+    "name": "objekt-unterhalt-7fafafd6",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt-winter.webp": {
+    "name": "objekt-winter-2d41a55f",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/objekt.webp": {
+    "name": "objekt-28891706",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/raffstore.webp": {
+    "name": "raffstore-ead5b1aa",
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "webp": 1280
+  },
+  "/images/einsatz-fensterreinigung-hero.jpg": {
+    "name": "einsatz-fensterreinigung-hero-408d7ba8",
+    "width": 836,
+    "height": 1024,
+    "avif": [
+      480,
+      768,
+      836
+    ],
+    "webp": 836
+  },
+  "/images/einsatz-glasfassade-hoehe.jpg": {
+    "name": "einsatz-glasfassade-hoehe-f33a35d5",
+    "width": 984,
+    "height": 1024,
+    "avif": [
+      480,
+      768,
+      984
+    ],
+    "webp": 984
+  },
+  "/images/einsatz-gruenanlagenpflege.jpg": {
+    "name": "einsatz-gruenanlagenpflege-86d68f4a",
+    "width": 768,
+    "height": 1024,
+    "avif": [
+      480,
+      768
+    ],
+    "webp": 768
+  }
+}

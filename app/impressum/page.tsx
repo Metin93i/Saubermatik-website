@@ -4,9 +4,9 @@ import { Rechtstext } from "@/components/ui/Rechtstext";
 import { Seitenkopf } from "@/components/ui/Seitenkopf";
 import { IMPRESSUM, IMPRESSUM_ABSCHNITTE } from "@/content/seiten/impressum";
 import { breadcrumbNode } from "@/lib/seo/jsonld";
-import { pageMeta } from "@/lib/seo/meta";
+import { contentMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = pageMeta({ ...IMPRESSUM.meta, path: IMPRESSUM.path });
+export const metadata: Metadata = contentMeta(IMPRESSUM);
 
 const CRUMBS = [
   { name: "Startseite", path: "/" },

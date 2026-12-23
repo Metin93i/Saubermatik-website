@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
 import { AUDIENCE_CONTENT } from "@/content/branchen";
 import { serviceNode } from "@/lib/seo/jsonld";
-import { pageMeta } from "@/lib/seo/meta";
+import { contentMeta } from "@/lib/seo/meta";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +22,7 @@ async function getContent(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const content = await getContent(params);
-  return pageMeta({ ...content.meta, path: content.path });
+  return contentMeta(content);
 }
 
 export default async function BranchePage({ params }: Props) {

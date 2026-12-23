@@ -5,7 +5,7 @@ import { SERVICE_CONTENT } from "@/content/leistungen";
 import { SERVICES, isServiceSlug } from "@/lib/config/services";
 import { requestHref } from "@/lib/config/navigation";
 import { serviceNode } from "@/lib/seo/jsonld";
-import { pageMeta } from "@/lib/seo/meta";
+import { contentMeta } from "@/lib/seo/meta";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +24,7 @@ async function getContent(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const content = await getContent(params);
-  return pageMeta({ ...content.meta, path: content.path });
+  return contentMeta(content);
 }
 
 export default async function LeistungPage({ params }: Props) {

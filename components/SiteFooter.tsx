@@ -15,7 +15,7 @@ export function SiteFooter() {
       <div className="wrap grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12 lg:py-20">
         <div className="col-span-2 lg:col-span-4">
           <SaubermatikLogo tone="hell" className="h-10 w-auto" />
-          <p className="mt-5 text-white">{SITE_CLAIM}</p>
+          <p className="mt-5 text-weiss">{SITE_CLAIM}</p>
           <address className="mt-6 not-italic leading-relaxed">
             {SITE_LEGAL_NAME}
             <br />
@@ -24,20 +24,20 @@ export function SiteFooter() {
             {SITE_OFFICE.postalCode} {SITE_OFFICE.locality}
           </address>
           <p className="mt-6">
-            <a href={phone.telHref} className="text-xl font-bold tabular-nums text-white underline-offset-4 hover:underline">
+            <a href={phone.telHref} className="text-xl font-bold tabular-nums text-weiss underline-offset-4 hover:underline">
               {phone.display}
             </a>
             <br />
             {SITE_HOURS.text}
           </p>
           <p className="mt-2">
-            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="text-white underline decoration-[1.5px] underline-offset-4">
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="text-weiss underline decoration-[1.5px] underline-offset-4">
               WhatsApp schreiben
             </a>
           </p>
         </div>
         <nav aria-label="Leistungen" className="max-lg:col-span-2 lg:col-span-3 lg:col-start-6">
-          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Leistungen</h2>
+          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-weiss">Leistungen</h2>
           <ul>
             {SERVICES.map((s) => (
               <li key={s.slug}>
@@ -49,7 +49,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="Einsatzgebiet" className="lg:col-span-2">
-          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Einsatzgebiet</h2>
+          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-weiss">Einsatzgebiet</h2>
           <ul>
             {CITY_PAGES.map((c) => (
               <li key={c.slug}>
@@ -66,7 +66,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="Unternehmen" className="lg:col-span-2">
-          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Saubermatik</h2>
+          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-weiss">Saubermatik</h2>
           <ul>
             {[...MAIN_NAV.filter((n) => n.href !== "/standorte"), ...SECOND_NAV].map((item) => (
               <li key={item.href}>
@@ -79,7 +79,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="wrap">
-        <div className="type-klein flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/20 py-6">
+        <div className="type-klein flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-weiss/20 py-6">
           <p>
             © {new Date().getFullYear()} {SITE_NAME}
           </p>

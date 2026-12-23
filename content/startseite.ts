@@ -1,5 +1,8 @@
 import type { FaqItem } from "@/lib/seo/jsonld";
 
+/** Tag der letzten inhaltlichen Änderung der Startseite. Steht in der Sitemap. */
+export const STARTSEITE_STAND = "2026-12-23";
+
 /** Fragen auf der Startseite. Sie stehen sichtbar auf der Seite und in den strukturierten Daten. */
 export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {

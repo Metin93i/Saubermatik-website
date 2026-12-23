@@ -5,9 +5,9 @@ import { Seitenkopf } from "@/components/ui/Seitenkopf";
 import { DATENSCHUTZ, DATENSCHUTZ_ABSCHNITTE } from "@/content/seiten/datenschutz";
 import { formatDate } from "@/lib/content/plain";
 import { breadcrumbNode } from "@/lib/seo/jsonld";
-import { pageMeta } from "@/lib/seo/meta";
+import { contentMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = pageMeta({ ...DATENSCHUTZ.meta, path: DATENSCHUTZ.path });
+export const metadata: Metadata = contentMeta(DATENSCHUTZ);
 
 const CRUMBS = [
   { name: "Startseite", path: "/" },

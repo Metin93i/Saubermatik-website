@@ -62,7 +62,8 @@ export const hausverwaltungen: AudienceContent = {
     },
     {
       id: "pflicht",
-      title: "Wer trägt die Verkehrssicherungspflicht?",
+      // Mit weichen Trennzeichen, damit das Wort auf kleinen Handys umbricht.
+      title: "Wer trägt die Verkehrs\u00adsicherungs\u00adpflicht?",
       blocks: [
         {
           kind: "text",

@@ -8,11 +8,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/** Nur beim Entwickeln erreichbar. Auf der veröffentlichten Website antwortet diese Adresse mit 404. */
+export const dynamicParams = false;
 export function generateStaticParams() {
-  return SCENE_IDS.map((id) => ({ id }));
+  return process.env.NODE_ENV === "production" ? [] : SCENE_IDS.map((id) => ({ id }));
 }
 
-/** Einzelansicht eines 3D-Modells. Dient zum Erzeugen der Standbilder. */
+/** Einzelansicht eines 3D-Modells. Damit baut scripts/standbilder.mjs die Bilder in public/3d. */
 export default async function ModellPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!(id in SCENES)) notFound();

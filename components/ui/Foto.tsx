@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Bild } from "@/components/ui/Bild";
 import type { PhotoId } from "@/lib/config/photos";
 import { PHOTOS } from "@/lib/config/photos";
 
@@ -20,13 +20,11 @@ export function Foto({ photo, sizes, caption, className = "", priority = false, 
   return (
     <figure className={className}>
       <div className={priority ? undefined : "wisch"}>
-        <Image
+        <Bild
           src={p.src}
-          width={p.width}
-          height={p.height}
           alt={p.alt}
           sizes={sizes}
-          preload={priority}
+          vorrang={priority}
           className={`block w-full ${ratio ? "aspect-3/4 object-cover" : "h-auto"}`}
         />
       </div>

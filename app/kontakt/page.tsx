@@ -10,12 +10,12 @@ import { KONTAKT, KONTAKT_FAQ, NACH_DER_ANFRAGE } from "@/content/seiten/kontakt
 import { SITE_HOURS, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 import { breadcrumbNode, faqNode } from "@/lib/seo/jsonld";
-import { pageMeta } from "@/lib/seo/meta";
+import { contentMeta } from "@/lib/seo/meta";
 import "@/components/ui/einsatzgebiet.css";
 import "@/components/ui/seitenkopf.css";
 import "./kontakt.css";
 
-export const metadata: Metadata = pageMeta({ ...KONTAKT.meta, path: KONTAKT.path });
+export const metadata: Metadata = contentMeta(KONTAKT);
 
 const CRUMBS = [
   { name: "Startseite", path: "/" },

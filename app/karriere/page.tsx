@@ -5,9 +5,9 @@ import { InhaltsAbschnitt } from "@/components/ui/Inhaltsseite";
 import { Seitenkopf } from "@/components/ui/Seitenkopf";
 import { KARRIERE, KARRIERE_ABSCHNITTE } from "@/content/seiten/karriere";
 import { breadcrumbNode } from "@/lib/seo/jsonld";
-import { pageMeta } from "@/lib/seo/meta";
+import { contentMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = pageMeta({ ...KARRIERE.meta, path: KARRIERE.path });
+export const metadata: Metadata = contentMeta(KARRIERE);
 
 const CRUMBS = [
   { name: "Startseite", path: "/" },

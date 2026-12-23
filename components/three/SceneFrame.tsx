@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import {
   Component,
   Suspense,
@@ -15,6 +14,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { Bild } from "@/components/ui/Bild";
 import { releaseSlot, requestSlot } from "./runtime/budget";
 import { SCENES, sceneShot, type SceneId } from "./scenes";
 import "./scene-frame.css";
@@ -265,20 +265,17 @@ export function SceneFrame({
     >
       {(stations ?? [scene]).map((id, i) =>
         wanted.includes(i) ? (
-          <Image
+          <Bild
             key={id}
             className="scene-frame__poster"
             data-on={i === current ? "true" : "false"}
             data-fit={SCENES[id].fit}
             src={SCENES[id].poster}
-            width={SCENES[id].width}
-            height={SCENES[id].height}
             alt={stations ? SCENES[id].alt : (alt ?? "")}
             aria-hidden={i === current ? undefined : true}
             sizes={sizes}
-            preload={priority && i === 0}
+            vorrang={priority && i === 0}
             loading={priority || i > 0 ? "eager" : "lazy"}
-            fetchPriority={priority && i === 0 ? "high" : undefined}
             onLoad={i > 0 ? () => setLoaded((list) => (list.includes(i) ? list : [...list, i])) : undefined}
             draggable={false}
           />

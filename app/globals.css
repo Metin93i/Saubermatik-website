@@ -5,6 +5,8 @@
    Nie orange Schrift oder dünne orange Linien auf hell (Kontrast 2,6:1).
    Regeln und Rollen: AGENTS.md, Abschnitt „Gestaltung“. */
 @theme {
+  /* Nur die eigenen Farben. Die Farben von Tailwind gibt es hier nicht. */
+  --color-*: initial;
   --color-tinte: #0e0f10;
   --color-papier: #f3f5f4;
   --color-weiss: #ffffff;
@@ -114,6 +116,11 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: calc(var(--kopf) + 1rem);
+  }
+
+  /* Der Rahmen um die Bildgrößen soll das Layout nicht beeinflussen. */
+  picture {
+    display: contents;
   }
 
   body {
