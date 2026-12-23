@@ -8,7 +8,7 @@
 
 | Punkt | Stand |
 |-------|-------|
-| Technik | Next.js 16.2.6, React 19.2.4, TypeScript 5, Tailwind CSS 4, npm |
+| Technik | Next.js 16.5.3, React 19.2.4, TypeScript 5, Tailwind CSS 4, npm |
 | Schrift | Archivo, selbst gehostet (`app/fonts`) |
 | 3D | three 0.188.0 und @react-three/fiber 9.8.2, nur auf `/` und `/leistungen/raffstore-lamellenreinigung` |
 | E-Mail | Resend 6 |

@@ -2,7 +2,7 @@
 
 ## Stack
 
-- **Next.js 16.2.6** (App Router), **React 19**, **TypeScript 5**, **Tailwind CSS 4**, **npm**
+- **Next.js 16.5.3** (App Router), **React 19**, **TypeScript 5**, **Tailwind CSS 4**, **npm**
 - 3D: **three** und **@react-three/fiber** (nur für zwei Modelle, siehe „Gestaltung“)
 - Deploy: Hostinger-VPS, PM2-App **`saubermatik-web`** auf Port **3000**
   (siehe `ecosystem.config.js`, `.github/workflows/deploy.yml`)
