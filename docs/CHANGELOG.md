@@ -1,3 +1,5 @@
+2026-12-23 · bedienung · Die Zurück-Taste stimmt auch nach einem Sprung auf derselben Seite, zum Beispiel aus dem Verzeichnis eines Ratgebers; die Fehlerseite steht immer oben im Bild und führt zu einer angefangenen Anfrage zurück
+2026-12-23 · anfrage · Fehlermeldungen kommen immer ins Bild, ein Doppelklick wählt nichts im nächsten Schritt aus, spät gewählte Fotos halten die nächste Anfrage nicht auf; Nummern wie „49 0151 …“ lassen sich aus der Mail anrufen
 2026-12-23 · anfrage · „Zurück“, Seitenwechsel oder Funkloch beim Senden: Es bleibt bei einer Anfrage, die Dankeseite kommt, eine Fehlermeldung steht immer im Bild; die Fehlerseite lädt nicht von selbst neu, solange eine Anfrage angefangen ist
 2026-12-23 · anfrage · Bestätigung und Dankeseite nennen die Zahl der Dateien; bei Wohnanlagen fragt das Formular nach Etagen je Haus und Wohnungen insgesamt; alle Antworten passen in ihre Felder
 2026-12-23 · design · Neues Standbild auf der Raffstore-Seite: Eine Person reinigt die Lamellen mit der Bürste; Bilder über die volle Breite und die Karte passen auch auf sehr breite Bildschirme

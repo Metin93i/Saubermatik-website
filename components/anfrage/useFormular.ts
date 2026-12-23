@@ -3,10 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent } from "react";
 import { seiteVorDemFormular } from "@/components/anfrage/herkunft";
-import { RUHE, beobachteStand, hatEingaben, liesStand, merkeEingabe, setzeStand, vergissStand } from "@/components/anfrage/stand";
+import { RUHE, beobachteStand, dieseAdresse, hatEingaben, liesStand, merkeEingabe, setzeStand, vergissStand, type Stand } from "@/components/anfrage/stand";
 import type { Fehler } from "@/lib/anfrage/pruefen";
 
 const ZIEL = "/api/lead";
+const DANKESEITE = "/kontakt/danke";
 const NICHT_GESENDET = "Das hat gerade nicht geklappt. Ihre Eingaben sind noch da. Bitte versuchen Sie es noch einmal.";
 const ZU_VIELE = "Das waren viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten.";
 const ZU_GROSS = "Die Dateien sind zusammen zu groß. Bitte entfernen Sie einige. Sie können uns Fotos auch später per WhatsApp senden.";
@@ -24,6 +25,11 @@ const LEER: Werte = {};
 const offen = new Map<string, HTMLFormElement>();
 /** Das Senden ist gescheitert, als eine andere Seite offen war. Das Formular holt den Besucher zurück. */
 const zurueckgeholt = new Set<string>();
+/**
+ * Die Antwort ist da, aber es lädt schon eine andere Seite, weil jemand kurz vorher auf einen Link getippt hat.
+ * Verschwindet das Formular, geht es von dort weiter zur Dankeseite oder zurück zur Meldung. Sonst erfährt es niemand.
+ */
+const beimVerlassen = new Map<string, () => void>();
 
 function werteAus(form: HTMLFormElement): Werte {
   const werte: Record<string, string[]> = {};
@@ -70,6 +76,28 @@ export function springeZumFehler(form: HTMLFormElement | null): boolean {
 /** Rollt zur Meldung beim Knopf, wenn das Senden gescheitert ist. */
 export function zeigeMeldung(form: HTMLFormElement | null) {
   form?.querySelector(".formular__meldung")?.scrollIntoView({ block: "center" });
+}
+
+/** Platz für den festen Kopf und die feste Leiste am Handy. */
+const LEISTE_PX = 96;
+
+/** Bis das Senden scheitert, vergehen ein paar Sekunden. Wer inzwischen weitergelesen hat, sähe die Meldung sonst nicht. */
+function holeMeldungInsBild(form: HTMLFormElement) {
+  requestAnimationFrame(() => {
+    const lage = form.querySelector(".formular__meldung")?.getBoundingClientRect();
+    if (lage && (lage.top < LEISTE_PX || lage.bottom > window.innerHeight - LEISTE_PX)) zeigeMeldung(form);
+  });
+}
+
+/** Wer nach der Meldung tippt, klickt oder „Zurück“ drückt, hat sie gesehen und darf gehen. */
+function bisGesehen(id: string, zurueckholen: () => void) {
+  const arten = ["pointerdown", "click", "keydown", "popstate"];
+  const gesehen = () => {
+    if (beimVerlassen.get(id) === zurueckholen) beimVerlassen.delete(id);
+    arten.forEach((art) => window.removeEventListener(art, gesehen, true));
+  };
+  beimVerlassen.set(id, zurueckholen);
+  arten.forEach((art) => window.addEventListener(art, gesehen, true));
 }
 
 type Antwort = { ok: true; ziel: string } | { ok: false; meldung: string; fehler?: Fehler };
@@ -134,6 +162,12 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
         angefangen.delete(id);
         vergissStand(id);
       }
+      // Einen Augenblick später: Bei der Zurück-Taste wechselt Next.js die Seite, bevor bisGesehen() davon erfährt.
+      setTimeout(() => {
+        const dannNoch = beimVerlassen.get(id);
+        beimVerlassen.delete(id);
+        dannNoch?.();
+      });
     };
   }, [id]);
 
@@ -187,9 +221,15 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     if (feld.name && !["file", "checkbox", "radio"].includes(feld.type) && (feld.value.trim() || fehler[feld.name])) pruefeFeld(feld.name);
   }
 
+  /** Scheitert das Senden im Funkloch, findet jemand auf einer anderen Seite so auch ohne Netz hierher zurück. */
+  function ladeVorab() {
+    router.prefetch(dieseAdresse());
+  }
+
   /** Ein Fehler verschwindet, sobald die Eingabe stimmt. */
   function onChange(e: ChangeEvent<HTMLFormElement>) {
     const feld = e.target as unknown as HTMLInputElement;
+    if (!hatEingaben(id)) ladeVorab();
     merkeEingabe(id);
     if (fehler[feld.name] && feld.type !== "file") pruefeFeld(feld.name);
   }
@@ -205,23 +245,45 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     }
     fd.set("dauer", String(Math.round(performance.now() - seit.current)));
     fd.set("seite", seiteVorDemFormular());
-    const hier = window.location.href.slice(window.location.origin.length);
+    const hier = dieseAdresse();
     merkeEingabe(id);
     setzeStand(id, { sendet: true, meldung: "" });
+    // Nach fünf Minuten holt Next.js die Seite neu. Sonst kostet das nichts.
+    ladeVorab();
     window.addEventListener("beforeunload", nichtSchliessen);
     const hinweis = await ergaenze?.(fd);
     const antwort: Antwort | null = hinweis ? { ok: false, meldung: hinweis } : await schicke(fd);
     window.removeEventListener("beforeunload", nichtSchliessen);
 
     if (antwort?.ok) {
+      const zumDank = () => router.push(antwort.ziel);
       angefangen.delete(id);
       vergissStand(id);
       onGesendet?.();
-      // Steht noch ein Formular da, bleibt sein Knopf gesperrt, bis die Dankeseite kommt.
-      if (offen.has(id)) setzeStand(id, { sendet: true, meldung: "", ziel: antwort.ziel });
-      router.push(antwort.ziel);
+      // Steht noch ein Formular da, bleibt es gesperrt, bis die Dankeseite kommt.
+      if (offen.has(id)) {
+        setzeStand(id, { sendet: true, meldung: "", ziel: antwort.ziel });
+        beimVerlassen.set(id, () => {
+          if (window.location.pathname !== DANKESEITE) zumDank();
+        });
+      }
+      zumDank();
       return null;
     }
+
+    const gescheitert: Stand = { sendet: false, meldung: antwort?.meldung || NICHT_GESENDET };
+    /** Wer auf einer anderen Seite ist, muss es erfahren. Sonst hält er seine Nachricht für angekommen. */
+    const zurueckholen = () => {
+      setzeStand(id, gescheitert);
+      zurueckgeholt.add(id);
+      router.push(hier);
+    };
+    const form = offen.get(id);
+    if (!form) {
+      zurueckholen();
+      return null;
+    }
+    bisGesehen(id, zurueckholen);
     // Fehler an einzelnen Feldern kann nur das Formular zeigen, das sie abgeschickt hat.
     const falsche = formRef.current ? antwort?.fehler : undefined;
     if (falsche && Object.keys(falsche).length) {
@@ -229,12 +291,8 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
       zeige(falsche);
       return falsche;
     }
-    setzeStand(id, { sendet: false, meldung: antwort?.meldung || NICHT_GESENDET });
-    // Wer inzwischen auf einer anderen Seite ist, muss es erfahren. Sonst hält er seine Anfrage für angekommen.
-    if (!offen.has(id)) {
-      zurueckgeholt.add(id);
-      router.push(hier);
-    }
+    setzeStand(id, gescheitert);
+    holeMeldungInsBild(form);
     return null;
   }
 
@@ -251,7 +309,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     setFehler,
     /** Für FormularKontext. */
     kontext: { id, fehler, werte, vergiss },
-    /** Für das form-Element. Ohne JavaScript gehen die Daten direkt an den Server. */
-    attribute: { action: ZIEL, method: "post", encType: "multipart/form-data", noValidate: bereit, onBlur, onChange } as const,
+    /** Für das form-Element. Ohne JavaScript gehen die Daten direkt an den Server. Ist die Nachricht angekommen, nimmt es nichts mehr an. */
+    attribute: { action: ZIEL, method: "post", encType: "multipart/form-data", noValidate: bereit, inert: Boolean(ziel), onBlur, onChange } as const,
   };
 }

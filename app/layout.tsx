@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { MobileStickyCta } from "@/components/MobileStickyCta";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Sprungmarken } from "@/components/Sprungmarken";
 import { StructuredData } from "@/components/StructuredData";
 import { getSiteOrigin } from "@/lib/seo/site-origin";
 import "./stile.css";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <SiteFooter />
         <MobileStickyCta />
+        <Sprungmarken />
         <StructuredData />
       </body>
     </html>

@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { hatEingaben } from "@/components/anfrage/stand";
+import { hatEingaben, wegZumFormular } from "@/components/anfrage/stand";
 import { getBusinessPhone } from "@/lib/phone";
 
 /** Eine Datei der Seite kam nicht an, zum Beispiel im Funkloch oder weil es auf dem Server gerade eine neue Version gibt. */
@@ -21,6 +23,12 @@ const neuLaden = () => window.location.reload();
  */
 export default function Fehlerseite({ error }: { error: unknown }) {
   const phone = getBusinessPhone();
+  const formular = wegZumFormular(usePathname());
+
+  // Wer weiter unten auf einen Link getippt hat, sähe sonst nur den Fuß der Seite. Next.js rollt nur bei Seiten nach oben, die laden.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     // Wer eine Anfrage angefangen hat, lädt nur mit dem Knopf neu. Sonst wären die Eingaben ungefragt weg.
@@ -46,9 +54,17 @@ export default function Fehlerseite({ error }: { error: unknown }) {
         <h1 className="skopf__titel" data-size="lang">
           Diese Seite hat nicht richtig geladen
         </h1>
-        <p className="type-lead mt-5 max-w-[38rem]">Vielleicht war die Verbindung kurz weg. Bitte laden Sie die Seite neu. Sie können uns auch anrufen.</p>
+        <p className="type-lead mt-5 max-w-[38rem]">
+          Vielleicht war die Verbindung kurz weg. {formular ? "Ihre Eingaben im Formular sind noch da. Beim Neuladen gehen sie verloren." : "Bitte laden Sie die Seite neu."} Sie können uns auch
+          anrufen.
+        </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <button type="button" className="btn btn--tinte" onClick={neuLaden}>
+          {formular ? (
+            <Link href={formular} className="btn btn--tinte">
+              Zurück zum Formular
+            </Link>
+          ) : null}
+          <button type="button" className={formular ? "btn btn--linie" : "btn btn--tinte"} onClick={neuLaden}>
             Seite neu laden
           </button>
           <a href={phone.telHref} className="btn btn--linie">

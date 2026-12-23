@@ -22,6 +22,17 @@ const FORM_ID = "kontakt-anfrage";
 /** Unter diesem Namen merkt sich useFormular Eingaben und Stand. */
 const ID = "anfrage";
 
+/** Wer aus Gewohnheit doppelt klickt, träfe mit dem zweiten Klick eine Antwort im nächsten Schritt. So lange nimmt das Formular keine Klicks an. */
+const DOPPELKLICK_MS = 500;
+function ruhe(form: HTMLFormElement | null) {
+  if (!form) return;
+  form.dataset.ruht = "ja";
+  setTimeout(() => delete form.dataset.ruht, DOPPELKLICK_MS);
+}
+
+/** Dann war ein Foto beim Absenden noch nicht fertig und lässt sich nicht lesen. Welches, steht direkt darüber. */
+const OHNE_DATEI = "Ihre Anfrage ist noch nicht gesendet. Sie können sie auch ohne diese Datei senden.";
+
 /** Kommt das Skript der Seite nicht an, stehen nach sechs Sekunden alle Fragen untereinander. Dann lässt sich das Formular auch so absenden. */
 const NOTFALL = `setTimeout(function(){var f=document.getElementById("${FORM_ID}");if(f&&!f.dataset.bereit)f.dataset.alles="ja"},6000)`;
 
@@ -77,7 +88,7 @@ export function Anfrageformular() {
       const { dateien, hinweis } = await fertigeDateien();
       fd.delete("dateien");
       dateien.forEach((d) => fd.append("dateien", d));
-      return hinweis;
+      return hinweis ? OHNE_DATEI : "";
     },
     onGesendet: leereAblage,
   });
@@ -146,6 +157,7 @@ export function Anfrageformular() {
     const wie = gewechselt.current;
     if (!wie) return;
     gewechselt.current = "";
+    ruhe(formRef.current);
     if (wie === "meldung") {
       titel.current[2]?.focus({ preventScroll: true });
       zeigeMeldung(formRef.current);
@@ -185,6 +197,7 @@ export function Anfrageformular() {
 
   /** Der Knopf „Zurück“. Kam dieser Schritt nicht über „Weiter“, führt der Verlauf auf eine andere Seite. Dann nur den Schritt wechseln. */
   function zurueck() {
+    ruhe(formRef.current);
     if (window.history.state?.[VON_SCHRITT]) return window.history.back();
     window.history.replaceState(merker(), "", `${ANKER}${schritt - 1}`);
     gewechselt.current = "zurueck";

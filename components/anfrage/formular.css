@@ -67,6 +67,11 @@
   opacity: 0.7;
 }
 
+/* Kurz nach einem Schrittwechsel. Siehe ruhe() in Anfrageformular.tsx. */
+.formular[data-ruht] {
+  pointer-events: none;
+}
+
 /* ── Schritte ──
    Mit JavaScript ist immer nur ein Schritt zu sehen, ohne stehen alle untereinander.
    Das gilt auch, wenn das Skript nicht ankommt. Dann setzt Anfrageformular.tsx data-alles. */

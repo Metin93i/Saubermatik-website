@@ -71,7 +71,7 @@ Dazu kommen Seiten außerhalb der Sitemap:
 |------|-------|
 | `/kontakt/danke` | Bestätigung nach dem Absenden mit Nummer. Für Suchmaschinen gesperrt. |
 | 404 | Eigene Fehlerseite mit Links zu Leistungen, Einsatzgebiet, Ratgeber und Kontakt. |
-| Ladefehler | Eigene Seite mit „Seite neu laden“ und Telefonnummer (`app/error.tsx`). Sie erscheint nur, wenn eine Datei fehlt. |
+| Ladefehler | Eigene Seite mit „Seite neu laden“ und Telefonnummer (`app/error.tsx`). Sie erscheint nur, wenn eine Datei fehlt. Hat jemand ein Formular angefangen, führt ein Knopf dorthin zurück. |
 | `/modell/<kennung>` | Werkzeug für Standbilder. Nur beim Entwickeln erreichbar. |
 
 ### Weggefallen und weitergeleitet

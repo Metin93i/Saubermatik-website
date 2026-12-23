@@ -87,7 +87,7 @@ function waehlbar(eingabe: string): string {
     .replace(/^((?:\+|00)[\d\s]*)\(0\)/, "$1")
     .replace(/(?!^\+)\D/g, "")
     .replace(/^00/, "+")
-    .replace(/^49(?=[1-9]\d{7})/, "+49")
+    .replace(/^490?(?=[1-9]\d{7})/, "+49")
     .replace(/^\+(49|43|41)0+/, "+$1");
 }
 

@@ -80,7 +80,10 @@ flowchart LR
 - **Herkunft:** Die Mail an das Büro nennt die Seite, von der aus jemand das Formular geöffnet hat (`herkunft.ts`). Rechtstexte zählen nicht mit.
 - **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
 - **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `stand.ts`, `ablage.ts`), nie auf dem Gerät.
-- **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht. Der Knopf bleibt gesperrt, bis die Dankeseite da ist, auch nach der Zurück-Taste (`stand.ts`).
+- **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht. Das Formular bleibt gesperrt, bis die Dankeseite da ist, auch nach der Zurück-Taste (`stand.ts`).
+- **Wechsel genau im falschen Augenblick:** Kommt die Antwort, während schon eine andere Seite lädt, geht es von dort weiter zur Dankeseite oder zurück zur Meldung (`beimVerlassen` in `useFormular.ts`). Wer die Meldung gesehen hat und danach tippt, darf gehen.
+- **Funkloch:** Das Formular lädt seine eigene Seite beim ersten Eintrag vorab, etwa 6 KB. So klappt der Weg zurück zur Meldung auch ohne Netz.
+- **Doppelklick:** Nach jedem Schrittwechsel nimmt das Formular eine halbe Sekunde keine Klicks an. Sonst träfe der zweite Klick eine Antwort im nächsten Schritt (`ruhe` in `Anfrageformular.tsx`).
 - **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
 - **Schutz:** Nur Sendungen von der eigenen Seite, höchstens 8 je IP-Adresse in 10 Minuten, höchstens 3 Bestätigungen je Empfänger und Tag. Die Bestätigung enthält nichts, was jemand frei eintippen konnte. Sonst ließe sich damit fremde Werbung verschicken. Dateien werden am Inhalt erkannt, nicht am Namen. Verdächtige Anfragen werden markiert, nicht gelöscht. Sie bekommen keine Bestätigung.
 - **Protokoll:** Im Serverlog stehen nur Nummer und Zustand, nie Namen oder Adressen.
@@ -138,7 +141,11 @@ Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das
 | `app/error.tsx` | Eine Datei fehlt oder eine Seite stürzt ab. Kopf und Fuß bleiben stehen. |
 | `app/global-error.tsx` | Auch Kopf oder Fuß lassen sich nicht zeigen. Letzter Ausweg, deshalb mit eigenen Stilen. |
 
-Eine Datei fehlt zum Beispiel bei schlechtem Handynetz oder kurz nach einem Deploy. Antwortet der Server, lädt `error.tsx` die Seite einmal von selbst neu. Sonst stehen dort ein Knopf zum Neuladen und die Telefonnummer. Hat jemand eine Anfrage angefangen, lädt nichts von selbst neu. Sonst wären die Eingaben weg. Ohne diese Dateien zeigt Next.js eine englische Meldung.
+Eine Datei fehlt zum Beispiel bei schlechtem Handynetz oder kurz nach einem Deploy. Antwortet der Server, lädt `error.tsx` die Seite einmal von selbst neu. Sonst stehen dort ein Knopf zum Neuladen und die Telefonnummer. Hat jemand eine Anfrage angefangen, lädt nichts von selbst neu. Sonst wären die Eingaben weg. Stattdessen führt ein Knopf zurück zum Formular. Ohne diese Dateien zeigt Next.js eine englische Meldung.
+
+## Sprünge auf derselben Seite
+
+Für einen Link wie `#rueckruf` legt der Browser selbst einen Eintrag im Verlauf an. Next.js kennt ihn nicht. Mit der Zurück-Taste bliebe sonst die falsche Seite unter der richtigen Adresse stehen, oder das Formular lädt neu und ist leer. `components/Sprungmarken.tsx` trägt den Eintrag nach. Die Datei gehört in `app/layout.tsx` und gilt für alle Seiten.
 
 ## Bedienung für alle
 

@@ -88,6 +88,7 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
                   <input type="hidden" name="nr" value={nr} />
                   <input type="hidden" name="art" value={art} />
                   {suche.mail === "ja" ? <input type="hidden" name="mail" value="ja" /> : null}
+                  {dateien ? <input type="hidden" name="dateien" value={dateien} /> : null}
                   <div className="danke__quellen">
                     {QUELLEN.map((q) => (
                       <button key={q.value} type="submit" name="quelle" value={q.value} className="btn btn--linie btn--klein">
