@@ -80,6 +80,8 @@ health_check() {
 
 if health_check; then
   echo "DEPLOY OK auf ${NEUER_SHA}"
+  # Neue und geänderte Seiten an Suchmaschinen melden. Darf den Deploy nie scheitern lassen.
+  timeout 40 node ops/indexnow.mjs || echo "IndexNow übersprungen — der Deploy ist davon nicht betroffen"
   exit 0
 fi
 

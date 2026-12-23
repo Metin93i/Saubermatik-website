@@ -25,6 +25,12 @@
   background: #e6edec;
 }
 
+/* Nur die Gegend um den Sitz, siehe `nah` in Gebietskarte.tsx. */
+.gebiet__karte--nah {
+  height: auto;
+  aspect-ratio: 940 / 730;
+}
+
 @media (min-width: 64rem) {
   .gebiet {
     grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 5fr) minmax(0, 7fr);
@@ -40,5 +46,10 @@
     grid-column: 3;
     height: min(62rem, 100svh);
     padding: 1.5rem;
+  }
+
+  .gebiet__karte--nah {
+    height: auto;
+    max-height: 44rem;
   }
 }

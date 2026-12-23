@@ -108,8 +108,8 @@ export default function KontaktPage() {
             </a>
           </p>
         </div>
-        <div className="gebiet__karte">
-          <Gebietskarte highlight="messstetten" />
+        <div className="gebiet__karte gebiet__karte--nah">
+          <Gebietskarte highlight="messstetten" nah />
         </div>
       </section>
 

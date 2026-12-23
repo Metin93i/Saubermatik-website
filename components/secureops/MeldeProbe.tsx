@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { SecureOpsZeichen } from "./Zeichen";
 import "./melde-probe.css";
 
 const MELDUNGEN = [
@@ -105,7 +106,10 @@ export function MeldeProbe() {
           <h2 className="probe__titel">Im Kundenportal</h2>
           <div className="portal">
             <div className="portal__kopf">
-              SecureOps
+              <b>
+                <SecureOpsZeichen />
+                SecureOps
+              </b>
               <span>Musterhaus</span>
             </div>
             <div className="portal__inhalt">

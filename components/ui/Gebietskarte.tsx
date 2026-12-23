@@ -3,17 +3,25 @@ import type { CitySlug } from "@/lib/config/cities";
 import { AREA_POINTS, LAKES, MAP, MAP_CITIES, MAP_HOME, RIVERS } from "@/lib/config/map";
 import "./gebietskarte.css";
 
+const GANZ = `0 0 ${MAP.width} ${MAP.height}`;
+/** Ausschnitt von Tübingen bis Tuttlingen. */
+const NAH = `0 330 ${MAP.width} 730`;
+
 /**
  * Selbst gezeichnete Karte des Einsatzgebiets. Keine fremden Kartendienste, keine Cookies.
- * Alle Orte stehen zusätzlich als Text auf der Seite.
+ * Alle Orte stehen zusätzlich als Text auf der Seite. `nah` zeigt nur die Gegend um den Sitz.
  */
-export function Gebietskarte({ highlight, className = "" }: { highlight?: CitySlug; className?: string }) {
+export function Gebietskarte({ highlight, nah = false, className = "" }: { highlight?: CitySlug; nah?: boolean; className?: string }) {
   return (
     <svg
-      viewBox={`0 0 ${MAP.width} ${MAP.height}`}
+      viewBox={nah ? NAH : GANZ}
       className={`karte ${className}`}
       role="img"
-      aria-label="Vereinfachte Karte: Regelmäßige Reinigung rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Einzelne Aufträge bis Stuttgart und an den Bodensee."
+      aria-label={
+        nah
+          ? "Vereinfachte Karte: Meßstetten liegt auf der Schwäbischen Alb, südlich von Balingen und Albstadt."
+          : "Vereinfachte Karte: Regelmäßige Reinigung rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Einzelne Aufträge bis Stuttgart und an den Bodensee."
+      }
       style={{ "--sitz-x": `${MAP_HOME.x}px`, "--sitz-y": `${MAP_HOME.y}px` } as CSSProperties}
     >
       <g className="karte__wasser">
