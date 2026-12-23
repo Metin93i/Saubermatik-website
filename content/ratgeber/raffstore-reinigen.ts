@@ -48,7 +48,7 @@ export const raffstoreReinigen: GuideContent = {
           rows: [
             ["ROMA", "Spätestens einmal im Jahr, auch die seitlichen Führungen", "Nahe an Industrie oder Bahnstrecken"],
             ["WAREMA", "Mindestens einmal im Jahr", "Nahe an Industrie oder stark befahrenen Straßen"],
-            ["Schlotterer", "Mindestens zweimal im Jahr, Behang und Führungen", "Keine Angabe gefunden"],
+            ["Schlotterer", "Mindestens zweimal im Jahr, Behang und Führungen", "Keine Angabe"],
             ["Griesser", "Meist einmal im Jahr, am besten im Frühling", "Zweimal unter Bäumen, an Hauptstraßen und auf der Wetterseite"],
           ],
         },
@@ -92,7 +92,7 @@ export const raffstoreReinigen: GuideContent = {
     },
     {
       id: "warum",
-      title: "Warum die Reinigung mehr ist als Optik",
+      title: "Reinigung ist mehr als Optik",
       blocks: [
         {
           kind: "text",
@@ -140,7 +140,7 @@ export const raffstoreReinigen: GuideContent = {
     },
     {
       id: "quellen",
-      title: "Quellen",
+      title: "Woher wir das wissen",
       blocks: [
         {
           kind: "quellen",

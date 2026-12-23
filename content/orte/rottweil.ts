@@ -74,7 +74,7 @@ export const rottweil: CityContent = {
           items: [
             { term: "Gehweg", text: "Anlieger müssen ihn das ganze Jahr sauber halten. Schmutz, Unrat, Unkraut und Laub gehören weg." },
             { term: "Kehricht", text: "Er darf nicht in die Straßenrinne und nicht zum Nachbarn gekehrt werden." },
-            { term: "Mülltonnen", text: "Sie müssen am Abfuhrtag spätestens um 6.30 Uhr bereitstehen. Wer zu spät dran ist, muss bis zur nächsten Leerung warten." },
+            { term: "Mülltonnen", text: "Sie müssen am Abfuhrtag spätestens um 6.30 Uhr bereitstehen. Ist das Müllfahrzeug schon durch die Straße gefahren, wird die Tonne nicht mehr geleert." },
           ],
         },
         {

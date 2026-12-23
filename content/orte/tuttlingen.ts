@@ -46,8 +46,8 @@ export const tuttlingen: CityContent = {
           stand: REGELN_STAND,
           items: [
             {
-              href: "https://www.tuttlingen.de/de/Wirtschaft-Bauen/Wirtschaftsstandort/Gewerbegebiete",
-              title: "Stadt Tuttlingen: Gewerbegebiete",
+              href: "https://www.tuttlingen.de/de/Wirtschaft-Bauen/Wirtschaftsstandort/Gewerbegebiete/Gaensaecker-(Flaechen-verfuegbar)",
+              title: "Stadt Tuttlingen: Gewerbegebiet Gänsäcker",
             },
           ],
         },
@@ -78,6 +78,11 @@ export const tuttlingen: CityContent = {
           kind: "text",
           text: "Der Marktplatz liegt auf 645 Metern. Bei Eßlingen geht es bis auf rund 927 Meter hinauf. Das Wetter kann am selben Morgen also ganz verschieden sein. Im [Winterdienstplan](/leistungen/winterdienst) halten wir deshalb für jede Adresse eigene Kriterien fest.",
         },
+        {
+          kind: "quellen",
+          stand: REGELN_STAND,
+          items: [{ href: "https://www.tuttlingen.de/de/Die-Stadt/Stadtportrait/Zahlen-und-Fakten", title: "Stadt Tuttlingen: Zahlen und Fakten" }],
+        },
       ],
     },
     {
@@ -97,6 +102,17 @@ export const tuttlingen: CityContent = {
           ],
         },
         { kind: "text", text: "Diese Arbeit übernehmen wir im [Hausmeisterservice](/leistungen/hausmeisterservice)." },
+        {
+          kind: "quellen",
+          stand: REGELN_STAND,
+          items: [
+            {
+              href: "https://www.tuttlingen.de/de/Die-Stadt/Tuttlingen-aktuell/Pressemitteilungen/Pressemitteilung?view=publish&item=article&id=6862",
+              title: "Stadt Tuttlingen: Mülltonnen auf Gehwegen",
+            },
+            { href: "https://www.rietheim-weilheim.de/leben-wohnen/bauen-info/abfall", title: "Gemeinde Rietheim-Weilheim: Abfuhr im Landkreis Tuttlingen" },
+          ],
+        },
       ],
     },
   ],

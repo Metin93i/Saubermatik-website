@@ -45,6 +45,10 @@
   .tabelle[data-spalten="3"] thead th:first-child {
     width: 28%;
   }
+
+  .tabelle[data-spalten="4"] thead th:first-child {
+    width: 22%;
+  }
 }
 
 @media (max-width: 39.99rem) {
@@ -94,5 +98,11 @@
     content: attr(data-label);
     color: var(--color-grau);
     font-size: 0.9375rem;
+  }
+
+  .tabelle[data-kopf="lang"] td[data-label] {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 0.625rem;
   }
 }

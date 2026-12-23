@@ -90,7 +90,7 @@ export const sigmaringen: CityContent = {
           kind: "text",
           text: [
             "Im Landkreis Sigmaringen müssen die Tonnen am Abfuhrtag bis 6 Uhr bereitstehen. Frühestens dürfen sie am Vorabend hinaus. Nach der Leerung sind sie sofort wieder wegzuräumen.",
-            "In Häusern ohne Hausmeister bleibt das oft liegen. Mit dem [Hausmeisterservice](/leistungen/hausmeisterservice) stellen wir die Tonnen hinaus und wieder zurück.",
+            "Gibt es im Haus keinen Hausmeister, können wir das übernehmen. Im [Hausmeisterservice](/leistungen/hausmeisterservice) stellen wir die Tonnen hinaus und wieder zurück.",
           ],
         },
         {

@@ -30,7 +30,7 @@ export const tuebingen: CityContent = {
           kind: "text",
           text: [
             "In Tübingen müssen Anlieger Schmutz, Unrat und Laub vom Gehweg entfernen. Das gilt nach Bedarf, mindestens aber einmal pro Woche. So steht es in der Satzung der Stadt.",
-            "In vielen Mietshäusern bleibt diese Aufgabe liegen. Wir übernehmen sie zusammen mit dem Treppenhaus. Dann ist der Weg vom Gehweg bis zur Wohnungstür an einem Termin sauber.",
+            "Diese Aufgabe können Sie abgeben. Wir übernehmen sie zusammen mit dem Treppenhaus. Dann ist der Weg vom Gehweg bis zur Wohnungstür an einem Termin sauber.",
           ],
         },
         {
@@ -83,7 +83,7 @@ export const tuebingen: CityContent = {
       blocks: [
         {
           kind: "text",
-          text: "Im Landkreis Tübingen müssen Tonnen am Abfuhrtag bis 6 Uhr am Straßenrand stehen. In reinen Wohngebieten müssen rollbare Tonnen schon am Werktag vorher bis 20 Uhr draußen sein. Der Grund ist die Nachtruhe. Im [Hausmeisterservice](/leistungen/hausmeisterservice) planen wir das ein.",
+          text: "Im Landkreis Tübingen müssen Tonnen am Abfuhrtag bis 6 Uhr am Straßenrand stehen. In reinen Wohngebieten müssen rollbare Tonnen schon am Werktag vorher bis 20 Uhr draußen sein. Im [Hausmeisterservice](/leistungen/hausmeisterservice) planen wir das ein.",
         },
         {
           kind: "quellen",

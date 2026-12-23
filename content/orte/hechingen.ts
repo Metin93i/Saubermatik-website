@@ -84,6 +84,11 @@ export const hechingen: CityContent = {
           kind: "text",
           text: "Stein liegt auf 453 Metern im Tal der Starzel, Beuren auf 684 Metern. In Beuren kann Schnee liegen, während es in Stein regnet. Im [Winterdienstplan](/leistungen/winterdienst) legen wir die Kriterien deshalb für jede Adresse einzeln fest.",
         },
+        {
+          kind: "quellen",
+          stand: REGELN_STAND,
+          items: [{ href: "https://www.hechingen.de/de/Unsere-Stadt/Stadtteile", title: "Stadt Hechingen: Stadtteile" }],
+        },
       ],
     },
     {

@@ -62,7 +62,7 @@ export function Inhaltsseite({ content, parents = [], request = REQUEST_HREF, no
           </div>
         </section>
       ) : null}
-      <p className="wrap type-klein pb-10 text-grau">
+      <p className={`wrap type-klein pb-10 text-grau ${related ? "" : "pt-10"}`}>
         Stand: <time dateTime={content.updatedAt}>{formatDate(content.updatedAt)}</time>
       </p>
       <Abschluss title={content.cta.title} text={content.cta.text} href={request} />

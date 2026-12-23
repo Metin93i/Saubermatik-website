@@ -93,6 +93,21 @@ export function serviceNode(input: {
   };
 }
 
+/** Für Ratgeber. Das Datum steht sichtbar auf der Seite. */
+export function articleNode(input: { headline: string; description: string; path: string; updatedAt: string }): JsonLdNode {
+  return {
+    "@type": "Article",
+    "@id": `${absoluteUrl(input.path)}#artikel`,
+    headline: input.headline,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    dateModified: input.updatedAt,
+    inLanguage: "de-DE",
+    author: { "@id": orgId() },
+    publisher: { "@id": orgId() },
+  };
+}
+
 export type FaqItem = { question: string; answer: string };
 
 /** Nur für Fragen, die auf derselben Seite sichtbar stehen. */

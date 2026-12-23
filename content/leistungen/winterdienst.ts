@@ -110,7 +110,7 @@ export const winter: ServiceContent = {
     },
     {
       question: "Kann ich auch mitten im Winter anfragen?",
-      answer: "Ja. Ob es klappt, hängt von Lage und freier Kapazität ab. Das sagen wir Ihnen ehrlich und schnell.",
+      answer: "Ja. Ob es klappt, hängt von Lage und freier Kapazität ab. Das sagen wir Ihnen offen.",
     },
     {
       question: "Womit wird gestreut?",

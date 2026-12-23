@@ -104,7 +104,7 @@ export const reinwasser: GuideContent = {
     },
     {
       id: "quellen",
-      title: "Quellen",
+      title: "Woher wir das wissen",
       blocks: [
         {
           kind: "quellen",
