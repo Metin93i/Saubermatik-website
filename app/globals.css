@@ -343,6 +343,10 @@
     list-style: none;
   }
 
+  .frage > summary h3 {
+    text-wrap: pretty;
+  }
+
   .frage > summary::-webkit-details-marker {
     display: none;
   }
@@ -451,5 +455,31 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* ─── Abschluss ──────────────────────────────────────────────────────────────
+   Die orange Fläche am Ende jeder Seite. Sie zieht sich schräg auf. */
+.abschluss {
+  background: var(--color-orange);
+  color: var(--color-tinte);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .abschluss {
+      animation: aufziehen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes aufziehen {
+  from {
+    clip-path: polygon(0 0, 0 0, -12vw 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 112vw 0, 100vw 100%, 0 100%);
   }
 }

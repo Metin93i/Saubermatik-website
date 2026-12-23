@@ -12,8 +12,8 @@ export function SiteFooter() {
   const phone = getBusinessPhone();
   return (
     <footer className="auf-dunkel bg-kohle text-kohle-text max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
-      <div className="wrap grid gap-x-6 gap-y-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
-        <div className="md:col-span-2 lg:col-span-4">
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12 lg:py-20">
+        <div className="col-span-2 lg:col-span-4">
           <SaubermatikLogo tone="hell" className="h-10 w-auto" />
           <p className="mt-5 text-white">{SITE_CLAIM}</p>
           <address className="mt-6 not-italic leading-relaxed">
@@ -36,7 +36,7 @@ export function SiteFooter() {
             </a>
           </p>
         </div>
-        <nav aria-label="Leistungen" className="lg:col-span-3 lg:col-start-6">
+        <nav aria-label="Leistungen" className="max-lg:col-span-2 lg:col-span-3 lg:col-start-6">
           <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Leistungen</h2>
           <ul>
             {SERVICES.map((s) => (
