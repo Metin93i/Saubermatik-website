@@ -102,7 +102,7 @@ export const kostenTreppenhaus: GuideContent = {
         {
           kind: "angaben",
           items: [
-            { term: "Wie viel", text: "20 Prozent der Arbeitskosten, höchstens 4.000 Euro im Jahr. Fahrt und Maschinen zählen mit, Material nicht." },
+            { term: "Wie viel", text: "20 Prozent der Arbeitskosten, höchstens 4.000 Euro im Jahr. Fahrt, Maschinen, Reinigungsmittel und Streugut zählen mit, anderes Material nicht." },
             { term: "Voraussetzung", text: "Eine Rechnung und eine Überweisung. Barzahlung wird nicht anerkannt." },
             { term: "Mieter", text: "Auch sie können ihren Anteil angeben. Als Nachweis reicht in der Regel die Nebenkostenabrechnung." },
             { term: "Eigentümer", text: "In einer Eigentümergemeinschaft reicht in der Regel die Jahresabrechnung der Gemeinschaft." },
@@ -149,6 +149,10 @@ export const kostenTreppenhaus: GuideContent = {
             { href: "https://www.gesetze-im-internet.de/betrkv/__2.html", title: "§ 2 Betriebskostenverordnung" },
             { href: "https://www.gesetze-im-internet.de/bgb/__556.html", title: "§ 556 Bürgerliches Gesetzbuch" },
             { href: "https://www.gesetze-im-internet.de/estg/__35a.html", title: "§ 35a Einkommensteuergesetz" },
+            {
+              href: "https://lsth.bundesfinanzministerium.de/esth/2025/B-Anhaenge/Anhang-27b/II/anhang-27b-II.html",
+              title: "Bundesfinanzministerium: Einkommensteuer-Handbuch 2025, Anhang 27b",
+            },
             {
               href: "https://www.bundesfinanzhof.de/en/entscheidungen/entscheidungen-online/decision-detail/STRE202310138/",
               title: "Bundesfinanzhof, 20. April 2023, VI R 24/20",

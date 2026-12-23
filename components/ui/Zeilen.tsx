@@ -10,8 +10,8 @@ export function Zeilen({ items, level = 3, className = "" }: { items: readonly Z
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <ul className={`bahnen ${className}`}>
-      {items.map((item) => (
-        <li key={item.href + item.title}>
+      {items.map((item, i) => (
+        <li key={item.href + item.title} data-zeile={i}>
           <Link href={item.href} className="bahn">
             <Heading className="bahn__titel">{item.title}</Heading>
             {item.line ? <span className="bahn__text">{item.line}</span> : null}

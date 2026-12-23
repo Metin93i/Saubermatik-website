@@ -76,7 +76,7 @@ export const unterhaltOderGrund: GuideContent = {
         {
           kind: "text",
           text: [
-            "Nicht jede Firma meint mit demselben Wort dieselbe Arbeit. Ein Beispiel: Die RAL-Gütegemeinschaft setzt Bauschlussreinigung und Baufeinreinigung gleich. Richtlinien aus dem Handwerk trennen beides.",
+            "Nicht jede Firma meint mit demselben Wort dieselbe Arbeit. Ein Beispiel ist die Reinigung nach dem Bauen. Sie heißt Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Die RAL-Gütegemeinschaft meint mit allen drei Wörtern dasselbe.",
             "Achten Sie deshalb nicht auf den Namen. Lassen Sie sich aufschreiben, welche Arbeiten enthalten sind. Mehr dazu steht im Ratgeber [Reinigungsangebote vergleichen](/wissen/reinigungsangebote-vergleichen).",
           ],
         },

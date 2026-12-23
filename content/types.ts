@@ -25,11 +25,14 @@ export type Block =
   | { kind: "foto"; photo: PhotoId; caption?: string }
   /** Rechtlicher oder sachlicher Hinweis in ruhiger Form. */
   | { kind: "hinweis"; text: Satz }
-  | { kind: "links"; items: readonly { href: string; title: string; line?: string }[] }
+  /** Haben alle Zeilen ein `bild`, steht links ein Schaufenster. Es zeigt das Bild der Zeile, auf die jemand zeigt. */
+  | { kind: "links"; items: readonly Linkzeile[] }
   /** Belege für Zahlen und Regeln. `stand` nennt, wann sie geprüft wurden. */
   | { kind: "quellen"; stand: string; items: readonly Quelle[]; zusatz?: string };
 
 export type Quelle = { href: string; title: string };
+
+export type Linkzeile = { href: string; title: string; line?: string; bild?: Ansicht };
 
 export type Abschnitt = {
   id: string;
@@ -39,11 +42,11 @@ export type Abschnitt = {
   layout?: "breit";
 };
 
+/** Ansicht des Modells oder echtes Foto. */
+export type Ansicht = { scene: SceneId; live?: boolean } | { photo: PhotoId; position?: string };
+
 /** Was im Fenster des Seitenkopfs steht: Ansicht des Modells, echtes Foto oder Karte. */
-export type Bild =
-  | { scene: SceneId; live?: boolean }
-  | { photo: PhotoId; position?: string }
-  | { karte: CitySlug };
+export type Bild = Ansicht | { karte: CitySlug };
 
 export type PageContent = {
   path: string;

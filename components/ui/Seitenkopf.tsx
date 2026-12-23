@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
+import { grundfarbe } from "@/components/three/grund";
 import { SceneFrame } from "@/components/three/SceneFrame";
-import { SCENES, type SceneId } from "@/components/three/scenes";
+import { SCENES } from "@/components/three/scenes";
 import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
@@ -12,17 +13,6 @@ import { PHOTOS } from "@/lib/config/photos";
 import { getBusinessPhone } from "@/lib/phone";
 import type { Crumb } from "@/lib/seo/jsonld";
 import "./seitenkopf.css";
-
-/** Farbe hinter dem Modell. Dieselben Töne wie im Rundgang auf der Startseite. */
-const GRUND: Partial<Record<SceneId, string>> = {
-  "objekt-glas": "#d9e8f1",
-  "objekt-fenster": "#d9e8f1",
-  raffstore: "#d9e8f1",
-  "objekt-gruen": "#dfe8d8",
-  "objekt-winter": "#cbd8e2",
-  "objekt-melden": "#dbe8f3",
-};
-const GRUND_INNEN = "#e4e4de";
 
 const SIZES = "(min-width: 64rem) 60vw, 100vw";
 
@@ -44,7 +34,7 @@ function Fenster({ bild }: { bild: BildAngabe }) {
   }
   const s = SCENES[bild.scene];
   return (
-    <div className="skopf__bild" style={{ "--grund": GRUND[bild.scene] ?? GRUND_INNEN } as CSSProperties}>
+    <div className="skopf__bild" style={{ "--grund": grundfarbe(bild.scene) } as CSSProperties}>
       {bild.live ? (
         <SceneFrame scene={bild.scene} alt={s.alt} sizes={SIZES} priority />
       ) : (

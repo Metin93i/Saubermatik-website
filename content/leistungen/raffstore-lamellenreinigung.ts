@@ -170,6 +170,11 @@ export const raffstore: ServiceContent = {
       answer:
         "Ja, im Zollernalbkreis und in der Nachbarschaft. In Stuttgart oder am Bodensee übernehmen wir vor allem größere Aufträge. Fragen Sie einfach an, wir sagen Ihnen ehrlich, ob es passt.",
     },
+    {
+      question: "Kann ich die Kosten von der Steuer absetzen?",
+      answer:
+        "Oft ja, wenn Sie selbst in dem Haus wohnen. Reinigung im eigenen Haushalt zählt zu den haushaltsnahen Dienstleistungen. Sie können 20 Prozent der Arbeitskosten abziehen, höchstens 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen. Im Zweifel hilft Ihr Steuerbüro.",
+    },
   ],
   related: {
     items: [

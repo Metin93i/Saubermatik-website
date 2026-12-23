@@ -14,7 +14,7 @@ export function Satz({ children }: { children: string }) {
     const href = parts[i + 1];
     // Fremde Seiten, Telefon und E-Mail sind einfache Links.
     return /^[a-z]+:/.test(href) ? (
-      <a key={i} href={href} rel={href.startsWith("http") ? "noopener" : undefined} className="link">
+      <a key={i} href={href} rel={href.startsWith("http") ? "noopener" : undefined} className={href.startsWith("tel:") ? "link whitespace-nowrap" : "link"}>
         {part}
       </a>
     ) : (

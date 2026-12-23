@@ -1,5 +1,12 @@
-import type { PageContent } from "@/content/types";
+import type { Ansicht, PageContent } from "@/content/types";
 import { AUDIENCES } from "@/lib/config/audiences";
+
+const BILDER: Record<(typeof AUDIENCES)[number]["slug"], Ansicht> = {
+  hausverwaltungen: { scene: "objekt-treppenhaus" },
+  "buero-gewerbe": { scene: "objekt-innen" },
+  "praxen-gesundheitswesen": { scene: "objekt-praxis" },
+  privathaushalte: { scene: "raffstore" },
+};
 
 export const BRANCHEN: PageContent = {
   path: "/zielgruppen",
@@ -16,8 +23,7 @@ export const BRANCHEN: PageContent = {
     {
       id: "gruppen",
       title: "Finden Sie Ihren Bereich",
-      layout: "breit",
-      blocks: [{ kind: "links", items: AUDIENCES.map(({ href, title, line }) => ({ href, title, line })) }],
+      blocks: [{ kind: "links", items: AUDIENCES.map(({ slug, href, title, line }) => ({ href, title, line, bild: BILDER[slug] })) }],
     },
     {
       id: "ueberall",

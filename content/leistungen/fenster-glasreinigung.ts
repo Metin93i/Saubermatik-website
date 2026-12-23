@@ -139,6 +139,11 @@ export const fenster: ServiceContent = {
       answer: "Ja. Wir legen die Abstände mit Ihnen fest und halten sie im Angebot fest. Sie müssen dann nicht mehr daran denken.",
     },
     {
+      question: "Kann ich die Kosten von der Steuer absetzen?",
+      answer:
+        "Oft ja, wenn Sie selbst in dem Haus oder in der Wohnung leben. Fensterputzen zählt zu den haushaltsnahen Dienstleistungen. Sie können 20 Prozent der Arbeitskosten abziehen, höchstens 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen. Im Zweifel hilft Ihr Steuerbüro.",
+    },
+    {
       question: "Reinigen Sie auch Raffstores und Jalousien?",
       answer:
         "Ja, das ist unsere Spezialität. Außenliegende Lamellen reinigen wir einzeln mit weichen Bürsten. Mehr dazu steht auf der Seite [Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung).",

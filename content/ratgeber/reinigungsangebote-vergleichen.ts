@@ -60,21 +60,22 @@ export const angeboteVergleichen: GuideContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Leistungswert sagt, wie viele Quadratmeter in einer Stunde gereinigt werden. Fläche geteilt durch Leistungswert ergibt die Zeit. Diese Richtwerte gibt es:",
+          text: "Der Leistungswert sagt, wie viele Quadratmeter in einer Stunde gereinigt werden. Fläche geteilt durch Leistungswert ergibt die Zeit. Diese Richtwerte helfen:",
         },
         {
           kind: "tabelle",
-          caption: "Richtwerte für Quadratmeter je Stunde",
-          head: ["Raum", "RAL-Gütegemeinschaft, 2020", "Prüfungsverband Bayern, 2023"],
+          caption: "Richtwerte der RAL-Gütegemeinschaft aus dem Jahr 2020",
+          head: ["Raum", "Quadratmeter je Stunde"],
           rows: [
-            ["Büro", "160 bis 230", "200"],
-            ["Toiletten und Waschräume", "60 bis 120", "80"],
-            ["Treppenhaus", "130 bis 200", "165"],
+            ["Büro", "160 bis 230"],
+            ["Toiletten und Waschräume", "60 bis 120"],
+            ["Treppenhaus", "130 bis 200"],
           ],
         },
         {
           kind: "text",
           text: [
+            "Der Bayerische Kommunale Prüfungsverband rechnet seit 2023 in Verwaltungsgebäuden mit 200 Quadratmetern im Büro und 165 im Treppenhaus. Das liegt im gleichen Bereich.",
             "Ein Beispiel der RAL-Gütegemeinschaft: Ein Sanitärraum hat 27 Quadratmeter. Bei 65 Quadratmetern je Stunde bleiben rund 25 Minuten. Bei 140 Quadratmetern je Stunde sind es nur noch knapp 12 Minuten.",
             "Die Werte sind eine Orientierung und keine Vorschrift. Der Bundesinnungsverband der Branche nennt bewusst keine. Möbel, Schmutz und Häufigkeit verändern die Zeit stark. Fragen Sie nach, wenn ein Angebot weit von den anderen abweicht.",
           ],
@@ -174,7 +175,7 @@ export const angeboteVergleichen: GuideContent = {
     {
       question: "Wie prüft man später die Qualität?",
       answer:
-        "Am besten gemeinsam und anhand der vereinbarten Liste. Die Norm DIN EN 13549 beschreibt, wie man Reinigung misst. Welches Niveau gelten soll, legen beide Seiten selbst fest.",
+        "Am besten gemeinsam und anhand der vereinbarten Liste. Legen Sie schon vor dem Start fest, wie sauber jeder Raum sein soll. Die Norm DIN EN 13549 gibt Empfehlungen, wie man das Ergebnis misst.",
     },
   ],
   related: {

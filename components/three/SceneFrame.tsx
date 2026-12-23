@@ -49,6 +49,7 @@ type Props = {
 
 const PAUSE_KEY = "sm-3d-pause";
 const subscribeNever = () => () => {};
+const always = () => true;
 
 /** Darf dieses Gerät bewegtes 3D zeigen? Sonst bleibt das Standbild. */
 function canAnimate(): boolean {
@@ -144,6 +145,7 @@ export function SceneFrame({
   const pointer = useRef({ x: 0, y: 0 });
   const frozen = useBrowserFlag(isPosterMode);
   const capable = useBrowserFlag(canAnimate);
+  const inBrowser = useBrowserFlag(always);
   const lowPower = useBrowserFlag(isLowPower);
   const paused = useSyncExternalStore(subscribePause, readPause, () => false);
   const [granted, setGranted] = useState(false);
@@ -245,8 +247,9 @@ export function SceneFrame({
   const onError = useCallback(() => setFailed(true), []);
 
   // Ohne bewegtes Modell zeigt die Bühne das Standbild der aktuellen Station.
+  // Das entscheidet erst der Browser. Sonst lüden alle Besucher ein zweites Bild, das die meisten nie sehen.
   // Das nächste Bild lädt schon mit. Bis ein Bild da ist, bleibt das vorige stehen.
-  const useStills = Boolean(stations) && !isLive && (!capable || failed || waited);
+  const useStills = inBrowser && Boolean(stations) && !isLive && (!capable || failed || waited);
   if (useStills) {
     const missing = [station, station + 1].filter((i) => i < (stations?.length ?? 0) && !wanted.includes(i));
     if (missing.length) setWanted([...wanted, ...missing]);

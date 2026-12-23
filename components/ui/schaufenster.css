@@ -1,0 +1,70 @@
+/* Bild neben einer Linkliste. Gehört zu Schaufenster.tsx. */
+.schaufenster {
+  position: relative;
+  display: block;
+  margin-top: 1.5rem;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+}
+
+.schaufenster__bild {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: var(--grund);
+}
+
+.schaufenster__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.schaufenster__bild[data-lage] {
+  visibility: visible;
+}
+
+.schaufenster__bild[data-lage="vorn"] {
+  z-index: 1;
+}
+
+@media (min-width: 64rem) {
+  .schaufenster {
+    margin-top: 2rem;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Das neue Bild kommt mit der schrägen Kante des Abziehers von links. */
+@media (prefers-reduced-motion: no-preference) {
+  .schaufenster__bild[data-lage="vorn"] {
+    animation: auslage 0.6s var(--ease-glide) both;
+  }
+
+  .schaufenster__bild[data-lage="vorn"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(255 255 255 / 0.95);
+    animation: auslage-kante 0.6s var(--ease-glide) both;
+  }
+}
+
+@keyframes auslage {
+  from {
+    clip-path: polygon(0 0, 0 0, -14% 100%, -14% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes auslage-kante {
+  from {
+    clip-path: polygon(-2% 0, 0 0, -14% 100%, -16% 100%);
+  }
+  to {
+    clip-path: polygon(112% 0, 114% 0, 100% 100%, 98% 100%);
+    visibility: hidden;
+  }
+}

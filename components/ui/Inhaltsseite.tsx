@@ -1,18 +1,45 @@
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import { grundfarbe } from "@/components/three/grund";
+import { SCENES } from "@/components/three/scenes";
 import { Abschluss } from "@/components/ui/Abschluss";
 import { Bloecke } from "@/components/ui/Bloecke";
 import { Fragen } from "@/components/ui/Fragen";
+import { Schaufenster, type Auslage } from "@/components/ui/Schaufenster";
 import { Seitenkopf } from "@/components/ui/Seitenkopf";
 import { Zeilen } from "@/components/ui/Zeilen";
 import type { Abschnitt, PageContent } from "@/content/types";
 import { REQUEST_HREF } from "@/lib/config/navigation";
+import { PHOTOS } from "@/lib/config/photos";
 import { formatDate } from "@/lib/content/plain";
 import { breadcrumbNode, faqNode, type Crumb, type JsonLdNode } from "@/lib/seo/jsonld";
+
+/** Bilder für das Schaufenster. Nur wenn jede Zeile der Liste ein Bild hat. */
+function auslagenVon(section: Abschnitt): Auslage[] | null {
+  const [block] = section.blocks;
+  if (section.layout === "breit" || block?.kind !== "links") return null;
+  const auslagen = block.items.flatMap(({ href, bild }): Auslage[] => {
+    if (!bild) return [];
+    return "scene" in bild
+      ? [{ href, src: SCENES[bild.scene].poster, grund: grundfarbe(bild.scene), position: "0 50%" }]
+      : [{ href, src: PHOTOS[bild.photo].src, grund: "transparent", position: bild.position ?? "50% 50%" }];
+  });
+  return auslagen.length === block.items.length ? auslagen : null;
+}
 
 /** Ein Abschnitt: Überschrift links, Inhalt rechts. Mit `layout: "breit"` steht die Überschrift oben. */
 export function InhaltsAbschnitt({ section, weiss = false }: { section: Abschnitt; weiss?: boolean }) {
   const breit = section.layout === "breit";
+  const auslagen = auslagenVon(section);
+  if (auslagen) {
+    return (
+      <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby={section.id}>
+        <Schaufenster id={section.id} title={section.title} auslagen={auslagen}>
+          <Bloecke blocks={section.blocks} />
+        </Schaufenster>
+      </section>
+    );
+  }
   return (
     <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby={section.id}>
       <div className={`wrap ${breit ? "" : "grid gap-x-6 gap-y-7 lg:grid-cols-12"}`}>

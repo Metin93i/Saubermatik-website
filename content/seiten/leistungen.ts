@@ -1,10 +1,17 @@
-import type { PageContent, Block } from "@/content/types";
-import { servicesInGroup, type ServiceGroup } from "@/lib/config/services";
+import { SERVICE_CONTENT } from "@/content/leistungen";
+import type { Ansicht, Block, PageContent } from "@/content/types";
+import { servicesInGroup, type ServiceGroup, type ServiceSlug } from "@/lib/config/services";
+
+/** Dasselbe Bild wie im Kopf der Leistungsseite. */
+function bildVon(slug: ServiceSlug): Ansicht | undefined {
+  const { bild } = SERVICE_CONTENT[slug];
+  return bild && !("karte" in bild) ? bild : undefined;
+}
 
 function group(id: ServiceGroup): Block {
   return {
     kind: "links",
-    items: servicesInGroup(id).map((s) => ({ href: `/leistungen/${s.slug}`, title: s.title, line: `${s.line}.` })),
+    items: servicesInGroup(id).map((s) => ({ href: `/leistungen/${s.slug}`, title: s.title, line: `${s.line}.`, bild: bildVon(s.slug) })),
   };
 }
 
