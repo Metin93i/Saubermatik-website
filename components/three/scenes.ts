@@ -4,6 +4,8 @@
  *
  * Eine Ansicht ist ein Modell (module) an einer festen Station (progress).
  * `safe` ist das schmalste Seitenverhältnis, bei dem das Motiv noch ganz im Bild ist.
+ * `anchor`: Auf schmaleren Flächen als dieses Verhältnis bleibt der linke Rand stehen, rechts fällt etwas weg.
+ * `fit`: „frei“ zeigt das Modell immer ganz, „voll“ füllt auch sehr breite Flächen.
  */
 
 /** Stationen der Kamerafahrt am Objektmodell. Reihenfolge = Scroll-Reihenfolge. */
@@ -11,9 +13,9 @@ export const OBJEKT_BEATS = ["ueberblick", "glas", "innen", "gruen", "winter", "
 export type ObjektBeat = (typeof OBJEKT_BEATS)[number];
 
 /** Große Bühne mit Kamerafahrt. */
-const STAGE = { width: 1920, height: 1600, safe: 1.18 } as const;
+const STAGE = { width: 2240, height: 1400, safe: 1, anchor: 1.2, fit: "voll" } as const;
 /** Einzelmodell auf eigener Platte, frei auf der Seite. */
-const PIECE = { width: 1600, height: 1200, safe: 1.05 } as const;
+const PIECE = { width: 1600, height: 1200, safe: 1.05, anchor: 0, fit: "frei" } as const;
 
 export const SCENES = {
   objekt: {
@@ -21,6 +23,7 @@ export const SCENES = {
     progress: 0,
     poster: "/3d/objekt.webp",
     ...STAGE,
+    fit: "frei",
     alt: "Modell eines Bürogebäudes mit gläsernem Treppenturm. Eine Person in oranger Jacke reinigt das Glas mit einer Teleskopstange.",
   },
   "objekt-glas": {
@@ -68,5 +71,7 @@ export const SCENES = {
 } as const;
 
 export type SceneId = keyof typeof SCENES;
+/** Standbilder der Stationen in der Reihenfolge der Kamerafahrt. */
+export const OBJEKT_STATIONS = ["objekt", "objekt-glas", "objekt-innen", "objekt-gruen", "objekt-winter", "objekt-melden"] as const satisfies readonly SceneId[];
 export type SceneModuleId = (typeof SCENES)[SceneId]["module"];
 export const SCENE_IDS = Object.keys(SCENES) as SceneId[];

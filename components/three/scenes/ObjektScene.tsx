@@ -21,7 +21,7 @@ import { drawCar, drawFurniture, drawGround, drawHill, drawPlants } from "./obje
 type Orbit = { target: V3; yaw: number; pitch: number; distance: number };
 
 const VIEWS: Record<ObjektBeat, Orbit> = {
-  ueberblick: { target: [-0.9, 3.3, 2.5], yaw: 36, pitch: 24, distance: 60 },
+  ueberblick: { target: [-0.7, 3.2, 2.2], yaw: 36, pitch: 24, distance: 64 },
   glas: { target: [-4.4, 5.9, 4.4], yaw: -24, pitch: 9, distance: 40 },
   innen: { target: [1.3, 7.2, 0.2], yaw: 28, pitch: 50, distance: 42 },
   gruen: { target: [9.3, 2.0, 1.4], yaw: 43, pitch: 21, distance: 34 },
@@ -231,13 +231,14 @@ const SNOW_COLUMNS = 90;
 const SNOW_LANES = 2;
 const SNOW_HEIGHT = 0.2;
 /** Dauer einer Runde: auf der einen Spur hin, auf der anderen zurück. */
-const SHOVEL_ROUND = 46;
-const SHOVEL_X0 = -11.8;
-const SHOVEL_X1 = 12.4;
+const SHOVEL_ROUND = 28;
+/** Strecke vor dem Eingang. So bleibt die Person auf jeder Bildschirmbreite im Bild. */
+const SHOVEL_X0 = -10.2;
+const SHOVEL_X1 = 4.4;
 
 /**
  * Schneedecke auf dem Gehweg. Wo geräumt wurde, ist der Weg frei und schneit langsam wieder zu.
- * Höhe je Spalte = Zeit seit dem letzten Räumen.
+ * Höhe je Spalte = Zeit seit dem letzten Räumen. Neben der Strecke bleibt der Schnee liegen.
  */
 function SnowPath({ material, phase, amount }: { material: THREE.Material; phase: () => number; amount: () => number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
@@ -255,7 +256,8 @@ function SnowPath({ material, phase, amount }: { material: THREE.Material; phase
         const along = clamp01((x - SHOVEL_X0) / (SHOVEL_X1 - SHOVEL_X0));
         const passed = l === 0 ? along * 0.5 : 0.5 + (1 - along) * 0.5;
         const since = wrap(u - passed);
-        const h = SNOW_HEIGHT * ease(clamp01((since - 0.24) / 0.6)) * (0.94 + 0.06 * Math.sin(i * 1.7 + l * 2));
+        const beside = x < SHOVEL_X0 || x > SHOVEL_X1;
+        const h = SNOW_HEIGHT * (beside ? 1 : ease(clamp01((since - 0.24) / 0.6))) * (0.94 + 0.06 * Math.sin(i * 1.7 + l * 2));
         // Geräumt heißt: Der nasse Weg ist zu sehen. Die leere Spalte liegt dann knapp unter der Oberfläche.
         DUMMY.position.set(x, SIDEWALK.y + (h * a) / 2 - (h < 0.004 ? 0.02 : 0), SIDEWALK.z1 - 0.05 - (l + 0.5) * lane);
         DUMMY.rotation.set(0, 0, 0);
@@ -469,7 +471,7 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
       const u = wrap(t / 30 + 0.13);
       const turn = 0.07;
       const lane = (LAWN.x1 - LAWN.x0) / LAWN.stripes;
-      const from = LAWN.z0 + 1.0;
+      const from = LAWN.z0 + 2.4;
       const to = LAWN.z1 - 1.9;
       const half = u < 0.5 ? u * 2 : (u - 0.5) * 2;
       const drive = clamp01(half / (1 - turn * 2));

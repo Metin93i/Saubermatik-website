@@ -8,21 +8,32 @@
   container-type: size;
 }
 
-/* Das Standbild verhält sich wie die Kamera:
-   Die Höhe ist fest, links und rechts wird beschnitten.
+/* Das Standbild verhält sich wie die Kamera (gleiche Rechnung wie FitZoom in kit/Stage.tsx):
+   Die Höhe ist fest. Auf schmalen Flächen bleibt der linke Rand stehen, rechts wird beschnitten.
    Ist die Fläche schmaler als das Motiv, wird das Bild kleiner. */
 .scene-frame__poster {
+  --hoehe: min(100cqh, calc(100cqw / var(--scene-safe, 1)));
   position: absolute;
   top: 50%;
-  left: 50%;
-  height: min(100cqh, calc(100cqw / var(--scene-safe, 1)));
+  left: calc(50% + max(0px, calc((var(--hoehe) * var(--scene-anchor, 0) - 100cqw) / 2)));
+  height: var(--hoehe);
   width: auto;
   max-width: none;
-  aspect-ratio: var(--scene-aspect, 2);
+  aspect-ratio: var(--scene-aspect, 1.6);
   translate: -50% -50%;
-  transition: opacity 0.5s ease;
+  opacity: 0;
+  transition: opacity 0.7s ease;
   user-select: none;
   pointer-events: none;
+}
+
+/* Sehr breite Flächen: Nahansichten füllen die Breite, oben und unten fällt etwas weg. */
+.scene-frame__poster[data-fit="voll"] {
+  height: max(var(--hoehe), calc(100cqw / var(--scene-aspect, 1.6)));
+}
+
+.scene-frame__poster[data-on="true"] {
+  opacity: 1;
 }
 
 .scene-frame__canvas {
@@ -37,7 +48,7 @@
   opacity: 1;
 }
 
-.scene-frame[data-live="true"] .scene-frame__poster {
+.scene-frame[data-live="true"] .scene-frame__poster[data-on] {
   opacity: 0;
 }
 

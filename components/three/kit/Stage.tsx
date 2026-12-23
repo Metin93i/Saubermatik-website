@@ -95,20 +95,26 @@ export function Stage({ extent = 18, lightPosition = [-13, 24, 15], liveShadows 
   );
 }
 
-export type CameraPose = { position: V3; target: V3 };
-
 /**
  * Die Bildhöhe bleibt fest. Breite Flächen zeigen links und rechts mehr.
- * Erst wenn die Fläche schmaler ist als das Motiv, zoomt die Kamera heraus.
+ * Erst wenn die Fläche schmaler ist als `safeAspect`, zoomt die Kamera heraus.
+ *
+ * `anchorAspect` hält den linken Rand fest: Ist die Fläche schmaler als dieses Verhältnis,
+ * fällt nur rechts etwas weg. Gleiche Rechnung wie in scene-frame.css, damit beim Wechsel
+ * vom Standbild zum bewegten Modell nichts springt.
  */
-export function FitZoom({ safeAspect }: { safeAspect: number }) {
+export function FitZoom({ safeAspect, anchorAspect = 0 }: { safeAspect: number; anchorAspect?: number }) {
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   useEffect(() => {
-    const aspect = size.width / Math.max(1, size.height);
+    const width = size.width;
+    const height = Math.max(1, size.height);
     const cam = camera as THREE.PerspectiveCamera;
-    cam.zoom = Math.min(1, aspect / safeAspect);
+    cam.zoom = Math.min(1, width / height / safeAspect);
+    const shift = Math.max(0, (Math.min(height, width / safeAspect) * anchorAspect - width) / 2);
+    if (shift > 0) cam.setViewOffset(width, height, -shift, 0, width, height);
+    else cam.clearViewOffset();
     cam.updateProjectionMatrix();
-  }, [camera, size, safeAspect]);
+  }, [anchorAspect, camera, safeAspect, size]);
   return null;
 }

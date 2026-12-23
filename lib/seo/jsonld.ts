@@ -1,0 +1,100 @@
+import { CITIES } from "@/lib/config/cities";
+import { SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
+import { getBusinessPhone } from "@/lib/phone";
+import { getSiteOrigin } from "@/lib/seo/site-origin";
+
+/**
+ * Strukturierte Daten. Regel: nur, was auf der Seite sichtbar und wahr ist.
+ * Es gibt genau einen Betrieb mit einer Adresse. Orte im Einsatzgebiet stehen in `areaServed`,
+ * nie als eigener Betrieb.
+ */
+export type JsonLdNode = Record<string, unknown>;
+
+export const orgId = () => `${getSiteOrigin()}/#organization`;
+const websiteId = () => `${getSiteOrigin()}/#website`;
+export const absoluteUrl = (path: string) => `${getSiteOrigin()}${path === "/" ? "/" : path}`;
+
+export function organizationNode(): JsonLdNode {
+  const origin = getSiteOrigin();
+  return {
+    "@type": "LocalBusiness",
+    "@id": orgId(),
+    name: SITE_NAME,
+    legalName: SITE_LEGAL_NAME,
+    url: `${origin}/`,
+    telephone: getBusinessPhone().e164,
+    logo: `${origin}/logo.png`,
+    image: [`${origin}/images/einsatz-glasfassade-hoehe.jpg`, `${origin}/images/einsatz-fensterreinigung-hero.jpg`],
+    description:
+      "Inhabergeführte Gebäudereinigung aus Meßstetten auf der Schwäbischen Alb: Unterhaltsreinigung, Glas, Raffstore, Treppenhaus, Hausmeisterservice, Grünpflege und Winterdienst.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE_OFFICE.streetAddress,
+      postalCode: SITE_OFFICE.postalCode,
+      addressLocality: SITE_OFFICE.locality,
+      addressRegion: SITE_OFFICE.region,
+      addressCountry: "DE",
+    },
+    areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })),
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: SITE_HOURS.days,
+      opens: SITE_HOURS.opens,
+      closes: SITE_HOURS.closes,
+    },
+  };
+}
+
+export function websiteNode(): JsonLdNode {
+  return {
+    "@type": "WebSite",
+    "@id": websiteId(),
+    name: SITE_NAME,
+    alternateName: "Saubermatik",
+    url: `${getSiteOrigin()}/`,
+    inLanguage: "de-DE",
+    publisher: { "@id": orgId() },
+  };
+}
+
+export type Crumb = { name: string; path: string };
+
+/** Nur zusammen mit dem sichtbaren Seitenpfad verwenden. */
+export function breadcrumbNode(items: readonly Crumb[]): JsonLdNode {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function serviceNode(input: { name: string; description: string; path: string; serviceType: string }): JsonLdNode {
+  return {
+    "@type": "Service",
+    "@id": `${absoluteUrl(input.path)}#leistung`,
+    name: input.name,
+    description: input.description,
+    serviceType: input.serviceType,
+    url: absoluteUrl(input.path),
+    provider: { "@id": orgId() },
+    areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })),
+  };
+}
+
+export type FaqItem = { question: string; answer: string };
+
+/** Nur für Fragen, die auf derselben Seite sichtbar stehen. */
+export function faqNode(items: readonly FaqItem[]): JsonLdNode {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

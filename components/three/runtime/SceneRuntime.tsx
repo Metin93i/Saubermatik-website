@@ -13,6 +13,8 @@ export type SceneRuntimeProps = SceneProps & {
   fixedProgress?: number;
   /** Schmalstes Seitenverhältnis, bei dem das Motiv noch ganz im Bild ist. */
   safeAspect: number;
+  /** Bis zu diesem Seitenverhältnis bleibt der linke Rand stehen. 0: immer mittig. */
+  anchorAspect?: number;
   /** false: Bildfolge anhalten (außerhalb des Sichtbereichs oder pausiert). */
   running: boolean;
   /** Standbild-Modus: Die Zeit steht. Für die Erzeugung der Standbilder. */
@@ -56,6 +58,7 @@ export default function SceneRuntime({
   module,
   fixedProgress = 0,
   safeAspect,
+  anchorAspect = 0,
   running,
   frozen = false,
   frozenTime = 0,
@@ -92,7 +95,7 @@ export default function SceneRuntime({
         onFirstFrame={frozen ? undefined : onReady}
         groundY={cfg.groundY}
       />
-      <FitZoom safeAspect={safeAspect} />
+      <FitZoom safeAspect={safeAspect} anchorAspect={anchorAspect} />
       <LookAt target={cfg.target} />
       {frozen ? <FrozenDriver time={frozenTime} onDone={onReady} /> : null}
       <Scene progress={progress ?? fixed} pointer={pointer} />

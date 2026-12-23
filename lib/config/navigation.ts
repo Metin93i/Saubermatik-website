@@ -1,0 +1,23 @@
+/** Menüpunkte. SecureOps steht bewusst nicht im Hauptmenü, sondern in der zweiten Reihe. */
+export const MAIN_NAV = [
+  { href: "/zielgruppen", label: "Branchen" },
+  { href: "/standorte", label: "Einsatzgebiet" },
+  { href: "/ueber-uns", label: "Über uns" },
+  { href: "/kontakt", label: "Kontakt" },
+] as const;
+
+export const SECOND_NAV = [
+  { href: "/qualitaetsmanagement", label: "So arbeiten wir" },
+  { href: "/wissen", label: "Ratgeber" },
+  { href: "/secureops", label: "Kundenportal SecureOps" },
+  { href: "/karriere", label: "Karriere" },
+] as const;
+
+export const LEGAL_NAV = [
+  { href: "/impressum", label: "Impressum" },
+  { href: "/datenschutz", label: "Datenschutz" },
+] as const;
+
+/** Ein Ziel und ein Name für die Anfrage auf der ganzen Seite. */
+export const REQUEST_HREF = "/kontakt#kontakt-anfrage";
+export const REQUEST_LABEL = "Angebot anfragen";

@@ -1,12 +1,7 @@
-import { buildGlobalJsonLdString } from "@/lib/seo/global-jsonld";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationNode, websiteNode } from "@/lib/seo/jsonld";
 
-const jsonLdString = buildGlobalJsonLdString();
-
+/** Betrieb und Website. Steht auf jeder Seite einmal. */
 export function StructuredData() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: jsonLdString }}
-    />
-  );
+  return <JsonLd nodes={[organizationNode(), websiteNode()]} />;
 }

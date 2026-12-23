@@ -35,6 +35,10 @@ type Props = {
   sizes?: string;
   /** Fortschritt der Kamerafahrt in Stationen. Kommt von der Seite (Scrollen). */
   progress?: RefObject<number>;
+  /** Alle Stationen der Kamerafahrt. Läuft kein bewegtes Modell, wechseln stattdessen ihre Standbilder. */
+  stations?: readonly SceneId[];
+  /** Nummer der gerade gezeigten Station. Nur zusammen mit `stations`. */
+  station?: number;
   /** Leichte Drehung mit dem Zeiger. */
   parallax?: boolean;
   /** Text für Screenreader. Leer lassen, wenn das Modell nur schmückt. */
@@ -128,6 +132,8 @@ export function SceneFrame({
   priority = false,
   sizes = "100vw",
   progress,
+  stations,
+  station = 0,
   parallax = false,
   alt,
   onLiveChange,
@@ -144,6 +150,11 @@ export function SceneFrame({
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Standbilder der anderen Stationen erst laden, wenn sie bald gebraucht werden.
+  const [wanted, setWanted] = useState<readonly number[]>([0]);
+  const [loaded, setLoaded] = useState<readonly number[]>([0]);
+  const [held, setHeld] = useState(0);
+  const [waited, setWaited] = useState(false);
 
   useEffect(() => {
     const el = box.current;
@@ -155,7 +166,25 @@ export function SceneFrame({
     let idle = 0;
     let wait = 0;
     let leave = 0;
-    const ask = () => requestSlot(slot, limit, () => setGranted(true), priority);
+    let slow = 0;
+    // Auf dem Handy startet das Modell erst, wenn jemand scrollt oder tippt. Das spart Daten und Akku.
+    let touched = !lowPower;
+    let pending = false;
+    const ask = () => {
+      if (!touched) {
+        pending = true;
+        return;
+      }
+      requestSlot(slot, limit, () => setGranted(true), priority);
+      slow = window.setTimeout(() => setWaited(true), 3500);
+    };
+    const signals = ["scroll", "pointerdown", "keydown"] as const;
+    const onSignal = () => {
+      signals.forEach((name) => window.removeEventListener(name, onSignal));
+      touched = true;
+      if (pending) ask();
+    };
+    if (!touched) signals.forEach((name) => window.addEventListener(name, onSignal, { passive: true, once: true }));
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((e) => e.isIntersecting);
@@ -184,8 +213,10 @@ export function SceneFrame({
     io.observe(el);
     return () => {
       io.disconnect();
+      signals.forEach((name) => window.removeEventListener(name, onSignal));
       window.clearTimeout(leave);
       window.clearTimeout(wait);
+      window.clearTimeout(slow);
       if (idle && cic) cic(idle);
       releaseSlot(slot, limit);
     };
@@ -213,6 +244,16 @@ export function SceneFrame({
   }, []);
   const onError = useCallback(() => setFailed(true), []);
 
+  // Ohne bewegtes Modell zeigt die Bühne das Standbild der aktuellen Station.
+  // Das nächste Bild lädt schon mit. Bis ein Bild da ist, bleibt das vorige stehen.
+  const useStills = Boolean(stations) && !isLive && (!capable || failed || waited);
+  if (useStills) {
+    const missing = [station, station + 1].filter((i) => i < (stations?.length ?? 0) && !wanted.includes(i));
+    if (missing.length) setWanted([...wanted, ...missing]);
+    if (held !== station && loaded.includes(station)) setHeld(station);
+  }
+  const current = useStills ? held : 0;
+
   const showCanvas = (frozen || granted) && !failed;
   return (
     <div
@@ -220,19 +261,29 @@ export function SceneFrame({
       className={`scene-frame ${className}`}
       data-live={isLive || (frozen && ready) ? "true" : "false"}
       data-frozen={frozen ? "true" : undefined}
-      style={{ "--scene-aspect": meta.width / meta.height, "--scene-safe": meta.safe } as CSSProperties}
+      style={{ "--scene-aspect": meta.width / meta.height, "--scene-safe": meta.safe, "--scene-anchor": meta.anchor } as CSSProperties}
     >
-      <Image
-        className="scene-frame__poster"
-        src={meta.poster}
-        width={meta.width}
-        height={meta.height}
-        alt={alt ?? ""}
-        sizes={sizes}
-        priority={priority}
-        fetchPriority={priority ? "high" : undefined}
-        draggable={false}
-      />
+      {(stations ?? [scene]).map((id, i) =>
+        wanted.includes(i) ? (
+          <Image
+            key={id}
+            className="scene-frame__poster"
+            data-on={i === current ? "true" : "false"}
+            data-fit={SCENES[id].fit}
+            src={SCENES[id].poster}
+            width={SCENES[id].width}
+            height={SCENES[id].height}
+            alt={stations ? SCENES[id].alt : (alt ?? "")}
+            aria-hidden={i === current ? undefined : true}
+            sizes={sizes}
+            preload={priority && i === 0}
+            loading={priority || i > 0 ? "eager" : "lazy"}
+            fetchPriority={priority && i === 0 ? "high" : undefined}
+            onLoad={i > 0 ? () => setLoaded((list) => (list.includes(i) ? list : [...list, i])) : undefined}
+            draggable={false}
+          />
+        ) : null,
+      )}
       {showCanvas ? (
         <Boundary onError={onError}>
           <Suspense fallback={null}>
@@ -241,6 +292,7 @@ export function SceneFrame({
                 module={meta.module}
                 fixedProgress={meta.progress}
                 safeAspect={meta.safe}
+                anchorAspect={meta.anchor}
                 running={inView && !paused}
                 frozen={frozen}
                 frozenTime={frozen ? posterTime() : 0}

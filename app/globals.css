@@ -1,339 +1,455 @@
 @import "tailwindcss";
 
-/* ─── Leitstand tokens (compile-time + runtime) ──────────────────────────── */
+/* ─── Gestaltungswerte ───────────────────────────────────────────────────────
+   Papier und Tinte sind die Ruhe. Orange ist Fläche für Handlung und Arbeit.
+   Nie orange Schrift oder dünne orange Linien auf hell (Kontrast 2,6:1).
+   Regeln und Rollen: AGENTS.md, Abschnitt „Gestaltung“. */
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #09090b;
-  --color-muted: #52525b;
-
-  --color-nacht: #13181d;
-  --color-anthrazit: #1e242e;
-  --color-navy: #0d2745;
-  --color-secureops: #0066b3;
-  --color-glow: #67bfff;
+  --color-tinte: #0e0f10;
+  --color-papier: #f3f5f4;
+  --color-weiss: #ffffff;
+  --color-grau: #4d5552;
+  --color-linie: #d2d8d5;
+  --color-rand: #7d8683;
+  --color-stein: #e6e8e5;
+  --color-kohle: #161615;
+  --color-kohle-text: #b9bfbc;
   --color-orange: #f47920;
-  --color-brand-orange: #f47920;
-  --color-text-dunkel: #cfd2d8;
-  --color-hell: #f6f7f9;
-  --color-navy-inset: #0a1d33;
+  --color-orange-tief: #e06a12;
+  --color-rost: #b84a00;
+  --color-ops: #0066b3;
+  --color-ops-papier: #e8f1f8;
+  --color-ops-tinte: #0d2745;
+  --color-fehler: #b3261e;
 
-  --color-primary: #f47920;
-  --color-primary-foreground: #09090b;
-  --color-secondary: #f47920;
-  --color-secondary-foreground: #09090b;
-  --color-accent: #f47920;
-  --color-accent-foreground: #09090b;
+  --font-sans: var(--font-archivo), "Archivo Ersatz", Arial, sans-serif;
+  --font-display: var(--font-archivo), "Archivo Ersatz breit", Arial, sans-serif;
 
-  --color-surface-inverse: #13181d;
-  --color-surface-inverse-foreground: #cfd2d8;
+  --radius-ctl: 0.4375rem;
 
-  --color-brand-orange-hover: #d96a18;
-  --color-brand-black: #13181d;
+  --ease-glide: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-ruhig: cubic-bezier(0.2, 0, 0, 1);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
 }
 
-:root,
-:host,
-html {
-  color-scheme: light;
-
-  --nacht: #13181d;
-  --anthrazit: #1e242e;
-  --navy: #0d2745;
-  --secureops: #0066b3;
-  --glow: #67bfff;
-  --orange: #f47920;
-  --text-dunkel: #cfd2d8;
-  --hell: #f6f7f9;
-
-  --background: #ffffff;
-  --foreground: #09090b;
-  --muted: #52525b;
-
-  --primary: #f47920;
-  --primary-hover: #d96a18;
-  --primary-foreground: #09090b;
-
-  --secondary: #f47920;
-  --secondary-hover: #d96a18;
-  --secondary-foreground: #09090b;
-
-  --accent: #f47920;
-  --accent-foreground: #09090b;
-
-  --color-primary: #f47920;
-  --color-primary-foreground: #09090b;
-  --color-secondary: #f47920;
-  --color-secondary-foreground: #09090b;
-  --color-accent: #f47920;
-  --color-accent-foreground: #09090b;
-
-  --surface-inverse: #13181d;
-  --surface-inverse-foreground: #cfd2d8;
-  --link-on-inverse: #67bfff;
-  --logo-focus-ring: #f47920;
+/* Ersatzschriften mit angepasster Breite. So springt nichts, wenn Archivo nachlädt. */
+@font-face {
+  font-family: "Archivo Ersatz";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 98.8%;
+  ascent-override: 88.9%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
 }
 
-.dark,
-html.dark,
-html[data-theme="dark"],
-[data-theme="dark"] {
-  color-scheme: light;
-
-  --primary: #f47920;
-  --primary-hover: #d96a18;
-  --primary-foreground: #09090b;
-  --secondary: #f47920;
-  --secondary-hover: #d96a18;
-  --secondary-foreground: #09090b;
-  --accent: #f47920;
-  --accent-foreground: #09090b;
-
-  --color-primary: #f47920;
-  --color-primary-foreground: #09090b;
-  --color-secondary: #f47920;
-  --color-secondary-foreground: #09090b;
-  --color-accent: #f47920;
-  --color-accent-foreground: #09090b;
+@font-face {
+  font-family: "Archivo Ersatz breit";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 600 800;
+  size-adjust: 91.4%;
+  ascent-override: 96%;
+  descent-override: 23%;
+  line-gap-override: 0%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root,
-  :host,
-  html {
-    color-scheme: light;
-
-    --primary: #f47920;
-    --primary-hover: #d96a18;
-    --primary-foreground: #09090b;
-    --secondary: #f47920;
-    --secondary-hover: #d96a18;
-    --secondary-foreground: #09090b;
-    --accent: #f47920;
-    --accent-foreground: #09090b;
-
-    --color-primary: #f47920;
-    --color-primary-foreground: #09090b;
-    --color-secondary: #f47920;
-    --color-secondary-foreground: #09090b;
-    --color-accent: #f47920;
-    --color-accent-foreground: #09090b;
+@media (min-width: 48rem) {
+  @font-face {
+    font-family: "Archivo Ersatz breit";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+    font-weight: 600 800;
+    size-adjust: 111%;
+    ascent-override: 79%;
+    descent-override: 19%;
+    line-gap-override: 0%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+:root {
+  color-scheme: light;
+
+  /* Schriftbreite folgt dem Platz: schmal auf dem Handy, breit am Schreibtisch.
+     So passen lange deutsche Wörter ohne Trennung in die Zeile. */
+  --breite-gross: 88%;
+  --breite-titel: 92%;
+
+  --text-gross: clamp(2rem, 11vw, 3.25rem);
+  --text-h1: clamp(1.85rem, 8.6vw, 3rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.9vw, 2.25rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+
+  --rand-seite: 1.25rem;
+  --abstand: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --kopf: 4rem;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+@media (min-width: 48rem) {
+  :root {
+    --breite-gross: 104%;
+    --breite-titel: 102%;
+    --rand-seite: 2.25rem;
+    --text-gross: clamp(3rem, 1rem + 5vw, 4rem);
+    --text-h1: clamp(2.75rem, 1.2rem + 3.4vw, 3.5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --breite-gross: 116%;
+    --breite-titel: 112%;
+    --rand-seite: 3rem;
+    --kopf: 4.75rem;
+    --text-gross: clamp(2.75rem, 0.45rem + 3.72vw, 5rem);
+    --text-h1: clamp(3rem, 1.3rem + 2.7vw, 4.25rem);
+    --text-h2: clamp(2rem, 1.2rem + 1.25vw, 2.75rem);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--kopf) + 1rem);
+  }
+
+  body {
+    background: var(--color-papier);
+    color: var(--color-tinte);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: var(--breite-titel);
+    font-weight: 740;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  p,
+  li,
+  dd {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: break-word;
+  }
+
+  strong {
+    font-weight: 650;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tinte);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .auf-dunkel :focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-tinte);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ─── Raster ─────────────────────────────────────────────────────────────── */
+@utility wrap {
+  width: 100%;
+  max-width: calc(84rem + 2 * var(--rand-seite));
+  margin-inline: auto;
+  padding-inline: var(--rand-seite);
+}
+
+@utility abschnitt {
+  padding-block: var(--abstand);
+}
+
+@utility type-gross {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-h1 {
+  font-size: var(--text-gross);
+  font-stretch: var(--breite-gross);
+  font-weight: 760;
+  line-height: 0.98;
   letter-spacing: -0.025em;
 }
 
-/*
- * Dunkle Flächen: Farbe + Raster (+ optional Verlauf) in EINER Klasse.
- * .bg-blueprint allein setzt nur background-image und überschreibt Verläufe
- * ohne background-color → weißer Hero (Live-Bug).
- */
-.surface-nacht,
-.surface-hero,
-.surface-navy {
-  background-color: #13181d;
+@utility type-lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
 }
 
-.surface-nacht {
-  background-image:
-    linear-gradient(rgba(103, 191, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(103, 191, 255, 0.05) 1px, transparent 1px);
-  background-size: 84px 84px;
+@utility type-klein {
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-.surface-hero {
-  background-image:
-    linear-gradient(rgba(103, 191, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(103, 191, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, #1e242e, #13181d);
-  background-size: 84px 84px, 84px 84px, 100% 100%;
-}
-
-.surface-navy {
-  background-color: #0d2745;
-  background-image:
-    linear-gradient(rgba(103, 191, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(103, 191, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom right, #0d2745, #13181d);
-  background-size: 84px 84px, 84px 84px, 100% 100%;
-}
-
-/* ─── Buttons ────────────────────────────────────────────────────────────── */
-.btn-primary {
-  display: inline-flex;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background-color: var(--orange);
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #09090b;
-  transition: background-color 0.15s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  border: 1px solid #d4d4d8;
-  background-color: #ffffff;
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--foreground);
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--orange);
-  background-color: #fff7f0;
-}
-
-.btn-secondary-on-dark {
-  display: inline-flex;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  border: 1px solid rgba(207, 210, 216, 0.7);
-  background-color: transparent;
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-  transition: background-color 0.15s ease;
-}
-
-.btn-secondary-on-dark:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.btn-secureops {
-  display: inline-flex;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background-color: var(--secureops);
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-  transition: background-color 0.15s ease;
-}
-
-.btn-secureops:hover {
-  background-color: #005291;
-}
-
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible,
-.btn-secondary-on-dark:focus-visible,
-.btn-secureops:focus-visible {
-  outline: 2px solid var(--glow);
-  outline-offset: 3px;
-}
-
-/* Statuskarte Puls */
-@keyframes leitstand-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
+@layer components {
+  /* ─── Knöpfe ─────────────────────────────────────────────────────────────
+     Beim Zeigen zieht ein Wisch schräg über die Fläche, wie mit dem Abzieher. */
+  .btn {
+    --btn-grund: transparent;
+    --btn-wisch: transparent;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-ctl);
+    background-color: var(--btn-grund);
+    background-image: linear-gradient(105deg, var(--btn-wisch) 0 50%, transparent 50.2%);
+    background-size: 230% 100%;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    color: var(--color-tinte);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-position 0.42s var(--ease-glide),
+      box-shadow 0.16s var(--ease-ruhig);
   }
-  50% {
-    transform: scale(1.45);
-    opacity: 0.45;
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn--orange {
+    --btn-grund: var(--color-orange);
+    --btn-wisch: #ff8f3d;
+  }
+
+  .btn--tinte {
+    --btn-grund: var(--color-tinte);
+    --btn-wisch: #33383a;
+    color: #fff;
+  }
+
+  .btn--linie {
+    --btn-wisch: rgb(14 15 16 / 0.07);
+    box-shadow: inset 0 0 0 1.5px var(--color-tinte);
+  }
+
+  .btn--linie-hell {
+    --btn-wisch: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.85);
+    color: #fff;
+  }
+
+  .btn--klein {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    font-size: 1rem;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      background-position: 0 0;
+    }
+  }
+
+  /* ─── Textlinks ──────────────────────────────────────────────────────────
+     Unterstrichen. Beim Zeigen wird der Text markiert wie mit einem Stift. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.22em;
+    background-image: linear-gradient(var(--color-orange), var(--color-orange));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    background-position: 0 0;
+    transition: background-size 0.3s var(--ease-glide);
+  }
+
+  @media (hover: hover) {
+    .link:hover,
+    a:hover > .link {
+      background-size: 100% 100%;
+      color: var(--color-tinte);
+    }
+  }
+
+  /* Links im Fließtext aus Inhalten */
+  .prosa a {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prosa a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* ─── Fragen und Antworten ───────────────────────────────────────────── */
+  .frage {
+    border-top: 1px solid var(--color-linie);
+  }
+
+  .frage:last-child {
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .frage > summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.125rem;
+    cursor: pointer;
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.35;
+    list-style: none;
+  }
+
+  .frage > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Zeichen: zwei Striche, die beim Öffnen zu einem werden. */
+  .frage > summary::after {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    translate: 0 0.15rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: rotate 0.3s var(--ease-glide), background-size 0.3s var(--ease-glide);
+  }
+
+  .frage[open] > summary::after {
+    rotate: 180deg;
+    background-size: 100% 2px, 2px 0%;
+  }
+
+  .frage > div {
+    padding-bottom: 1.375rem;
+    max-width: 62ch;
+    color: var(--color-grau);
   }
 }
 
-.leitstand-pulse {
-  animation: leitstand-pulse 2.4s ease-in-out infinite;
+/* Aufklappen gleitet, wo der Browser es kann. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frage {
+      interpolate-size: allow-keywords;
+    }
+
+    .frage::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.32s var(--ease-ruhig),
+        content-visibility 0.32s allow-discrete;
+    }
+
+    .frage[open]::details-content {
+      block-size: auto;
+    }
+  }
 }
 
-/* Scroll-Einblendung */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s ease;
-}
-
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
+/* ─── Bewegung ───────────────────────────────────────────────────────────────
+   Inhalt ist immer sichtbar. Bewegung kommt nur dazu, wenn der Browser sie kann
+   und die Person sie nicht abgestellt hat. */
 @media (prefers-reduced-motion: reduce) {
-  .leitstand-pulse,
-  .reveal-on-scroll {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-input[type="range"] {
-  accent-color: var(--primary);
-  height: 0.5rem;
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Beschlag weg: Ein Foto ist erst beschlagen, dann wischt der Abzieher es klar. */
+    .wisch {
+      position: relative;
+      overflow: clip;
+    }
+
+    .wisch::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(100deg, transparent 0 calc(50% - 0.5rem), rgb(255 255 255 / 0.95) calc(50% - 0.375rem) 50%, rgb(240 244 244 / 0.86) 50% 100%);
+      background-size: 230% 100%;
+      animation: wisch linear both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 48%;
+    }
+
+    /* Linien ziehen sich beim Scrollen auf. */
+    .linie-zieht {
+      transform-origin: 0 50%;
+      animation: linie linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
 }
 
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 1rem;
-  height: 1.25rem;
-  background: var(--primary);
-  border: 2px solid var(--foreground);
-  border-radius: 2px;
+@keyframes wisch {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
-input[type="range"]::-moz-range-thumb {
-  width: 1rem;
-  height: 1.25rem;
-  background: var(--primary);
-  border: 2px solid var(--foreground);
-  border-radius: 2px;
-}
-
-.hover\:bg-primary\/90:hover,
-.hover\:bg-primary\/92:hover,
-.hover\:bg-secondary\/90:hover {
-  background-color: #d96a18 !important;
+@keyframes linie {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

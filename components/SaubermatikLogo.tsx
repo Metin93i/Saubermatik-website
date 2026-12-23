@@ -1,41 +1,15 @@
-import Image from "next/image";
-import Link from "next/link";
+/* eslint-disable @next/next/no-img-element -- SVG-Dateien brauchen keine Bildoptimierung. */
 
-export type SaubermatikLogoProps = {
-  /** Footer: Logo auf hellem Untergrund (dunkle Schrift im PNG). */
-  variant?: "onLight" | "onDark";
-};
-
-/** Logo-Intrinsic 1301×229 – Breite skaliert über h-* + w-auto */
-const LOGO_WIDTH = 1301;
-const LOGO_HEIGHT = 229;
-
-export function SaubermatikLogo({ variant = "onLight" }: SaubermatikLogoProps) {
-  const image = (
-    <Image
-      src="/logo.png"
-      alt="Saubermatik – Reinigungsservice"
-      width={LOGO_WIDTH}
-      height={LOGO_HEIGHT}
-      priority
-      className="h-10 w-auto max-w-[min(100%,16rem)] object-contain object-left sm:h-11"
-      style={{ width: "auto" }}
-    />
-  );
-
+/** Wortmarke als Vektordatei. `hell` ist die Fassung für dunklen Grund. */
+export function SaubermatikLogo({ tone = "dunkel", className = "" }: { tone?: "dunkel" | "hell"; className?: string }) {
   return (
-    <Link
-      href="/"
-      className="relative z-50 flex shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      aria-label="Saubermatik – Startseite"
-    >
-      {variant === "onDark" ? (
-        <span className="inline-flex rounded-sm bg-white px-3 py-2 ring-1 ring-white/20">
-          {image}
-        </span>
-      ) : (
-        image
-      )}
-    </Link>
+    <img
+      src={tone === "hell" ? "/logo-hell.svg" : "/logo.svg"}
+      alt="Saubermatik Reinigungsservice"
+      width={1301}
+      height={229}
+      decoding="async"
+      className={className}
+    />
   );
 }

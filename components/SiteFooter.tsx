@@ -1,143 +1,97 @@
+import Link from "next/link";
 import { SaubermatikLogo } from "@/components/SaubermatikLogo";
-import { PrefetchLink } from "@/components/PrefetchLink";
-import { SITE_WHATSAPP_HREF } from "@/lib/config/site";
-import { getBusinessPhone } from "@/lib/phone";
-import { LEISTUNG_SLUGS, LEISTUNGEN_BY_SLUG } from "@/lib/routes/leistungen";
-import { STANDORT_CITIES, STANDORT_LABELS } from "@/lib/routes/standorte";
+import { CITY_PAGES } from "@/lib/config/cities";
+import { LEGAL_NAV, MAIN_NAV, SECOND_NAV } from "@/lib/config/navigation";
+import { SERVICES } from "@/lib/config/services";
+import { SITE_CLAIM, SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
+import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
-const UNTERNEHMEN_LINKS = [
-  { href: "/qualitaetsmanagement", label: "Qualitätsmanagement" },
-  { href: "/expertise", label: "Expertise" },
-  { href: "/ueber-uns", label: "Über uns" },
-  { href: "/karriere", label: "Karriere" },
-  { href: "/kontakt", label: "Kontakt" },
-] as const;
+const LINK = "inline-block py-1 underline-offset-4 decoration-[1.5px] hover:underline";
 
 export function SiteFooter() {
-  const { display, telHref } = getBusinessPhone();
-
+  const phone = getBusinessPhone();
   return (
-    <footer className="surface-nacht mt-auto text-text-dunkel max-md:pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <SaubermatikLogo variant="onDark" />
-          <p className="mt-3 text-sm leading-6 text-surface-inverse-foreground/85">
-            Professionelle Gebäudereinigung aus Meßstetten – Zollernalbkreis,
-            Sigmaringen, Rottweil, Hechingen, Tübingen; Projekte bis Stuttgart
-            und an den Bodensee.
+    <footer className="auf-dunkel bg-kohle text-kohle-text max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+      <div className="wrap grid gap-x-6 gap-y-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
+        <div className="md:col-span-2 lg:col-span-4">
+          <SaubermatikLogo tone="hell" className="h-10 w-auto" />
+          <p className="mt-5 text-white">{SITE_CLAIM}</p>
+          <address className="mt-6 not-italic leading-relaxed">
+            {SITE_LEGAL_NAME}
+            <br />
+            {SITE_OFFICE.streetAddress}
+            <br />
+            {SITE_OFFICE.postalCode} {SITE_OFFICE.locality}
+          </address>
+          <p className="mt-6">
+            <a href={phone.telHref} className="text-xl font-bold tabular-nums text-white underline-offset-4 hover:underline">
+              {phone.display}
+            </a>
+            <br />
+            {SITE_HOURS.text}
           </p>
-          <ul className="mt-4 space-y-1 text-sm">
-            {telHref ? (
-              <li>
-                <a
-                  href={telHref}
-                  className="font-semibold text-surface-inverse-foreground transition hover:text-[color:var(--link-on-inverse)] hover:underline"
-                >
-                  {display}
-                </a>
+          <p className="mt-2">
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="text-white underline decoration-[1.5px] underline-offset-4">
+              WhatsApp schreiben
+            </a>
+          </p>
+        </div>
+        <nav aria-label="Leistungen" className="lg:col-span-3 lg:col-start-6">
+          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Leistungen</h2>
+          <ul>
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/leistungen/${s.slug}`} prefetch={false} className={LINK}>
+                  {s.title}
+                </Link>
               </li>
-            ) : null}
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Einsatzgebiet" className="lg:col-span-2">
+          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Einsatzgebiet</h2>
+          <ul>
+            {CITY_PAGES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/standorte/${c.slug}`} prefetch={false} className={LINK}>
+                  {c.name}
+                </Link>
+              </li>
+            ))}
             <li>
-              <a
-                href={SITE_WHATSAPP_HREF}
-                className="font-semibold text-surface-inverse-foreground transition hover:text-[color:var(--link-on-inverse)] hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
+              <Link href="/standorte" prefetch={false} className={LINK}>
+                Alle Orte
+              </Link>
             </li>
           </ul>
-        </div>
-        <div>
-          <p className="text-sm font-semibold">Leistungen</p>
-          <ul className="mt-3 space-y-2 text-sm text-surface-inverse-foreground/85">
-            {LEISTUNG_SLUGS.map((slug) => (
-              <li key={slug}>
-                <PrefetchLink
-                  href={`/leistungen/${slug}`}
-                  className="text-surface-inverse-foreground/90 transition hover:text-[color:var(--link-on-inverse)] hover:underline"
-                >
-                  {LEISTUNGEN_BY_SLUG[slug].title}
-                </PrefetchLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="text-sm font-semibold">Unternehmen</p>
-          <ul className="mt-3 space-y-2 text-sm text-surface-inverse-foreground/85">
-            {UNTERNEHMEN_LINKS.map((item) => (
+        </nav>
+        <nav aria-label="Unternehmen" className="lg:col-span-2">
+          <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-white">Saubermatik</h2>
+          <ul>
+            {[...MAIN_NAV.filter((n) => n.href !== "/standorte"), ...SECOND_NAV].map((item) => (
               <li key={item.href}>
-                <PrefetchLink
-                  href={item.href}
-                  className="text-surface-inverse-foreground/90 transition hover:text-[color:var(--link-on-inverse)] hover:underline"
-                >
+                <Link href={item.href} prefetch={false} className={LINK}>
                   {item.label}
-                </PrefetchLink>
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="sm:col-span-2 lg:col-span-1">
-          <p className="text-sm font-semibold">Einsatzgebiete</p>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-2">
-            {STANDORT_CITIES.map((city) => (
-              <li key={city} className="min-h-[1.25rem]">
-                <PrefetchLink
-                  href={`/standorte/${city}`}
-                  className="text-sm text-surface-inverse-foreground/90 transition hover:text-[color:var(--link-on-inverse)] hover:underline"
-                >
-                  {STANDORT_LABELS[city]}
-                </PrefetchLink>
-              </li>
-            ))}
-            <li className="min-h-[1.25rem] sm:col-span-2 lg:col-span-2">
-              <PrefetchLink
-                href="/standorte/stuttgart"
-                className="text-sm font-semibold text-surface-inverse-foreground transition hover:text-[color:var(--link-on-inverse)] hover:underline"
-              >
-                Stuttgart (Metropolregion)
-              </PrefetchLink>
-            </li>
-          </ul>
-        </div>
+        </nav>
       </div>
-      <div className="border-t border-surface-inverse-foreground/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-surface-inverse-foreground/75 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} Saubermatik Gebäudereinigung</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <PrefetchLink
-              href="/leistungen"
-              className="hover:text-[color:var(--link-on-inverse)] hover:underline"
-            >
-              Leistungsübersicht
-            </PrefetchLink>
-            <PrefetchLink
-              href="/kontakt"
-              className="hover:text-[color:var(--link-on-inverse)] hover:underline"
-            >
-              Kontakt
-            </PrefetchLink>
-            <PrefetchLink
-              href="/wissen"
-              className="hover:text-[color:var(--link-on-inverse)] hover:underline"
-            >
-              Wissen &amp; Lexikon
-            </PrefetchLink>
-            <PrefetchLink
-              href="/impressum"
-              className="hover:text-[color:var(--link-on-inverse)] hover:underline"
-            >
-              Impressum
-            </PrefetchLink>
-            <PrefetchLink
-              href="/datenschutz"
-              className="hover:text-[color:var(--link-on-inverse)] hover:underline"
-            >
-              Datenschutz
-            </PrefetchLink>
-          </div>
+      <div className="wrap">
+        <div className="type-klein flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/20 py-6">
+          <p>
+            © {new Date().getFullYear()} {SITE_NAME}
+          </p>
+          <ul className="flex gap-6">
+            {LEGAL_NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} prefetch={false} className="underline-offset-4 hover:underline">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
