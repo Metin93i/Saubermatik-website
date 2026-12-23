@@ -1,0 +1,98 @@
+/* Tabellen in Inhaltsseiten. Gehört zu Tabelle.tsx. */
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabelle caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tabelle th,
+.tabelle td {
+  padding: 0.9375rem 1.5rem 0.9375rem 0;
+  border-bottom: 1px solid var(--color-linie);
+  vertical-align: top;
+}
+
+.tabelle th:last-child,
+.tabelle td:last-child {
+  padding-right: 0;
+}
+
+.tabelle thead th {
+  border-bottom-color: var(--color-tinte);
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+  font-weight: 560;
+}
+
+.tabelle tbody th {
+  font-weight: 650;
+}
+
+@media (min-width: 40rem) {
+  .tabelle thead th:first-child {
+    width: 36%;
+  }
+
+  .tabelle[data-spalten="3"] thead th:first-child {
+    width: 28%;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .tabelle,
+  .tabelle tbody,
+  .tabelle tr,
+  .tabelle th,
+  .tabelle td {
+    display: block;
+  }
+
+  .tabelle thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabelle tbody {
+    border-top: 1px solid var(--color-tinte);
+  }
+
+  .tabelle tr {
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .tabelle tbody th,
+  .tabelle td {
+    padding: 0;
+    border: 0;
+  }
+
+  .tabelle td {
+    margin-top: 0.25rem;
+  }
+
+  .tabelle td[data-label] {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
+  }
+
+  .tabelle td[data-label]::before {
+    content: attr(data-label);
+    color: var(--color-grau);
+    font-size: 0.9375rem;
+  }
+}

@@ -4,6 +4,7 @@ import type { SceneModuleId } from "../scenes";
 /** Jedes Modell ist ein eigenes, nachgeladenes Paket. */
 const LOADERS: Record<SceneModuleId, () => Promise<SceneModule>> = {
   objekt: () => import("../scenes/ObjektScene"),
+  "objekt-still": () => import("../scenes/ObjektStill"),
   raffstore: () => import("../scenes/RaffstoreScene"),
 };
 

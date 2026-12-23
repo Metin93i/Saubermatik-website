@@ -1,0 +1,95 @@
+import type { CSSProperties } from "react";
+import { Fakten } from "@/components/ui/Fakten";
+import { Foto } from "@/components/ui/Foto";
+import { Satz } from "@/components/ui/Satz";
+import { Schritte } from "@/components/ui/Schritte";
+import { Tabelle } from "@/components/ui/Tabelle";
+import { Zeilen } from "@/components/ui/Zeilen";
+import type { Block } from "@/content/types";
+import "./bloecke.css";
+
+/** Farben der Tücher. Nur hier, sie gehören nicht zur Gestaltung der Seite. */
+const TUCH = { rot: "#c63b32", gelb: "#f2c230", blau: "#3d78b8", gruen: "#4f9358" } as const;
+
+/** Stellt einen Baustein aus den Inhalten dar. */
+function Baustein({ block, breit }: { block: Block; breit: boolean }) {
+  switch (block.kind) {
+    case "text":
+      return (
+        <div className="absatz">
+          {(typeof block.text === "string" ? [block.text] : block.text).map((t) => (
+            <p key={t.slice(0, 60)}>
+              <Satz>{t}</Satz>
+            </p>
+          ))}
+        </div>
+      );
+    case "schritte":
+      return <Schritte items={block.items} breit={breit} />;
+    case "liste":
+      return (
+        <ul className="punkte">
+          {block.items.map((t) => (
+            <li key={t.slice(0, 60)}>
+              <Satz>{t}</Satz>
+            </li>
+          ))}
+        </ul>
+      );
+    case "umfang":
+      return (
+        <div className="umfang">
+          {(["ja", "nein"] as const).map((art) => (
+            <div key={art}>
+              <h3>{block[art].title}</h3>
+              <ul className="punkte" data-art={art}>
+                {block[art].items.map((t) => (
+                  <li key={t.slice(0, 60)}>
+                    <Satz>{t}</Satz>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    case "tabelle":
+      return <Tabelle caption={block.caption} head={block.head} rows={block.rows} />;
+    case "angaben":
+      return <Fakten items={block.items.map((a) => ({ term: a.term, text: <Satz>{a.text}</Satz> }))} />;
+    case "tuecher":
+      return (
+        <ul className="tuecher">
+          {block.items.map((t) => (
+            <li key={t.farbe}>
+              <div aria-hidden className="tuecher__tuch" style={{ "--tuch": TUCH[t.farbe] } as CSSProperties} />
+              <h3>{t.title}</h3>
+              <p className="mt-1">
+                <Satz>{t.text}</Satz>
+              </p>
+            </li>
+          ))}
+        </ul>
+      );
+    case "foto":
+      return <Foto photo={block.photo} caption={block.caption} sizes="(min-width: 64rem) 28rem, 100vw" className="max-w-md" />;
+    case "hinweis":
+      return (
+        <p className="hinweis">
+          <Satz>{block.text}</Satz>
+        </p>
+      );
+    case "links":
+      return <Zeilen items={block.items} />;
+  }
+}
+
+export function Bloecke({ blocks, breit = false }: { blocks: readonly Block[]; breit?: boolean }) {
+  return (
+    <div className="bloecke">
+      {blocks.map((block, i) => (
+        <Baustein key={i} block={block} breit={breit} />
+      ))}
+    </div>
+  );
+}

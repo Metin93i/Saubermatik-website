@@ -1,13 +1,24 @@
 import type { ReactNode } from "react";
+import { Satz } from "@/components/ui/Satz";
 import type { FaqItem } from "@/lib/seo/jsonld";
 
 /**
  * Fragen und Antworten. Die Antworten stehen immer im HTML, auch wenn sie eingeklappt sind.
  * Dieselben Einträge gehen in die strukturierten Daten der Seite.
  */
-export function Fragen({ title = "Häufige Fragen", items, intro }: { title?: string; items: readonly FaqItem[]; intro?: ReactNode }) {
+export function Fragen({
+  title = "Häufige Fragen",
+  items,
+  intro,
+  weiss = false,
+}: {
+  title?: string;
+  items: readonly FaqItem[];
+  intro?: ReactNode;
+  weiss?: boolean;
+}) {
   return (
-    <section className="abschnitt" aria-labelledby="fragen">
+    <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby="fragen">
       <div className="wrap grid gap-x-6 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="fragen">{title}</h2>
@@ -20,7 +31,9 @@ export function Fragen({ title = "Häufige Fragen", items, intro }: { title?: st
                 <h3 className="text-[length:inherit]">{item.question}</h3>
               </summary>
               <div>
-                <p>{item.answer}</p>
+                <p>
+                  <Satz>{item.answer}</Satz>
+                </p>
               </div>
             </details>
           ))}

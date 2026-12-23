@@ -16,7 +16,7 @@ import {
   type RefObject,
 } from "react";
 import { releaseSlot, requestSlot } from "./runtime/budget";
-import { SCENES, type SceneId } from "./scenes";
+import { SCENES, sceneShot, type SceneId } from "./scenes";
 import "./scene-frame.css";
 
 const SceneRuntime = dynamic(() => import("./runtime/SceneRuntime"), { ssr: false });
@@ -301,6 +301,7 @@ export function SceneFrame({
                 onLost={onError}
                 progress={progress}
                 pointer={parallax ? pointer : undefined}
+                shot={sceneShot(scene)}
               />
             </div>
           </Suspense>

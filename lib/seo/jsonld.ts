@@ -1,6 +1,7 @@
 import { CITIES } from "@/lib/config/cities";
 import { SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
 import { getBusinessPhone } from "@/lib/phone";
+import { plainText } from "@/lib/content/plain";
 import { getSiteOrigin } from "@/lib/seo/site-origin";
 
 /**
@@ -94,7 +95,7 @@ export function faqNode(items: readonly FaqItem[]): JsonLdNode {
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: { "@type": "Answer", text: plainText(item.answer) },
     })),
   };
 }

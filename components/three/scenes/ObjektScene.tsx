@@ -14,11 +14,25 @@ import type { SceneConfig, SceneProps, V3 } from "../scene-types";
 import { OBJEKT_BEATS, type ObjektBeat } from "../scenes";
 import { drawBody, drawRoof, drawTower } from "./objekt/building";
 import { BODY, FLOORS, LAWN, PLATE, RAFFSTORES, ROOF_Y, SIDEWALK, TOWER } from "./objekt/layout";
-import { drawOffice, drawTrolley } from "./objekt/office";
+import { drawOfficeFurniture, drawOfficeRooms, drawTrolley } from "./objekt/office";
 import { drawCar, drawFurniture, drawGround, drawHill, drawPlants } from "./objekt/site";
 
 /** Kamera als Umlaufbahn: Blickpunkt, Drehung, Neigung (Grad) und Abstand (Meter). */
-type Orbit = { target: V3; yaw: number; pitch: number; distance: number };
+export type Orbit = { target: V3; yaw: number; pitch: number; distance: number };
+
+/** Aufbau einer Nahansicht. Nur für Standbilder, siehe ObjektStill.tsx. */
+export type StillSetup = {
+  /** Station, deren Stimmung gilt (Winter, offenes Dach, orange Bereiche). */
+  beat: ObjektBeat;
+  view: Orbit;
+  /** Welche Person zu sehen ist und wo. Ohne Angabe wie an der Station. */
+  worker?: { kind: "mop" | "pole" | null; position?: V3; rotation?: number };
+  keepRoof?: boolean;
+  plainSlats?: boolean;
+  empty?: boolean;
+  /** Weitere Teile, zum Beispiel Mülltonnen. */
+  extra?: THREE.Group;
+};
 
 const VIEWS: Record<ObjektBeat, Orbit> = {
   ueberblick: { target: [-0.7, 3.2, 2.2], yaw: 36, pitch: 24, distance: 64 },
@@ -98,8 +112,9 @@ function createModel() {
     drawTower(b, M, Z);
   });
   const roof = buildModel((b) => drawRoof(b, M));
+  const furniture = buildModel((b) => drawOfficeFurniture(b, M));
   const office = buildModel((b) => {
-    drawOffice(b, M);
+    drawOfficeRooms(b, M);
     b.at([2.45, FLOORS[2], -1.0], 0.35, () => drawTrolley(b, M));
   });
   const site = buildModel((b) => {
@@ -180,7 +195,7 @@ function createModel() {
     b.rbox([0.085, 0.165, 0.014], [0.19, 1.49, 0.41], M.frame, 0.006, { r: [-0.3, 0, 0] });
   });
 
-  return { M, Z, ao, ground, building, roof, office, site, caps, worker, plaque, visitor };
+  return { M, Z, ao, ground, building, roof, office, furniture, site, caps, worker, plaque, visitor };
 }
 
 const DUMMY = new THREE.Object3D();
@@ -345,7 +360,7 @@ function Snowfall({ strength }: { strength: React.RefObject<number> }) {
   return <points ref={ref} geometry={geometry} material={material} frustumCulled={false} />;
 }
 
-export default function ObjektScene({ progress, pointer }: SceneProps) {
+export default function ObjektScene({ progress, pointer, still }: SceneProps & { still?: StillSetup }) {
   const gl = useThree((s) => s.gl);
   const camera = useThree((s) => s.camera);
   const model = useMemo(() => createModel(), []);
@@ -375,13 +390,13 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
   const snowMaterial = M.snow;
 
   useEffect(() => {
-    ao.render(gl, [model.building, model.site]);
+    ao.render(gl, still?.extra ? [model.building, model.site, still.extra] : [model.building, model.site]);
     return () => ao.dispose();
-  }, [ao, gl, model]);
+  }, [ao, gl, model, still]);
 
   useEffect(
     () => () => {
-      for (const g of [model.ground, model.building, model.roof, model.office, model.site, model.caps, model.plaque, model.visitor, ...Object.values(model.worker)]) disposeModel(g);
+      for (const g of [model.ground, model.building, model.roof, model.office, model.furniture, model.site, model.caps, model.plaque, model.visitor, ...Object.values(model.worker)]) disposeModel(g);
       for (const m of Object.values(model.Z)) m.dispose();
     },
     [model],
@@ -389,7 +404,7 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
 
   useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime;
-    const p = Math.min(LAST, Math.max(0, progress?.current ?? 0));
+    const p = still ? INDEX[still.beat] : Math.min(LAST, Math.max(0, progress?.current ?? 0));
     // Erstes Bild und Standbild (Zeit steht): Kamera sofort an die Station setzen.
     const snap = !started.current || delta === 0;
     started.current = true;
@@ -399,8 +414,8 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
     const i0 = Math.min(LAST, Math.floor(p));
     const i1 = Math.min(LAST, i0 + 1);
     const f = ease(clamp01(p - i0));
-    const a = VIEWS[OBJEKT_BEATS[i0]];
-    const b = VIEWS[OBJEKT_BEATS[i1]];
+    const a = still?.view ?? VIEWS[OBJEKT_BEATS[i0]];
+    const b = still?.view ?? VIEWS[OBJEKT_BEATS[i1]];
     const cam = now.current;
     cam.target.x = mix(cam.target.x, mix(a.target[0], b.target[0], f), k);
     cam.target.y = mix(cam.target.y, mix(a.target[1], b.target[1], f), k);
@@ -422,7 +437,7 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
 
     // Bereiche färben sich orange, wenn dort gearbeitet wird.
     Z.mullion.color.copy(C.frame).lerp(C.orange, wGlas * 0.94);
-    Z.slat.color.copy(C.slat).lerp(C.orange, wGlas * 0.95);
+    Z.slat.color.copy(C.slat).lerp(C.orange, still?.plainSlats ? 0 : wGlas * 0.95);
     Z.step.color.copy(C.board).lerp(C.orange, wInnen * 0.92);
 
     // Winter: Rasen, Hang und Kronen werden weiß, Weg und Straße dunkler und nass.
@@ -442,7 +457,7 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
     slatTilt.current = 0.95 - (Math.sin(t * 0.6) * 0.5 + 0.5) * (0.1 + wGlas * 0.6);
 
     // Teleskopstange: Bürste fährt in ruhigen Bahnen über das Glas.
-    const outside = p < 1.7;
+    const outside = p < 1.7 && still?.worker?.kind !== null;
     if (polePerson.current) polePerson.current.visible = outside;
     if (pole.current && brush.current) {
       const down = 0.5 - 0.5 * Math.cos(t * 0.42 + 0.9);
@@ -458,12 +473,18 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
     }
 
     // Dach hebt ab und gibt das Büro frei.
-    const lift = ease(wInnen);
+    const lift = still?.keepRoof ? 0 : ease(wInnen);
+    model.furniture.visible = !still?.empty;
     model.roof.position.set(0, lift * 15, -lift * 3);
     if (mopPerson.current) {
       mopPerson.current.visible = wInnen > 0.02;
       mopPerson.current.position.x = 1.15 + Math.sin(t * 0.5) * 0.35;
       mopPerson.current.rotation.y = 0.35 + Math.sin(t * 0.5 + 0.6) * 0.22;
+    }
+
+    if (still?.worker?.kind === "mop" && mopPerson.current) {
+      mopPerson.current.position.set(...(still.worker.position ?? [0, 0, 0]));
+      mopPerson.current.rotation.y = still.worker.rotation ?? 0;
     }
 
     // Rasenmäher: fährt eine Bahn hin, wendet, fährt zurück.
@@ -513,6 +534,8 @@ export default function ObjektScene({ progress, pointer }: SceneProps) {
       <primitive object={model.building} />
       <primitive object={model.roof} />
       <primitive object={model.office} />
+      <primitive object={model.furniture} />
+      {still?.extra ? <primitive object={still.extra} /> : null}
       <primitive object={model.site} />
       <primitive object={model.caps} />
       <RaffstoreField material={Z.slat} tilt={() => slatTilt.current} />

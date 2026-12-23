@@ -1,4 +1,5 @@
 import type { ComponentType, RefObject } from "react";
+import type { ObjektShot } from "./scenes";
 
 export type V3 = [number, number, number];
 
@@ -8,6 +9,8 @@ export type SceneProps = {
   progress?: RefObject<number>;
   /** Zeigerposition -1..1 für leichte Parallaxe. */
   pointer?: RefObject<{ x: number; y: number }>;
+  /** Nahansicht für ein Standbild. */
+  shot?: ObjektShot;
 };
 
 /** Rahmendaten einer Szene: Kamera und Licht. */

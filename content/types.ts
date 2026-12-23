@@ -1,0 +1,71 @@
+import type { SceneId } from "@/components/three/scenes";
+import type { CitySlug } from "@/lib/config/cities";
+import type { PhotoId } from "@/lib/config/photos";
+import type { ServiceSlug } from "@/lib/config/services";
+import type { FaqItem } from "@/lib/seo/jsonld";
+
+/** Text aus Inhalten. Erlaubt sind Links in der Form [Text](/pfad). */
+export type Satz = string;
+
+export type Angabe = { term: string; text: Satz };
+export type Schritt = { title: string; text: Satz };
+
+/** Bausteine der Inhaltsseiten. Die Darstellung liegt in components/ui/Bloecke.tsx. */
+export type Block =
+  | { kind: "text"; text: Satz | readonly Satz[] }
+  | { kind: "schritte"; items: readonly Schritt[] }
+  | { kind: "liste"; items: readonly Satz[] }
+  /** Was dazugehört und was nicht. */
+  | { kind: "umfang"; ja: { title: string; items: readonly Satz[] }; nein: { title: string; items: readonly Satz[] } }
+  | { kind: "tabelle"; caption: string; head: readonly string[]; rows: readonly (readonly Satz[])[] }
+  | { kind: "angaben"; items: readonly Angabe[] }
+  /** Vier Tuchfarben für vier Bereiche. */
+  | { kind: "tuecher"; items: readonly { farbe: "rot" | "gelb" | "blau" | "gruen"; title: string; text: Satz }[] }
+  | { kind: "foto"; photo: PhotoId; caption?: string }
+  /** Rechtlicher oder sachlicher Hinweis in ruhiger Form. */
+  | { kind: "hinweis"; text: Satz }
+  | { kind: "links"; items: readonly { href: string; title: string; line?: string }[] };
+
+export type Abschnitt = {
+  id: string;
+  title: string;
+  blocks: readonly Block[];
+  /** „breit“: Überschrift oben, Inhalt über die ganze Breite. Sonst steht die Überschrift links. */
+  layout?: "breit";
+};
+
+/** Was im Fenster des Seitenkopfs steht: Ansicht des Modells, echtes Foto oder Karte. */
+export type Bild =
+  | { scene: SceneId; live?: boolean }
+  | { photo: PhotoId; position?: string }
+  | { karte: CitySlug };
+
+export type PageContent = {
+  path: string;
+  meta: { title: string; description: string };
+  /** Name im Seitenpfad. */
+  crumb: string;
+  h1: string;
+  /** Antwortet in 40 bis 70 Wörtern: was, für wen, wie, wo und wie es weitergeht. */
+  lead: Satz;
+  bild?: Bild;
+  /** Vier kurze Angaben unter dem Seitenkopf. */
+  facts?: readonly Angabe[];
+  sections: readonly Abschnitt[];
+  faq?: readonly FaqItem[];
+  related?: { title?: string; items: readonly { href: string; title: string; line?: string }[] };
+  cta: { title: string; text?: string };
+  /** Tag der letzten inhaltlichen Änderung (JJJJ-MM-TT). Steht sichtbar auf der Seite und in der Sitemap. */
+  updatedAt: string;
+};
+
+export type ServiceContent = PageContent & {
+  slug: ServiceSlug;
+  /** Bezeichnung der Leistung in den strukturierten Daten. */
+  serviceType: string;
+};
+
+export type AudienceContent = PageContent & {
+  slug: string;
+  serviceType: string;
+};

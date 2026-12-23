@@ -21,3 +21,9 @@ export const LEGAL_NAV = [
 /** Ein Ziel und ein Name für die Anfrage auf der ganzen Seite. */
 export const REQUEST_HREF = "/kontakt#kontakt-anfrage";
 export const REQUEST_LABEL = "Angebot anfragen";
+
+/** Ziel der Anfrage mit vorgewählter Leistung oder vorgewähltem Ort. */
+export function requestHref(preset: { leistung?: string; ort?: string }): string {
+  const query = new URLSearchParams(Object.entries(preset).filter(([, v]) => v)).toString();
+  return query ? `/kontakt?${query}#kontakt-anfrage` : REQUEST_HREF;
+}

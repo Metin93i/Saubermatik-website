@@ -67,6 +67,7 @@ export default function SceneRuntime({
   onLost,
   progress,
   pointer,
+  shot,
 }: SceneRuntimeProps) {
   const mod = use(loadScene(module));
   const fixed = useMemo(() => ({ current: fixedProgress }), [fixedProgress]);
@@ -98,7 +99,7 @@ export default function SceneRuntime({
       <FitZoom safeAspect={safeAspect} anchorAspect={anchorAspect} />
       <LookAt target={cfg.target} />
       {frozen ? <FrozenDriver time={frozenTime} onDone={onReady} /> : null}
-      <Scene progress={progress ?? fixed} pointer={pointer} />
+      <Scene progress={progress ?? fixed} pointer={pointer} shot={shot} />
     </Canvas>
   );
 }

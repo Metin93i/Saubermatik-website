@@ -12,6 +12,10 @@
 export const OBJEKT_BEATS = ["ueberblick", "glas", "innen", "gruen", "winter", "melden"] as const;
 export type ObjektBeat = (typeof OBJEKT_BEATS)[number];
 
+/** Nahansichten am selben Modell für die Leistungsseiten. Es gibt sie nur als Standbild. */
+export const OBJEKT_SHOTS = ["fenster", "treppenhaus", "unterhalt", "praxis", "grund", "hausmeister", "raeumen"] as const;
+export type ObjektShot = (typeof OBJEKT_SHOTS)[number];
+
 /** Große Bühne mit Kamerafahrt. */
 const STAGE = { width: 2240, height: 1400, safe: 1, anchor: 1.2, fit: "voll" } as const;
 /** Einzelmodell auf eigener Platte, frei auf der Seite. */
@@ -61,6 +65,62 @@ export const SCENES = {
     ...STAGE,
     alt: "Modell: Am Eingang hängt ein blaues Schild mit QR-Code. Eine Person scannt den Code mit dem Handy.",
   },
+  "objekt-fenster": {
+    module: "objekt-still",
+    progress: 1,
+    shot: "fenster",
+    poster: "/3d/objekt-fenster.webp",
+    ...STAGE,
+    alt: "Modell: Eine Person reinigt den gläsernen Treppenturm mit der Teleskopstange vom Gehweg aus. Die Glasfläche ist orange markiert.",
+  },
+  "objekt-treppenhaus": {
+    module: "objekt-still",
+    progress: 2,
+    shot: "treppenhaus",
+    poster: "/3d/objekt-treppenhaus.webp",
+    ...STAGE,
+    alt: "Modell: Blick durch das Glas in das Treppenhaus. Die Treppe ist orange markiert, am Eingang wischt eine Person den Boden.",
+  },
+  "objekt-unterhalt": {
+    module: "objekt-still",
+    progress: 2,
+    shot: "unterhalt",
+    poster: "/3d/objekt-unterhalt.webp",
+    ...STAGE,
+    alt: "Modell: Blick von oben in ein Büro mit Schreibtischen. Eine Person wischt den Boden, daneben steht ein Reinigungswagen.",
+  },
+  "objekt-praxis": {
+    module: "objekt-still",
+    progress: 2,
+    shot: "praxis",
+    poster: "/3d/objekt-praxis.webp",
+    ...STAGE,
+    alt: "Modell: Blick von oben in eine Praxis mit Wartebereich, Empfang und zwei Behandlungsräumen. Eine Person wischt den Boden im Wartebereich.",
+  },
+  "objekt-grund": {
+    module: "objekt-still",
+    progress: 2,
+    shot: "grund",
+    poster: "/3d/objekt-grund.webp",
+    ...STAGE,
+    alt: "Modell: Blick von oben in leere Räume nach einem Umbau. Ein Teil des Bodens ist noch staubig, eine Person reinigt ihn Bahn für Bahn.",
+  },
+  "objekt-hausmeister": {
+    module: "objekt-still",
+    progress: 0,
+    shot: "hausmeister",
+    poster: "/3d/objekt-hausmeister.webp",
+    ...STAGE,
+    alt: "Modell: Eine Person stellt Mülltonnen an die Straße. Dahinter der Eingang des Gebäudes.",
+  },
+  "objekt-raeumen": {
+    module: "objekt-still",
+    progress: 0,
+    shot: "raeumen",
+    poster: "/3d/objekt-raeumen.webp",
+    ...STAGE,
+    alt: "Modell: Vor dem Gebäude steht ein Container mit alten Möbeln. Eine Person bringt Kartons mit der Sackkarre.",
+  },
   raffstore: {
     module: "raffstore",
     progress: 0,
@@ -71,6 +131,11 @@ export const SCENES = {
 } as const;
 
 export type SceneId = keyof typeof SCENES;
+/** Nahansicht einer Ansicht, falls sie eine hat. */
+export function sceneShot(id: SceneId): ObjektShot | undefined {
+  const s = SCENES[id];
+  return "shot" in s ? s.shot : undefined;
+}
 /** Standbilder der Stationen in der Reihenfolge der Kamerafahrt. */
 export const OBJEKT_STATIONS = ["objekt", "objekt-glas", "objekt-innen", "objekt-gruen", "objekt-winter", "objekt-melden"] as const satisfies readonly SceneId[];
 export type SceneModuleId = (typeof SCENES)[SceneId]["module"];

@@ -10,21 +10,29 @@ const CELL = "flex min-h-14 items-center justify-center px-2 text-base font-bold
 
 /**
  * Leiste am unteren Rand auf dem Handy: anrufen, schreiben, anfragen.
+ * Sie kommt erst, wenn die Knöpfe im Seitenkopf aus dem Bild sind.
  * Auf der Kontaktseite fehlt sie, dort stört sie das Formular.
  */
 export function MobileStickyCta() {
   const pathname = usePathname();
-  const [away, setAway] = useState(false);
+  const [away, setAway] = useState(true);
   const hidden = pathname.startsWith("/kontakt");
 
-  // Kommt der Fuß ins Bild, gleitet die Leiste weg. Dann sind Impressum und Datenschutz frei.
+  // Die Leiste ist weg, solange die Knöpfe im Seitenkopf oder der Fuß zu sehen sind.
   useEffect(() => {
-    const foot = document.querySelector("body > footer");
-    if (!foot || hidden) return;
-    const io = new IntersectionObserver(([entry]) => setAway(entry.isIntersecting));
-    io.observe(foot);
+    if (hidden) return;
+    const targets = document.querySelectorAll("[data-kopfknoepfe], body > footer");
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setAway(visible.size > 0);
+    });
+    targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
-  }, [hidden]);
+  }, [hidden, pathname]);
 
   if (hidden) return null;
   return (

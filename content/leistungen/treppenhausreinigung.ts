@@ -1,0 +1,150 @@
+import type { ServiceContent } from "@/content/types";
+
+export const treppenhaus: ServiceContent = {
+  slug: "treppenhausreinigung",
+  path: "/leistungen/treppenhausreinigung",
+  serviceType: "Treppenhausreinigung",
+  meta: {
+    title: "Treppenhausreinigung im Zollernalbkreis",
+    description:
+      "Treppenhausreinigung für Hausverwaltungen, WEG und Vermieter: Stufen, Handläufe, Eingang und Briefkästen nach festem Plan. Ein Ansprechpartner, Angebot kostenlos.",
+  },
+  crumb: "Treppenhausreinigung",
+  h1: "Treppenhausreinigung",
+  lead:
+    "Wir reinigen Treppenhäuser in Mehrfamilienhäusern und Gewerbeobjekten nach einem festen Plan. Dazu gehören Stufen, Podeste, Handläufe, Eingang und Briefkästen. Auf Wunsch nehmen wir Fenster, Keller und Waschraum dazu. Wir arbeiten für Hausverwaltungen, Eigentümergemeinschaften und Vermieter im Zollernalbkreis und in der Nachbarschaft.",
+  bild: { scene: "objekt-treppenhaus" },
+  facts: [
+    { term: "Turnus", text: "Üblich ist jede Woche oder alle zwei Wochen" },
+    { term: "Abrechnung", text: "Getrennt nach Objekt" },
+    { term: "Nachweis", text: "Auf Wunsch Protokoll als PDF" },
+    { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+  ],
+  sections: [
+    {
+      id: "leistungen",
+      title: "Was reinigen wir im Treppenhaus?",
+      blocks: [
+        {
+          kind: "tabelle",
+          caption: "Beispiel für einen Reinigungsplan im Treppenhaus",
+          head: ["Bereich", "Was wir tun", "Wie oft"],
+          rows: [
+            ["Eingang", "Boden wischen, Schmutzfangmatte saugen, Türgriffe abwischen", "Bei jeder Reinigung"],
+            ["Stufen und Podeste", "Kehren oder saugen, danach feucht wischen", "Bei jeder Reinigung"],
+            ["Handläufe und Geländer", "Feucht abwischen", "Bei jeder Reinigung"],
+            ["Briefkästen, Klingeln, Lichtschalter", "Abwischen", "Etwa einmal im Monat"],
+            ["Keller und Nebenräume", "Kehren, Spinnweben entfernen", "Etwa einmal im Monat"],
+            ["Fenster im Treppenhaus", "Glas und Rahmen reinigen", "Nach Vereinbarung"],
+          ],
+        },
+        {
+          kind: "text",
+          text: "Der Plan ist ein Beispiel. Ein Haus mit vielen Kindern und Fahrrädern braucht mehr als ein ruhiges Haus mit vier Wohnungen.",
+        },
+      ],
+    },
+    {
+      id: "kehrwoche",
+      title: "Kehrwoche abgeben: Wie geht das?",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "In vielen Häusern putzen die Bewohner reihum. Bei uns heißt das Kehrwoche. Oft klappt es irgendwann nicht mehr: Einer macht es gründlich, einer gar nicht, einer kann nicht mehr.",
+            "Dann übernimmt eine Firma. So gehen Sie vor:",
+          ],
+        },
+        {
+          kind: "schritte",
+          items: [
+            { title: "Regeln prüfen", text: "Sehen Sie nach, was in Hausordnung und Mietverträgen zur Reinigung steht." },
+            { title: "Umfang festlegen", text: "Wir sehen uns das Haus an und machen ein Angebot mit Plan und Turnus." },
+            { title: "Entscheiden", text: "In einer Eigentümergemeinschaft entscheiden die Eigentümer. Im Mietshaus entscheidet der Vermieter im Rahmen der Verträge." },
+            { title: "Bewohner informieren", text: "Ein Aushang reicht oft: wer reinigt, an welchem Tag und wohin man sich wendet." },
+          ],
+        },
+        {
+          kind: "hinweis",
+          text: "Ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV.",
+        },
+      ],
+    },
+    {
+      id: "nachweis",
+      title: "Woran sehen Sie, dass gereinigt wurde?",
+      blocks: [
+        {
+          kind: "text",
+          text: "Am besten am Treppenhaus selbst. Dazu gibt es drei einfache Wege:",
+        },
+        {
+          kind: "angaben",
+          items: [
+            { term: "Fester Tag", text: "Alle im Haus wissen, wann gereinigt wird." },
+            { term: "Protokoll", text: "Auf Wunsch halten wir fest, was wann erledigt wurde. Sie bekommen das Protokoll als PDF, den Umfang legen wir je Objekt fest." },
+            { term: "Melde-QR", text: "Ein Code im Eingang. Wer etwas bemerkt, scannt ihn und schreibt uns direkt. Die Verwaltung muss nichts weiterleiten. So funktioniert [SecureOps](/secureops)." },
+          ],
+        },
+        {
+          kind: "text",
+          text: "Auffälligkeiten wie eine defekte Lampe oder ein loses Geländer melden wir Ihnen, wenn wir sie bei der Arbeit sehen.",
+        },
+      ],
+    },
+    {
+      id: "kosten",
+      title: "Was kostet die Treppenhausreinigung?",
+      blocks: [
+        {
+          kind: "text",
+          text: "Das hängt vom Haus ab. Für ein Angebot reichen am Anfang die Zahl der Etagen, die Zahl der Wohnungen und der gewünschte Turnus.",
+        },
+        {
+          kind: "tabelle",
+          caption: "Was den Preis der Treppenhausreinigung bestimmt",
+          head: ["Punkt", "Warum er zählt"],
+          rows: [
+            ["Etagen und Stufen", "Jede Etage bedeutet mehr Fläche und mehr Weg."],
+            ["Turnus", "Jede Woche oder alle zwei Wochen macht den größten Unterschied."],
+            ["Belag", "Glatter Stein geht schneller als rauer Beton oder Holz."],
+            ["Nebenflächen", "Keller, Waschraum, Fahrradraum und Fenster kommen dazu, wenn Sie es möchten."],
+            ["Mehrere Häuser", "Häuser in derselben Straße lassen sich gut zusammen anfahren."],
+          ],
+        },
+        {
+          kind: "text",
+          text: "Mehr dazu steht im Ratgeber [Was kostet Treppenhausreinigung?](/wissen/kosten-treppenhausreinigung)",
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Wie oft sollte ein Treppenhaus gereinigt werden?",
+      answer: "Üblich ist jede Woche oder alle zwei Wochen. Häuser mit viel Betrieb brauchen die wöchentliche Reinigung.",
+    },
+    {
+      question: "Können wir im Winter öfter reinigen lassen?",
+      answer: "Ja. Streusplitt und Nässe machen im Winter mehr Arbeit. Wir können den Turnus für diese Monate anpassen.",
+    },
+    {
+      question: "Übernehmen Sie auch Mülltonnen, Garten und Winterdienst?",
+      answer:
+        "Ja. [Hausmeisterservice](/leistungen/hausmeisterservice), [Grünanlagenpflege](/leistungen/gruenanlagenpflege) und [Winterdienst](/leistungen/winterdienst) lassen sich verbinden. Sie haben dann einen Ansprechpartner für das ganze Haus.",
+    },
+    {
+      question: "Wer ist mein Ansprechpartner?",
+      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich.",
+    },
+  ],
+  related: {
+    items: [
+      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
+      { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Mülltonnen, Kontrollgänge und kleine Arbeiten." },
+      { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Wege und Eingänge räumen und streuen." },
+    ],
+  },
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns Etagen, Wohnungen und Wunschturnus. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  updatedAt: "2026-12-23",
+};

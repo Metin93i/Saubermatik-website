@@ -57,7 +57,7 @@ export function Startbereich() {
             Innen, außen, Glas und Raffstore. Saubermatik kommt aus Meßstetten und kümmert sich um Ihr ganzes Objekt. Ihr fester
             Ansprechpartner ist der Inhaber persönlich.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+          <div data-kopfknoepfe className="mt-6 flex flex-wrap gap-3 lg:mt-8">
             <Button href={REQUEST_HREF}>{REQUEST_LABEL}</Button>
             <Button href={phone.telHref} variant="linie">
               Anrufen
