@@ -36,8 +36,8 @@ Ein **VPS** ist ein virtueller Server: Sie mieten einen festen Anteil an CPU, RA
 
 Die Saubermatik-Website ist eine **Next.js 16**-Anwendung mit:
 
-- über **200 statisch vorgerenderten Seiten** (SEO-Matrix),
-- **API-Routen** für Lead- und Bewerbungsformulare (`/api/lead`, `/api/career`),
+- rund **40 fertig gebauten Seiten**,
+- einer **Schnittstelle** für Anfragen, Rückrufbitten und Bewerbungen (`/api/lead`),
 - **Node.js-Laufzeit** für den Production-Build (`npm run build` + `npm start`).
 
 Klassisches PHP-Webhosting kann das **nicht** nativ ausführen. Sie brauchen:
@@ -324,5 +324,5 @@ jobs:
 ## Weiterführend
 
 - Technische Architektur: `docs/architecture.md`
-- Dateistruktur inkl. Ops-Dateien: `docs/project_structure.md`
-- Lead-API & Umgebungsvariablen: `docs/lead_funnel_spec.md`
+- Deploy, Datenordner und Meldung an Suchmaschinen: `docs/deploy.md`
+- Umgebungsvariablen: `.env.example`

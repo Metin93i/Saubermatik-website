@@ -1,3 +1,12 @@
+2026-12-23 · doku · Regeln für Gestaltung in AGENTS.md neu, IST-Stand, Architektur, Deploy, Status und README nachgeführt; Dokumente zur früheren Website als veraltet markiert
+2026-12-23 · deploy · Nach einem erfolgreichen Deploy meldet ops/indexnow.mjs neue und geänderte Seiten an Bing und andere; ein Fehler dabei stört den Deploy nicht
+2026-12-23 · suche · Weiterleitungen für alle früheren Adressen, Sitemap mit echtem Änderungstag, llms.txt, robots.txt, Vorschaubilder, strukturierte Daten nur für sichtbare Angaben
+2026-12-23 · bilder · Feste Bildgrößen in public/bild statt Bilddienst von Next.js (dort blieb ein Bild nach einem abgebrochenen Laden hängen)
+2026-12-23 · recht · Impressum und Datenschutzerklärung an die neue Website angepasst, keine fremden Server, Content-Security-Policy
+2026-12-23 · anfrage · Anfrage in drei Schritten mit Fotos, Rückruf und Bewerbung; erst speichern, dann verschicken; Wiederholung bei Mailfehlern; Löschung nach 180 Tagen
+2026-12-23 · inhalte · Alle Texte neu: zehn Leistungen, drei Branchen, sieben Orte, sechs Ratgeber, SecureOps, Über uns, Karriere; 160 fast gleiche Seiten „Leistung in Stadt“ entfallen
+2026-12-23 · 3d · Weißes Architekturmodell mit Rundgang auf der Startseite, Raffstore-Modell auf der Raffstore-Seite, sonst Standbilder
+2026-12-23 · design · Neue Gestaltung: Archivo, helle Flächen, Orange zeigt Arbeit und Handlung, keine Emojis, SecureOps im Hintergrund
 2026-11-26 · inhalte · Texte zum Kundenportal aktualisiert: Zusatz „im Aufbau“ und „künftig“ entfallen, Umfang unverändert (Melde-QR, Anfragen mit Status, Dokumente); Zugang wird zum Start der Zusammenarbeit eingerichtet
 2026-11-25 · mobil · Fester Knopf „Anfrage stellen“ gleitet weg, sobald die Fußzeile sichtbar ist; Fußzeile hat mobil unten Abstand in Knopfhöhe, Impressum/Datenschutz wieder antippbar
 2026-10-28 · inhalte · Versprechen wahrheitsgemäß: keine Teams/Vertretungsteam/Key Account, kein „haftungssicher“, Portal „im Aufbau“ ohne App-/Foto-/Zeitstempel-Nachweise, DIN EN 13549 nur Reinigung, Grünpflege/Winterdienst rechtssicher, keine unbelegten Referenzen

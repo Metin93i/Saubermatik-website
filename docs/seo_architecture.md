@@ -1,5 +1,7 @@
 # SEO-Architektur: Hub-and-Spoke & „Zwiebelschalen“-Strategie
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: synchron mit `docs/architecture.md` (Master), `app/` (inkl. **`app/sitemap.ts`**, **`app/robots.ts`**), `lib/routes/*`, `components/StructuredData.tsx`, **`lib/seo/global-jsonld.ts`**, **`lib/seo/site-origin.ts`**, **`lib/seo/leistung-faq.ts`**, **`lib/seo/local-entities.ts`**, **`lib/seo/leistung-sge-tldr.ts`** und den Detaildokumenten `docs/seo_strategy.md`, `docs/site_architecture.md`, `docs/performance_audit.md`, **`docs/competitor_analysis.md`**, **`docs/pSEO_matrix.md`**, **`docs/portfolio_seo_whitepaper.md`**.
 
 ## Zielbild

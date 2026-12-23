@@ -1,24 +1,34 @@
 # STATUS · saubermatik-website
 
-Living Doc nach Bau-Schritten. Stand: **2026-08-24** · Branch `fix/lead-relative-url`.
+Stand: **2026-12-23** · Branch `claude/sweet-dirac-cgtxav`
 
-## Live-Stand
+## Wo wir stehen
 
-- Kontrast-Fix (PR #23): dunkle Flächen als `.surface-hero` / `.surface-navy` / `.surface-nacht`.
-- Header: Kundenportal vorübergehend ausgeblendet.
-- Lead-Formular postet same-origin an `/api/lead` (kein externes API-Host).
+- Live ist noch die frühere Website (Stand 2026-11-27).
+- Die neue Website ist fertig gebaut und liegt im Branch oben. Sie geht erst online, wenn der Inhaber den Pull Request annimmt.
 
-## Erledigt (dieser PR)
+## In diesem Schritt entstanden
 
-- `KontaktForm` und `CareerForm` fetchen relative Routen `/api/lead` bzw. `/api/career`.
-- Externe API-Basis-URL (Client-Env) aus Code, Env-Vorlage und Docs entfernt.
-- Hartes IP-Fallback in `lib/config/platform.ts` entfernt.
+- Neue Gestaltung für alle Seiten, ohne Emojis und ohne fremde Server.
+- Zwei bewegte 3D-Modelle: Gebäude auf der Startseite, Raffstore auf der Raffstore-Seite.
+- SecureOps als kurzer Abschnitt auf der Startseite und als eigene Seite mit Beispiel zum Ausprobieren.
+- Neue Texte für 38 Seiten, davon sechs Ratgeber und sieben Orte mit geprüften Angaben.
+- Anfrage in drei Schritten, Rückruf und Bewerbung. Anfragen werden gespeichert und dann verschickt.
+- Weiterleitungen für alle früheren Adressen.
 
-## Nächste Schritte
+## Vor dem Livegang
 
-- PR mergen, Live-Formular unter HTTPS prüfen.
-- Kundenportal im Header wieder einblenden, sobald freigegeben.
+1. Pull Request ansehen und die Seite am Handy und am Rechner prüfen.
+2. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
+3. Pull Request annehmen. Der Deploy läuft danach von selbst.
+4. Eine Testanfrage mit Foto senden und die E-Mail prüfen.
 
-## Offen & Risiken
+## Nach dem Livegang
 
-- Stellenliste auf `/karriere` zeigt Leerzustand; es gibt in diesem Repo keine Jobs-API.
+1. Die Bremse für Formulare aus `ops/nginx-template.conf` auf dem Server übernehmen.
+2. Sitemap in der Google Search Console und in den Bing Webmaster Tools einreichen.
+3. Google-Unternehmensprofil auf gleichen Namen, gleiche Adresse und gleiche Telefonnummer prüfen.
+
+## Offen
+
+Fragen an den Inhaber stehen in `docs/AUDIT-WEBSEITE.md`, Abschnitt G.

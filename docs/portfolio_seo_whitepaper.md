@@ -1,5 +1,7 @@
 # Portfolio Case Study: Algorithmische Lokalseite & Headless-Performance
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 **Audience:** CTOs, Heads of Digital, IT-affine Geschäftsführung  
 **Klassifikation:** Referenzarchitektur Web-SEO / Conversion (2026)  
 **Codebase:** Next.js 16 (App Router), TypeScript strict, deployment-neutral (Vercel-kompatibel)
