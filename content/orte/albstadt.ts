@@ -80,7 +80,7 @@ export const albstadt: CityContent = {
           kind: "text",
           text: [
             "In Albstadt müssen Anlieger den Gehweg vor ihrem Grundstück auch ohne Schnee sauber halten. Dazu gehören das Unkraut in der Fuge am Bordstein und das Laub von städtischen Bäumen.",
-            "An Wohnanlagen und Mehrfamilienhäusern übernehmen wir das. Es passt gut zum [Hausmeisterservice](/leistungen/hausmeisterservice) oder zur [Grünanlagenpflege](/leistungen/gruenanlagenpflege).",
+            "An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir das. Es passt gut zum [Hausmeisterservice](/leistungen/hausmeisterservice) oder zur [Grünanlagenpflege](/leistungen/gruenanlagenpflege).",
           ],
         },
       ],

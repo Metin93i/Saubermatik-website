@@ -46,6 +46,17 @@
   max-width: 38rem;
 }
 
+/* Handy, stark vergrößert: Die Zahl steht über dem Text. Daneben wäre zu wenig Platz. */
+@media (max-width: 16.49rem) {
+  .schritte li {
+    padding: 2.75rem 0 0;
+  }
+
+  .schritte li::before {
+    content: none;
+  }
+}
+
 @media (min-width: 64rem) {
   .schritte--breit {
     grid-template-columns: repeat(var(--spalten, var(--n)), minmax(0, 1fr));

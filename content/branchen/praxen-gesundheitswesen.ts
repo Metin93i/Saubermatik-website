@@ -119,11 +119,6 @@ export const praxen: AudienceContent = {
       answer: "Das hängt von Fläche, Zahl der Räume, Turnus und Ihrem Hygieneplan ab. Nach einer kostenlosen Besichtigung bekommen Sie ein schriftliches Angebot.",
     },
     {
-      question: "Wer kommt zu uns?",
-      answer:
-        "Das klären wir bei der Besichtigung. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest.",
-    },
-    {
       question: "Wie lange läuft der Vertrag?",
       answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },

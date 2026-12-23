@@ -77,6 +77,19 @@
     ],
     "webp": 1280
   },
+  "/3d/objekt-lamellen.webp": {
+    "name": "objekt-lamellen-cb1c5a01",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
   "/3d/objekt-melden.webp": {
     "name": "objekt-melden-8a01570f",
     "width": 2240,

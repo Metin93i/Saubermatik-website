@@ -194,6 +194,31 @@
     .btn {
       overflow-wrap: normal;
     }
+
+    :is(h1, h2, h3, figcaption) {
+      hyphens: auto;
+      hyphenate-limit-chars: 19 5 5;
+    }
+
+    figcaption {
+      hyphenate-limit-chars: 14 5 5;
+    }
+  }
+
+  /* Handy, auf 150 oder 200 Prozent vergrößert: Auch kürzere Wörter trennen mit Strich. */
+  @media (max-width: 16.49rem) {
+    body,
+    :is(h1, h2, h3) {
+      hyphens: auto;
+      hyphenate-limit-chars: 15 5 5;
+    }
+  }
+
+  @media (max-width: 12.99rem) {
+    body,
+    :is(h1, h2, h3) {
+      hyphenate-limit-chars: 10 4 4;
+    }
   }
 
   strong {

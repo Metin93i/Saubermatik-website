@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent } from "react";
 import { seiteVorDemFormular } from "@/components/anfrage/herkunft";
+import { RUHE, beobachteStand, hatEingaben, liesStand, merkeEingabe, setzeStand, vergissStand } from "@/components/anfrage/stand";
 import type { Fehler } from "@/lib/anfrage/pruefen";
 
 const ZIEL = "/api/lead";
@@ -19,26 +20,10 @@ const ZEITGRENZE_MS = 3 * 60_000;
 export type Werte = Readonly<Record<string, readonly string[] | undefined>>;
 const angefangen = new Map<string, { seit: number; werte: Werte }>();
 const LEER: Werte = {};
-/** In diesen Formularen steht etwas, das noch nicht angekommen ist. */
-const beruehrt = new Set<string>();
-
-/** Stand des Sendens. Er steht neben den Formularen, damit er einen Seitenwechsel übersteht. */
-type Stand = Readonly<{ sendet: boolean; meldung: string }>;
-const RUHE: Stand = { sendet: false, meldung: "" };
-const staende = new Map<string, Stand>();
-const hoerer = new Set<() => void>();
-
-function setzeStand(id: string, stand: Stand) {
-  staende.set(id, stand);
-  hoerer.forEach((h) => h());
-}
-
-function beobachteStand(h: () => void) {
-  hoerer.add(h);
-  return () => {
-    hoerer.delete(h);
-  };
-}
+/** Formulare, die gerade auf der Seite stehen. Nach einem Seitenwechsel ist es ein anderes als beim Absenden. */
+const offen = new Map<string, HTMLFormElement>();
+/** Das Senden ist gescheitert, als eine andere Seite offen war. Das Formular holt den Besucher zurück. */
+const zurueckgeholt = new Set<string>();
 
 function werteAus(form: HTMLFormElement): Werte {
   const werte: Record<string, string[]> = {};
@@ -46,6 +31,15 @@ function werteAus(form: HTMLFormElement): Werte {
     if (typeof wert === "string") (werte[name] ??= []).push(wert);
   }
   return werte;
+}
+
+/** Steht in einem Feld etwas anderes als am Anfang? Dateien zählen nicht, sie liegen in der Ablage. */
+function istAusgefuellt(form: HTMLFormElement): boolean {
+  return [...form.elements].some((feld) => {
+    if (feld instanceof HTMLSelectElement) return [...feld.options].some((o) => o.selected !== o.defaultSelected);
+    if (feld instanceof HTMLTextAreaElement) return feld.value !== feld.defaultValue;
+    return feld instanceof HTMLInputElement && feld.type !== "file" && (feld.checked !== feld.defaultChecked || feld.value !== feld.defaultValue);
+  });
 }
 
 const nichts = () => () => {};
@@ -71,6 +65,11 @@ export function springeZumFehler(form: HTMLFormElement | null): boolean {
     return true;
   }
   return false;
+}
+
+/** Rollt zur Meldung beim Knopf, wenn das Senden gescheitert ist. */
+export function zeigeMeldung(form: HTMLFormElement | null) {
+  form?.querySelector(".formular__meldung")?.scrollIntoView({ block: "center" });
 }
 
 type Antwort = { ok: true; ziel: string } | { ok: false; meldung: string; fehler?: Fehler };
@@ -110,32 +109,49 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
   const springen = useRef(false);
   const [werte] = useState<Werte>(() => angefangen.get(id)?.werte ?? LEER);
   const [fehler, setFehler] = useState<Fehler>({});
-  const { sendet, meldung } = useSyncExternalStore(
+  const { sendet, meldung, ziel } = useSyncExternalStore(
     beobachteStand,
-    () => staende.get(id) ?? RUHE,
+    () => liesStand(id),
     () => RUHE,
   );
 
-  // Beim Verlassen der Seite merken, was schon eingetragen ist.
+  // Im langsamen Netz füllt jemand Felder aus, bevor das Skript da ist. Nach „Zurück“ setzt auch der Browser alte Eingaben wieder ein.
+  useLayoutEffect(() => {
+    if (formRef.current && istAusgefuellt(formRef.current)) merkeEingabe(id);
+  }, [id]);
+
+  // Beim Verlassen der Seite merken, was schon eingetragen ist. Ist die Nachricht angekommen, beginnt das Formular von vorn.
   useEffect(() => {
     const form = formRef.current;
+    if (!form) return;
+    offen.set(id, form);
     seit.current = angefangen.get(id)?.seit ?? performance.now();
     return () => {
-      if (form && beruehrt.has(id)) {
+      if (offen.get(id) === form) offen.delete(id);
+      if (hatEingaben(id) && !liesStand(id).ziel) {
         angefangen.set(id, { seit: seit.current, werte: werteAus(form) });
       } else {
         angefangen.delete(id);
-        staende.delete(id);
+        vergissStand(id);
       }
     };
   }, [id]);
 
-  // Das Senden ist gescheitert, während eine andere Seite offen war. Dann gleich die Meldung zeigen.
+  // Von einer anderen Seite zurückgeholt: gleich die Meldung zeigen.
   useEffect(() => {
-    if (!staende.get(id)?.meldung) return;
-    const bild = requestAnimationFrame(() => formRef.current?.querySelector(".formular__meldung")?.scrollIntoView({ block: "center" }));
+    const bild = requestAnimationFrame(() => {
+      if (zurueckgeholt.delete(id)) zeigeMeldung(formRef.current);
+    });
     return () => cancelAnimationFrame(bild);
   }, [id]);
+
+  // Wer „Zurück“ drückt, während die Dankeseite lädt, bricht den Wechsel ab. Dann noch einmal dorthin.
+  useEffect(() => {
+    if (!ziel) return;
+    const zumDank = () => router.replace(ziel);
+    window.addEventListener("popstate", zumDank);
+    return () => window.removeEventListener("popstate", zumDank);
+  }, [router, ziel]);
 
   // Nach einer Prüfung mit Fehlern: ins erste falsche Feld springen.
   useEffect(() => {
@@ -174,13 +190,13 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
   /** Ein Fehler verschwindet, sobald die Eingabe stimmt. */
   function onChange(e: ChangeEvent<HTMLFormElement>) {
     const feld = e.target as unknown as HTMLInputElement;
-    beruehrt.add(id);
+    merkeEingabe(id);
     if (fehler[feld.name] && feld.type !== "file") pruefeFeld(feld.name);
   }
 
   /** Sendet das Formular. Gibt Fehler zurück, die jemand berichtigen kann, sonst `null`. */
   async function sende(): Promise<Fehler | null> {
-    if (sendet || !formRef.current) return null;
+    if (liesStand(id).sendet || !formRef.current) return null;
     const fd = new FormData(formRef.current);
     const falsch = pruefe(fd).fehler;
     if (Object.keys(falsch).length) {
@@ -190,24 +206,24 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     fd.set("dauer", String(Math.round(performance.now() - seit.current)));
     fd.set("seite", seiteVorDemFormular());
     const hier = window.location.href.slice(window.location.origin.length);
-    beruehrt.add(id);
+    merkeEingabe(id);
     setzeStand(id, { sendet: true, meldung: "" });
     window.addEventListener("beforeunload", nichtSchliessen);
     const hinweis = await ergaenze?.(fd);
     const antwort: Antwort | null = hinweis ? { ok: false, meldung: hinweis } : await schicke(fd);
     window.removeEventListener("beforeunload", nichtSchliessen);
-    const nochDa = Boolean(formRef.current);
 
     if (antwort?.ok) {
-      beruehrt.delete(id);
       angefangen.delete(id);
+      vergissStand(id);
       onGesendet?.();
-      // Steht das Formular noch da, bleibt der Knopf gesperrt, bis die Dankeseite kommt.
-      if (!nochDa) setzeStand(id, RUHE);
+      // Steht noch ein Formular da, bleibt sein Knopf gesperrt, bis die Dankeseite kommt.
+      if (offen.has(id)) setzeStand(id, { sendet: true, meldung: "", ziel: antwort.ziel });
       router.push(antwort.ziel);
       return null;
     }
-    const falsche = nochDa ? antwort?.fehler : undefined;
+    // Fehler an einzelnen Feldern kann nur das Formular zeigen, das sie abgeschickt hat.
+    const falsche = formRef.current ? antwort?.fehler : undefined;
     if (falsche && Object.keys(falsche).length) {
       setzeStand(id, RUHE);
       zeige(falsche);
@@ -215,7 +231,10 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     }
     setzeStand(id, { sendet: false, meldung: antwort?.meldung || NICHT_GESENDET });
     // Wer inzwischen auf einer anderen Seite ist, muss es erfahren. Sonst hält er seine Anfrage für angekommen.
-    if (!nochDa) router.push(hier);
+    if (!offen.has(id)) {
+      zurueckgeholt.add(id);
+      router.push(hier);
+    }
     return null;
   }
 

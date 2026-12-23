@@ -75,7 +75,7 @@ export async function POST(request: Request) {
   }
   if (Object.keys(fehler).length) return ablehnen(422, "Bitte prüfen Sie Ihre Angaben.", fehler);
 
-  const { nr, art } = eintrag;
+  const { nr, art, anhaenge } = eintrag;
   try {
     await speichere(eintrag, inhalte);
     after(() => verschickeGespeicherte(nr));
@@ -89,6 +89,11 @@ export async function POST(request: Request) {
     }
   }
 
-  const ziel = `/kontakt/danke?nr=${nr}${art === "anfrage" ? "" : `&art=${art}`}${bekommtBestaetigung(eintrag) ? "&mail=ja" : ""}`;
+  const ziel = [
+    `/kontakt/danke?nr=${nr}`,
+    art === "anfrage" ? "" : `&art=${art}`,
+    bekommtBestaetigung(eintrag) ? "&mail=ja" : "",
+    anhaenge.length ? `&dateien=${anhaenge.length}` : "",
+  ].join("");
   return json ? Response.json({ ok: true, nr, ziel }) : weiter(ziel);
 }

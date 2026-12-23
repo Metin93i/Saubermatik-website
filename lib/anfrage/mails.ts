@@ -32,6 +32,8 @@ const gebaeude = (d: AnfrageDaten, eigene: string) =>
 /** Alle Angaben zum Umfang, die ausgefüllt sind. `nurListen` lässt weg, was jemand frei eintippen konnte. */
 function umfang(d: AnfrageDaten, nurListen = false): Zeile[] {
   const frei = (v: string) => (nurListen ? "" : v);
+  // Dieselben Worte wie im Formular.
+  const haeuser = d.objektart === "wohnanlage";
   const zeilen: Zeile[] = [
     ["Leistung", leistungen(d)],
     ["Wunsch", frei(d.wunsch)],
@@ -39,8 +41,8 @@ function umfang(d: AnfrageDaten, nurListen = false): Zeile[] {
     ["Ort", frei(d.ort)],
     ["Fläche", labelOf(FLAECHEN, d.flaeche)],
     ["Häuser", frei(d.haeuser)],
-    ["Etagen", frei(d.etagen)],
-    ["Wohnungen", frei(d.wohnungen)],
+    [haeuser ? "Etagen je Haus" : "Etagen", frei(d.etagen)],
+    [haeuser ? "Wohnungen insgesamt" : "Wohnungen", frei(d.wohnungen)],
     ["Anzahl", frei(d.anzahl)],
     ["Höhe", labelOf(HOEHEN, d.hoehe)],
     ["Außenflächen", frei(d.aussen)],
@@ -85,7 +87,7 @@ function waehlbar(eingabe: string): string {
     .replace(/^((?:\+|00)[\d\s]*)\(0\)/, "$1")
     .replace(/(?!^\+)\D/g, "")
     .replace(/^00/, "+")
-    .replace(/^49(?=[1-9]\d{8})/, "+49")
+    .replace(/^49(?=[1-9]\d{7})/, "+49")
     .replace(/^\+(49|43|41)0+/, "+$1");
 }
 
@@ -202,14 +204,20 @@ export function mailQuelle(e: Eintrag): Mail {
 export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail {
   const phone = getBusinessPhone();
   const subject = `Ihre Anfrage bei Saubermatik ist angekommen (${e.nr})`;
-  const zeilen: Zeile[] = [...umfang(e.daten, true), ["Antwort per", antwortPer(e.daten)], ["Anfragenummer", e.nr]];
+  const dateien = e.anhaenge.length;
+  const zeilen: Zeile[] = [
+    ...umfang(e.daten, true),
+    ...(dateien ? [["Dateien", `${dateien} angekommen`] as Zeile] : []),
+    ["Antwort per", antwortPer(e.daten)],
+    ["Anfragenummer", e.nr],
+  ];
   const mehr = "Das ist nur eine kurze Übersicht. Ihre übrigen Angaben sind auch bei uns angekommen.";
   const schritte = [
     "Wir melden uns in der Regel innerhalb eines Werktags.",
     "Wir vereinbaren einen Termin für die kostenlose Besichtigung.",
     "Sie bekommen ein schriftliches, unverbindliches Angebot.",
   ];
-  const fotos = "Fotos oder Unterlagen können Sie einfach als Antwort auf diese E-Mail senden.";
+  const fotos = `${dateien ? "Weitere Fotos" : "Fotos"} oder Unterlagen können Sie einfach als Antwort auf diese E-Mail senden.`;
   const anruf = `Sie erreichen uns ${SITE_HOURS.text} unter ${phone.display}.`;
   const firma = `${SITE_LEGAL_NAME}, Inhaber ${SITE_OWNER}\n${SITE_OFFICE.streetAddress}, ${SITE_OFFICE.postalCode} ${SITE_OFFICE.locality}`;
   const grund =

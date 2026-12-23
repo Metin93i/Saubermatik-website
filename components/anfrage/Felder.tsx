@@ -129,7 +129,7 @@ export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl
       <FehlerText id={feldId} text={text} />
       <div className="tasten" data-spalten={spalten}>
         {wahl.map((w) => (
-          <label key={w.value} className="taste">
+          <label key={w.value} className="taste" data-breit={w.breit}>
             <input
               type={typ}
               name={name}

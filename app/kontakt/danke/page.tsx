@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { Schritte } from "@/components/ui/Schritte";
 import { NACH_DER_ANFRAGE } from "@/content/seiten/kontakt";
-import { QUELLEN } from "@/lib/anfrage/felder";
+import { MAX_DATEIEN, QUELLEN } from "@/lib/anfrage/felder";
 import { istNummer } from "@/lib/anfrage/speicher";
 import { SITE_HOURS } from "@/lib/config/site";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
@@ -27,6 +27,7 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
   const suche = await searchParams;
   const nr = typeof suche.nr === "string" && istNummer(suche.nr) ? suche.nr : "";
   const art = suche.art === "rueckruf" || suche.art === "bewerbung" ? suche.art : "anfrage";
+  const dateien = Array.from({ length: MAX_DATEIEN }, (_, i) => i + 1).find((n) => suche.dateien === String(n)) ?? 0;
   const t = TEXTE[art];
   const phone = getBusinessPhone();
   return (
@@ -38,6 +39,7 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
         </svg>
         <h1 className="max-w-[13em]">{t.h1}</h1>
         <p className="type-lead mt-5 max-w-[36rem]">{t.text}</p>
+        {dateien ? <p className="mt-4 max-w-[36rem]">{dateien === 1 ? "Ihre Datei ist" : `Ihre ${dateien} Dateien sind`} auch angekommen.</p> : null}
         {suche.mail === "ja" ? (
           <p className="mt-4 max-w-[36rem]">
             Sie bekommen in der Regel gleich eine Bestätigung per E-Mail. Ist nach ein paar Minuten nichts da? Dann sehen Sie bitte im Spam-Ordner nach oder rufen Sie uns an.
@@ -51,8 +53,8 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
         ) : null}
         <div className="mt-7 flex flex-wrap gap-3">
           {art === "anfrage" ? (
-            <Button href={whatsappHref(`Guten Tag, hier sind Fotos zu meiner Anfrage${nr ? ` ${nr}` : ""}.`)} variant="linie">
-              Fotos per WhatsApp senden
+            <Button href={whatsappHref(`Guten Tag, hier sind ${dateien ? "weitere " : ""}Fotos zu meiner Anfrage${nr ? ` ${nr}` : ""}.`)} variant="linie">
+              {dateien ? "Weitere Fotos" : "Fotos"} per WhatsApp senden
             </Button>
           ) : null}
           <Button href={phone.telHref} variant="linie">

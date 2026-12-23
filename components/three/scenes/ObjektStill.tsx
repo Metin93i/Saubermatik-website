@@ -80,6 +80,13 @@ function setup(shot: ObjektShot): StillSetup {
   switch (shot) {
     case "fenster":
       return { beat: "glas", view: { target: [-4.6, 4.75, 4.8], yaw: -27, pitch: 8, distance: 32.5 }, plainSlats: true };
+    case "lamellen":
+      return {
+        beat: "glas",
+        view: { target: [1.2, 3.3, 5.2], yaw: 34, pitch: 6, distance: 34 },
+        plainTower: true,
+        worker: { kind: "pole", position: [-0.35, 0.1, 7.75], rotation: Math.PI + 0.2, tip: [-0.95, 5.55, 4.68] },
+      };
     case "treppenhaus":
       return {
         beat: "innen",

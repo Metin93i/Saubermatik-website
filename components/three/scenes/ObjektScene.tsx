@@ -25,10 +25,11 @@ export type StillSetup = {
   /** Station, deren Stimmung gilt (Winter, offenes Dach, orange Bereiche). */
   beat: ObjektBeat;
   view: Orbit;
-  /** Welche Person zu sehen ist und wo. Ohne Angabe wie an der Station. */
-  worker?: { kind: "mop" | "pole" | null; position?: V3; rotation?: number };
+  /** Welche Person zu sehen ist und wo. Ohne Angabe wie an der Station. `tip`: Wo die Bürste an der Stange ansetzt. */
+  worker?: { kind: "mop" | null; position?: V3; rotation?: number } | { kind: "pole"; position: V3; rotation: number; tip: V3 };
   keepRoof?: boolean;
   plainSlats?: boolean;
+  plainTower?: boolean;
   empty?: boolean;
   /** Weitere Teile, zum Beispiel Mülltonnen. */
   extra?: THREE.Group;
@@ -436,7 +437,7 @@ export default function ObjektScene({ progress, pointer, still }: SceneProps & {
     if (root.current) root.current.rotation.y = Math.sin(t * 0.12) * 0.05 * wStart;
 
     // Bereiche färben sich orange, wenn dort gearbeitet wird.
-    Z.mullion.color.copy(C.frame).lerp(C.orange, wGlas * 0.94);
+    Z.mullion.color.copy(C.frame).lerp(C.orange, still?.plainTower ? 0 : wGlas * 0.94);
     Z.slat.color.copy(C.slat).lerp(C.orange, still?.plainSlats ? 0 : wGlas * 0.95);
     Z.step.color.copy(C.board).lerp(C.orange, wInnen * 0.92);
 
@@ -464,6 +465,13 @@ export default function ObjektScene({ progress, pointer, still }: SceneProps & {
       const x = mix(TOWER.x0 + 0.55, TOWER.x1 - 0.55, 0.5 + 0.46 * Math.sin(t * 0.21 + 0.35));
       const y = mix(9.4, 6.0, down);
       tip.set(x, y, TOWER.z1 + 0.14);
+      if (still?.worker?.kind === "pole" && polePerson.current) {
+        const { position, rotation } = still.worker;
+        polePerson.current.position.set(...position);
+        polePerson.current.rotation.y = rotation;
+        hand.set(position[0] + Math.sin(rotation) * 0.32, position[1] + 1.16, position[2] + Math.cos(rotation) * 0.32);
+        tip.set(...still.worker.tip);
+      }
       pole.current.visible = outside;
       brush.current.visible = outside;
       brush.current.position.copy(tip);
@@ -549,7 +557,8 @@ export default function ObjektScene({ progress, pointer, still }: SceneProps & {
       </group>
       <mesh ref={pole} geometry={unitCylinder()} material={M.frame} castShadow />
       <group ref={brush}>
-        <mesh geometry={unitBox()} material={M.orange} scale={[0.62, 0.13, 0.16]} castShadow />
+        {/* Vor orangen Lamellen wäre eine orange Bürste nicht zu sehen. */}
+        <mesh geometry={unitBox()} material={still?.worker?.kind === "pole" ? M.frame : M.orange} scale={[0.62, 0.13, 0.16]} castShadow />
         <mesh geometry={unitBox()} material={M.board} scale={[0.6, 0.12, 0.07]} position={[0, 0, -0.1]} />
       </group>
 

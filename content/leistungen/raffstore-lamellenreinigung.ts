@@ -80,7 +80,7 @@ export const raffstore: ServiceContent = {
         },
         { kind: "text", text: "Nennt die Anleitung Ihrer Anlage kürzere Abstände, gelten diese." },
       ],
-      danach: { scene: "objekt-glas" },
+      danach: { scene: "objekt-lamellen", position: "50% 55%" },
     },
     {
       id: "selbst",

@@ -74,7 +74,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
       return <Foto photo={block.photo} caption={block.caption} sizes="(min-width: 64rem) 28rem, 100vw" className="max-w-md" />;
     case "fotos":
       return (
-        <div className="grid grid-cols-2 items-start gap-4 sm:gap-6">
+        <div className="grid items-start gap-4 min-[16.5rem]:grid-cols-2 sm:gap-6">
           {block.photos.map((photo) => (
             <Foto key={photo} photo={photo} ratio="3/4" sizes="(min-width: 64rem) 24rem, 50vw" />
           ))}

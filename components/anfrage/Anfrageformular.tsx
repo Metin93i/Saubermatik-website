@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { fertigeDateien, leereAblage } from "@/components/anfrage/ablage";
 import { Dateien, DateienStand } from "@/components/anfrage/Dateien";
 import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Liste, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
-import { springeZumFehler, useFormular } from "@/components/anfrage/useFormular";
+import { beobachteStand, liesStand } from "@/components/anfrage/stand";
+import { springeZumFehler, useFormular, zeigeMeldung } from "@/components/anfrage/useFormular";
 import { FLAECHEN, HOEHEN, INTERVALLE, KANAELE, LEISTUNGEN, OBJEKTARTEN, STARTS, ZEITEN, type Kanal } from "@/lib/anfrage/felder";
 import { SCHRITT_VON, pruefeAnfrage } from "@/lib/anfrage/pruefen";
 
@@ -15,7 +16,11 @@ const ANKER = "#schritt-";
 const VON_SCHRITT = "vonSchritt";
 /** Merkt im Verlauf, dass die Vorauswahl dieser Adresse schon im Formular steht. */
 const EINGETRAGEN = "vorwahlEingetragen";
+/** Jedes Mal ein neues Objekt, denn Next.js schreibt eigene Angaben hinein. */
+const merker = () => ({ [EINGETRAGEN]: true });
 const FORM_ID = "kontakt-anfrage";
+/** Unter diesem Namen merkt sich useFormular Eingaben und Stand. */
+const ID = "anfrage";
 
 /** Kommt das Skript der Seite nicht an, stehen nach sechs Sekunden alle Fragen untereinander. Dann lässt sich das Formular auch so absenden. */
 const NOTFALL = `setTimeout(function(){var f=document.getElementById("${FORM_ID}");if(f&&!f.dataset.bereit)f.dataset.alles="ja"},6000)`;
@@ -66,7 +71,7 @@ function schrittAusAdresse(form: HTMLFormElement | null): SchrittNr {
  */
 export function Anfrageformular() {
   const { bereit, formRef, werte, sendet, meldung, sende, zeige, vergiss, setFehler, kontext, attribute } = useFormular({
-    id: "anfrage",
+    id: ID,
     pruefe: pruefeAnfrage,
     ergaenze: async (fd) => {
       const { dateien, hinweis } = await fertigeDateien();
@@ -80,17 +85,19 @@ export function Anfrageformular() {
   const [eingetragen] = useState(() => typeof window !== "undefined" && Boolean(window.history.state?.[EINGETRAGEN]));
   /** Die Anfrage ist schon abgeschickt oder dabei gescheitert, während eine andere Seite offen war. Dann geht es beim Absenden weiter. */
   const [unterwegs] = useState(() => sendet || Boolean(meldung));
-  const [schritt, setSchritt] = useState<SchrittNr>(1);
+  const [schritt, setSchritt] = useState<SchrittNr>(unterwegs ? 3 : 1);
   const [alles, setAlles] = useState(false);
   const [leistungen, setLeistungen] = useState<readonly string[]>(werte.leistungen ?? []);
   const [objektart, setObjektart] = useState(werte.objektart?.[0] ?? "");
   const [kanal, setKanal] = useState<Kanal>((werte.kanal?.[0] as Kanal | undefined) ?? "email");
   const [start, setStart] = useState(werte.start?.[0] ?? "");
   const titel = useRef<(HTMLHeadingElement | null)[]>([]);
-  const gewechselt = useRef<"" | "vor" | "zurueck">("");
+  const gewechselt = useRef<"" | "vor" | "zurueck" | "meldung">("");
 
   /** Stehen alle Schritte untereinander, sind auch alle Fragen sichtbar. */
   const alleFragen = !bereit || alles;
+  /** Eine Hausverwaltung fragt oft für mehrere Häuser auf einmal an. */
+  const mehrereHaeuser = objektart === "wohnanlage";
   const passt = (welche: readonly string[]) => alleFragen || leistungen.some((l) => welche.includes(l));
 
   // Was schon ausgewählt ist, bleibt: von vorhin, nach dem Neuladen oder aus der Zeit, bevor das Skript geladen war.
@@ -101,15 +108,22 @@ export function Anfrageformular() {
     const da = new FormData(form);
     const adresse = window.location.search;
     const neu = vorwahlAus(adresse);
-    vorgabe = { adresse, objektart: neu.objektart || vorher.objektart, ort: neu.ort || vorher.ort };
+    /** Darf die neue Vorauswahl hier hinein? Nur in ein leeres Feld oder statt der alten Vorauswahl. */
+    const frei = (steht: string, alt: string) => !steht || (!eingetragen && steht === alt);
     const wieder = Object.keys(werte).length > 0;
     const dazu = (wieder ? !eingetragen && adresse !== vorher.adresse : !da.has("leistungen")) ? neu.leistungen : [];
-    window.history.replaceState({ ...window.history.state, [EINGETRAGEN]: true }, "");
+    window.history.replaceState({ ...window.history.state, ...merker() }, "");
     setLeistungen([...new Set([...da.getAll("leistungen").map(String), ...dazu])]);
-    const objekt = String(da.get("objektart") ?? "");
-    setObjektart((!objekt || objekt === vorher.objektart ? neu.objektart : "") || objekt);
-    const ort = form.elements.namedItem("ort");
-    if (ort instanceof HTMLInputElement && neu.ort && (!ort.value || ort.value === vorher.ort)) ort.value = neu.ort;
+    const gewaehlt = String(da.get("objektart") ?? "");
+    const objekt = neu.objektart && frei(gewaehlt, vorher.objektart) ? neu.objektart : gewaehlt;
+    setObjektart(objekt);
+    const ort = form.elements.namedItem("ort") as HTMLInputElement;
+    if (neu.ort && frei(ort.value, vorher.ort)) ort.value = neu.ort;
+    vorgabe = {
+      adresse,
+      objektart: objekt === neu.objektart ? objekt : vorher.objektart,
+      ort: ort.value === neu.ort ? ort.value : vorher.ort,
+    };
     setKanal(da.get("kanal") as Kanal);
     setStart(String(da.get("start") ?? ""));
     setAlles(Boolean(form.dataset.alles));
@@ -132,6 +146,11 @@ export function Anfrageformular() {
     const wie = gewechselt.current;
     if (!wie) return;
     gewechselt.current = "";
+    if (wie === "meldung") {
+      titel.current[2]?.focus({ preventScroll: true });
+      zeigeMeldung(formRef.current);
+      return;
+    }
     const zumAnfang = () => formRef.current?.scrollIntoView({ block: "start" });
     zumAnfang();
     if (springeZumFehler(formRef.current)) return;
@@ -144,18 +163,30 @@ export function Anfrageformular() {
     return () => cancelAnimationFrame(bild);
   }, [formRef, schritt]);
 
-  /** Jeder Schritt vorwärts bekommt einen eigenen Eintrag im Verlauf. Ein Sprung zu einem Fehler ersetzt den aktuellen. */
-  function geheZu(n: SchrittNr, sprung = false) {
-    if (sprung || window.location.hash !== `${ANKER}${schritt}`) window.history.replaceState(null, "", `${ANKER}${sprung ? n : schritt}`);
-    if (!sprung) window.history.pushState({ [VON_SCHRITT]: schritt }, "", `${ANKER}${n}`);
-    gewechselt.current = "vor";
+  /** Jeder Schritt vorwärts bekommt einen eigenen Eintrag im Verlauf. Ein Sprung zu einem Fehler oder zur Meldung ersetzt den aktuellen. */
+  function geheZu(n: SchrittNr, sprung?: "fehler" | "meldung") {
+    if (sprung || window.location.hash !== `${ANKER}${schritt}`) window.history.replaceState(merker(), "", `${ANKER}${sprung ? n : schritt}`);
+    if (!sprung) window.history.pushState({ ...merker(), [VON_SCHRITT]: schritt }, "", `${ANKER}${n}`);
+    gewechselt.current = sprung === "meldung" ? "meldung" : "vor";
     setSchritt(n);
   }
+
+  // Das Senden ist gescheitert, während ein anderer Schritt offen war. Die Meldung steht in Schritt 3.
+  const zurMeldung = useEffectEvent(() => {
+    if (schritt !== 3 && !alles) geheZu(3, "meldung");
+  });
+  useEffect(
+    () =>
+      beobachteStand((id) => {
+        if (id === ID && liesStand(id).meldung) zurMeldung();
+      }),
+    [],
+  );
 
   /** Der Knopf „Zurück“. Kam dieser Schritt nicht über „Weiter“, führt der Verlauf auf eine andere Seite. Dann nur den Schritt wechseln. */
   function zurueck() {
     if (window.history.state?.[VON_SCHRITT]) return window.history.back();
-    window.history.replaceState(null, "", `${ANKER}${schritt - 1}`);
+    window.history.replaceState(merker(), "", `${ANKER}${schritt - 1}`);
     gewechselt.current = "zurueck";
     setSchritt((schritt - 1) as SchrittNr);
   }
@@ -174,7 +205,7 @@ export function Anfrageformular() {
     if (schritt < 3 && !alles) return weiter();
     const falsch = await sende();
     const erstes = Math.min(...Object.keys(falsch ?? {}).map((feld) => SCHRITT_VON[feld] ?? 3), 3) as SchrittNr;
-    if (falsch && erstes < schritt) geheZu(erstes, true);
+    if (falsch && erstes < schritt) geheZu(erstes, "fehler");
   }
 
   function kopf(n: SchrittNr, text: string) {
@@ -230,6 +261,7 @@ export function Anfrageformular() {
           <Eingabe
             name="ort"
             label="Ort oder Postleitzahl des Gebäudes"
+            hinweis={mehrereHaeuser ? "Bei mehreren Häusern reicht ein Ort. Die anderen Adressen können Sie danach nennen." : undefined}
             autoComplete="address-level2"
             enterKeyHint="next"
             maxLength={80}
@@ -256,14 +288,14 @@ export function Anfrageformular() {
               className="feld--schmal"
             />
           ) : null}
-          {objektart === "wohnanlage" || alleFragen ? (
+          {mehrereHaeuser || alleFragen ? (
             <Eingabe name="haeuser" label={alleFragen ? "Wohnanlage: Wie viele Häuser sind es?" : "Wie viele Häuser sind es?"} maxLength={80} className="feld--schmal" />
           ) : null}
           {passt(FUER.flaeche) ? <Auswahl name="flaeche" typ="radio" label="Wie groß ist die Fläche ungefähr?" wahl={FLAECHEN} spalten={3} /> : null}
           {passt(FUER.haus) ? (
             <div className="formular__paar formular__paar--kurz">
-              <Eingabe name="etagen" label="Etagen" maxLength={80} />
-              <Eingabe name="wohnungen" label="Wohnungen" maxLength={80} />
+              <Eingabe name="etagen" label={mehrereHaeuser || alleFragen ? "Etagen je Haus" : "Etagen"} maxLength={80} />
+              <Eingabe name="wohnungen" label={mehrereHaeuser || alleFragen ? "Wohnungen insgesamt" : "Wohnungen"} maxLength={80} />
             </div>
           ) : null}
           {passt(FUER.anzahl) ? <Eingabe name="anzahl" label="Wie viele Fenster oder Raffstores ungefähr?" maxLength={80} className="feld--schmal" /> : null}
@@ -279,7 +311,7 @@ export function Anfrageformular() {
           <Textfeld
             name="nachricht"
             label="Was sollten wir noch wissen?"
-            hinweis={`Zum Beispiel ${objektart === "wohnanlage" ? "Adressen weiterer Häuser, Zugang oder gewünschte Zeiten" : "Zugang, gewünschte Zeiten oder Besonderheiten"}.`}
+            hinweis={`Zum Beispiel ${mehrereHaeuser ? "Adressen weiterer Häuser, Zugang oder gewünschte Zeiten" : "Zugang, gewünschte Zeiten oder Besonderheiten"}.`}
             rows={4}
             maxLength={2000}
           />

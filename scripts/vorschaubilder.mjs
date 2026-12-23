@@ -71,8 +71,9 @@ async function seite(name) {
     <p class="adresse">saubermatik-reinigung.de</p>`;
 }
 
-/** „objekt-glas“ gibt es nur als Station auf der Startseite, keine Seite nutzt es im Kopf. */
-const ansichten = (await readdir(path.join(ROOT, "public/3d"))).map((f) => path.parse(f).name).filter((n) => n !== "objekt-glas");
+/** Diese beiden stehen in keinem Seitenkopf: eine Station der Startseite und ein Bild mitten auf der Raffstore-Seite. */
+const OHNE_KOPF = ["objekt-glas", "objekt-lamellen"];
+const ansichten = (await readdir(path.join(ROOT, "public/3d"))).map((f) => path.parse(f).name).filter((n) => !OHNE_KOPF.includes(n));
 const alle = ["saubermatik", ...ansichten, ...Object.keys(FOTOS)];
 const wahl = process.argv.length > 2 ? process.argv.slice(2) : alle;
 

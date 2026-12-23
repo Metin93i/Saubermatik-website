@@ -120,9 +120,9 @@ export const buero: AudienceContent = {
       answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
-      question: "Wer kommt zu uns?",
+      question: "Wer bekommt einen Schlüssel zu unserem Büro?",
       answer:
-        "Das klären wir bei der Besichtigung. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest. Ihr fester Ansprechpartner ist der Inhaber persönlich.",
+        "Das klären wir vor dem Start mit Ihnen. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest. Ihr fester Ansprechpartner ist der Inhaber persönlich.",
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",

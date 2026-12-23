@@ -81,7 +81,7 @@ export const rottweil: CityContent = {
         },
         {
           kind: "text",
-          text: "An Wohnanlagen und Mehrfamilienhäusern übernehmen wir das alles. Der [Hausmeisterservice](/leistungen/hausmeisterservice) kümmert sich um Gehweg, Tonnen und Kontrollgänge, die [Grünanlagenpflege](/leistungen/gruenanlagenpflege) um Laub und Hecken.",
+          text: "An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir das alles. Der [Hausmeisterservice](/leistungen/hausmeisterservice) kümmert sich um Gehweg, Tonnen und Kontrollgänge, die [Grünanlagenpflege](/leistungen/gruenanlagenpflege) um Laub und Hecken.",
         },
         {
           kind: "quellen",

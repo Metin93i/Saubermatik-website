@@ -1,6 +1,6 @@
 /* Bild über die volle Breite. Gehört zu Bildband.tsx. */
 .bildband {
-  height: clamp(16rem, 34vw, 32rem);
+  height: clamp(16rem, 34vw, 50rem);
   overflow: clip;
   background: var(--grund, transparent);
 }

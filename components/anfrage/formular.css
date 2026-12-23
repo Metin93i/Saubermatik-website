@@ -33,8 +33,10 @@
   gap: 1.625rem 1.25rem;
 }
 
+/* Bricht eine der beiden Beschriftungen um, stehen die Felder trotzdem auf einer Höhe. */
 .formular__paar--kurz {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
 }
 
 @media (min-width: 40rem) {
@@ -108,6 +110,12 @@
   margin-bottom: 1.5rem;
   color: var(--color-grau);
   font-size: 0.9375rem;
+}
+
+@media (max-width: 16.49rem) {
+  .fortschritt {
+    font-size: 0.6875rem;
+  }
 }
 
 .fortschritt li {
@@ -310,7 +318,7 @@ select.feld__eingabe {
 @media (max-width: 24rem), (min-width: 64rem) and (max-width: 71.99rem) {
   .taste {
     gap: 0.5rem;
-    padding-inline: 0.625rem;
+    padding-inline: 0.5rem;
     font-size: 0.9375rem;
   }
 }
@@ -320,6 +328,12 @@ select.feld__eingabe {
   .tasten,
   .formular__paar--kurz {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 22rem) {
+  .taste[data-breit] {
+    grid-column: span 2;
   }
 }
 

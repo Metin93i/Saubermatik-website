@@ -48,7 +48,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Einsatzgebiet" className="lg:col-span-2">
+        <nav aria-label="Einsatzgebiet" className="max-[16.5rem]:col-span-2 lg:col-span-2">
           <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-weiss">Einsatzgebiet</h2>
           <ul>
             {CITY_PAGES.map((c) => (
@@ -65,7 +65,7 @@ export function SiteFooter() {
             </li>
           </ul>
         </nav>
-        <nav aria-label="Unternehmen" className="lg:col-span-2">
+        <nav aria-label="Unternehmen" className="max-[16.5rem]:col-span-2 lg:col-span-2">
           <h2 className="mb-3 font-sans text-base font-bold tracking-normal text-weiss">Saubermatik</h2>
           <ul>
             {[...MAIN_NAV.filter((n) => n.href !== "/standorte"), ...SECOND_NAV].map((item) => (
@@ -83,7 +83,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE_NAME}
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL_NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} prefetch={false} className="underline-offset-4 hover:underline">

@@ -61,7 +61,7 @@ export const hausverwaltungen: AudienceContent = {
           text: "Das Kundenportal heißt [SecureOps](/secureops). Es gehört zu unserer Leistung und kostet nicht extra.",
         },
       ],
-      danach: { scene: "objekt-melden", position: "50% 70%" },
+      danach: { scene: "objekt-melden", position: "50% 75%" },
     },
     {
       id: "pflicht",

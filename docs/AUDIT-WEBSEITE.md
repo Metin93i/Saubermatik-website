@@ -39,15 +39,15 @@ Titel und H1 wörtlich aus der gebauten Seite. „Daten“ nennt die strukturier
 | `/leistungen/entruempelung` | Entrümpelung und Haushaltsauflösung im Zollernalbkreis | Entrümpelung und Haushaltsauflösung | 488 | BreadcrumbList, Service, FAQPage |
 | `/zielgruppen` | Reinigung für Hausverwaltung, Büro, Praxis und Zuhause | Für wen wir arbeiten | 180 | BreadcrumbList |
 | `/zielgruppen/hausverwaltungen` | Reinigung für Hausverwaltungen im Zollernalbkreis | Gebäudereinigung für Hausverwaltungen | 559 | BreadcrumbList, Service, FAQPage |
-| `/zielgruppen/buero-gewerbe` | Büroreinigung im Zollernalbkreis \| Saubermatik | Büroreinigung und Gewerbereinigung | 475 | BreadcrumbList, Service, FAQPage |
-| `/zielgruppen/praxen-gesundheitswesen` | Praxisreinigung im Zollernalbkreis und in Tübingen | Praxisreinigung | 472 | BreadcrumbList, Service, FAQPage |
+| `/zielgruppen/buero-gewerbe` | Büroreinigung im Zollernalbkreis \| Saubermatik | Büroreinigung und Gewerbereinigung | 478 | BreadcrumbList, Service, FAQPage |
+| `/zielgruppen/praxen-gesundheitswesen` | Praxisreinigung im Zollernalbkreis und in Tübingen | Praxisreinigung | 468 | BreadcrumbList, Service, FAQPage |
 | `/zielgruppen/privathaushalte` | Reinigung für Privathaushalte im Zollernalbkreis | Reinigung für Haus und Wohnung | 473 | BreadcrumbList, Service, FAQPage |
 | `/standorte` | Einsatzgebiet: Zollernalbkreis und Umgebung \| Saubermatik | Wo wir reinigen | 378 | BreadcrumbList, FAQPage |
-| `/standorte/albstadt` | Gebäudereinigung Albstadt für Firmen und WEG \| Saubermatik | Gebäudereinigung in Albstadt | 492 | BreadcrumbList, Service, FAQPage |
+| `/standorte/albstadt` | Gebäudereinigung Albstadt für Firmen und WEG \| Saubermatik | Gebäudereinigung in Albstadt | 493 | BreadcrumbList, Service, FAQPage |
 | `/standorte/balingen` | Gebäudereinigung Balingen: Büro, Praxis, Glas \| Saubermatik | Gebäudereinigung in Balingen | 531 | BreadcrumbList, Service, FAQPage |
 | `/standorte/hechingen` | Gebäudereinigung Hechingen: Büro, Praxis, WEG \| Saubermatik | Gebäudereinigung in Hechingen | 520 | BreadcrumbList, Service, FAQPage |
 | `/standorte/tuebingen` | Gebäudereinigung Tübingen: Praxis und Kanzlei \| Saubermatik | Gebäudereinigung in Tübingen | 514 | BreadcrumbList, Service, FAQPage |
-| `/standorte/rottweil` | Gebäudereinigung Rottweil: Büro, WEG und Glas \| Saubermatik | Gebäudereinigung in Rottweil | 490 | BreadcrumbList, Service, FAQPage |
+| `/standorte/rottweil` | Gebäudereinigung Rottweil: Büro, WEG und Glas \| Saubermatik | Gebäudereinigung in Rottweil | 491 | BreadcrumbList, Service, FAQPage |
 | `/standorte/tuttlingen` | Gebäudereinigung Tuttlingen: Büro und Praxis \| Saubermatik | Gebäudereinigung in Tuttlingen | 541 | BreadcrumbList, Service, FAQPage |
 | `/standorte/sigmaringen` | Gebäudereinigung Sigmaringen: Büro, WEG, Glas \| Saubermatik | Gebäudereinigung in Sigmaringen | 490 | BreadcrumbList, Service, FAQPage |
 | `/wissen` | Ratgeber zur Gebäudereinigung \| Saubermatik | Ratgeber | 143 | BreadcrumbList |
@@ -60,7 +60,7 @@ Titel und H1 wörtlich aus der gebauten Seite. „Daten“ nennt die strukturier
 | `/ueber-uns` | Über uns: ein Betrieb, ein Ansprechpartner \| Saubermatik | Über Saubermatik | 389 | BreadcrumbList |
 | `/qualitaetsmanagement` | So arbeiten wir: Qualität in der Reinigung \| Saubermatik | So arbeiten wir | 426 | BreadcrumbList, FAQPage |
 | `/secureops` | SecureOps: Kundenportal zur Gebäudereinigung \| Saubermatik | SecureOps, unser Kundenportal | 483 | BreadcrumbList, FAQPage |
-| `/kontakt` | Kontakt: Angebot für Ihre Reinigung anfragen \| Saubermatik | Angebot anfragen | 591 | BreadcrumbList, FAQPage |
+| `/kontakt` | Kontakt: Angebot für Ihre Reinigung anfragen \| Saubermatik | Angebot anfragen | 595 | BreadcrumbList, FAQPage |
 | `/karriere` | Karriere: Arbeiten in der Gebäudereinigung \| Saubermatik | Bei uns arbeiten | 189 | BreadcrumbList |
 | `/impressum` | Impressum \| Saubermatik | Impressum | 81 | BreadcrumbList |
 | `/datenschutz` | Datenschutzerklärung \| Saubermatik | Datenschutzerklärung | 1481 | BreadcrumbList |
@@ -136,7 +136,7 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 ### Angaben zum Betrieb
 
 1. **Zeiten:** Stimmt Montag bis Samstag, 08:00 bis 22:00 Uhr?
-2. **Wer kommt?** Reinigt der Inhaber selbst oder kommen auch andere Personen? Sind es immer dieselben? Bisher sagt die Seite nur, dass wir das bei der Besichtigung klären.
+2. **Wer kommt?** Reinigt der Inhaber selbst oder kommen auch andere Personen? Sind es immer dieselben? Kunden fragen das. Bisher steht dazu nichts auf der Seite.
 3. **Versicherung:** Darf „Betriebshaftpflicht bis 10 Mio. Euro, Nachweis auf Anfrage“ wieder auf die Seite? Der Satz fehlt, bis ein Nachweis vorliegt.
 4. **Reichweite:** Stimmen größere Aufträge bis Stuttgart und an den Bodensee? Der Absatz dazu auf `/standorte` ist unverändert übernommen. Er ließe sich einfacher schreiben.
 5. **Winterdienst:** Gibt es ihn in allen 13 Orten, auch in Tübingen? Und auch an Sonn- und Feiertagen?

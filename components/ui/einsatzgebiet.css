@@ -49,6 +49,7 @@
   }
 
   .gebiet__karte--nah {
+    width: 100%;
     height: auto;
     max-height: 44rem;
   }

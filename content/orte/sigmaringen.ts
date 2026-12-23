@@ -117,7 +117,7 @@ export const sigmaringen: CityContent = {
     {
       question: "Gehört das Laub auf dem Gehweg auch zu meinen Aufgaben?",
       answer:
-        "Ja. Anlieger müssen den Gehweg in Sigmaringen von Schmutz, Unrat, Unkraut und Laub frei halten. Auch Sträucher und Hecken sind zurückzuschneiden. An Wohnanlagen und Firmengebäuden übernehmen wir beides.",
+        "Ja. Anlieger müssen den Gehweg in Sigmaringen von Schmutz, Unrat, Unkraut und Laub frei halten. Auch Sträucher und Hecken sind zurückzuschneiden. An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir beides.",
     },
   ],
   related: {

@@ -11,7 +11,7 @@ export function Einblicke() {
             <h2 id="einblicke">So sieht unsere Arbeit aus</h2>
             <p className="mt-4 max-w-[34rem]">Glasfassade, Fensterfront und Grünpflege. Alle drei Fotos stammen von unseren Einsätzen.</p>
           </div>
-          <div className="grid grid-cols-2 items-start gap-4 max-lg:order-3 sm:gap-6">
+          <div className="grid items-start gap-4 max-lg:order-3 min-[16.5rem]:grid-cols-2 sm:gap-6">
             <Foto photo="fensterfront" ratio="3/4" sizes="(min-width: 64rem) 20rem, 50vw" />
             <Foto photo="gruenpflege" ratio="3/4" sizes="(min-width: 64rem) 20rem, 50vw" />
           </div>

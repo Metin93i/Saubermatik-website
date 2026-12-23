@@ -32,6 +32,12 @@
   text-underline-offset: 0.2em;
 }
 
+@media (max-width: 16.49rem) {
+  .bahn__titel {
+    hyphens: auto;
+  }
+}
+
 .bahn__text {
   color: var(--color-grau);
   transition: color 0.2s linear;

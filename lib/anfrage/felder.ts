@@ -1,7 +1,8 @@
 import type { ServiceSlug } from "@/lib/config/services";
 
 /** Auswahlfelder der Formulare. Eine Quelle für Formular, Prüfung und E-Mail. */
-export type Wahl = { value: string; label: string };
+/** `breit`: Die Antwort ist lang und bekommt zwei Spalten. */
+export type Wahl = { value: string; label: string; breit?: true };
 
 /** Kurze Namen, damit sie auf dem Handy in zwei Spalten passen. */
 export const LEISTUNGEN = [
@@ -19,7 +20,7 @@ export const LEISTUNGEN = [
 ] as const satisfies readonly (Wahl & { value: ServiceSlug | "sonstiges" })[];
 
 export const OBJEKTARTEN = [
-  { value: "wohnanlage", label: "Mehrfamilienhaus oder Wohnanlage" },
+  { value: "wohnanlage", label: "Mehrfamilienhaus oder Wohnanlage", breit: true },
   { value: "buero", label: "Büro oder Gewerbe" },
   { value: "praxis", label: "Praxis" },
   { value: "privat", label: "Privathaus oder Wohnung" },
@@ -28,10 +29,10 @@ export const OBJEKTARTEN = [
 export type Objektart = (typeof OBJEKTARTEN)[number]["value"];
 
 export const FLAECHEN = [
-  { value: "bis-100", label: "bis 100 m²" },
-  { value: "100-300", label: "100 bis 300 m²" },
-  { value: "300-1000", label: "300 bis 1.000 m²" },
-  { value: "ueber-1000", label: "über 1.000 m²" },
+  { value: "bis-100", label: "bis 100\u00a0m²" },
+  { value: "100-300", label: "100 bis 300\u00a0m²" },
+  { value: "300-1000", label: "300 bis 1.000\u00a0m²" },
+  { value: "ueber-1000", label: "über 1.000\u00a0m²" },
   { value: "unbekannt", label: "weiß ich nicht" },
 ] as const satisfies readonly Wahl[];
 
@@ -42,24 +43,25 @@ export const HOEHEN = [
   { value: "unbekannt", label: "weiß ich nicht" },
 ] as const satisfies readonly Wahl[];
 
+/** Kurz genug für die schmale Liste am kleinen Laptop. */
 export const INTERVALLE = [
   { value: "einmalig", label: "einmalig" },
   { value: "arbeitstag", label: "an jedem Arbeitstag" },
-  { value: "mehrmals-woche", label: "zwei- bis dreimal pro Woche" },
+  { value: "mehrmals-woche", label: "2 bis 3 Mal pro Woche" },
   { value: "woche", label: "jede Woche" },
   { value: "zwei-wochen", label: "alle zwei Wochen" },
   { value: "monat", label: "jeden Monat" },
-  { value: "mehrmals-jahr", label: "drei- bis viermal im Jahr" },
-  { value: "jahr", label: "ein- bis zweimal im Jahr" },
+  { value: "mehrmals-jahr", label: "3 bis 4 Mal im Jahr" },
+  { value: "jahr", label: "1 bis 2 Mal im Jahr" },
   { value: "saison", label: "nach Saison" },
   { value: "offen", label: "noch offen" },
 ] as const satisfies readonly Wahl[];
 
 export const STARTS = [
   { value: "bald", label: "so bald wie möglich" },
-  { value: "drei-monate", label: "in ein bis drei Monaten" },
+  { value: "drei-monate", label: "in 1 bis 3 Monaten" },
   { value: "spaeter", label: "später" },
-  { value: "termin", label: "zu einem festen Termin" },
+  { value: "termin", label: "zum Wunschtermin" },
 ] as const satisfies readonly Wahl[];
 
 export const KANAELE = [

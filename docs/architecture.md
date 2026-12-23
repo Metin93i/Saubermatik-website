@@ -79,8 +79,8 @@ flowchart LR
 - **Vorauswahl:** Wer von einer Seite zu einer Leistung, Branche oder einem Ort kommt, findet das im Formular schon ausgewählt (`anfrageLink` in `lib/config/navigation.ts`). Jede Adresse trägt ihre Vorauswahl nur einmal ein. Was jemand selbst wählt, einträgt oder abwählt, bleibt.
 - **Herkunft:** Die Mail an das Büro nennt die Seite, von der aus jemand das Formular geöffnet hat (`herkunft.ts`). Rechtstexte zählen nicht mit.
 - **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
-- **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `ablage.ts`), nie auf dem Gerät.
-- **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht.
+- **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `stand.ts`, `ablage.ts`), nie auf dem Gerät.
+- **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht. Der Knopf bleibt gesperrt, bis die Dankeseite da ist, auch nach der Zurück-Taste (`stand.ts`).
 - **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
 - **Schutz:** Nur Sendungen von der eigenen Seite, höchstens 8 je IP-Adresse in 10 Minuten, höchstens 3 Bestätigungen je Empfänger und Tag. Die Bestätigung enthält nichts, was jemand frei eintippen konnte. Sonst ließe sich damit fremde Werbung verschicken. Dateien werden am Inhalt erkannt, nicht am Namen. Verdächtige Anfragen werden markiert, nicht gelöscht. Sie bekommen keine Bestätigung.
 - **Protokoll:** Im Serverlog stehen nur Nummer und Zustand, nie Namen oder Adressen.
@@ -128,6 +128,7 @@ Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das
 - Formen und Materialien in `kit/geo.ts` und `kit/materials.ts` sind geteilt. `Stage` gibt sie beim Verlassen der Seite frei. Neue geteilte Formen gehören in `gibFormenFrei()`, sonst bleibt der alte Renderer im Speicher.
 - `three` und `@react-three/fiber` laden nur auf der Startseite und auf der Raffstore-Seite.
 - `/modell/<kennung>?poster` zeigt eine Ansicht einzeln. Diese Adresse gibt es nur beim Entwickeln.
+- Für eine ganz neue Ansicht braucht `public/3d` zuerst irgendein Bild unter dem neuen Namen. Dann `bilder.mjs`, `standbilder.mjs` und noch einmal `bilder.mjs` ausführen. Sonst lädt die Vorlage für das Standbild nicht.
 
 ## Wenn etwas nicht lädt
 
@@ -137,14 +138,14 @@ Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das
 | `app/error.tsx` | Eine Datei fehlt oder eine Seite stürzt ab. Kopf und Fuß bleiben stehen. |
 | `app/global-error.tsx` | Auch Kopf oder Fuß lassen sich nicht zeigen. Letzter Ausweg, deshalb mit eigenen Stilen. |
 
-Eine Datei fehlt zum Beispiel bei schlechtem Handynetz oder kurz nach einem Deploy. Dann lädt `error.tsx` die Seite einmal von selbst neu. Hilft das nicht, stehen dort ein Knopf zum Neuladen und die Telefonnummer. Ohne diese Dateien zeigt Next.js eine englische Meldung.
+Eine Datei fehlt zum Beispiel bei schlechtem Handynetz oder kurz nach einem Deploy. Antwortet der Server, lädt `error.tsx` die Seite einmal von selbst neu. Sonst stehen dort ein Knopf zum Neuladen und die Telefonnummer. Hat jemand eine Anfrage angefangen, lädt nichts von selbst neu. Sonst wären die Eingaben weg. Ohne diese Dateien zeigt Next.js eine englische Meldung.
 
 ## Bedienung für alle
 
 - Alles geht mit Tastatur, Vorlesehilfe, großer Schrift und im Kontrastmodus des Geräts. Maßstab ist WCAG 2.2, Stufe AA.
 - Feste Leisten dürfen den Fokus nicht verdecken. Dafür sorgen `scroll-padding` in `app/globals.css` und im Menü.
 - Lange Wörter in Überschriften brauchen Platz. Sechs Schritte stehen am Rechner deshalb immer in zwei Reihen, fünf nur auf schmalen Rechnern (`schritte.css`).
-- Medienabfragen stehen in `rem`. Stellt jemand die Schrift im Browser größer, kommt das Layout für schmale Bildschirme. Geprüft bis 195 Pixel Breite, das entspricht doppelter Schrift auf dem Handy.
+- Medienabfragen stehen in `rem`. Stellt jemand die Schrift im Browser größer, kommt das Layout für schmale Bildschirme. Geprüft bis 195 Pixel Breite, das entspricht doppelter Schrift auf dem Handy. Unter 20, 16,5 und 13 `rem` trennen immer kürzere Wörter mit Strich, und unter 16,5 `rem` stehen Fußbereich, Schritte und Bildpaare einspaltig.
 - Fehler im Formular stehen bei langen Auswahlen über den Tasten. `springeZumFehler` holt Frage und Meldung zusammen ins Bild.
 - Das Menü auf dem Handy öffnet der Browser selbst (`command` und `commandfor`), auch bevor das Skript geladen ist.
 

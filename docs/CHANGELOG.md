@@ -1,3 +1,8 @@
+2026-12-23 · anfrage · „Zurück“, Seitenwechsel oder Funkloch beim Senden: Es bleibt bei einer Anfrage, die Dankeseite kommt, eine Fehlermeldung steht immer im Bild; die Fehlerseite lädt nicht von selbst neu, solange eine Anfrage angefangen ist
+2026-12-23 · anfrage · Bestätigung und Dankeseite nennen die Zahl der Dateien; bei Wohnanlagen fragt das Formular nach Etagen je Haus und Wohnungen insgesamt; alle Antworten passen in ihre Felder
+2026-12-23 · design · Neues Standbild auf der Raffstore-Seite: Eine Person reinigt die Lamellen mit der Bürste; Bilder über die volle Breite und die Karte passen auch auf sehr breite Bildschirme
+2026-12-23 · inhalte · Antwort „Wer kommt zu uns?“ entfernt, weil der Inhaber sie erst bestätigen muss; dafür erklärt die Büroseite, wie wir Schlüssel und Zugang regeln
+2026-12-23 · bedienung · Handy auf 150 oder 200 Prozent vergrößert: Lange Wörter trennen mit Strich, Fußbereich, Schritte und Bildpaare stehen einspaltig
 2026-12-23 · bedienung · Eigene deutsche Fehlerseite: Fehlt nach schlechtem Netz oder einem Deploy eine Datei, lädt die Seite einmal von selbst neu und bietet sonst Neuladen und Anruf an
 2026-12-23 · anfrage · Senden läuft beim Seitenwechsel weiter, Vorauswahl trägt sich je Adresse nur einmal ein, früh gewählte Fotos gehen nicht verloren; Feld für mehrere Häuser, strengere Prüfung der Telefonnummer
 2026-12-23 · inhalte · Titel näher an den Suchwörtern, Antworten zu „Wer kommt zu uns?“, Vertrag, Gehweg, Vorbereitung und Wetter ergänzt; Aussagen ohne Beleg entfernt
