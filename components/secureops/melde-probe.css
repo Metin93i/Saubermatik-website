@@ -101,10 +101,17 @@
   background: #00508d;
 }
 
+/* Ohne Skript lässt sich nichts ausprobieren. Dann bleibt es ein Bild vom Ablauf. */
+@media (scripting: none) {
+  .handy__knopf {
+    display: none;
+  }
+}
+
 .handy__knopf--linie {
   color: var(--color-ops-tinte);
   background: #fff;
-  border-color: #7f97ad;
+  border-color: #6b839a;
 }
 
 .handy__knopf--linie:hover {

@@ -22,6 +22,7 @@
 }
 
 .kontakt__wege > div {
+  position: relative;
   display: grid;
   grid-template-columns: 7.5rem 1fr;
   gap: 0.75rem;
@@ -41,6 +42,21 @@
 
 .kontakt__wege dd {
   font-weight: 600;
+}
+
+/* Sehr schmal oder sehr große Schrift: Stichwort über der Angabe. */
+@media (max-width: 19.99rem) {
+  .kontakt__wege > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* Die ganze Zeile ist die Tippfläche. */
+.kontakt__wege a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 /* Auf dem Handy soll das Formular schnell kommen. Rückruf und Zeiten stehen weiter unten noch einmal. */

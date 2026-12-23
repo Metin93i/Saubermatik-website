@@ -109,7 +109,7 @@ type AuswahlProps = Basis & {
   spalten?: 2 | 3;
 };
 
-/** Antworten als große Tasten. Dahinter stehen normale Auswahlfelder. */
+/** Antworten als große Tasten. Dahinter stehen normale Auswahlfelder. Ein Fehler steht über den Tasten, sonst liegt er auf dem Handy außerhalb des Bildes. */
 export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl, typ, gewaehlt, onWahl, spalten }: AuswahlProps) {
   const { feldId, text, vorher, beschrieben } = useFeld(name, hinweis);
   return (
@@ -119,6 +119,7 @@ export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl
         {freiwillig ? <Freiwillig /> : null}
       </legend>
       <Hinweis id={feldId}>{hinweis}</Hinweis>
+      <FehlerText id={feldId} text={text} />
       <div className="tasten" data-spalten={spalten}>
         {wahl.map((w) => (
           <label key={w.value} className="taste">
@@ -134,7 +135,6 @@ export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl
           </label>
         ))}
       </div>
-      <FehlerText id={feldId} text={text} />
     </fieldset>
   );
 }

@@ -38,12 +38,15 @@ export function useBereit(): boolean {
   );
 }
 
-/** Springt in das erste sichtbare Feld mit einem Fehler. */
+/** Springt in das erste sichtbare Feld mit einem Fehler. Frage und Meldung kommen mit ins Bild. */
 export function springeZumFehler(form: HTMLFormElement | null): boolean {
   for (const text of form?.querySelectorAll<HTMLElement>(".feld__fehler") ?? []) {
-    const feld = text.offsetParent && text.closest(".feld")?.querySelector<HTMLElement>("input, select, textarea");
+    const kasten = text.offsetParent && text.closest<HTMLElement>(".feld");
+    const feld = kasten && kasten.querySelector<HTMLElement>("input, select, textarea");
     if (!feld) continue;
-    feld.focus();
+    feld.focus({ preventScroll: true });
+    // Passt eine lange Auswahl nicht ins Bild, zählt ihr Anfang. Dort stehen Frage und Meldung.
+    kasten.scrollIntoView({ block: kasten.offsetHeight > window.innerHeight / 2 ? "start" : "nearest" });
     return true;
   }
   return false;
@@ -111,12 +114,13 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
 
   /**
    * Beim Verlassen prüfen, aber nie ein leeres Feld anmeckern. Das kommt erst beim Absenden.
+   * Auswahlfelder zählen als leer: Wer mit der Tastatur nur hindurchgeht, hat noch nichts falsch gemacht.
    * Führt der Klick auf einen Knopf, prüft der Knopf selbst. Sonst verrutscht er durch die Meldung und der Klick geht ins Leere.
    */
   function onBlur(e: FocusEvent<HTMLFormElement>) {
     if (e.relatedTarget instanceof HTMLButtonElement) return;
     const feld = e.target as unknown as HTMLInputElement;
-    if (feld.name && feld.type !== "file" && (feld.value.trim() || fehler[feld.name])) pruefeFeld(feld.name);
+    if (feld.name && !["file", "checkbox", "radio"].includes(feld.type) && (feld.value.trim() || fehler[feld.name])) pruefeFeld(feld.name);
   }
 
   /** Ein Fehler verschwindet, sobald die Eingabe stimmt. */

@@ -17,5 +17,7 @@ export async function POST(request: Request) {
     const eintrag = await ergaenzeQuelle(nr, quelle).catch(() => null);
     if (eintrag) after(() => verschickeQuelle(eintrag).catch(() => undefined));
   }
-  return weiter(`/kontakt/danke?nr=${nr}&antwort=ja`);
+  const art = fd.get("art") === "rueckruf" ? "&art=rueckruf" : "";
+  // Der Anker bringt die Antwort ins Bild. Sie steht weit unten auf der Seite.
+  return weiter(`/kontakt/danke?nr=${nr}${art}&antwort=ja#quelle`);
 }

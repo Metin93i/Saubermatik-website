@@ -109,6 +109,14 @@ Alle erzeugten Dateien gehören mit ins Repository. Auf dem Server läuft keines
 - `three` und `@react-three/fiber` laden nur auf der Startseite und auf der Raffstore-Seite.
 - `/modell/<kennung>?poster` zeigt eine Ansicht einzeln. Diese Adresse gibt es nur beim Entwickeln.
 
+## Bedienung für alle
+
+- Alles geht mit Tastatur, Vorlesehilfe, großer Schrift und im Kontrastmodus des Geräts. Maßstab ist WCAG 2.2, Stufe AA.
+- Feste Leisten dürfen den Fokus nicht verdecken. Dafür sorgen `scroll-padding` in `app/globals.css` und im Menü.
+- Medienabfragen stehen in `rem`. Stellt jemand die Schrift im Browser größer, kommt das Layout für schmale Bildschirme. Geprüft bis 195 Pixel Breite, das entspricht doppelter Schrift auf dem Handy.
+- Fehler im Formular stehen bei langen Auswahlen über den Tasten. `springeZumFehler` holt Frage und Meldung zusammen ins Bild.
+- Das Menü auf dem Handy öffnet der Browser selbst (`command` und `commandfor`), auch bevor das Skript geladen ist.
+
 ## Sicherheit und Datenschutz
 
 - `next.config.ts` setzt die Content-Security-Policy und weitere Kopfzeilen.

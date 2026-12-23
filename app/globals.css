@@ -74,10 +74,11 @@
   --breite-gross: 88%;
   --breite-titel: 92%;
 
-  --text-gross: clamp(2rem, 11vw, 3.25rem);
-  --text-h1: clamp(1.7rem, 8.6vw, 3rem);
-  --text-h1-lang: clamp(1.6rem, 7.4vw, 2.5rem);
-  --text-h2: clamp(1.6rem, 0.67rem + 4.7vw, 2.25rem);
+  /* Nie größer als die Zeile: Auch bei sehr großer Schrift im Browser passen lange Wörter noch. */
+  --text-gross: min(11vw, 3.25rem);
+  --text-h1: min(8.6vw, 3rem);
+  --text-h1-lang: min(8vw, clamp(1.6rem, 7.4vw, 2.5rem));
+  --text-h2: min(8.6vw, clamp(1.6rem, 0.67rem + 4.7vw, 2.25rem));
   --text-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
 
@@ -116,6 +117,13 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: calc(var(--kopf) + 1rem);
+  }
+
+  /* Auf dem Handy liegt unten die Kontaktleiste. Was den Fokus bekommt, soll nicht darunter verschwinden. */
+  @media (max-width: 47.99rem) {
+    html {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
   }
 
   /* Der Rahmen um die Bildgrößen soll das Layout nicht beeinflussen. */
@@ -174,6 +182,14 @@
     hyphens: auto;
     hyphenate-limit-chars: 12 5 5;
     overflow-wrap: break-word;
+  }
+
+  /* Sehr schmal oder sehr große Schrift: Lange Wörter brechen um, statt aus dem Bild zu ragen. */
+  @media (max-width: 19.99rem) {
+    body,
+    :is(h1, h2, h3, p, li, dd) {
+      overflow-wrap: anywhere;
+    }
   }
 
   strong {
@@ -427,6 +443,24 @@
 /* ─── Bewegung ───────────────────────────────────────────────────────────────
    Inhalt ist immer sichtbar. Bewegung kommt nur dazu, wenn der Browser sie kann
    und die Person sie nicht abgestellt hat. */
+/* Kontrastmodus des Geräts: Schatten und Farbflächen fallen weg. Knöpfe brauchen dann einen Rahmen und das Logo seinen eigenen Grund. */
+@media (forced-colors: active) {
+  .btn {
+    border: 2px solid;
+  }
+
+  .kopf__logo img,
+  .menue__kopf img {
+    forced-color-adjust: none;
+    background: #fff;
+  }
+
+  footer img {
+    forced-color-adjust: none;
+    background: var(--color-kohle);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -11,6 +11,14 @@ import { SITE_HOURS } from "@/lib/config/site";
 
 const GROUPS = Object.keys(SERVICE_GROUPS) as ServiceGroup[];
 
+/**
+ * Damit öffnet und schließt der Browser das Menü selbst, auch bevor das Skript geladen ist oder ganz ohne Skript.
+ * Ältere Browser kennen das nicht. Für sie gibt es zusätzlich `onClick`.
+ */
+const MENUE_ID = "menue";
+const OEFFNE = { command: "show-modal", commandfor: MENUE_ID };
+const SCHLIESSE = { command: "close", commandfor: MENUE_ID };
+
 type Props = { phone: { display: string; telHref: string } };
 
 /**
@@ -24,6 +32,8 @@ export function SiteHeaderNav({ phone }: Props) {
   const area = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const timer = useRef(0);
+  /** Das Menü ist nur durch Zeigen offen. Der erste Klick auf den Pfeil lässt es dann offen. */
+  const gezeigt = useRef(false);
   // Offen gilt nur für die Seite, auf der geöffnet wurde. So schließt das Menü beim Seitenwechsel von selbst.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -64,8 +74,22 @@ export function SiteHeaderNav({ phone }: Props) {
   const hover = (next: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOpenOn(next ? pathname : null), next ? 90 : 220);
+    timer.current = window.setTimeout(
+      () => {
+        if (next && !open) gezeigt.current = true;
+        setOpenOn(next ? pathname : null);
+      },
+      next ? 90 : 220,
+    );
   };
+
+  function klickAufPfeil(e: React.MouseEvent) {
+    window.clearTimeout(timer.current);
+    // Bei der Tastatur ist `detail` 0. Dort schaltet jeder Druck um.
+    const bleibt = gezeigt.current && e.detail > 0;
+    setOpenOn(open && !bleibt ? null : pathname);
+    gezeigt.current = false;
+  }
 
   const isCurrent = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
 
@@ -93,7 +117,7 @@ export function SiteHeaderNav({ phone }: Props) {
                 aria-expanded={open}
                 aria-controls={panelId}
                 aria-label={open ? "Leistungen einklappen" : "Leistungen aufklappen"}
-                onClick={() => setOpenOn(open ? null : pathname)}
+                onClick={klickAufPfeil}
               />
               <div id={panelId} className="kopf__feld" data-open={open}>
                 <div className="wrap kopf__gruppen">
@@ -136,7 +160,15 @@ export function SiteHeaderNav({ phone }: Props) {
             {REQUEST_LABEL}
           </Button>
         )}
-        <button type="button" className="kopf__menue" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        <button
+          type="button"
+          className="kopf__menue"
+          aria-haspopup="dialog"
+          onClick={() => {
+            if (!dialog.current?.open) dialog.current?.showModal();
+          }}
+          {...OEFFNE}
+        >
           <span aria-hidden className="kopf__striche" />
           Menü
         </button>
@@ -144,6 +176,7 @@ export function SiteHeaderNav({ phone }: Props) {
 
       <dialog
         ref={dialog}
+        id={MENUE_ID}
         className="menue"
         aria-label="Menü"
         onClick={(e) => {
@@ -154,7 +187,7 @@ export function SiteHeaderNav({ phone }: Props) {
         <div className="menue__blatt">
           <div className="menue__kopf">
             <SaubermatikLogo />
-            <button type="button" className="kopf__menue kopf__menue--zu" onClick={() => dialog.current?.close()}>
+            <button type="button" className="kopf__menue kopf__menue--zu" onClick={() => dialog.current?.close()} {...SCHLIESSE}>
               <span aria-hidden className="kopf__kreuz" />
               Schließen
             </button>

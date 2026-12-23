@@ -310,11 +310,20 @@ select.feld__eingabe {
   }
 }
 
-@media (max-width: 24rem) {
+/* Wenig Platz für lange Wörter wie „Grundreinigung“: am kleinen Handy und neben dem Text am kleinen Laptop. */
+@media (max-width: 24rem), (min-width: 64rem) and (max-width: 71.99rem) {
   .taste {
     gap: 0.5rem;
     padding-inline: 0.625rem;
     font-size: 0.9375rem;
+  }
+}
+
+/* Sehr schmal oder sehr große Schrift: eine Antwort je Zeile. */
+@media (max-width: 21.99rem) {
+  .tasten,
+  .formular__paar--kurz {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

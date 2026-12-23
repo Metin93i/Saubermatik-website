@@ -42,7 +42,7 @@
   align-self: start;
   display: grid;
   height: var(--buehne);
-  grid-template-rows: minmax(0, 1fr) var(--leiste);
+  grid-template-rows: minmax(0, 1fr) minmax(var(--leiste), auto);
   background-color: var(--color-papier);
 }
 
@@ -108,6 +108,12 @@
 
 .tour__stationen {
   display: none;
+}
+
+@media (max-width: 19.99rem) {
+  .tour__legende {
+    white-space: normal;
+  }
 }
 
 /* Erster Wisch: Beim Laden ist das Bild beschlagen. Ein Zug mit dem Abzieher macht es klar. */
@@ -176,6 +182,18 @@
   }
 }
 
+/* Quer gehaltenes Handy: Die Bühne klebt nicht. Sonst bleibt für den Text kein Platz. */
+@media (max-width: 63.99rem) and (max-height: 34rem) {
+  .tour__buehne {
+    position: relative;
+    top: auto;
+  }
+
+  .kapitel {
+    scroll-margin-top: 0;
+  }
+}
+
 @media (min-width: 64rem) {
   .tour {
     --leiste: 3.75rem;
@@ -234,6 +252,8 @@
 
   .tour__stationen {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 0.125rem;
   }
 

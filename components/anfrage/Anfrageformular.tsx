@@ -80,7 +80,7 @@ export function Anfrageformular() {
   const [eigenesObjekt, setEigenesObjekt] = useState<string | null>(werte.objektart?.[0] ?? null);
   const [kanal, setKanal] = useState<Kanal>((werte.kanal?.[0] as Kanal | undefined) ?? "email");
   const titel = useRef<(HTMLHeadingElement | null)[]>([]);
-  const gewechselt = useRef(false);
+  const gewechselt = useRef<"" | "vor" | "zurueck">("");
 
   const leistungen = eigene ?? vorwahl.leistungen;
   const objektart = eigenesObjekt ?? vorwahl.objektart;
@@ -110,7 +110,9 @@ export function Anfrageformular() {
   // Die Zurück-Taste des Browsers geht einen Schritt zurück, statt das Formular zu verlassen.
   useEffect(() => {
     const zurueck = () => {
-      gewechselt.current = true;
+      // Der Link zum Rückruf auf derselben Seite ändert den Schritt nicht.
+      if (window.location.hash && !window.location.hash.startsWith(ANKER)) return;
+      gewechselt.current = "zurueck";
       setSchritt(schrittAusAdresse(formRef.current));
     };
     window.addEventListener("popstate", zurueck);
@@ -118,17 +120,26 @@ export function Anfrageformular() {
   }, [formRef]);
 
   useEffect(() => {
-    if (!gewechselt.current) return;
-    gewechselt.current = false;
-    formRef.current?.scrollIntoView({ block: "start" });
-    if (!springeZumFehler(formRef.current)) titel.current[schritt - 1]?.focus({ preventScroll: true });
+    const wie = gewechselt.current;
+    if (!wie) return;
+    gewechselt.current = "";
+    const zumAnfang = () => formRef.current?.scrollIntoView({ block: "start" });
+    zumAnfang();
+    if (springeZumFehler(formRef.current)) return;
+    titel.current[schritt - 1]?.focus({ preventScroll: true });
+    if (wie === "vor") return;
+    // Nach der Zurück-Taste holt der Browser kurz darauf die alte Stelle der Seite zurück. Danach noch einmal zum Anfang.
+    let bild = requestAnimationFrame(() => {
+      bild = requestAnimationFrame(zumAnfang);
+    });
+    return () => cancelAnimationFrame(bild);
   }, [formRef, schritt]);
 
   /** Jeder Schritt vorwärts bekommt einen eigenen Eintrag im Verlauf. Ein Sprung zu einem Fehler ersetzt den aktuellen. */
   function geheZu(n: SchrittNr, sprung = false) {
     if (sprung || window.location.hash !== `${ANKER}${schritt}`) window.history.replaceState(null, "", `${ANKER}${sprung ? n : schritt}`);
     if (!sprung) window.history.pushState(null, "", `${ANKER}${n}`);
-    gewechselt.current = true;
+    gewechselt.current = "vor";
     setSchritt(n);
   }
 

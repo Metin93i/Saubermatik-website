@@ -37,7 +37,7 @@ export function Gebietskarte({ highlight, nah = false, className = "" }: { highl
         <text x="640" y="196" transform="rotate(34 640 196)">
           Neckar
         </text>
-        <text x="806" y="826" transform="rotate(-30 806 826)">
+        <text x="798" y="811" transform="rotate(-30 798 811)">
           Donau
         </text>
         <text x="742" y="1290">

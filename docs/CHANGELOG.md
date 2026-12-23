@@ -1,3 +1,4 @@
+2026-12-23 · bedienung · Tastatur, große Schrift, Kontrastmodus und schmale Bildschirme verbessert: Fehler im Formular sind immer im Bild, „Zurück“ landet am Anfang des Schritts, Menü bleibt bei langsamer Maus offen und öffnet auch ohne Skript
 2026-12-23 · sicherheit · Next.js von 16.2.6 auf 16.5.3 aktualisiert, weil die alte Version mehrere bekannte Sicherheitslücken hat; sonst keine Paketwechsel
 2026-12-23 · 3d · Modell startet erst bei der ersten Bewegung, kommt nach dem Zurückscrollen wieder, bremst schwache Geräte nicht mehr aus und gibt seinen Speicher frei; Menü schließt beim Drehen des Tablets
 2026-12-23 · anfrage · Formular: Eingaben und Fotos bleiben beim Zurückgehen, Fehler führen zum richtigen Schritt, ohne JavaScript erscheinen alle Fragen auf einer Seite

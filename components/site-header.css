@@ -32,16 +32,24 @@
   gap: 1rem;
 }
 
+/* Wird es im Kopf eng, zum Beispiel bei sehr großer Schrift, gibt das Logo nach und nicht das Menü. */
 .kopf__logo {
-  flex: none;
   display: block;
+  min-width: 0;
 }
 
 .kopf__logo img,
 .menue__kopf img {
   display: block;
   width: auto;
+  min-width: 0;
   height: 2rem;
+  object-fit: contain;
+  object-position: 0 50%;
+}
+
+.kopf__logo img {
+  max-width: 100%;
 }
 
 .kopf__nav {
@@ -50,6 +58,7 @@
 
 .kopf__aktion {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 1rem;
   margin-left: auto;
@@ -74,6 +83,7 @@
 
 .kopf__menue {
   display: inline-flex;
+  flex: none;
   min-height: 2.75rem;
   align-items: center;
   gap: 0.625rem;
@@ -110,6 +120,8 @@
   background: var(--color-weiss);
   color: var(--color-tinte);
   overscroll-behavior: contain;
+  /* Wer mit der Tastatur durch das Menü geht, sieht jeden Link frei zwischen Kopf und Knöpfen. */
+  scroll-padding-block: calc(var(--kopf) + 0.75rem) 6.5rem;
 }
 
 .menue::backdrop {
@@ -123,12 +135,18 @@
   padding: 0 var(--rand-seite);
 }
 
+/* „Schließen“ bleibt auch in einem langen Menü sichtbar. */
 .menue__kopf {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   height: var(--kopf);
   flex: none;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-weiss);
 }
 
 .menue__titel,
@@ -237,6 +255,7 @@
 
   .kopf__nav {
     display: block;
+    flex: none;
     margin-left: clamp(0.75rem, 7.5vw - 4.05rem, 3rem);
   }
 
@@ -261,8 +280,10 @@
     background-size: 100% 2px;
   }
 
+  /* So hoch wie der ganze Kopf. Sonst fällt das Menü zu, wenn die Maus langsam nach unten fährt. */
   .kopf__auf {
     display: flex;
+    height: calc(var(--kopf) - 1px);
     align-items: center;
   }
 

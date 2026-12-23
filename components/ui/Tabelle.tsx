@@ -13,11 +13,15 @@ export function Tabelle({ caption, head, rows }: { caption: string; head: readon
       <caption>{caption}</caption>
       <thead role="rowgroup">
         <tr role="row">
-          {head.map((h) => (
-            <th key={h} role="columnheader" scope="col">
-              {h}
-            </th>
-          ))}
+          {head.map((h) =>
+            h ? (
+              <th key={h} role="columnheader" scope="col">
+                {h}
+              </th>
+            ) : (
+              <td key="ecke" role="cell" />
+            ),
+          )}
         </tr>
       </thead>
       <tbody role="rowgroup">

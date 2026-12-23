@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useBereit } from "@/components/anfrage/useFormular";
 import { SecureOpsZeichen } from "./Zeichen";
 import "./melde-probe.css";
 
@@ -42,6 +43,7 @@ function Anfrage({ text, ort, stufe, neu = false }: { text: string; ort: string;
  * Vereinfachte Darstellung mit erfundenen Angaben. Es wird nichts verschickt.
  */
 export function MeldeProbe() {
+  const bereit = useBereit();
   const [wahl, setWahl] = useState<string>(MELDUNGEN[0].id);
   /** null: noch nicht gesendet. Danach Stufe 0 bis 2. */
   const [stufe, setStufe] = useState<number | null>(null);
@@ -95,7 +97,8 @@ export function MeldeProbe() {
                     </label>
                   ))}
                 </fieldset>
-                <button type="submit" className="handy__knopf">
+                {/* Bis das Skript läuft, tut der Knopf nichts. Sonst würde ein früher Druck die Seite neu laden. */}
+                <button type={bereit ? "submit" : "button"} className="handy__knopf">
                   Meldung absenden
                 </button>
               </form>

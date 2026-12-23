@@ -80,6 +80,7 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
                 <p className="mt-3 text-grau">Freiwillig. Es hilft uns zu verstehen, wo man uns findet.</p>
                 <form action="/api/lead/quelle" method="post" encType="multipart/form-data">
                   <input type="hidden" name="nr" value={nr} />
+                  <input type="hidden" name="art" value={art} />
                   <div className="danke__quellen">
                     {QUELLEN.map((q) => (
                       <button key={q.value} type="submit" name="quelle" value={q.value} className="btn btn--linie btn--klein">

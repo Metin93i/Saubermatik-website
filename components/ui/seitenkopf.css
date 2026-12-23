@@ -88,6 +88,14 @@
   border-top: 1px solid var(--color-linie);
 }
 
+/* Sehr schmal oder sehr große Schrift: Stichwort über der Angabe. */
+@media (max-width: 19.99rem) {
+  .skopf__fakten > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
 .skopf__fakten dt {
   color: var(--color-grau);
   font-size: 0.9375rem;
