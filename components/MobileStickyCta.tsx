@@ -6,17 +6,19 @@ import { useEffect, useState } from "react";
 import { REQUEST_HREF } from "@/lib/config/navigation";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
+const OHNE_LEISTE = ["/kontakt", "/impressum", "/datenschutz"];
+
 const CELL = "flex min-h-14 items-center justify-center px-2 text-base font-bold";
 
 /**
  * Leiste am unteren Rand auf dem Handy: anrufen, schreiben, anfragen.
  * Sie kommt erst, wenn die Knöpfe im Seitenkopf aus dem Bild sind.
- * Auf der Kontaktseite fehlt sie, dort stört sie das Formular.
+ * Auf der Kontaktseite stört sie das Formular. Impressum und Datenschutz bleiben ganz frei.
  */
 export function MobileStickyCta() {
   const pathname = usePathname();
   const [away, setAway] = useState(true);
-  const hidden = pathname.startsWith("/kontakt");
+  const hidden = OHNE_LEISTE.some((p) => pathname.startsWith(p));
 
   // Die Leiste ist weg, solange die Knöpfe im Seitenkopf oder der Fuß zu sehen sind.
   useEffect(() => {

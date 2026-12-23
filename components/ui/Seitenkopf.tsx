@@ -57,7 +57,7 @@ function Fenster({ bild }: { bild: Bild }) {
 type Props = {
   crumbs: readonly Crumb[];
   title: string;
-  lead: ReactNode;
+  lead?: ReactNode;
   bild?: Bild;
   /** Eigener Inhalt an der Stelle des Bildes. */
   fenster?: ReactNode;
@@ -80,21 +80,23 @@ export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = RE
           {title}
         </h1>
       </div>
-      <div className="skopf__zeile">
-        <div className="skopf__text">
-          <p className="type-lead">{typeof lead === "string" ? <Satz>{lead}</Satz> : lead}</p>
-          {cta ? (
-            <div data-kopfknoepfe className="mt-7 flex flex-wrap gap-3">
-              <Button href={cta}>{REQUEST_LABEL}</Button>
-              <Button href={phone.telHref} variant="linie">
-                Anrufen
-              </Button>
-            </div>
-          ) : null}
-          {children}
+      {lead || cta || children || bild || fenster ? (
+        <div className="skopf__zeile">
+          <div className="skopf__text">
+            {lead ? <p className="type-lead">{typeof lead === "string" ? <Satz>{lead}</Satz> : lead}</p> : null}
+            {cta ? (
+              <div data-kopfknoepfe className="mt-7 flex flex-wrap gap-3">
+                <Button href={cta}>{REQUEST_LABEL}</Button>
+                <Button href={phone.telHref} variant="linie">
+                  Anrufen
+                </Button>
+              </div>
+            ) : null}
+            {children}
+          </div>
+          {fenster ?? (bild ? <Fenster bild={bild} /> : null)}
         </div>
-        {fenster ?? (bild ? <Fenster bild={bild} /> : null)}
-      </div>
+      ) : null}
       {facts?.length ? (
         <div className="wrap">
           <dl className="skopf__fakten" style={{ "--n": facts.length } as CSSProperties}>

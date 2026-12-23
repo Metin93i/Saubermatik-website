@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { zuViele } from "@/lib/anfrage/bremse";
 import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
 import { fehlerSeite, vonEigenerSeite, weiter, willJson } from "@/lib/anfrage/http";
 import { pruefeAnfrage, pruefeBewerbung, pruefeRueckruf, spamHinweise, type Fehler } from "@/lib/anfrage/pruefen";
@@ -44,6 +45,7 @@ export async function POST(request: Request) {
       : fehlerSeite(Object.keys(fehler).length ? Object.values(fehler) : [meldung], status);
 
   if (!vonEigenerSeite(request)) return ablehnen(403, "Bitte nutzen Sie das Formular auf unserer Website.");
+  if (zuViele(request)) return ablehnen(429, "Das waren viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten oder rufen Sie uns an.");
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES + 100_000) {
     return ablehnen(413, "Die Dateien sind zusammen zu groß.", { dateien: "Die Dateien sind zusammen zu groß. Bitte senden Sie weniger Fotos." });
   }

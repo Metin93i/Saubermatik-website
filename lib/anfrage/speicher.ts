@@ -2,6 +2,7 @@ import { randomInt } from "node:crypto";
 import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
+import { AUFBEWAHRUNG_TAGE } from "@/lib/anfrage/felder";
 import type { AnfrageDaten, BewerbungDaten, RueckrufDaten } from "@/lib/anfrage/pruefen";
 
 /**
@@ -10,7 +11,8 @@ import type { AnfrageDaten, BewerbungDaten, RueckrufDaten } from "@/lib/anfrage/
  * Ein Ordner je Zustand. Eine Anfrage wandert von Ordner zu Ordner:
  *   versand/   wird gerade verschickt
  *   offen/     Versand fehlgeschlagen, wird später wiederholt
- *   gesendet/  erledigt, wird nach AUFBEWAHRUNG gelöscht
+ *   gesendet/  erledigt
+ * Nach AUFBEWAHRUNG_TAGE wird jede Anfrage gelöscht, auch eine nicht verschickte.
  * Verschieben ist ein einziger Schritt. So kann auch bei mehreren Prozessen (PM2-Cluster)
  * immer nur einer eine Anfrage verschicken.
  *
@@ -32,8 +34,6 @@ export type Eintrag = {
 
 export type Ordner = "versand" | "offen" | "gesendet";
 
-/** Steht so auch in der Datenschutzerklärung. */
-export const AUFBEWAHRUNG_TAGE = 180;
 /** Nach dieser Zeit gilt ein Versand als abgebrochen. */
 const VERSAND_HAENGT_MS = 10 * 60_000;
 
@@ -142,16 +142,18 @@ export async function ergaenzeQuelle(nr: string, quelle: string): Promise<Eintra
   return null;
 }
 
-/** Löscht erledigte Anfragen samt Anhängen nach Ablauf der Frist. */
+/** Löscht Anfragen samt Anhängen nach Ablauf der Frist. */
 export async function raeumeAuf(): Promise<number> {
   let n = 0;
-  for (const nr of await nummern("gesendet")) {
-    const eintrag = await lies("gesendet", nr);
-    const alt = eintrag && Date.now() - Date.parse(eintrag.eingang) > AUFBEWAHRUNG_TAGE * 86_400_000;
-    if (!alt) continue;
-    await rm(dateienPfad(nr), { recursive: true, force: true });
-    await rm(jsonPfad("gesendet", nr), { force: true });
-    n++;
+  for (const ordner of ["gesendet", "offen"] as const) {
+    for (const nr of await nummern(ordner)) {
+      const eintrag = await lies(ordner, nr);
+      const alt = eintrag && Date.now() - Date.parse(eintrag.eingang) > AUFBEWAHRUNG_TAGE * 86_400_000;
+      if (!alt) continue;
+      await rm(dateienPfad(nr), { recursive: true, force: true });
+      await rm(jsonPfad(ordner, nr), { force: true });
+      n++;
+    }
   }
   return n;
 }

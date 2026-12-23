@@ -12,7 +12,7 @@ import {
 } from "@/lib/anfrage/felder";
 import type { AnfrageDaten } from "@/lib/anfrage/pruefen";
 import type { Eintrag } from "@/lib/anfrage/speicher";
-import { SITE_HOURS, SITE_LEGAL_NAME, SITE_OFFICE } from "@/lib/config/site";
+import { SITE_HOURS, SITE_LEGAL_NAME, SITE_OFFICE, SITE_OWNER } from "@/lib/config/site";
 import { getBusinessPhone } from "@/lib/phone";
 
 /** Betreff, HTML und Text einer E-Mail. */
@@ -176,7 +176,7 @@ export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail 
   ];
   const fotos = "Fotos oder Unterlagen können Sie einfach als Antwort auf diese E-Mail senden.";
   const anruf = `Sie erreichen uns ${SITE_HOURS.text} unter ${phone.display}.`;
-  const firma = `${SITE_LEGAL_NAME}, Inhaber Metin Altinsoy\n${SITE_OFFICE.streetAddress}, ${SITE_OFFICE.postalCode} ${SITE_OFFICE.locality}`;
+  const firma = `${SITE_LEGAL_NAME}, Inhaber ${SITE_OWNER}\n${SITE_OFFICE.streetAddress}, ${SITE_OFFICE.postalCode} ${SITE_OFFICE.locality}`;
   const grund =
     "Diese E-Mail wurde automatisch verschickt, weil über das Formular auf saubermatik-reinigung.de eine Anfrage mit dieser Adresse gestellt wurde. Waren Sie das nicht? Dann ignorieren Sie die Nachricht bitte.";
   const anrede = `Guten Tag ${e.daten.name},`;

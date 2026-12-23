@@ -87,3 +87,6 @@ export function labelOf(list: readonly Wahl[], value: string | undefined): strin
 /** Anhänge: Fotos und PDF. */
 export const MAX_DATEIEN = 5;
 export const MAX_BYTES = 9 * 1024 * 1024;
+
+/** So lange bleiben Anfragen auf dem Server. Steht so auch in der Datenschutzerklärung. */
+export const AUFBEWAHRUNG_TAGE = 180;

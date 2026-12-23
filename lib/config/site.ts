@@ -10,6 +10,9 @@ export const SITE_OFFICE = {
 /** Rechtlicher Name. Steht in Impressum, Datenschutz und strukturierten Daten. */
 export const SITE_NAME = "Saubermatik Gebäudereinigung";
 export const SITE_LEGAL_NAME = "Saubermatik Reinigungsservice";
+/** Nur für Impressum, Datenschutz und die Unterschrift in E-Mails. */
+export const SITE_OWNER = "Metin Altinsoy";
+export const SITE_EMAIL = "info@saubermatik-reinigung.de";
 export const SITE_CLAIM = "Sauber. Zuverlässig. Vor Ort.";
 
 /** Kanonische Geschäftsnummer. `NEXT_PUBLIC_BUSINESS_PHONE` überschreibt sie, falls gesetzt. */
