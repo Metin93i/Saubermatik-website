@@ -208,6 +208,23 @@
   padding-inline: var(--rand-seite);
 }
 
+/* Überschrift in der linken Spalte. Sie hält Abstand zum Text rechts.
+   Nur ein einzelnes langes Wort wie „Treppenhausreinigung“ darf in den Abstand ragen. */
+@utility titel-links {
+  @media (min-width: 64rem) {
+    position: sticky;
+    top: calc(var(--kopf) + 2rem);
+    grid-column: span 5 / span 5;
+    align-self: start;
+    padding-right: 3rem;
+
+    &,
+    & h2 {
+      overflow-wrap: normal;
+    }
+  }
+}
+
 @utility abschnitt {
   padding-block: var(--abstand);
 }

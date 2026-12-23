@@ -79,7 +79,7 @@ export const raeumpflicht: GuideContent = {
             { term: "Mieter und Pächter", text: "Die Satzung kann auch sie verpflichten." },
             { term: "Ein Gehweg", text: "Gibt es nur auf einer Straßenseite einen Gehweg, darf die Stadt die Pflicht auf diese Seite beschränken. In Hechingen, Tuttlingen und Meßstetten ist das so." },
             { term: "Kein Gehweg", text: "Dann ist oft ein Streifen am Rand der Fahrbahn zu räumen. In Rottweil ist er 1 Meter breit, in Hechingen 2 Meter." },
-            { term: "Etwas zurück", text: "Auch wenn ein unbebauter Streifen der Stadt dazwischenliegt, können Sie Anlieger sein. Das gilt in der Regel bis 10 Meter Abstand." },
+            { term: "Streifen dazwischen", text: "Auch wenn ein unbebauter Streifen der Stadt dazwischenliegt, können Sie Anlieger sein. Das gilt in der Regel bis 10 Meter Abstand." },
           ],
         },
       ],

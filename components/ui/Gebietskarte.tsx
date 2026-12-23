@@ -57,7 +57,8 @@ export function Gebietskarte({ highlight, nah = false, className = "" }: { highl
           ) : (
             <circle cx={c.x} cy={c.y} r={c.tier === "projekt" ? 8 : 9} />
           )}
-          <text x={c.label.x} y={c.label.y} textAnchor={c.label.anchor}>
+          {/* Der Punkt des gezeigten Orts ist größer. Sein Name rückt deshalb etwas ab. */}
+          <text x={c.label.x + (c.slug === highlight ? (c.label.anchor === "end" ? -9 : 9) : 0)} y={c.label.y} textAnchor={c.label.anchor}>
             {c.name}
           </text>
         </g>

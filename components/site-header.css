@@ -221,6 +221,7 @@
 @media (min-width: 40rem) {
   .kopf__knopf {
     display: inline-flex;
+    white-space: nowrap;
   }
 }
 
@@ -236,7 +237,7 @@
 
   .kopf__nav {
     display: block;
-    margin-left: clamp(1rem, 3vw, 3rem);
+    margin-left: clamp(0.75rem, 7.5vw - 4.05rem, 3rem);
   }
 
   .kopf__liste {
