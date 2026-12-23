@@ -43,7 +43,7 @@ export function InhaltsAbschnitt({ section, weiss = false }: { section: Abschnit
   return (
     <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby={section.id}>
       <div className={`wrap ${breit ? "" : "grid gap-x-6 gap-y-7 lg:grid-cols-12"}`}>
-        <h2 id={section.id} className={breit ? "mb-9 max-w-[18em] lg:mb-14" : "lg:sticky lg:top-[calc(var(--kopf)+2rem)] lg:col-span-4 lg:self-start"}>
+        <h2 id={section.id} className={breit ? "mb-9 max-w-[18em] lg:mb-14" : "lg:sticky lg:top-[calc(var(--kopf)+2rem)] lg:col-span-5 lg:self-start"}>
           {section.title}
         </h2>
         <div className={breit ? "" : "lg:col-span-7 lg:col-start-6"}>

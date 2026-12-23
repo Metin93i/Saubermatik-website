@@ -23,7 +23,7 @@ export default function KarrierePage() {
       ))}
       <section className="abschnitt bg-weiss" aria-labelledby="bewerbung">
         <div className="wrap grid gap-x-6 gap-y-7 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5 lg:pr-10">
             <h2 id="bewerbung">Schreiben Sie uns</h2>
             <p className="mt-4 max-w-[30rem]">Ihre Nachricht liest der Inhaber persönlich.</p>
           </div>

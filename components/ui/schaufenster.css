@@ -31,6 +31,8 @@
 @media (min-width: 64rem) {
   .schaufenster {
     margin-top: 2rem;
+    max-width: 27rem;
+    margin-right: 15%;
     aspect-ratio: 4 / 3;
   }
 }

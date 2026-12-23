@@ -42,7 +42,7 @@ export function Schaufenster({ id, title, auslagen, children }: { id: string; ti
 
   return (
     <div className="wrap grid gap-x-6 gap-y-7 lg:grid-cols-12">
-      <div className="lg:sticky lg:top-[calc(var(--kopf)+2rem)] lg:col-span-4 lg:self-start">
+      <div className="lg:sticky lg:top-[calc(var(--kopf)+2rem)] lg:col-span-5 lg:self-start">
         <h2 id={id}>{title}</h2>
         {/* Dasselbe Ziel wie die Zeile rechts, daher für Tastatur und Screenreader ausgeblendet. */}
         <Link href={auslagen[vorn].href} tabIndex={-1} aria-hidden className="schaufenster">

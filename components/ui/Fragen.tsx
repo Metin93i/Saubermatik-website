@@ -20,7 +20,7 @@ export function Fragen({
   return (
     <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby="fragen">
       <div className="wrap grid gap-x-6 gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5 lg:pr-10">
           <h2 id="fragen">{title}</h2>
           {intro ? <div className="mt-4 text-grau">{intro}</div> : null}
         </div>
