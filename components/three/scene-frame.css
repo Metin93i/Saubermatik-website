@@ -1,0 +1,122 @@
+/* Rahmen für die 3D-Modelle. Gehört zu components/three/SceneFrame.tsx. */
+
+.scene-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  container-type: size;
+}
+
+/* Das Standbild verhält sich wie die Kamera:
+   Die Höhe ist fest, links und rechts wird beschnitten.
+   Ist die Fläche schmaler als das Motiv, wird das Bild kleiner. */
+.scene-frame__poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(100cqh, calc(100cqw / var(--scene-safe, 1)));
+  width: auto;
+  max-width: none;
+  aspect-ratio: var(--scene-aspect, 2);
+  translate: -50% -50%;
+  transition: opacity 0.5s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.scene-frame__canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.scene-frame[data-live="true"] .scene-frame__canvas {
+  opacity: 1;
+}
+
+.scene-frame[data-live="true"] .scene-frame__poster {
+  opacity: 0;
+}
+
+/* Standbild-Modus (?poster): nur die Canvas, sofort voll sichtbar. */
+.scene-frame[data-frozen="true"] .scene-frame__poster {
+  display: none;
+}
+
+.scene-frame[data-frozen="true"] .scene-frame__canvas {
+  opacity: 1;
+  transition: none;
+}
+
+.scene-frame__pause {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #0e0f10;
+  cursor: pointer;
+}
+
+/* Sichtbarer Knopf ist kleiner als die Tippfläche. */
+.scene-frame__pause::before {
+  content: "";
+  position: absolute;
+  inset: 0.375rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 0 0 1px rgb(14 15 16 / 0.28);
+}
+
+.scene-frame__pause:hover::before {
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #0e0f10;
+}
+
+.scene-frame__pause:focus-visible {
+  outline: 3px solid #0e0f10;
+  outline-offset: -4px;
+}
+
+.scene-frame__pause-icon {
+  position: relative;
+  width: 0.6rem;
+  height: 0.7rem;
+  border-left: 0.2rem solid currentColor;
+  border-right: 0.2rem solid currentColor;
+}
+
+.scene-frame__pause-icon[data-paused="true"] {
+  width: 0;
+  height: 0;
+  margin-left: 0.15rem;
+  border-top: 0.4rem solid transparent;
+  border-bottom: 0.4rem solid transparent;
+  border-left: 0.65rem solid currentColor;
+  border-right: 0;
+}
+
+.scene-frame__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame__poster,
+  .scene-frame__canvas {
+    transition: none;
+  }
+}
