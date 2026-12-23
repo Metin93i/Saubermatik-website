@@ -80,6 +80,7 @@
 .skopf__fakten > div {
   display: grid;
   grid-template-columns: 7.5rem 1fr;
+  align-items: baseline;
   gap: 0.75rem;
   padding-block: 0.875rem;
 }
@@ -106,9 +107,23 @@
   line-height: 1.4;
 }
 
-.skopf__fakten--daneben {
+.skopf__fakten[data-neben] {
   margin-inline: var(--rand-seite);
   border-bottom: 0;
+}
+
+/* Auf Handy und Tablet stehen die Angaben unter dem Bild. Die Karte ist hoch, dort stehen sie davor. */
+@media (max-width: 63.99rem) {
+  .skopf__fakten[data-neben="bild"] {
+    order: 1;
+    margin-top: -2.25rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .skopf__fakten[data-neben="bild"]::before {
+    display: none;
+  }
 }
 
 .skopf[data-bild="nein"] {
@@ -187,8 +202,8 @@
     margin-top: 0.25rem;
   }
 
-  /* Neben der Karte stehen die Angaben links unter den Knöpfen. */
-  .skopf__fakten--daneben {
+  /* Neben Bild und Karte stehen die Angaben links unter den Knöpfen. */
+  .skopf__fakten[data-neben] {
     grid-row: 2;
     grid-column: 2;
     grid-template-columns: minmax(0, 1fr);
@@ -198,28 +213,24 @@
     margin: 0 2.5rem 3rem 0;
   }
 
-  .skopf__fakten--daneben > div {
+  .skopf__fakten[data-neben] > div {
     display: grid;
     padding-block: 0.875rem;
   }
 
-  .skopf__fakten--daneben > div + div {
+  .skopf__fakten[data-neben] > div + div {
     border-top: 1px solid var(--color-linie);
   }
 
-  .skopf__fakten--daneben dt {
-    padding-top: 0.125rem;
-  }
-
-  .skopf__fakten--daneben dd {
+  .skopf__fakten[data-neben] dd {
     margin-top: 0;
   }
 
-  .skopf__zeile:has(> .skopf__fakten--daneben) {
+  .skopf__zeile:has(> .skopf__fakten[data-neben]) {
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .skopf__fakten--daneben + .skopf__bild {
+  .skopf__fakten[data-neben] + .skopf__bild {
     grid-row: 1 / 3;
   }
 }
@@ -237,8 +248,16 @@
     animation: wisch 1.3s 0.15s var(--ease-glide) backwards;
   }
 
-  /* Der Blick fährt beim Scrollen an der Stange hoch, von der Person bis zur Bürste. */
   @supports (animation-timeline: scroll()) {
+    /* Die Angaben stehen schon beim Öffnen im Bild. Ihre Linie zieht sich einmal von selbst auf. */
+    .skopf__fakten.linie-oben::before {
+      animation-duration: 0.9s;
+      animation-timeline: auto;
+      animation-range: normal;
+      animation-timing-function: var(--ease-glide);
+    }
+
+    /* Der Blick fährt beim Scrollen an der Stange hoch, von der Person bis zur Bürste. */
     .skopf__bild[data-fahrt] img {
       animation: foto-hoch linear both;
       animation-timeline: scroll(root block);

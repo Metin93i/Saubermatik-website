@@ -4,7 +4,7 @@ import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumre
 export const sigmaringen: CityContent = {
   slug: "sigmaringen",
   path: "/standorte/sigmaringen",
-  line: "Kernstadt und fünf Ortsteile an der Donau.",
+  line: "Kernstadt an der Donau und fünf Ortsteile.",
   meta: {
     title: "Gebäudereinigung Sigmaringen: Büro, WEG, Glas",
     description:
@@ -37,7 +37,7 @@ export const sigmaringen: CityContent = {
         },
         {
           kind: "text",
-          text: "Dazu kommen [Büroreinigung](/zielgruppen/buero-gewerbe), [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen), [Raffstore-Reinigung](/leistungen/raffstore-lamellenreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Gartenpflege](/leistungen/gruenanlagenpflege), [Winterdienst](/leistungen/winterdienst) und [Entrümpelung](/leistungen/entruempelung).",
+          text: "Mehr zu Büro und Praxis steht unter [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen). Dazu kommen [Raffstore-Reinigung](/leistungen/raffstore-lamellenreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Gartenpflege](/leistungen/gruenanlagenpflege), [Winterdienst](/leistungen/winterdienst) und [Entrümpelung](/leistungen/entruempelung).",
         },
       ],
     },
@@ -117,7 +117,7 @@ export const sigmaringen: CityContent = {
     {
       question: "Gehört das Laub auf dem Gehweg auch zu meinen Aufgaben?",
       answer:
-        "Ja. Anlieger müssen den Gehweg in Sigmaringen von Schmutz, Unrat, Unkraut und Laub frei halten. Auch Sträucher und Hecken sind zurückzuschneiden. Beides können wir übernehmen.",
+        "Ja. Anlieger müssen den Gehweg in Sigmaringen von Schmutz, Unrat, Unkraut und Laub frei halten. Auch Sträucher und Hecken sind zurückzuschneiden. An Wohnanlagen und Firmengebäuden übernehmen wir beides.",
     },
   ],
   related: {

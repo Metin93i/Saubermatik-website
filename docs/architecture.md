@@ -76,10 +76,11 @@ flowchart LR
 - **Erst speichern, dann verschicken.** Fällt der Mailversand aus, geht keine Anfrage verloren. Lehnt der Mail-Dienst eine Nachricht ab, geht sie noch einmal ohne Antwortadresse und dann ohne Anhänge hinaus. Eine vertippte Adresse oder ein kaputtes Foto hält so keine Anfrage auf.
 - **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet`, `defekt` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
 - **Fragen passen zur Leistung:** Schritt 2 zeigt nur, was zur Auswahl gehört. Beispiel: Beim Winterdienst fragt das Formular nach den Flächen draußen und nicht nach der Häufigkeit. Die Zuordnung steht oben in `Anfrageformular.tsx` (`FUER`).
-- **Vorauswahl:** Wer von einer Seite zu einer Leistung, Branche oder einem Ort kommt, findet das im Formular schon ausgewählt (`anfrageLink` in `lib/config/navigation.ts`).
+- **Vorauswahl:** Wer von einer Seite zu einer Leistung, Branche oder einem Ort kommt, findet das im Formular schon ausgewählt (`anfrageLink` in `lib/config/navigation.ts`). Jede Adresse trägt ihre Vorauswahl nur einmal ein. Was jemand selbst wählt, einträgt oder abwählt, bleibt.
 - **Herkunft:** Die Mail an das Büro nennt die Seite, von der aus jemand das Formular geöffnet hat (`herkunft.ts`). Rechtstexte zählen nicht mit.
 - **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
 - **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `ablage.ts`), nie auf dem Gerät.
+- **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht.
 - **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
 - **Schutz:** Nur Sendungen von der eigenen Seite, höchstens 8 je IP-Adresse in 10 Minuten, höchstens 3 Bestätigungen je Empfänger und Tag. Die Bestätigung enthält nichts, was jemand frei eintippen konnte. Sonst ließe sich damit fremde Werbung verschicken. Dateien werden am Inhalt erkannt, nicht am Namen. Verdächtige Anfragen werden markiert, nicht gelöscht. Sie bekommen keine Bestätigung.
 - **Protokoll:** Im Serverlog stehen nur Nummer und Zustand, nie Namen oder Adressen.
@@ -121,11 +122,22 @@ Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das
 - `SceneFrame.tsx` zeigt immer zuerst das Standbild. Das bewegte Modell lädt erst, wenn es sichtbar ist und jemand die Maus bewegt, scrollt oder tippt.
 - Beim Rundgang gehört zu jeder Station ein Standbild. Es erscheint erst, wenn der Browser es fertig entpackt hat. So ist das Fenster beim Wechsel nie leer.
 - Kein bewegtes Modell bei „weniger Bewegung“, Datensparmodus, sehr langsamem Netz, zwei oder weniger Prozessorkernen, ohne WebGL 2 oder ohne Grafikkarte.
+- Das Netz zählt nur vor dem Start. Ein laufendes Modell bleibt, auch wenn das Netz schlechter wird. Schaltet jemand „weniger Bewegung“ ein, verschwindet es sofort.
 - `runtime/Takt.tsx` zeichnet Bild für Bild und misst dabei. Schafft das Gerät keine 24 Bilder je Sekunde, verschwindet das Modell und das Standbild bleibt bis zum Neuladen. Das nächste Bild beginnt erst, wenn die Grafikkarte mit dem vorigen fertig ist. So bleiben Klicks und Scrollen auch auf schwachen Geräten frei.
 - Der Pausenknopf am Modell gilt für alle Modelle der Seite. Ein angehaltenes Modell zeichnet nach dem Neuladen ein Bild und wartet dann.
 - Formen und Materialien in `kit/geo.ts` und `kit/materials.ts` sind geteilt. `Stage` gibt sie beim Verlassen der Seite frei. Neue geteilte Formen gehören in `gibFormenFrei()`, sonst bleibt der alte Renderer im Speicher.
 - `three` und `@react-three/fiber` laden nur auf der Startseite und auf der Raffstore-Seite.
 - `/modell/<kennung>?poster` zeigt eine Ansicht einzeln. Diese Adresse gibt es nur beim Entwickeln.
+
+## Wenn etwas nicht lädt
+
+| Datei | Wann sie erscheint |
+|-------|--------------------|
+| `app/not-found.tsx` | Die Adresse gibt es nicht. |
+| `app/error.tsx` | Eine Datei fehlt oder eine Seite stürzt ab. Kopf und Fuß bleiben stehen. |
+| `app/global-error.tsx` | Auch Kopf oder Fuß lassen sich nicht zeigen. Letzter Ausweg, deshalb mit eigenen Stilen. |
+
+Eine Datei fehlt zum Beispiel bei schlechtem Handynetz oder kurz nach einem Deploy. Dann lädt `error.tsx` die Seite einmal von selbst neu. Hilft das nicht, stehen dort ein Knopf zum Neuladen und die Telefonnummer. Ohne diese Dateien zeigt Next.js eine englische Meldung.
 
 ## Bedienung für alle
 

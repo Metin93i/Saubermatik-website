@@ -17,7 +17,7 @@ export const buero: AudienceContent = {
   bild: { scene: "objekt-innen" },
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
-    { term: "Umfang", text: "Fester Plan, jederzeit anpassbar" },
+    { term: "Umfang", text: "Fester Plan, bei Bedarf anpassbar" },
     { term: "Größe", text: "Vom Einzelbüro bis zur Gewerbefläche" },
     { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
   ],
@@ -96,7 +96,7 @@ export const buero: AudienceContent = {
         },
         {
           kind: "text",
-          text: "Danach sehen wir uns die Räume an. Das Angebot bekommen Sie schriftlich. Was in ein gutes Angebot gehört, steht im [Ratgeber](/wissen/reinigungsangebote-vergleichen).",
+          text: "Danach sehen wir uns die Räume an. Das Angebot bekommen Sie schriftlich. Was in ein gutes Angebot gehört, steht im [Ratgeber](/wissen/reinigungsangebote-vergleichen). Wie wir starten und unsere Arbeit prüfen, lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
         },
       ],
     },
@@ -120,12 +120,17 @@ export const buero: AudienceContent = {
       answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
+      question: "Wer kommt zu uns?",
+      answer:
+        "Das klären wir bei der Besichtigung. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest. Ihr fester Ansprechpartner ist der Inhaber persönlich.",
+    },
+    {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
       answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
     },
     {
       question: "Gibt es einen Vertrag mit langer Laufzeit?",
-      answer: "Laufzeit und Kündigung stehen im Angebot. Uns ist wichtiger, dass Sie wegen der Qualität bleiben, nicht wegen der Laufzeit.",
+      answer: "Laufzeit und Kündigung stehen im Angebot. Sie sollen wegen der Qualität bleiben, nicht wegen der Laufzeit.",
     },
     {
       question: "Bekommen wir einen Nachweis über die Reinigung?",

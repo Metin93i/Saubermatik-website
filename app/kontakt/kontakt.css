@@ -59,15 +59,40 @@
   inset: 0;
 }
 
-/* Auf dem Handy soll das Formular schnell kommen. Rückruf und Zeiten stehen weiter unten noch einmal. */
+/* Auf dem Handy soll das Formular schnell kommen. Die Zeiten stehen dort klein unter der Nummer. */
+.kontakt__zeit {
+  display: none;
+}
+
 @media (max-width: 63.99rem) {
-  .kontakt__wege > .kontakt__spaeter {
+  .kontakt__text {
+    padding-bottom: 1.5rem;
+  }
+
+  .kontakt__wege > div {
+    padding-block: 0.5625rem;
+  }
+
+  .kontakt__wege > div:nth-child(3) {
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .kontakt__wege > .kontakt__erreichbar {
     display: none;
   }
 
-  .kontakt__wege > div:nth-child(2) {
-    border-bottom: 1px solid var(--color-linie);
+  .kontakt__zeit {
+    display: block;
+    color: var(--color-grau);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.35;
   }
+}
+
+/* Ein versehentliches Herunterziehen lädt die Seite nicht neu. Sonst wären die Eingaben weg. */
+html:has(#kontakt-anfrage) {
+  overscroll-behavior-y: contain;
 }
 
 @media (min-width: 64rem) {
@@ -95,5 +120,12 @@
 
   .kontakt__form > form {
     max-width: 46rem;
+  }
+}
+
+/* Ab hier wächst nur noch der Rand. Sonst würde das Formular auf breiten Bildschirmen immer schmaler. */
+@media (min-width: 90rem) {
+  .kontakt {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) 36.25rem minmax(0, 1fr);
   }
 }

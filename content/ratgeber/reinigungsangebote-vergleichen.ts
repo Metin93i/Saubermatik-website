@@ -216,6 +216,6 @@ export const angeboteVergleichen: GuideContent = {
       { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Unsere Leistung im Überblick." },
     ],
   },
-  cta: { title: "Dürfen wir Ihnen ein Angebot machen?", text: "Wir sehen uns die Räume an und rechnen offen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Dürfen wir Ihnen ein Angebot machen?", text: "Wir sehen uns die Räume an und schreiben genau auf, was enthalten ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2026-12-23",
 };

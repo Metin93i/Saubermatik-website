@@ -7,12 +7,12 @@ export const unterhaltOderGrund: GuideContent = {
   meta: {
     title: "Unterhaltsreinigung oder Grundreinigung?",
     description:
-      "Unterhaltsreinigung hält den Zustand, Grundreinigung stellt ihn wieder her. Der Unterschied in einer Tabelle, mit Bauschlussreinigung und klaren Anzeichen.",
+      "Unterhaltsreinigung hält den Zustand, Grundreinigung stellt ihn wieder her. Mit Tabelle und fünf Anzeichen, dass eine Grundreinigung nötig ist.",
   },
   crumb: "Unterhalts- oder Grundreinigung",
   h1: "Unterhaltsreinigung oder Grundreinigung?",
   lead:
-    "Die Unterhaltsreinigung hält Räume sauber. Sie kommt regelmäßig, zum Beispiel jeden Tag oder jede Woche. Die Grundreinigung stellt einen guten Zustand wieder her. Sie löst alten Schmutz und ist nur selten nötig, etwa vor einem Einzug oder wenn der Boden stumpf bleibt. Meist braucht ein Gebäude beides, eins nach dem anderen.",
+    "Die Unterhaltsreinigung hält Räume sauber. Sie findet regelmäßig statt, zum Beispiel jeden Tag oder jede Woche. Die Grundreinigung stellt einen guten Zustand wieder her. Sie löst alten Schmutz und ist nur selten nötig, etwa vor einem Einzug oder wenn der Boden stumpf bleibt. Meist braucht ein Gebäude beides, eins nach dem anderen.",
   bild: { scene: "objekt-grund" },
   sections: [
     {
@@ -61,7 +61,7 @@ export const unterhaltOderGrund: GuideContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Grundreinigung", text: "Alter Schmutz und alte Pflegefilme kommen herunter. Der Boden ist danach wieder offen und sauber." },
+            { title: "Grundreinigung", text: "Alter Schmutz und alte Pflegefilme kommen herunter. Der Boden ist danach sauber, hat aber noch keinen Schutz." },
             { title: "Einpflege", text: "Manche Böden bekommen eine neue Schutzschicht. Sie muss trocknen, bevor jemand darüberläuft." },
             { title: "Unterhaltsreinigung", text: "Ab jetzt geht es nach Plan weiter. So bleibt der Boden lange in gutem Zustand." },
             { title: "Prüfen", text: "Sehen Sie sich den Boden ab und zu genau an. Wird er wieder stumpf, ist die nächste Grundreinigung fällig." },

@@ -43,7 +43,7 @@ export const SERVICES = [
   {
     slug: "treppenhausreinigung",
     title: "Treppenhausreinigung",
-    line: "Für Hausverwaltungen und Eigentümergemeinschaften",
+    line: "Für Hausverwaltungen, Vermieter und Eigentümergemeinschaften",
     group: "innen",
     fern: false,
   },

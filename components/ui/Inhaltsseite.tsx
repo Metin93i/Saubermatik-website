@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { grundfarbe } from "@/components/three/grund";
-import { SCENES } from "@/components/three/scenes";
+import { SCENES, sceneAusschnitt } from "@/components/three/scenes";
 import { Abschluss } from "@/components/ui/Abschluss";
 import { Bildband } from "@/components/ui/Bildband";
 import { Bloecke } from "@/components/ui/Bloecke";
@@ -24,7 +24,7 @@ function auslagenVon(section: Abschnitt): Auslage[] | null {
   const auslagen = block.items.flatMap(({ href, bild }): Auslage[] => {
     if (!bild) return [];
     return "scene" in bild
-      ? [{ href, src: SCENES[bild.scene].poster, grund: grundfarbe(bild.scene), position: "0 50%" }]
+      ? [{ href, src: SCENES[bild.scene].poster, grund: grundfarbe(bild.scene), position: sceneAusschnitt(bild.scene) }]
       : [{ href, src: PHOTOS[bild.photo].src, grund: "transparent", position: bild.position ?? "50% 50%" }];
   });
   return auslagen.length === block.items.length ? auslagen : null;

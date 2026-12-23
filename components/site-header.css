@@ -25,6 +25,17 @@
   border-bottom: 1px solid var(--color-linie);
 }
 
+/* Quer gehaltenes Handy oder starke Vergrößerung: Der Kopf scrollt mit. Sonst bleibt kaum Platz zum Lesen. */
+@media (max-height: 23.99rem) {
+  .kopf {
+    position: relative;
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+  }
+}
+
 .kopf__zeile {
   display: flex;
   height: calc(var(--kopf) - 1px);
@@ -208,6 +219,12 @@
 
 .menue__kontakt .btn {
   padding-inline: 0.5rem;
+}
+
+@media (max-width: 14.99rem) {
+  .menue__kontakt {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .menue__zeit {

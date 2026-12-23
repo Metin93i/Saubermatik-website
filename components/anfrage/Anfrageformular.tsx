@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { fertigeDateien, leereAblage } from "@/components/anfrage/ablage";
 import { Dateien, DateienStand } from "@/components/anfrage/Dateien";
 import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Liste, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
@@ -11,6 +11,10 @@ import { SCHRITT_VON, pruefeAnfrage } from "@/lib/anfrage/pruefen";
 type SchrittNr = 1 | 2 | 3;
 const SCHRITTE = ["Leistung", "Umfang", "Kontakt"] as const;
 const ANKER = "#schritt-";
+/** Merkt im Verlauf des Browsers, dass ein Schritt über „Weiter“ kam. */
+const VON_SCHRITT = "vonSchritt";
+/** Merkt im Verlauf, dass die Vorauswahl dieser Adresse schon im Formular steht. */
+const EINGETRAGEN = "vorwahlEingetragen";
 const FORM_ID = "kontakt-anfrage";
 
 /** Kommt das Skript der Seite nicht an, stehen nach sechs Sekunden alle Fragen untereinander. Dann lässt sich das Formular auch so absenden. */
@@ -31,11 +35,6 @@ const FUER: Record<string, readonly Leistung[]> = {
 /** Hier ist „Wie oft?“ keine sinnvolle Frage: Der Winterdienst richtet sich nach dem Wetter, geräumt wird einmal. */
 const OHNE_TURNUS: readonly string[] = ["winterdienst", "entruempelung"] satisfies readonly Leistung[];
 
-function hoereAdresse(cb: () => void) {
-  window.addEventListener("popstate", cb);
-  return () => window.removeEventListener("popstate", cb);
-}
-
 /** Vorauswahl aus der Adresse, zum Beispiel /kontakt?leistung=winterdienst&objekt=wohnanlage&ort=Balingen */
 function vorwahlAus(adresse: string): { leistungen: string[]; objektart: string; ort: string } {
   const query = new URLSearchParams(adresse);
@@ -48,8 +47,11 @@ function vorwahlAus(adresse: string): { leistungen: string[]; objektart: string;
   };
 }
 
-/** Diese Vorauswahl steht schon im Formular. Wer mit einer neuen zurückkommt, bekommt sie dazu. */
-let letzteVorwahl = "";
+/**
+ * Was die Adresse zuletzt ins Formular eingetragen hat. Wer mit einer neuen Vorauswahl zurückkommt, bekommt die neue Leistung dazu.
+ * Gebäude und Ort gibt es nur einmal: Die neue Vorauswahl ersetzt die alte. Was der Besucher selbst eingetragen hat, bleibt.
+ */
+let vorgabe = { adresse: "", objektart: "", ort: "" };
 
 /** Der Schritt aus der Adresse. Fehlt in Schritt 1 noch etwas, geht es dort weiter. */
 function schrittAusAdresse(form: HTMLFormElement | null): SchrittNr {
@@ -74,47 +76,45 @@ export function Anfrageformular() {
     },
     onGesendet: leereAblage,
   });
-  const adresse = useSyncExternalStore(
-    hoereAdresse,
-    () => window.location.search,
-    () => "",
-  );
-  const vorwahl = vorwahlAus(adresse);
+  const [vorher] = useState(() => vorgabe);
+  const [eingetragen] = useState(() => typeof window !== "undefined" && Boolean(window.history.state?.[EINGETRAGEN]));
+  /** Die Anfrage ist schon abgeschickt oder dabei gescheitert, während eine andere Seite offen war. Dann geht es beim Absenden weiter. */
+  const [unterwegs] = useState(() => sendet || Boolean(meldung));
   const [schritt, setSchritt] = useState<SchrittNr>(1);
   const [alles, setAlles] = useState(false);
-  const [eigene, setEigene] = useState<readonly string[] | null>(werte.leistungen ?? null);
-  const [eigenesObjekt, setEigenesObjekt] = useState<string | null>(werte.objektart?.[0] ?? null);
+  const [leistungen, setLeistungen] = useState<readonly string[]>(werte.leistungen ?? []);
+  const [objektart, setObjektart] = useState(werte.objektart?.[0] ?? "");
   const [kanal, setKanal] = useState<Kanal>((werte.kanal?.[0] as Kanal | undefined) ?? "email");
   const [start, setStart] = useState(werte.start?.[0] ?? "");
   const titel = useRef<(HTMLHeadingElement | null)[]>([]);
   const gewechselt = useRef<"" | "vor" | "zurueck">("");
 
-  const leistungen = eigene ?? vorwahl.leistungen;
-  const objektart = eigenesObjekt ?? vorwahl.objektart;
   /** Stehen alle Schritte untereinander, sind auch alle Fragen sichtbar. */
   const alleFragen = !bereit || alles;
   const passt = (welche: readonly string[]) => alleFragen || leistungen.some((l) => welche.includes(l));
 
   // Was schon ausgewählt ist, bleibt: von vorhin, nach dem Neuladen oder aus der Zeit, bevor das Skript geladen war.
+  // Die Vorauswahl aus der Adresse kommt einmal dazu. Danach gilt nur noch, was im Formular steht, auch nach der Zurück-Taste.
   useLayoutEffect(() => {
     const form = formRef.current;
     if (!form) return;
     const da = new FormData(form);
-    const neu = werte.leistungen && window.location.search !== letzteVorwahl ? vorwahlAus(window.location.search).leistungen : [];
-    letzteVorwahl = window.location.search;
-    if (da.has("leistungen")) setEigene([...new Set([...da.getAll("leistungen").map(String), ...neu])]);
-    if (da.has("objektart")) setEigenesObjekt(String(da.get("objektart")));
+    const adresse = window.location.search;
+    const neu = vorwahlAus(adresse);
+    vorgabe = { adresse, objektart: neu.objektart || vorher.objektart, ort: neu.ort || vorher.ort };
+    const wieder = Object.keys(werte).length > 0;
+    const dazu = (wieder ? !eingetragen && adresse !== vorher.adresse : !da.has("leistungen")) ? neu.leistungen : [];
+    window.history.replaceState({ ...window.history.state, [EINGETRAGEN]: true }, "");
+    setLeistungen([...new Set([...da.getAll("leistungen").map(String), ...dazu])]);
+    const objekt = String(da.get("objektart") ?? "");
+    setObjektart((!objekt || objekt === vorher.objektart ? neu.objektart : "") || objekt);
+    const ort = form.elements.namedItem("ort");
+    if (ort instanceof HTMLInputElement && neu.ort && (!ort.value || ort.value === vorher.ort)) ort.value = neu.ort;
     setKanal(da.get("kanal") as Kanal);
     setStart(String(da.get("start") ?? ""));
     setAlles(Boolean(form.dataset.alles));
-    setSchritt(schrittAusAdresse(form));
-  }, [formRef, werte]);
-
-  // Der Ort aus der Adresse kommt nur in ein leeres Feld.
-  useEffect(() => {
-    const feld = formRef.current?.elements.namedItem("ort");
-    if (feld instanceof HTMLInputElement && !feld.value) feld.value = vorwahl.ort;
-  }, [formRef, vorwahl.ort]);
+    setSchritt(unterwegs ? 3 : schrittAusAdresse(form));
+  }, [formRef, werte, vorher, eingetragen, unterwegs]);
 
   // Die Zurück-Taste des Browsers geht einen Schritt zurück, statt das Formular zu verlassen.
   useEffect(() => {
@@ -147,9 +147,17 @@ export function Anfrageformular() {
   /** Jeder Schritt vorwärts bekommt einen eigenen Eintrag im Verlauf. Ein Sprung zu einem Fehler ersetzt den aktuellen. */
   function geheZu(n: SchrittNr, sprung = false) {
     if (sprung || window.location.hash !== `${ANKER}${schritt}`) window.history.replaceState(null, "", `${ANKER}${sprung ? n : schritt}`);
-    if (!sprung) window.history.pushState(null, "", `${ANKER}${n}`);
+    if (!sprung) window.history.pushState({ [VON_SCHRITT]: schritt }, "", `${ANKER}${n}`);
     gewechselt.current = "vor";
     setSchritt(n);
+  }
+
+  /** Der Knopf „Zurück“. Kam dieser Schritt nicht über „Weiter“, führt der Verlauf auf eine andere Seite. Dann nur den Schritt wechseln. */
+  function zurueck() {
+    if (window.history.state?.[VON_SCHRITT]) return window.history.back();
+    window.history.replaceState(null, "", `${ANKER}${schritt - 1}`);
+    gewechselt.current = "zurueck";
+    setSchritt((schritt - 1) as SchrittNr);
   }
 
   function weiter() {
@@ -216,9 +224,9 @@ export function Anfrageformular() {
             wahl={LEISTUNGEN}
             spalten={3}
             gewaehlt={leistungen}
-            onWahl={(v, an) => setEigene(an ? [...leistungen, v] : leistungen.filter((l) => l !== v))}
+            onWahl={(v, an) => setLeistungen(an ? [...leistungen, v] : leistungen.filter((l) => l !== v))}
           />
-          <Auswahl name="objektart" typ="radio" label="Um was für ein Gebäude geht es?" wahl={OBJEKTARTEN} spalten={3} gewaehlt={[objektart]} onWahl={setEigenesObjekt} />
+          <Auswahl name="objektart" typ="radio" label="Um was für ein Gebäude geht es?" wahl={OBJEKTARTEN} spalten={3} gewaehlt={[objektart]} onWahl={setObjektart} />
           <Eingabe
             name="ort"
             label="Ort oder Postleitzahl des Gebäudes"
@@ -248,11 +256,14 @@ export function Anfrageformular() {
               className="feld--schmal"
             />
           ) : null}
+          {objektart === "wohnanlage" || alleFragen ? (
+            <Eingabe name="haeuser" label={alleFragen ? "Wohnanlage: Wie viele Häuser sind es?" : "Wie viele Häuser sind es?"} maxLength={80} className="feld--schmal" />
+          ) : null}
           {passt(FUER.flaeche) ? <Auswahl name="flaeche" typ="radio" label="Wie groß ist die Fläche ungefähr?" wahl={FLAECHEN} spalten={3} /> : null}
           {passt(FUER.haus) ? (
             <div className="formular__paar formular__paar--kurz">
-              <Eingabe name="etagen" label="Etagen" inputMode="numeric" maxLength={20} />
-              <Eingabe name="wohnungen" label="Wohnungen" inputMode="numeric" maxLength={20} />
+              <Eingabe name="etagen" label="Etagen" maxLength={80} />
+              <Eingabe name="wohnungen" label="Wohnungen" maxLength={80} />
             </div>
           ) : null}
           {passt(FUER.anzahl) ? <Eingabe name="anzahl" label="Wie viele Fenster oder Raffstores ungefähr?" maxLength={80} className="feld--schmal" /> : null}
@@ -265,12 +276,18 @@ export function Anfrageformular() {
             {start === "termin" ? <Eingabe name="termin" label="Welcher Termin?" hinweis="Zum Beispiel 15. März oder Ende Mai." maxLength={80} /> : null}
           </div>
           <Dateien id="anfrage-dateien" />
-          <Textfeld name="nachricht" label="Was sollten wir noch wissen?" hinweis="Zum Beispiel Zugang, gewünschte Zeiten oder Besonderheiten." rows={4} maxLength={2000} />
+          <Textfeld
+            name="nachricht"
+            label="Was sollten wir noch wissen?"
+            hinweis={`Zum Beispiel ${objektart === "wohnanlage" ? "Adressen weiterer Häuser, Zugang oder gewünschte Zeiten" : "Zugang, gewünschte Zeiten oder Besonderheiten"}.`}
+            rows={4}
+            maxLength={2000}
+          />
           <div className="formular__knoepfe nur-js">
             <button type="button" className="btn btn--orange" onClick={weiter}>
               Weiter
             </button>
-            <button type="button" className="btn btn--linie" onClick={() => window.history.back()}>
+            <button type="button" className="btn btn--linie" onClick={zurueck}>
               Zurück
             </button>
           </div>
@@ -329,7 +346,7 @@ export function Anfrageformular() {
               <button type="submit" className="btn btn--orange" aria-disabled={sendet || undefined}>
                 {sendet ? "Wird gesendet" : "Anfrage senden"}
               </button>
-              <button type="button" className="btn btn--linie nur-js" onClick={() => window.history.back()}>
+              <button type="button" className="btn btn--linie nur-js" onClick={zurueck}>
                 Zurück
               </button>
             </div>

@@ -11,7 +11,8 @@ const BILDER: Record<(typeof AUDIENCES)[number]["slug"], Ansicht> = {
 export const BRANCHEN: PageContent = {
   path: "/zielgruppen",
   meta: {
-    title: "Reinigung für Verwaltungen, Büros und Praxen",
+    title: "Reinigung für Hausverwaltung, Büro, Praxis und Zuhause",
+    absoluteTitle: true,
     description:
       "Für wen Saubermatik arbeitet: Hausverwaltungen und WEG, Büros und Gewerbe, Arztpraxen und Privathaushalte im Zollernalbkreis und in der Nachbarschaft.",
   },

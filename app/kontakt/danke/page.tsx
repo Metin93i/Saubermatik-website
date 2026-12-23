@@ -46,7 +46,7 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
         {nr ? (
           <div className="mt-7">
             <p className="danke__nummer">{nr}</p>
-            <p className="mt-3 max-w-[34rem] text-grau">Das ist Ihre Nummer. Nennen Sie sie bitte, wenn Sie uns anrufen oder schreiben.</p>
+            <p className="mt-3 max-w-[34rem] text-grau">Unter dieser Nummer finden wir Ihre Nachricht. Nennen Sie sie bitte, wenn Sie uns anrufen oder schreiben.</p>
           </div>
         ) : null}
         <div className="mt-7 flex flex-wrap gap-3">

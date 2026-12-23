@@ -15,7 +15,8 @@ export type Block =
   /** `lang` nur für Sätze in einer anderen Sprache. */
   | { kind: "text"; text: Satz | readonly Satz[]; lang?: "en" }
   | { kind: "schritte"; items: readonly Schritt[] }
-  | { kind: "liste"; items: readonly Satz[] }
+  /** `art: "nein"` für Dinge, die es nicht gibt. Dann sind die Quadrate leer. */
+  | { kind: "liste"; items: readonly Satz[]; art?: "nein" }
   /** Was dazugehört und was nicht. */
   | { kind: "umfang"; ja: { title: string; items: readonly Satz[] }; nein: { title: string; items: readonly Satz[] } }
   | { kind: "tabelle"; caption: string; head: readonly string[]; rows: readonly (readonly Satz[])[] }

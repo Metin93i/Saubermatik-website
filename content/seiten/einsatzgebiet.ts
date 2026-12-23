@@ -72,7 +72,7 @@ export const EINSATZGEBIET: PageContent = {
           kind: "links",
           items: [
             { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Für viele Raffstores an einem Termin lohnt sich die Anfahrt." },
-            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten und schwer erreichbare Flächen." },
+            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten. Wie wir herankommen, sehen wir bei der Besichtigung." },
             { href: "/leistungen/fassadenreinigung", title: "Fassaden", line: "Schonend und passend zum Material." },
           ],
         },

@@ -33,7 +33,7 @@ export const entruempelung: ServiceContent = {
             "Ein Haushalt wird aufgelöst, zum Beispiel nach einem Todesfall oder beim Umzug ins Pflegeheim.",
             "Eine Wohnung muss vor der Übergabe leer sein.",
             "Mieter sind ausgezogen und haben Dinge zurückgelassen.",
-            "Keller, Dachboden oder Garage sind über die Jahre vollgelaufen.",
+            "Keller, Dachboden oder Garage sind über die Jahre immer voller geworden.",
             "Ein Laden, ein Büro oder ein Lager wird geschlossen.",
           ],
         },

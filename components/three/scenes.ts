@@ -17,9 +17,9 @@ export const OBJEKT_SHOTS = ["fenster", "treppenhaus", "unterhalt", "praxis", "g
 export type ObjektShot = (typeof OBJEKT_SHOTS)[number];
 
 /** Große Bühne mit Kamerafahrt. */
-const STAGE = { width: 2240, height: 1400, safe: 1, anchor: 1.2, fit: "voll" } as const;
-/** Einzelmodell auf eigener Platte, frei auf der Seite. */
-const PIECE = { width: 1600, height: 1200, safe: 1.05, anchor: 0, fit: "frei" } as const;
+const STAGE = { width: 2240, height: 1400, safe: 0.85, anchor: 1.2, fit: "voll" } as const;
+/** Einzelmodell auf eigener Platte, frei auf der Seite. Das Bild ist breiter als das Modell, damit auch der Schatten ganz darauf passt. */
+const PIECE = { width: 2160, height: 1200, safe: 1.05, anchor: 0, fit: "frei" } as const;
 
 export const SCENES = {
   objekt: {
@@ -27,6 +27,7 @@ export const SCENES = {
     progress: 0,
     poster: "/3d/objekt.webp",
     ...STAGE,
+    width: 2480,
     fit: "frei",
     alt: "Modell eines Bürogebäudes mit gläsernem Treppenturm. Eine Person in oranger Jacke reinigt das Glas mit einer Teleskopstange.",
   },
@@ -131,6 +132,8 @@ export const SCENES = {
 } as const;
 
 export type SceneId = keyof typeof SCENES;
+/** Ausschnitt, wenn das Standbild eine Fläche füllt: Freie Modelle stehen in der Mitte, Nahansichten beginnen links. */
+export const sceneAusschnitt = (id: SceneId) => (SCENES[id].fit === "frei" ? "50% 50%" : "0 50%");
 /** Nahansicht einer Ansicht, falls sie eine hat. */
 export function sceneShot(id: SceneId): ObjektShot | undefined {
   const s = SCENES[id];

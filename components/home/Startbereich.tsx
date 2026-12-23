@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ObjektTour } from "@/components/home/ObjektTour";
+import { Anrufen } from "@/components/ui/Anrufen";
 import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
 import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
 import { PHOTOS, type PhotoId } from "@/lib/config/photos";
 import { getService, type ServiceSlug } from "@/lib/config/services";
-import { getBusinessPhone } from "@/lib/phone";
 
 function Kapitel({
   id,
@@ -54,7 +54,6 @@ function Kapitel({
 
 /** Kopfbereich der Startseite und Rundgang durch alle Leistungen. */
 export function Startbereich() {
-  const phone = getBusinessPhone();
   return (
     <ObjektTour
       hero={
@@ -69,9 +68,7 @@ export function Startbereich() {
           </p>
           <div data-kopfknoepfe className="mt-6 flex flex-wrap gap-3 lg:mt-8">
             <Button href={REQUEST_HREF}>{REQUEST_LABEL}</Button>
-            <Button href={phone.telHref} variant="linie">
-              Anrufen
-            </Button>
+            <Anrufen />
           </div>
           <p className="type-klein mt-4 text-grau">Besichtigung und Angebot sind kostenlos und unverbindlich.</p>
         </>
@@ -107,7 +104,7 @@ export function Startbereich() {
         <p>Wir mähen, schneiden und halten Wege sauber. Als Hausmeisterservice sehen wir regelmäßig nach Ihrem Objekt.</p>
       </Kapitel>
       <Kapitel id="winter" station={4} title="Winterdienst auf der Alb" services={["winterdienst"]}>
-        <p>Wir räumen und streuen Wege und Zufahrten. Umfang, Zeiten und Auslösung halten wir vorher schriftlich fest.</p>
+        <p>Wir räumen und streuen Wege und Zufahrten. Umfang, Zeiten und wann wir ausrücken, halten wir vorher schriftlich fest.</p>
       </Kapitel>
       <Kapitel id="melden" station={5} title="Etwas fällt auf? Code scannen.">
         <p>

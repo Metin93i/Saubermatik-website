@@ -37,7 +37,7 @@ export const albstadt: CityContent = {
         },
         {
           kind: "text",
-          text: "Dazu kommen [Büroreinigung](/zielgruppen/buero-gewerbe), [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen), [Fensterreinigung](/leistungen/fenster-glasreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Hausmeisterservice](/leistungen/hausmeisterservice), [Gartenpflege](/leistungen/gruenanlagenpflege) und [Entrümpelung](/leistungen/entruempelung).",
+          text: "Mehr zu Büro und Praxis steht unter [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen). Dazu kommen [Fensterreinigung](/leistungen/fenster-glasreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Hausmeisterservice](/leistungen/hausmeisterservice), [Gartenpflege](/leistungen/gruenanlagenpflege) und [Entrümpelung](/leistungen/entruempelung).",
         },
       ],
     },
@@ -80,7 +80,7 @@ export const albstadt: CityContent = {
           kind: "text",
           text: [
             "In Albstadt müssen Anlieger den Gehweg vor ihrem Grundstück auch ohne Schnee sauber halten. Dazu gehören das Unkraut in der Fuge am Bordstein und das Laub von städtischen Bäumen.",
-            "Wer das nicht selbst machen möchte, kann es abgeben. Es passt gut zum [Hausmeisterservice](/leistungen/hausmeisterservice) oder zur [Grünanlagenpflege](/leistungen/gruenanlagenpflege).",
+            "An Wohnanlagen und Mehrfamilienhäusern übernehmen wir das. Es passt gut zum [Hausmeisterservice](/leistungen/hausmeisterservice) oder zur [Grünanlagenpflege](/leistungen/gruenanlagenpflege).",
           ],
         },
       ],

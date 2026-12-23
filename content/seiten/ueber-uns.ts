@@ -91,6 +91,7 @@ export const UEBER_UNS: PageContent = {
         },
         {
           kind: "liste",
+          art: "nein",
           items: [
             "Keinen Notdienst und keine Bereitschaft rund um die Uhr.",
             "Keine Preisliste im Internet. Den Preis nennen wir nach der kostenlosen Besichtigung.",

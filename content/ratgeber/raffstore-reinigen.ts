@@ -32,7 +32,7 @@ export const raffstoreReinigen: GuideContent = {
             { title: "Groben Schmutz lösen", text: "Nehmen Sie eine weiche Bürste oder einen schwachen Wasserstrahl. Halten Sie Wasser von Motor, Kabeln und Oberschiene fern. Die Führungsschienen reinigen Sie am besten trocken. ROMA schreibt das so vor." },
             { title: "Lamellen wischen", text: "Wischen Sie jede Lamelle einzeln mit einem weichen, feuchten Tuch. Bei Bedarf hilft ein mildes, stark verdünntes Mittel. Drücken Sie nicht fest, sonst knickt die Lamelle. Vorsicht: Die Kanten flacher Lamellen sind scharf. Streichen Sie nicht darüber und greifen Sie nicht zwischen den Lamellen hindurch." },
             { title: "Klar nachspülen", text: "Spülen Sie mit klarem Wasser nach, bevor der gelöste Schmutz antrocknet. Kalkarmes Wasser ist am besten." },
-            { title: "Trocknen und prüfen", text: "Öffnen und schließen Sie die Lamellen, damit das Wasser abläuft. Fahren Sie die Anlage danach einmal unter Aufsicht hoch und herunter." },
+            { title: "Trocknen und prüfen", text: "Schalten Sie den Strom wieder ein. Öffnen und schließen Sie die Lamellen, damit das Wasser abläuft. Fahren Sie die Anlage einmal unter Aufsicht hoch und herunter. Zum Schluss schalten Sie die Automatik wieder ein." },
           ],
         },
       ],
@@ -48,7 +48,7 @@ export const raffstoreReinigen: GuideContent = {
           rows: [
             ["ROMA", "Spätestens einmal im Jahr, auch die seitlichen Führungen. Im eigenen Ratgeber nennt ROMA mindestens zweimal.", "Nahe an Industrie oder Bahnstrecken"],
             ["WAREMA", "Mindestens einmal im Jahr", "Nahe an Industrie oder stark befahrenen Straßen"],
-            ["Schlotterer", "Mindestens zweimal im Jahr, Behang und Führungen", "Nahe an viel befahrenen Straßen, Bahnstrecken oder Industrie"],
+            ["Schlotterer", "Mindestens zweimal im Jahr, Lamellen und Führungen", "Nahe an viel befahrenen Straßen, Bahnstrecken oder Industrie"],
             ["Griesser", "Allgemein meist einmal im Jahr, am besten im Frühling. Eine Anleitung für Lamellen nennt mehrmals im Jahr.", "Zweimal unter Bäumen, an Hauptstraßen und auf der Wetterseite"],
           ],
         },
@@ -125,7 +125,7 @@ export const raffstoreReinigen: GuideContent = {
         {
           kind: "text",
           text: [
-            "Bei zwei Raffstores im Erdgeschoss brauchen Sie keine Firma. Anders ist es bei vielen Behängen, in oberen Stockwerken oder bei Schmutz aus mehreren Jahren.",
+            "Bei zwei Raffstores im Erdgeschoss brauchen Sie keine Firma. Anders ist es bei vielen Raffstores, in oberen Stockwerken oder bei Schmutz aus mehreren Jahren.",
             "Saubermatik reinigt jede Lamelle einzeln, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Vorher sehen wir uns Lamellen, Bänder und Führungen auf sichtbare Schäden an.",
           ],
         },

@@ -21,6 +21,7 @@ export type AnfrageDaten = {
   wunsch: string;
   gebaeude: string;
   flaeche: string;
+  haeuser: string;
   etagen: string;
   wohnungen: string;
   anzahl: string;
@@ -105,7 +106,18 @@ export function istEmail(v: string): boolean {
 
 /** Findet die Nummer auch in „0151 2345678 (ab 17 Uhr)“. Mindestens sechs Ziffern. */
 export const TELEFONNUMMER = /[+(]?\d(?:[\s()/.-]*\d){5,}/;
-export const istTelefon = (v: string): boolean => TELEFONNUMMER.test(v);
+
+/**
+ * Eine vollständige Nummer mit Vorwahl. Sie ist oft der einzige Weg zurück zum Kunden.
+ * Vorn steht 0, + oder 49. Danach hat eine deutsche Handynummer mindestens zehn Ziffern. Beim Festnetz gibt es sehr kurze Nummern.
+ */
+export function istTelefon(v: string): boolean {
+  const nummer = TELEFONNUMMER.exec(v)?.[0] ?? "";
+  const ziffern = nummer.replace(/\D/g, "");
+  if (!/^\(?[+0]/.test(nummer) && !/^49\d{8}/.test(ziffern)) return false;
+  const rest = ziffern.replace(/^(?:0049|49|0)0?/, "");
+  return rest.length >= (/^1[567]/.test(rest) ? 10 : 7);
+}
 
 const NAME = "Bitte geben Sie Ihren Namen ein.";
 const TELEFON = "Bitte geben Sie eine Telefonnummer mit Vorwahl ein, zum Beispiel 07431 123456.";
@@ -119,8 +131,9 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
     wunsch: zeile(fd, "wunsch", 300),
     gebaeude: zeile(fd, "gebaeude", 120),
     flaeche: auswahl(fd, "flaeche", FLAECHEN),
-    etagen: zeile(fd, "etagen", 20),
-    wohnungen: zeile(fd, "wohnungen", 20),
+    haeuser: zeile(fd, "haeuser", 80),
+    etagen: zeile(fd, "etagen", 80),
+    wohnungen: zeile(fd, "wohnungen", 80),
     anzahl: zeile(fd, "anzahl", 80),
     hoehe: auswahl(fd, "hoehe", HOEHEN),
     aussen: zeile(fd, "aussen", 300),
@@ -185,7 +198,7 @@ export function spamHinweise(fd: FormData): string[] {
   // Ein Link in der Nachricht kann stimmen. In Name, Ort oder Anzahl hat er nichts zu suchen.
   if (
     links("nachricht", "thema", "text", "firma", "wunsch") > 1 ||
-    links("name", "ort", "gebaeude", "etagen", "wohnungen", "anzahl", "aussen", "raeumen", "termin", "telefon")
+    links("name", "ort", "gebaeude", "haeuser", "etagen", "wohnungen", "anzahl", "aussen", "raeumen", "termin", "telefon")
   ) {
     hinweise.push("Links im Text");
   }

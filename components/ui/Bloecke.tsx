@@ -27,7 +27,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
       return <Schritte items={block.items} breit={breit} />;
     case "liste":
       return (
-        <ul className="punkte">
+        <ul className="punkte" data-art={block.art}>
           {block.items.map((t) => (
             <li key={t.slice(0, 60)}>
               <Satz>{t}</Satz>

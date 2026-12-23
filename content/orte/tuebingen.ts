@@ -7,9 +7,9 @@ export const tuebingen: CityContent = {
   path: "/standorte/tuebingen",
   line: "Kernstadt und acht Stadtteile, auch regelmäßig.",
   meta: {
-    title: "Gebäudereinigung Tübingen: Büro, Praxis, WEG",
+    title: "Gebäudereinigung Tübingen: Praxis und Kanzlei",
     description:
-      "Gebäudereinigung in Tübingen und acht Stadtteilen: Büro, Praxis, Treppenhaus, Glas und Raffstore, auch jede Woche. Betrieb aus Meßstetten, Angebot kostenlos.",
+      "Gebäudereinigung in Tübingen: Büro, Praxis und Treppenhaus auch jede Woche, dazu Glas und Raffstore. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Tübingen",
   h1: "Gebäudereinigung in Tübingen",
@@ -50,7 +50,7 @@ export const tuebingen: CityContent = {
           kind: "text",
           text: [
             "In Tübingen müssen Anlieger Schmutz, Unrat und Laub vom Gehweg entfernen. Das gilt nach Bedarf, mindestens aber einmal pro Woche. So steht es in der Satzung der Stadt.",
-            "Diese Aufgabe können Sie abgeben. Wir übernehmen sie zusammen mit dem Treppenhaus. Dann ist der Weg vom Gehweg bis zur Wohnungstür an einem Termin sauber.",
+            "Die Arbeit können Sie abgeben. Kommen wir jede Woche ins Treppenhaus, reinigen wir den Gehweg auf Wunsch gleich mit. Dann ist der Weg bis zur Wohnungstür an einem Termin sauber.",
           ],
         },
         {

@@ -102,8 +102,8 @@ export const SECUREOPS: PageContent = {
       answer: "Nein. SecureOps ist Teil unserer Dienstleistung, keine separate Software, die Sie kaufen. Was wir dokumentieren, stimmen wir je Objekt mit Ihnen ab.",
     },
     {
-      question: "Wer kann auf meine Objektdaten zugreifen?",
-      answer: "Ihr Zugang ist persönlich und auf Ihre Objekte beschränkt.",
+      question: "Was sehe ich in meinem Zugang?",
+      answer: "Nur die Daten Ihrer eigenen Objekte. Ihr Zugang ist persönlich.",
     },
     {
       question: "Wird jemand überwacht?",

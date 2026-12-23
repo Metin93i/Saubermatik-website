@@ -57,14 +57,19 @@
     --spalten: 3;
   }
 
+  .schritte--breit li {
+    padding: 4.25rem 2.5rem 0 0;
+  }
+
   @media (max-width: 79.99rem) {
     .schritte--breit[data-n="5"] {
       --spalten: 3;
     }
-  }
 
-  .schritte--breit li {
-    padding: 4.25rem 2.5rem 0 0;
+    /* Vier Spalten sind hier schmal. „Unterhaltsreinigung“ soll trotzdem in eine Zeile passen. */
+    .schritte--breit li {
+      padding-right: 1.5rem;
+    }
   }
 
   .schritte--breit li::before {

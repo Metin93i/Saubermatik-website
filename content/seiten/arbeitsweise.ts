@@ -82,7 +82,7 @@ export const ARBEITSWEISE: PageContent = {
         },
         {
           kind: "text",
-          text: "Reinigungs- und Desinfektionsmittel setzen wir nach anerkannten Standards ein und stimmen sie auf Ihre Flächen ab.",
+          text: "Reinigungs- und Desinfektionsmittel stimmen wir auf Ihre Flächen ab.",
         },
       ],
     },

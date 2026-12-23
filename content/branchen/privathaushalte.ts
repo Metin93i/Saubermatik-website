@@ -15,11 +15,11 @@ export const privat: AudienceContent = {
   crumb: "Privathaushalte",
   h1: "Reinigung für Haus und Wohnung",
   lead:
-    "Saubermatik reinigt auch bei Privatkunden: Fenster, Raffstores und ganze Wohnungen vor dem Einzug oder nach dem Auszug. Auch Keller und Haushalte räumen wir aus. Das Angebot ist kostenlos.",
+    "Saubermatik reinigt auch bei Privatkunden: Fenster, Raffstores und ganze Wohnungen vor dem Einzug oder nach dem Auszug. Wir entrümpeln auch Keller und lösen Haushalte auf. Das Angebot ist kostenlos.",
   bild: { scene: "raffstore" },
   facts: [
     { term: "Für wen", text: "Eigentümer und Mieter" },
-    { term: "Termine", text: "Einmal oder jedes Jahr" },
+    { term: "Termine", text: "Einmalig oder zu festen Zeiten im Jahr" },
     { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
@@ -41,7 +41,7 @@ export const privat: AudienceContent = {
     },
     {
       id: "termine",
-      title: "Einmal oder jedes Jahr",
+      title: "Einmalig oder zu festen Terminen",
       blocks: [
         {
           kind: "text",

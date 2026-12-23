@@ -39,6 +39,7 @@ export default function KontaktPage() {
                 <a href={phone.telHref} className="link tabular-nums">
                   {phone.display}
                 </a>
+                <span className="kontakt__zeit">{SITE_HOURS.text}</span>
               </dd>
             </div>
             <div>
@@ -49,7 +50,7 @@ export default function KontaktPage() {
                 </a>
               </dd>
             </div>
-            <div className="kontakt__spaeter">
+            <div>
               <dt>Rückruf</dt>
               <dd>
                 <a href="#rueckruf" className="link">
@@ -57,7 +58,7 @@ export default function KontaktPage() {
                 </a>
               </dd>
             </div>
-            <div className="kontakt__spaeter">
+            <div className="kontakt__erreichbar">
               <dt>Erreichbar</dt>
               <dd>{SITE_HOURS.text}</dd>
             </div>

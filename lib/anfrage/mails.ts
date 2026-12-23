@@ -38,6 +38,7 @@ function umfang(d: AnfrageDaten, nurListen = false): Zeile[] {
     ["Gebäude", gebaeude(d, frei(d.gebaeude))],
     ["Ort", frei(d.ort)],
     ["Fläche", labelOf(FLAECHEN, d.flaeche)],
+    ["Häuser", frei(d.haeuser)],
     ["Etagen", frei(d.etagen)],
     ["Wohnungen", frei(d.wohnungen)],
     ["Anzahl", frei(d.anzahl)],
@@ -57,6 +58,9 @@ function tabelle(zeilen: Zeile[]): string {
     .join("")}</table>`;
 }
 
+/** Gewünschter Weg für die Antwort. Stammt ganz aus Auswahlfeldern. */
+const antwortPer = (d: AnfrageDaten) => labelOf(KANAELE, d.kanal) + (d.zeit ? `, am besten ${labelOf(ZEITEN, d.zeit)}` : "");
+
 const textTabelle = (zeilen: Zeile[]) => zeilen.map(([k, v]) => `${k}: ${v}`).join("\n");
 
 function knopf(href: string, label: string, haupt = false): string {
@@ -71,9 +75,13 @@ function rahmen(titel: string, inhalt: string): string {
 const absatz = (s: string) => `<p style="margin:0 0 16px">${escapeHtml(s).replaceAll("\n", "<br>")}</p>`;
 const zwischen = (s: string) => `<h2 style="margin:24px 0 8px;font-size:17px">${escapeHtml(s)}</h2>`;
 
-/** Macht aus „+49 (0)151 234567 (ab 17 Uhr)“ die wählbare Nummer „+49151234567“. */
+/** Hier beginnt nach „/“ oder „ - “ eine zweite Nummer mit eigener Vorwahl. „0151/234567“ bleibt eine Nummer. */
+const ZWEITE_NUMMER = /\s*\/\s*(?=\(?(?:\+|0)\d{2})|\s+-\s+(?=\(?(?:\+|0)\d{2})/;
+
+/** Macht aus „+49 (0)151 234567 (ab 17 Uhr)“ die wählbare Nummer „+49151234567“. Stehen zwei Nummern da, gilt die erste. */
 function waehlbar(eingabe: string): string {
-  return (TELEFONNUMMER.exec(eingabe)?.[0] ?? "")
+  const nummer = eingabe.split(ZWEITE_NUMMER).find((teil) => TELEFONNUMMER.test(teil)) ?? eingabe;
+  return (TELEFONNUMMER.exec(nummer)?.[0] ?? "")
     .replace(/^((?:\+|00)[\d\s]*)\(0\)/, "$1")
     .replace(/(?!^\+)\D/g, "")
     .replace(/^00/, "+")
@@ -113,7 +121,7 @@ export function mailAnBuero(e: Eintrag, { ohneAnhang = false } = {}): Mail {
     kontakt = [
       ["Name", d.name],
       ["Firma", d.firma],
-      ["Antwort per", labelOf(KANAELE, d.kanal) + (d.zeit ? `, am besten ${labelOf(ZEITEN, d.zeit)}` : "")],
+      ["Antwort per", antwortPer(d)],
       ["Telefon", d.telefon],
       ["E-Mail", d.email],
     ];
@@ -194,7 +202,8 @@ export function mailQuelle(e: Eintrag): Mail {
 export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail {
   const phone = getBusinessPhone();
   const subject = `Ihre Anfrage bei Saubermatik ist angekommen (${e.nr})`;
-  const zeilen = umfang(e.daten, true);
+  const zeilen: Zeile[] = [...umfang(e.daten, true), ["Antwort per", antwortPer(e.daten)], ["Anfragenummer", e.nr]];
+  const mehr = "Das ist nur eine kurze Übersicht. Ihre übrigen Angaben sind auch bei uns angekommen.";
   const schritte = [
     "Wir melden uns in der Regel innerhalb eines Werktags.",
     "Wir vereinbaren einen Termin für die kostenlose Besichtigung.",
@@ -213,7 +222,8 @@ export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail 
       "Ihre Anfrage ist angekommen",
       [
         absatz(`${anrede}\n\n${dank}`),
-        tabelle([...zeilen, ["Ihre Nummer", e.nr]]),
+        tabelle(zeilen),
+        absatz(mehr),
         zwischen("So geht es weiter"),
         `<ol style="margin:0 0 16px;padding-left:22px">${schritte.map((s) => `<li style="margin:0 0 6px">${escapeHtml(s)}</li>`).join("")}</ol>`,
         absatz(`${fotos}\n${anruf}`),
@@ -224,7 +234,8 @@ export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail 
     text: [
       anrede,
       dank,
-      textTabelle([...zeilen, ["Ihre Nummer", e.nr]]),
+      textTabelle(zeilen),
+      mehr,
       `So geht es weiter:\n${schritte.map((s, i) => `${i + 1}. ${s}`).join("\n")}`,
       `${fotos}\n${anruf}`,
       `Freundliche Grüße\n${firma}`,

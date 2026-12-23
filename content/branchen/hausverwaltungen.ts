@@ -14,7 +14,7 @@ export const hausverwaltungen: AudienceContent = {
   crumb: "Hausverwaltungen und WEG",
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
-    "Treppenhaus, Mülltonnen, Hecken, Schnee: Saubermatik übernimmt das als ein Betrieb mit einem Ansprechpartner. Für jedes Haus gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus.",
+    "Treppenhaus, Mülltonnen, Hecken, Schnee: Saubermatik übernimmt das für Hausverwaltungen, Vermieter und Eigentümergemeinschaften (WEG). Sie haben einen Ansprechpartner für alles. Für jedes Haus gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus.",
   bild: { scene: "objekt-hausmeister" },
   facts: [
     { term: "Kosten", text: "Getrennt nach Objekt und Leistung" },
@@ -61,7 +61,7 @@ export const hausverwaltungen: AudienceContent = {
           text: "Das Kundenportal heißt [SecureOps](/secureops). Es gehört zu unserer Leistung und kostet nicht extra.",
         },
       ],
-      danach: { scene: "objekt-melden" },
+      danach: { scene: "objekt-melden", position: "50% 70%" },
     },
     {
       id: "pflicht",
@@ -103,7 +103,7 @@ export const hausverwaltungen: AudienceContent = {
         {
           kind: "text",
           text: [
-            "Schicken Sie uns eine Liste mit Adressen, Etagen, Wohnungen und dem, was übernommen werden soll. Stichworte reichen. Danach gehen wir gemeinsam durch die Häuser. Das ist kostenlos und unverbindlich. Sie bekommen für jedes Haus ein eigenes Angebot.",
+            "Schicken Sie uns eine Liste mit Adressen, Etagen, Wohnungen und dem, was übernommen werden soll, zum Beispiel als PDF. Stichworte reichen. Danach gehen wir gemeinsam durch die Häuser. Das ist kostenlos und unverbindlich. Sie bekommen für jedes Haus ein eigenes Angebot.",
             "Zum Start übernehmen wir Schlüssel und Kontakte. Auf Wunsch bringen wir einen Aushang für die Bewohner mit.",
             "Sie holen mehrere Angebote ein? Ein [Muster für das Leistungsverzeichnis](/wissen/reinigungsangebote-vergleichen#muster) steht im Ratgeber. Wie es danach weitergeht, lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
@@ -113,8 +113,8 @@ export const hausverwaltungen: AudienceContent = {
   ],
   faq: [
     {
-      question: "Können wir mit einem Haus anfangen?",
-      answer: "Ja. Sie können mit einem Haus beginnen und später weitere dazunehmen.",
+      question: "Arbeiten Sie auch für Vermieter mit nur einem Haus?",
+      answer: "Ja. Und Hausverwaltungen können mit einem Haus beginnen und später weitere dazunehmen.",
     },
     {
       question: "Melden Sie Schäden, die Ihnen auffallen?",
@@ -124,6 +124,10 @@ export const hausverwaltungen: AudienceContent = {
     {
       question: "Wie ist die Vertretung geregelt?",
       answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+    },
+    {
+      question: "Wie lange läuft der Vertrag?",
+      answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },
     {
       question: "Wer schreibt den Aushang für das Haus?",

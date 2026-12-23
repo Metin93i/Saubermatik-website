@@ -15,6 +15,9 @@ export type Ablage = {
 
 export const LEERE_ABLAGE: Ablage = { dateien: [], offen: 0, hinweis: "" };
 
+/** Excel, Word und Ähnliches. Solche Dateien können Programme enthalten, deshalb nehmen wir sie nicht an. */
+const BUERODATEI = /\.(xls[xmb]?|doc[xm]?|csv|od[st]|numbers|pages|rtf)$/i;
+
 let ablage = LEERE_ABLAGE;
 let nummer = 0;
 let schlange: Promise<unknown> = Promise.resolve();
@@ -41,7 +44,8 @@ async function bereiteVor(file: File) {
     else if (ablage.dateien.reduce((summe, d) => summe + d.file.size, klein.size) > MAX_BYTES) hinweis = `„${file.name}“ passt nicht mehr dazu. Zusammen sind 9 MB möglich.`;
     else setze({ dateien: [...ablage.dateien, { id: ++nummer, file: klein, vorschau: klein.type === "application/pdf" ? "" : URL.createObjectURL(klein) }] });
   } catch {
-    hinweis = `„${file.name}“ können wir nicht lesen. Bitte wählen Sie ein Foto (JPG, PNG) oder ein PDF.`;
+    const was = BUERODATEI.test(file.name) ? "Bitte speichern Sie die Liste oder den Text als PDF." : "Bitte wählen Sie ein Foto (JPG, PNG) oder ein PDF.";
+    hinweis = `„${file.name}“ können wir nicht lesen. ${was}`;
   }
   setze({ offen: ablage.offen - 1, hinweis });
 }

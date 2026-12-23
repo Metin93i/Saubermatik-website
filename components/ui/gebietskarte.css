@@ -119,6 +119,22 @@
     .karte__ort[data-art="sitz"] {
       animation: none;
     }
+
+    /* Am Rechner und Tablet steht die Karte schon beim Öffnen im Bild. Dort läuft die Bewegung einmal von selbst ab. */
+    @media (min-width: 48rem) {
+      .skopf__bild--karte :is(.karte__fluss, .karte__gebiet) {
+        animation-duration: 1.1s;
+        animation-timeline: auto;
+        animation-range: normal;
+      }
+
+      .skopf__bild--karte .karte__ort:not([data-art="sitz"]) {
+        animation-duration: 0.3s;
+        animation-delay: calc(0.2s + var(--fern) * 0.8s);
+        animation-timeline: auto;
+        animation-range: normal;
+      }
+    }
   }
 }
 

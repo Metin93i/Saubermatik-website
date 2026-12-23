@@ -59,6 +59,8 @@ export const WEITERLEITUNGEN: Weiterleitung[] = [
   fest("/images/og-image.jpg", "/og/saubermatik.jpg"),
   fest("/images/og-secureops.jpg", "/og/objekt-melden.jpg"),
   fest("/images/banner-secureops-digitalisierung.png", "/og/objekt-melden.jpg"),
+  // Auf dem alten Foto ist eine fremde Werbetafel lesbar. Es soll nicht mehr in der Bildersuche stehen.
+  fest("/images/einsatz-fensterreinigung-reinwasser.jpg", "/og/foto-glasfassade.jpg"),
 
   ...Object.entries(BEGRIFFE).map(([begriff, ziel]) => fest(`/wissen/${begriff}`, ziel)),
 ];

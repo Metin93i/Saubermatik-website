@@ -25,42 +25,42 @@ Titel und H1 wörtlich aus der gebauten Seite. „Daten“ nennt die strukturier
 
 | Pfad | Titel | H1 | Wörter | Daten |
 |------|-------|----|--------|-------|
-| `/` | Gebäudereinigung Meßstetten & Zollernalbkreis \| Saubermatik | Gebäudereinigung im Zollernalbkreis | 647 | FAQPage |
-| `/leistungen` | Leistungen von Glas bis Winterdienst \| Saubermatik | Reinigung innen, außen und im Winter | 225 | BreadcrumbList, FAQPage |
-| `/leistungen/unterhaltsreinigung` | Unterhaltsreinigung im Zollernalbkreis \| Saubermatik | Unterhaltsreinigung | 552 | BreadcrumbList, Service, FAQPage |
+| `/` | Gebäudereinigung Meßstetten & Zollernalbkreis \| Saubermatik | Gebäudereinigung im Zollernalbkreis | 650 | FAQPage |
+| `/leistungen` | Gebäudereinigung: Alle Leistungen im Überblick \| Saubermatik | Reinigung innen, außen und im Winter | 226 | BreadcrumbList, FAQPage |
+| `/leistungen/unterhaltsreinigung` | Unterhaltsreinigung im Zollernalbkreis \| Saubermatik | Unterhaltsreinigung | 548 | BreadcrumbList, Service, FAQPage |
 | `/leistungen/fenster-glasreinigung` | Fenster- und Glasreinigung im Zollernalbkreis \| Saubermatik | Fenster- und Glasreinigung | 621 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/raffstore-lamellenreinigung` | Raffstore reinigen lassen im Zollernalbkreis \| Saubermatik | Raffstore reinigen lassen | 699 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/grundreinigung` | Grund- und Baureinigung im Zollernalbkreis \| Saubermatik | Grundreinigung und Baureinigung | 535 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/treppenhausreinigung` | Treppenhausreinigung im Zollernalbkreis \| Saubermatik | Treppenhausreinigung | 580 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/hausmeisterservice` | Hausmeisterservice im Zollernalbkreis \| Saubermatik | Hausmeisterservice | 562 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/raffstore-lamellenreinigung` | Raffstore reinigen lassen im Zollernalbkreis \| Saubermatik | Raffstore reinigen lassen | 711 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/grundreinigung` | Grund- und Baureinigung im Zollernalbkreis \| Saubermatik | Grundreinigung und Baureinigung | 534 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/treppenhausreinigung` | Treppenhausreinigung im Zollernalbkreis \| Saubermatik | Treppenhausreinigung | 601 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/hausmeisterservice` | Hausmeisterservice im Zollernalbkreis \| Saubermatik | Hausmeisterservice | 584 | BreadcrumbList, Service, FAQPage |
 | `/leistungen/gruenanlagenpflege` | Gartenpflege und Grünanlagenpflege im Zollernalbkreis | Gartenpflege und Grünanlagenpflege | 504 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/winterdienst` | Winterdienst im Zollernalbkreis \| Saubermatik | Winterdienst | 497 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/winterdienst` | Winterdienst im Zollernalbkreis \| Saubermatik | Winterdienst | 498 | BreadcrumbList, Service, FAQPage |
 | `/leistungen/fassadenreinigung` | Fassadenreinigung im Zollernalbkreis \| Saubermatik | Fassadenreinigung | 492 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/entruempelung` | Entrümpelung und Haushaltsauflösung im Zollernalbkreis | Entrümpelung und Haushaltsauflösung | 486 | BreadcrumbList, Service, FAQPage |
-| `/zielgruppen` | Reinigung für Verwaltungen, Büros und Praxen \| Saubermatik | Für wen wir arbeiten | 180 | BreadcrumbList |
-| `/zielgruppen/hausverwaltungen` | Reinigung für Hausverwaltungen im Zollernalbkreis | Gebäudereinigung für Hausverwaltungen | 541 | BreadcrumbList, Service, FAQPage |
-| `/zielgruppen/buero-gewerbe` | Büroreinigung im Zollernalbkreis \| Saubermatik | Büroreinigung und Gewerbereinigung | 457 | BreadcrumbList, Service, FAQPage |
-| `/zielgruppen/praxen-gesundheitswesen` | Praxisreinigung Zollernalbkreis und Tübingen \| Saubermatik | Praxisreinigung | 453 | BreadcrumbList, Service, FAQPage |
-| `/zielgruppen/privathaushalte` | Reinigung für Privathaushalte im Zollernalbkreis | Reinigung für Haus und Wohnung | 468 | BreadcrumbList, Service, FAQPage |
-| `/standorte` | Einsatzgebiet: Zollernalbkreis und Umgebung \| Saubermatik | Wo wir reinigen | 374 | BreadcrumbList, FAQPage |
-| `/standorte/albstadt` | Gebäudereinigung Albstadt für Firmen und WEG \| Saubermatik | Gebäudereinigung in Albstadt | 486 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/entruempelung` | Entrümpelung und Haushaltsauflösung im Zollernalbkreis | Entrümpelung und Haushaltsauflösung | 488 | BreadcrumbList, Service, FAQPage |
+| `/zielgruppen` | Reinigung für Hausverwaltung, Büro, Praxis und Zuhause | Für wen wir arbeiten | 180 | BreadcrumbList |
+| `/zielgruppen/hausverwaltungen` | Reinigung für Hausverwaltungen im Zollernalbkreis | Gebäudereinigung für Hausverwaltungen | 559 | BreadcrumbList, Service, FAQPage |
+| `/zielgruppen/buero-gewerbe` | Büroreinigung im Zollernalbkreis \| Saubermatik | Büroreinigung und Gewerbereinigung | 475 | BreadcrumbList, Service, FAQPage |
+| `/zielgruppen/praxen-gesundheitswesen` | Praxisreinigung im Zollernalbkreis und in Tübingen | Praxisreinigung | 472 | BreadcrumbList, Service, FAQPage |
+| `/zielgruppen/privathaushalte` | Reinigung für Privathaushalte im Zollernalbkreis | Reinigung für Haus und Wohnung | 473 | BreadcrumbList, Service, FAQPage |
+| `/standorte` | Einsatzgebiet: Zollernalbkreis und Umgebung \| Saubermatik | Wo wir reinigen | 378 | BreadcrumbList, FAQPage |
+| `/standorte/albstadt` | Gebäudereinigung Albstadt für Firmen und WEG \| Saubermatik | Gebäudereinigung in Albstadt | 492 | BreadcrumbList, Service, FAQPage |
 | `/standorte/balingen` | Gebäudereinigung Balingen: Büro, Praxis, Glas \| Saubermatik | Gebäudereinigung in Balingen | 531 | BreadcrumbList, Service, FAQPage |
-| `/standorte/hechingen` | Gebäudereinigung Hechingen: Büro, Praxis, WEG \| Saubermatik | Gebäudereinigung in Hechingen | 516 | BreadcrumbList, Service, FAQPage |
-| `/standorte/tuebingen` | Gebäudereinigung Tübingen: Büro, Praxis, WEG \| Saubermatik | Gebäudereinigung in Tübingen | 509 | BreadcrumbList, Service, FAQPage |
-| `/standorte/rottweil` | Gebäudereinigung Rottweil: Büro, WEG und Glas \| Saubermatik | Gebäudereinigung in Rottweil | 488 | BreadcrumbList, Service, FAQPage |
+| `/standorte/hechingen` | Gebäudereinigung Hechingen: Büro, Praxis, WEG \| Saubermatik | Gebäudereinigung in Hechingen | 520 | BreadcrumbList, Service, FAQPage |
+| `/standorte/tuebingen` | Gebäudereinigung Tübingen: Praxis und Kanzlei \| Saubermatik | Gebäudereinigung in Tübingen | 514 | BreadcrumbList, Service, FAQPage |
+| `/standorte/rottweil` | Gebäudereinigung Rottweil: Büro, WEG und Glas \| Saubermatik | Gebäudereinigung in Rottweil | 490 | BreadcrumbList, Service, FAQPage |
 | `/standorte/tuttlingen` | Gebäudereinigung Tuttlingen: Büro und Praxis \| Saubermatik | Gebäudereinigung in Tuttlingen | 541 | BreadcrumbList, Service, FAQPage |
-| `/standorte/sigmaringen` | Gebäudereinigung Sigmaringen: Büro, WEG, Glas \| Saubermatik | Gebäudereinigung in Sigmaringen | 482 | BreadcrumbList, Service, FAQPage |
+| `/standorte/sigmaringen` | Gebäudereinigung Sigmaringen: Büro, WEG, Glas \| Saubermatik | Gebäudereinigung in Sigmaringen | 490 | BreadcrumbList, Service, FAQPage |
 | `/wissen` | Ratgeber zur Gebäudereinigung \| Saubermatik | Ratgeber | 143 | BreadcrumbList |
-| `/wissen/raffstore-reinigen` | Raffstore reinigen: Anleitung und Abstände \| Saubermatik | Raffstore reinigen: So geht es richtig | 858 | BreadcrumbList, Article, FAQPage |
-| `/wissen/reinwasser-verfahren` | Fensterreinigung mit Reinwasser erklärt \| Saubermatik | Fensterreinigung mit Reinwasser: So funktioniert sie | 658 | BreadcrumbList, Article, FAQPage |
-| `/wissen/kosten-treppenhausreinigung` | Was kostet eine Treppenhausreinigung? \| Saubermatik | Was kostet eine Treppenhausreinigung? | 718 | BreadcrumbList, Article, FAQPage |
-| `/wissen/reinigungsangebote-vergleichen` | Reinigungsangebote richtig vergleichen \| Saubermatik | Reinigungsangebote vergleichen: Darauf kommt es an | 800 | BreadcrumbList, Article, FAQPage |
-| `/wissen/unterhaltsreinigung-oder-grundreinigung` | Unterhaltsreinigung oder Grundreinigung? \| Saubermatik | Unterhaltsreinigung oder Grundreinigung? | 503 | BreadcrumbList, Article, FAQPage |
-| `/wissen/raeum-und-streupflicht` | Räumpflicht in Albstadt, Balingen, Hechingen: Zeiten | Räum- und Streupflicht: Wer, bis wann und womit? | 1230 | BreadcrumbList, Article, FAQPage |
+| `/wissen/raffstore-reinigen` | Raffstore reinigen: Anleitung und Abstände \| Saubermatik | Raffstore reinigen: So geht es richtig | 871 | BreadcrumbList, Article, FAQPage |
+| `/wissen/reinwasser-verfahren` | Fensterreinigung mit Reinwasser erklärt \| Saubermatik | Fensterreinigung mit Reinwasser: So funktioniert sie | 656 | BreadcrumbList, Article, FAQPage |
+| `/wissen/kosten-treppenhausreinigung` | Was kostet eine Treppenhausreinigung? \| Saubermatik | Was kostet eine Treppenhausreinigung? | 727 | BreadcrumbList, Article, FAQPage |
+| `/wissen/reinigungsangebote-vergleichen` | Reinigungsangebote richtig vergleichen \| Saubermatik | Reinigungsangebote vergleichen: Darauf kommt es an | 804 | BreadcrumbList, Article, FAQPage |
+| `/wissen/unterhaltsreinigung-oder-grundreinigung` | Unterhaltsreinigung oder Grundreinigung? \| Saubermatik | Unterhaltsreinigung oder Grundreinigung? | 506 | BreadcrumbList, Article, FAQPage |
+| `/wissen/raeum-und-streupflicht` | Räumpflicht: Zeiten in Albstadt, Balingen und Hechingen | Räum- und Streupflicht: Wer, bis wann und womit? | 1230 | BreadcrumbList, Article, FAQPage |
 | `/ueber-uns` | Über uns: ein Betrieb, ein Ansprechpartner \| Saubermatik | Über Saubermatik | 389 | BreadcrumbList |
-| `/qualitaetsmanagement` | So arbeiten wir: Qualität in der Reinigung \| Saubermatik | So arbeiten wir | 433 | BreadcrumbList, FAQPage |
+| `/qualitaetsmanagement` | So arbeiten wir: Qualität in der Reinigung \| Saubermatik | So arbeiten wir | 426 | BreadcrumbList, FAQPage |
 | `/secureops` | SecureOps: Kundenportal zur Gebäudereinigung \| Saubermatik | SecureOps, unser Kundenportal | 483 | BreadcrumbList, FAQPage |
-| `/kontakt` | Kontakt: Angebot für Ihre Reinigung anfragen \| Saubermatik | Angebot anfragen | 570 | BreadcrumbList, FAQPage |
+| `/kontakt` | Kontakt: Angebot für Ihre Reinigung anfragen \| Saubermatik | Angebot anfragen | 591 | BreadcrumbList, FAQPage |
 | `/karriere` | Karriere: Arbeiten in der Gebäudereinigung \| Saubermatik | Bei uns arbeiten | 189 | BreadcrumbList |
 | `/impressum` | Impressum \| Saubermatik | Impressum | 81 | BreadcrumbList |
 | `/datenschutz` | Datenschutzerklärung \| Saubermatik | Datenschutzerklärung | 1481 | BreadcrumbList |
@@ -71,6 +71,7 @@ Dazu kommen Seiten außerhalb der Sitemap:
 |------|-------|
 | `/kontakt/danke` | Bestätigung nach dem Absenden mit Nummer. Für Suchmaschinen gesperrt. |
 | 404 | Eigene Fehlerseite mit Links zu Leistungen, Einsatzgebiet, Ratgeber und Kontakt. |
+| Ladefehler | Eigene Seite mit „Seite neu laden“ und Telefonnummer (`app/error.tsx`). Sie erscheint nur, wenn eine Datei fehlt. |
 | `/modell/<kennung>` | Werkzeug für Standbilder. Nur beim Entwickeln erreichbar. |
 
 ### Weggefallen und weitergeleitet
@@ -106,7 +107,7 @@ Jede Leistungs- und Branchenseite nennt am Ende die Orte, in denen es die Leistu
 - Raffstore: jede Lamelle einzeln, weiche Bürsten, entmineralisiertes Wasser, kein Hochdruck.
 - Höhenarbeit geschult nach DGUV 112-198/199. Mitglied der Handwerkskammer Reutlingen.
 - SecureOps ist das Kundenportal mit drei Funktionen: Melde-QR, Anfragen mit Status, Dokumente. Es gehört zur Reinigung und ist keine Software zum Kauf.
-- Privathaushalte: Fenster, Raffstores, Grundreinigung, Garten, Winterdienst und Entrümpelung. Eine regelmäßige Haushaltshilfe steht nicht auf der Seite.
+- Privathaushalte: Fenster, Raffstores, Grundreinigung und Entrümpelung. Garten, Winterdienst und eine Haushaltshilfe stehen dort nicht (siehe G, Punkt 8).
 - Keine Preise, keine Bewertungen, keine Referenzen, keine Kundenzahlen.
 
 Orte: 13 Orte mit regelmäßiger Reinigung und vier Orte nur für größere Aufträge (Reutlingen, Villingen-Schwenningen, Überlingen, Stuttgart). Quelle: `lib/config/cities.ts`.
@@ -135,25 +136,29 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 ### Angaben zum Betrieb
 
 1. **Zeiten:** Stimmt Montag bis Samstag, 08:00 bis 22:00 Uhr?
-2. **Versicherung:** Darf „Betriebshaftpflicht bis 10 Mio. Euro, Nachweis auf Anfrage“ wieder auf die Seite? Der Satz fehlt, bis ein Nachweis vorliegt.
-3. **Reichweite:** Stimmen größere Aufträge bis Stuttgart und an den Bodensee? Der Absatz dazu auf `/standorte` ist unverändert übernommen. Er ließe sich einfacher schreiben.
-4. **Privathaushalte:** Gibt es auch eine regelmäßige Reinigung im Haushalt? Bisher steht das nicht auf der Seite.
-5. **Sonderleistungen:** Gibt es Teppichreinigung, Reinigung von Photovoltaik, Desinfektion oder Hebebühne? Bisher steht nichts davon auf der Seite.
-6. **Karriere:** Werden zurzeit Leute gesucht? Die Seite lädt zu einer freien Bewerbung ein und nennt keine offene Stelle.
-7. **Abläufe:** Bitte die Beschreibungen der Arbeit einmal lesen. Neu formuliert sind zum Beispiel: Probe an einer kleinen Stelle, neuer Termin bei schlechtem Wetter, Wertsachen beim Räumen zur Seite legen, Unterlagen und Bildschirme nicht anfassen.
+2. **Wer kommt?** Reinigt der Inhaber selbst oder kommen auch andere Personen? Sind es immer dieselben? Bisher sagt die Seite nur, dass wir das bei der Besichtigung klären.
+3. **Versicherung:** Darf „Betriebshaftpflicht bis 10 Mio. Euro, Nachweis auf Anfrage“ wieder auf die Seite? Der Satz fehlt, bis ein Nachweis vorliegt.
+4. **Reichweite:** Stimmen größere Aufträge bis Stuttgart und an den Bodensee? Der Absatz dazu auf `/standorte` ist unverändert übernommen. Er ließe sich einfacher schreiben.
+5. **Winterdienst:** Gibt es ihn in allen 13 Orten, auch in Tübingen? Und auch an Sonn- und Feiertagen?
+6. **Gehweg und Tonnen:** Die Seite sagt, dass wir Gehwege auf Wunsch auch ohne Schnee reinigen und Tonnen nach der Leerung zurückstellen. Stimmt beides?
+7. **Desinfektion in Praxen:** Die Seite sagt sie zu, immer nach dem Hygieneplan der Praxis. Stimmt das?
+8. **Privathaushalte:** Gibt es dort auch Garten, Winterdienst oder eine regelmäßige Reinigung? Bisher steht nichts davon auf der Seite.
+9. **Sonderleistungen:** Gibt es Teppichreinigung, Reinigung von Photovoltaik oder eine Hebebühne? Bisher steht nichts davon auf der Seite.
+10. **Karriere:** Werden zurzeit Leute gesucht? Die Seite lädt zu einer freien Bewerbung ein und nennt keine offene Stelle.
+11. **Abläufe:** Bitte die Beschreibungen der Arbeit einmal lesen. Neu formuliert sind zum Beispiel: Probe an einer kleinen Stelle, neuer Termin bei schlechtem Wetter, Raffstores herunterfahren und Automatik ausschalten, Wertsachen beim Räumen zur Seite legen, Unterlagen und Bildschirme nicht anfassen.
 
 ### Vertrauen
 
-8. **Fotos:** Vier bis sechs eigene Fotos helfen am meisten. Gut sind: der Inhaber von vorn an einem Objekt, ein Raffstore vorher und nachher, ein Treppenhaus, die Ausrüstung. Wer zu sehen ist, muss zustimmen.
-9. **Bewertungen:** Gibt es ein Google-Unternehmensprofil mit echten Bewertungen?
-10. **E-Mail-Adresse:** Sie steht nur im Impressum und im Datenschutz. Soll sie auch auf die Kontaktseite? Dann muss jemand das Postfach täglich lesen.
+12. **Fotos:** Vier bis sechs eigene Fotos helfen am meisten. Gut sind: der Inhaber von vorn an einem Objekt, ein Raffstore vorher und nachher, ein Treppenhaus, die Ausrüstung. Wer zu sehen ist, muss zustimmen.
+13. **Bewertungen:** Gibt es ein Google-Unternehmensprofil mit echten Bewertungen?
+14. **E-Mail-Adresse:** Sie steht nur im Impressum und im Datenschutz. Soll sie auch auf die Kontaktseite? Dann muss jemand das Postfach täglich lesen.
 
 ### Technik und Recht
 
-11. **Aufbewahrung:** Anfragen werden nach 180 Tagen gelöscht. Passt das?
-12. **Postfach:** Wer betreibt das E-Mail-Postfach? Der Name gehört in die Datenschutzerklärung. Die Stelle ist in `content/seiten/datenschutz.ts` markiert.
-13. **Kundenportal:** Die Anmeldung ist nicht verlinkt. Welche Adresse soll dort stehen?
-14. **Klicks zählen:** „Anrufen“ und „WhatsApp“ werden nicht gezählt. Die Seite verspricht „keine Statistik“.
+15. **Aufbewahrung:** Anfragen werden nach 180 Tagen gelöscht. Passt das?
+16. **Postfach:** Wer betreibt das E-Mail-Postfach? Der Name gehört in die Datenschutzerklärung. Die Stelle ist in `content/seiten/datenschutz.ts` markiert.
+17. **Kundenportal:** Die Anmeldung ist nicht verlinkt. Welche Adresse soll dort stehen?
+18. **Klicks zählen:** „Anrufen“ und „WhatsApp“ werden nicht gezählt. Die Seite verspricht „keine Statistik“.
 
 ### Regelmäßig prüfen
 

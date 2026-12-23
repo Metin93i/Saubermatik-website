@@ -4,6 +4,7 @@
  *
  * `width` und `height` gelten für das fertige Bild. `fensterfront` ist ein Ausschnitt, siehe `scripts/bilder.mjs`.
  * `einsatz-fensterreinigung-reinwasser.jpg` nicht verwenden: Dort ist eine fremde Werbetafel lesbar.
+ * Die alte Adresse des Fotos leitet deshalb um, siehe `lib/seo/redirects.ts`.
  */
 export const PHOTOS = {
   glasfassade: {

@@ -60,17 +60,30 @@ function hatGrafikkarte(): boolean {
   return Boolean(gl);
 }
 
+const WENIGER_BEWEGUNG = "(prefers-reduced-motion: reduce)";
+
 /** Darf dieses Gerät bewegtes 3D zeigen? Sonst bleibt das Standbild. */
 function canAnimate(): boolean {
   if (zuLangsam) return false;
   if (!("WebGL2RenderingContext" in window)) return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
-  if (nav.connection?.saveData) return false;
-  if (nav.connection?.effectiveType && /2g$/.test(nav.connection.effectiveType)) return false;
+  if (window.matchMedia(WENIGER_BEWEGUNG).matches) return false;
+  const nav = navigator as Navigator & { deviceMemory?: number };
   if (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) return false;
   if ((nav.hardwareConcurrency ?? 8) <= 2) return false;
   return true;
+}
+
+/** Hört mit, wenn jemand „weniger Bewegung“ bei offener Seite umstellt. */
+function subscribeMotion(cb: () => void) {
+  const frage = window.matchMedia(WENIGER_BEWEGUNG);
+  frage.addEventListener("change", cb);
+  return () => frage.removeEventListener("change", cb);
+}
+
+/** Datensparen oder sehr langsames Netz. Nur vor dem Start wichtig: Ein laufendes Modell lädt nichts mehr nach. */
+function istNetzKnapp(): boolean {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+  return Boolean(connection?.saveData) || /2g$/.test(connection?.effectiveType ?? "");
 }
 
 function isLowPower(): boolean {
@@ -90,8 +103,8 @@ function posterTime(): number {
 }
 
 /** Liest einen Wert, den es nur im Browser gibt. Auf dem Server gilt `false`. */
-function useBrowserFlag(read: () => boolean): boolean {
-  return useSyncExternalStore(subscribeNever, read, () => false);
+function useBrowserFlag(read: () => boolean, subscribe: (cb: () => void) => () => void = subscribeNever): boolean {
+  return useSyncExternalStore(subscribe, read, () => false);
 }
 
 // Pause gilt für alle 3D-Modelle der Seite gemeinsam.
@@ -154,7 +167,7 @@ export function SceneFrame({
   const box = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const frozen = useBrowserFlag(isPosterMode);
-  const capable = useBrowserFlag(canAnimate);
+  const capable = useBrowserFlag(canAnimate, subscribeMotion);
   const inBrowser = useBrowserFlag(always);
   const lowPower = useBrowserFlag(isLowPower);
   const paused = useSyncExternalStore(subscribePause, readPause, () => false);
@@ -185,6 +198,10 @@ export function SceneFrame({
     const ask = () => {
       if (!touched) {
         pending = true;
+        return;
+      }
+      if (istNetzKnapp()) {
+        setFailed(true);
         return;
       }
       // Erst hier prüfen, nicht schon beim Laden der Seite. Die Prüfung kostet einen Moment.
@@ -240,6 +257,9 @@ export function SceneFrame({
       window.clearTimeout(slow);
       if (idle && cic) cic(idle);
       releaseSlot(slot, limit);
+      // Ohne diese beiden Zeilen liefe das Modell weiter, wenn jemand „weniger Bewegung“ einschaltet.
+      setGranted(false);
+      setReady(false);
     };
   }, [capable, frozen, lowPower, mode, priority, slot]);
 
@@ -289,7 +309,7 @@ export function SceneFrame({
       className={`scene-frame ${className}`}
       data-live={isLive || (frozen && ready) ? "true" : "false"}
       data-frozen={frozen ? "true" : undefined}
-      style={{ "--scene-aspect": meta.width / meta.height, "--scene-safe": meta.safe, "--scene-anchor": meta.anchor } as CSSProperties}
+      style={{ "--scene-safe": meta.safe, "--scene-anchor": meta.anchor } as CSSProperties}
     >
       {(stations ?? [scene]).map((id, i) =>
         wanted.includes(i) ? (
@@ -298,6 +318,7 @@ export function SceneFrame({
             className="scene-frame__poster"
             data-on={i === current ? "true" : "false"}
             data-fit={SCENES[id].fit}
+            style={{ "--scene-aspect": SCENES[id].width / SCENES[id].height } as CSSProperties}
             src={SCENES[id].poster}
             alt={stations ? SCENES[id].alt : (alt ?? "")}
             aria-hidden={i === current ? undefined : true}

@@ -6,7 +6,8 @@ export const praxen: AudienceContent = {
   serviceType: "Praxisreinigung",
   wo: "Wo reinigen wir Praxen?",
   meta: {
-    title: "Praxisreinigung Zollernalbkreis und Tübingen",
+    title: "Praxisreinigung im Zollernalbkreis und in Tübingen",
+    absoluteTitle: true,
     description:
       "Praxisreinigung nach Ihrem Hygieneplan: Wartezimmer, Behandlungsräume und Sanitär, in der Regel außerhalb der Sprechzeiten. Besichtigung und Angebot kostenlos.",
   },
@@ -99,7 +100,7 @@ export const praxen: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Praxen müssen zeigen können, dass Abläufe eingehalten werden. Auf Wunsch dokumentieren wir unsere Einsätze als Protokoll (PDF), zum Beispiel für Ihr Qualitätsmanagement oder eine Begehung. Den Umfang vereinbaren wir je Objekt. Sie finden die Dokumente auch im [Kundenportal SecureOps](/secureops).",
+          text: "Praxen müssen zeigen können, dass Abläufe eingehalten werden. Auf Wunsch dokumentieren wir unsere Einsätze als Protokoll (PDF), zum Beispiel für Ihr Qualitätsmanagement oder eine Begehung. Den Umfang vereinbaren wir je Objekt. Sie finden die Dokumente auch im [Kundenportal SecureOps](/secureops). Wie wir unsere Arbeit prüfen, steht unter [So arbeiten wir](/qualitaetsmanagement).",
         },
       ],
     },
@@ -116,6 +117,15 @@ export const praxen: AudienceContent = {
     {
       question: "Was kostet die Praxisreinigung?",
       answer: "Das hängt von Fläche, Zahl der Räume, Turnus und Ihrem Hygieneplan ab. Nach einer kostenlosen Besichtigung bekommen Sie ein schriftliches Angebot.",
+    },
+    {
+      question: "Wer kommt zu uns?",
+      answer:
+        "Das klären wir bei der Besichtigung. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest.",
+    },
+    {
+      question: "Wie lange läuft der Vertrag?",
+      answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",

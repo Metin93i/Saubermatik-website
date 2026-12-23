@@ -18,7 +18,7 @@ function group(id: ServiceGroup): Block {
 export const LEISTUNGEN: PageContent = {
   path: "/leistungen",
   meta: {
-    title: "Leistungen von Glas bis Winterdienst",
+    title: "Gebäudereinigung: Alle Leistungen im Überblick",
     description:
       "Glas, Raffstore, Fassade, Büro, Treppenhaus, Außenanlagen und Winterdienst: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
   },

@@ -19,6 +19,26 @@ const ZEITGRENZE_MS = 3 * 60_000;
 export type Werte = Readonly<Record<string, readonly string[] | undefined>>;
 const angefangen = new Map<string, { seit: number; werte: Werte }>();
 const LEER: Werte = {};
+/** In diesen Formularen steht etwas, das noch nicht angekommen ist. */
+const beruehrt = new Set<string>();
+
+/** Stand des Sendens. Er steht neben den Formularen, damit er einen Seitenwechsel übersteht. */
+type Stand = Readonly<{ sendet: boolean; meldung: string }>;
+const RUHE: Stand = { sendet: false, meldung: "" };
+const staende = new Map<string, Stand>();
+const hoerer = new Set<() => void>();
+
+function setzeStand(id: string, stand: Stand) {
+  staende.set(id, stand);
+  hoerer.forEach((h) => h());
+}
+
+function beobachteStand(h: () => void) {
+  hoerer.add(h);
+  return () => {
+    hoerer.delete(h);
+  };
+}
 
 function werteAus(form: HTMLFormElement): Werte {
   const werte: Record<string, string[]> = {};
@@ -55,6 +75,22 @@ export function springeZumFehler(form: HTMLFormElement | null): boolean {
 
 type Antwort = { ok: true; ziel: string } | { ok: false; meldung: string; fehler?: Fehler };
 
+/** Schickt die Daten ab. Gibt `null` zurück, wenn keine Verbindung da ist oder die Antwort nicht lesbar ist. */
+async function schicke(fd: FormData): Promise<Antwort | null> {
+  try {
+    const r = await fetch(ZIEL, { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: AbortSignal.timeout?.(ZEITGRENZE_MS) });
+    // Diese beiden kann auch der Server davor schicken. Dann steht keine lesbare Antwort darin.
+    if (r.status === 429) return { ok: false, meldung: ZU_VIELE };
+    if (r.status === 413) return { ok: false, meldung: ZU_GROSS, fehler: { dateien: ZU_GROSS } };
+    return (await r.json()) as Antwort;
+  } catch {
+    return null;
+  }
+}
+
+/** Der Browser fragt nach, bevor jemand mitten im Senden den Tab schließt. */
+const nichtSchliessen = (e: BeforeUnloadEvent) => e.preventDefault();
+
 type Optionen = {
   /** Eindeutiger Name. Unter ihm bleiben die Eingaben beim Seitenwechsel erhalten. */
   id: string;
@@ -70,24 +106,35 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
   const router = useRouter();
   const bereit = useBereit();
   const formRef = useRef<HTMLFormElement>(null);
-  const beruehrt = useRef(false);
   const seit = useRef(0);
   const springen = useRef(false);
   const [werte] = useState<Werte>(() => angefangen.get(id)?.werte ?? LEER);
   const [fehler, setFehler] = useState<Fehler>({});
-  const [sendet, setSendet] = useState(false);
-  const [meldung, setMeldung] = useState("");
+  const { sendet, meldung } = useSyncExternalStore(
+    beobachteStand,
+    () => staende.get(id) ?? RUHE,
+    () => RUHE,
+  );
 
   // Beim Verlassen der Seite merken, was schon eingetragen ist.
   useEffect(() => {
     const form = formRef.current;
-    const alt = angefangen.get(id);
-    seit.current = alt?.seit ?? performance.now();
-    beruehrt.current = Boolean(alt);
+    seit.current = angefangen.get(id)?.seit ?? performance.now();
     return () => {
-      if (form && beruehrt.current) angefangen.set(id, { seit: seit.current, werte: werteAus(form) });
-      else angefangen.delete(id);
+      if (form && beruehrt.has(id)) {
+        angefangen.set(id, { seit: seit.current, werte: werteAus(form) });
+      } else {
+        angefangen.delete(id);
+        staende.delete(id);
+      }
     };
+  }, [id]);
+
+  // Das Senden ist gescheitert, während eine andere Seite offen war. Dann gleich die Meldung zeigen.
+  useEffect(() => {
+    if (!staende.get(id)?.meldung) return;
+    const bild = requestAnimationFrame(() => formRef.current?.querySelector(".formular__meldung")?.scrollIntoView({ block: "center" }));
+    return () => cancelAnimationFrame(bild);
   }, [id]);
 
   // Nach einer Prüfung mit Fehlern: ins erste falsche Feld springen.
@@ -127,7 +174,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
   /** Ein Fehler verschwindet, sobald die Eingabe stimmt. */
   function onChange(e: ChangeEvent<HTMLFormElement>) {
     const feld = e.target as unknown as HTMLInputElement;
-    beruehrt.current = true;
+    beruehrt.add(id);
     if (fehler[feld.name] && feld.type !== "file") pruefeFeld(feld.name);
   }
 
@@ -142,37 +189,33 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     }
     fd.set("dauer", String(Math.round(performance.now() - seit.current)));
     fd.set("seite", seiteVorDemFormular());
-    setSendet(true);
-    setMeldung("");
+    const hier = window.location.href.slice(window.location.origin.length);
+    beruehrt.add(id);
+    setzeStand(id, { sendet: true, meldung: "" });
+    window.addEventListener("beforeunload", nichtSchliessen);
     const hinweis = await ergaenze?.(fd);
-    if (hinweis) {
-      setSendet(false);
-      setMeldung(hinweis);
-      return null;
-    }
+    const antwort: Antwort | null = hinweis ? { ok: false, meldung: hinweis } : await schicke(fd);
+    window.removeEventListener("beforeunload", nichtSchliessen);
+    const nochDa = Boolean(formRef.current);
 
-    let antwort: Antwort | null = null;
-    try {
-      const r = await fetch(ZIEL, { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: AbortSignal.timeout?.(ZEITGRENZE_MS) });
-      // Diese beiden kann auch der Server davor schicken. Dann steht keine lesbare Antwort darin.
-      if (r.status === 429) antwort = { ok: false, meldung: ZU_VIELE };
-      else if (r.status === 413) antwort = { ok: false, meldung: ZU_GROSS, fehler: { dateien: ZU_GROSS } };
-      else antwort = (await r.json()) as Antwort;
-    } catch {
-      // Keine Verbindung oder keine lesbare Antwort. Die Meldung unten sagt, was zu tun ist.
-    }
     if (antwort?.ok) {
-      beruehrt.current = false;
+      beruehrt.delete(id);
+      angefangen.delete(id);
       onGesendet?.();
+      // Steht das Formular noch da, bleibt der Knopf gesperrt, bis die Dankeseite kommt.
+      if (!nochDa) setzeStand(id, RUHE);
       router.push(antwort.ziel);
       return null;
     }
-    setSendet(false);
-    if (antwort?.fehler && Object.keys(antwort.fehler).length) {
-      zeige(antwort.fehler);
-      return antwort.fehler;
+    const falsche = nochDa ? antwort?.fehler : undefined;
+    if (falsche && Object.keys(falsche).length) {
+      setzeStand(id, RUHE);
+      zeige(falsche);
+      return falsche;
     }
-    setMeldung(antwort?.meldung || NICHT_GESENDET);
+    setzeStand(id, { sendet: false, meldung: antwort?.meldung || NICHT_GESENDET });
+    // Wer inzwischen auf einer anderen Seite ist, muss es erfahren. Sonst hält er seine Anfrage für angekommen.
+    if (!nochDa) router.push(hier);
     return null;
   }
 

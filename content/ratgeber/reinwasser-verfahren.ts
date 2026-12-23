@@ -51,7 +51,7 @@ export const reinwasser: GuideContent = {
         },
         {
           kind: "text",
-          text: "Keines der beiden ist immer besser. Saubermatik nutzt an vielen Gebäuden beides: außen die Stange, innen den Abzieher.",
+          text: "Keines der beiden ist immer besser. Saubermatik nutzt oft beides: außen die Stange, innen den Abzieher.",
         },
       ],
     },

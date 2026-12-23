@@ -39,7 +39,7 @@ export const rottweil: CityContent = {
           items: [
             { href: "/zielgruppen/buero-gewerbe", title: "Büro und Ausstellung", line: "Regelmäßige Reinigung vor oder nach der Arbeitszeit." },
             { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores am Firmengebäude", line: "Seite für Seite, Ihr Betrieb kann weiterlaufen." },
-            { href: "/leistungen/fassadenreinigung", title: "Fassade", line: "Mit wenig Druck und passend zum Material." },
+            { href: "/leistungen/fassadenreinigung", title: "Fassade", line: "Schonend und passend zum Material." },
           ],
         },
         {
@@ -81,7 +81,7 @@ export const rottweil: CityContent = {
         },
         {
           kind: "text",
-          text: "Das alles können Sie abgeben. Der [Hausmeisterservice](/leistungen/hausmeisterservice) kümmert sich um Tonnen und Kontrollgänge, die [Grünanlagenpflege](/leistungen/gruenanlagenpflege) um Laub und Hecken.",
+          text: "An Wohnanlagen und Mehrfamilienhäusern übernehmen wir das alles. Der [Hausmeisterservice](/leistungen/hausmeisterservice) kümmert sich um Gehweg, Tonnen und Kontrollgänge, die [Grünanlagenpflege](/leistungen/gruenanlagenpflege) um Laub und Hecken.",
         },
         {
           kind: "quellen",
@@ -109,7 +109,7 @@ export const rottweil: CityContent = {
     },
     {
       question: "Kann ich Büro und Winterdienst zusammen vergeben?",
-      answer: "Ja. Sie haben dann einen Ansprechpartner für innen und außen. Den Winterdienst regeln wir in einer eigenen schriftlichen Vereinbarung.",
+      answer: "Ja. Sie haben dann einen Ansprechpartner für innen und außen. Den Winterdienst übernehmen wir nach schriftlicher Vereinbarung.",
     },
   ],
   related: {

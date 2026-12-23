@@ -24,7 +24,7 @@ export const raeumpflicht: GuideContent = {
   path: "/wissen/raeum-und-streupflicht",
   line: "Zeiten, Breiten und Streumittel in acht Städten.",
   meta: {
-    title: "Räumpflicht in Albstadt, Balingen, Hechingen: Zeiten",
+    title: "Räumpflicht: Zeiten in Albstadt, Balingen und Hechingen",
     absoluteTitle: true,
     description:
       "Bis wann muss der Gehweg frei sein, wie breit und womit? Für Albstadt, Balingen, Hechingen, Meßstetten, Rottweil, Sigmaringen, Tübingen und Tuttlingen.",

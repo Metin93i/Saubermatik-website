@@ -35,7 +35,7 @@ export type StillSetup = {
 };
 
 const VIEWS: Record<ObjektBeat, Orbit> = {
-  ueberblick: { target: [-0.7, 3.2, 2.2], yaw: 36, pitch: 24, distance: 64 },
+  ueberblick: { target: [-0.7, 2.9, 2.2], yaw: 36, pitch: 24, distance: 65.5 },
   glas: { target: [-4.4, 5.9, 4.4], yaw: -24, pitch: 9, distance: 40 },
   innen: { target: [1.3, 7.2, 0.2], yaw: 28, pitch: 50, distance: 42 },
   gruen: { target: [9.3, 2.0, 1.4], yaw: 43, pitch: 21, distance: 34 },

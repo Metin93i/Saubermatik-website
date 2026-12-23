@@ -85,7 +85,7 @@ export const unterhalt: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Wir stimmen die Mittel auf Ihre Böden und Flächen ab. Reinigungs- und Desinfektionsmittel setzen wir nach anerkannten Standards ein. Wo eine Desinfektion nötig ist, legen wir Flächen und Mittel vorher mit Ihnen fest.",
+          text: "Wir stimmen die Mittel auf Ihre Böden und Flächen ab. Wo eine Desinfektion nötig ist, legen wir Flächen und Mittel vorher mit Ihnen fest.",
         },
         {
           kind: "text",
@@ -139,6 +139,10 @@ export const unterhalt: ServiceContent = {
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
       answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
+    },
+    {
+      question: "Wie lange läuft der Vertrag?",
+      answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },
     {
       question: "Übernehmen Sie auch kleine Büros?",

@@ -39,7 +39,7 @@ export const hechingen: CityContent = {
           items: [
             { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxisreinigung", line: "Nach Hygieneplan, in der Regel außerhalb der Sprechzeiten." },
             { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung", line: "Vor oder nach der Arbeitszeit, mit festem Plan." },
-            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten und schwer erreichbare Flächen." },
+            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten. Wie wir herankommen, sehen wir bei der Besichtigung." },
           ],
         },
         {

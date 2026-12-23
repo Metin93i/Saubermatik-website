@@ -8,12 +8,14 @@ import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
 const OHNE_LEISTE = ["/kontakt", "/impressum", "/datenschutz"];
 
-const CELL = "flex min-h-14 items-center justify-center px-1 text-center text-base leading-tight font-bold";
+/** `wrap-normal`: Auch bei großer Schrift bricht kein Wort mitten durch. */
+const CELL = "flex min-h-14 items-center justify-center px-1 text-center text-base leading-tight font-bold wrap-normal";
 
 /**
  * Leiste am unteren Rand auf dem Handy: anrufen, schreiben, anfragen.
  * Sie kommt erst, wenn die Knöpfe im Seitenkopf aus dem Bild sind.
  * Auf der Kontaktseite stört sie das Formular. Impressum und Datenschutz bleiben ganz frei.
+ * Bei starker Vergrößerung fällt WhatsApp weg, damit die beiden anderen lesbar bleiben.
  */
 export function MobileStickyCta() {
   const pathname = usePathname();
@@ -45,11 +47,11 @@ export function MobileStickyCta() {
         away ? "translate-y-full" : ""
       }`}
     >
-      <div className="grid grid-cols-[1fr_1.05fr_1.7fr]">
+      <div className="grid grid-cols-[1fr_1.05fr_1.7fr] max-[15rem]:grid-cols-[1fr_1.7fr]">
         <a href={getBusinessPhone().telHref} className={`${CELL} border-r border-linie`}>
           Anrufen
         </a>
-        <a href={whatsappHref(whatsappSatz(pathname))} target="_blank" rel="noopener noreferrer" className={CELL}>
+        <a href={whatsappHref(whatsappSatz(pathname))} target="_blank" rel="noopener noreferrer" className={`${CELL} max-[15rem]:hidden`}>
           WhatsApp
         </a>
         <Link href={anfrageLink(pathname)} className={`${CELL} bg-orange`}>

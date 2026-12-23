@@ -50,9 +50,9 @@ const UNTEN = ["objekt-fenster", "objekt-treppenhaus"];
 
 /** Ansichten, bei denen das ganze Modell frei auf der Fläche steht. */
 const FREI = {
-  saubermatik: { datei: "objekt", stil: "right:-216px;top:20px;height:640px" },
-  objekt: { datei: "objekt", stil: "right:-60px;top:-30px;height:690px" },
-  raffstore: { datei: "raffstore", stil: "right:20px;top:-40px;height:710px" },
+  saubermatik: { datei: "objekt", stil: "right:-271px;top:20px;height:640px" },
+  objekt: { datei: "objekt", stil: "right:-119px;top:-30px;height:690px" },
+  raffstore: { datei: "raffstore", stil: "right:-146px;top:-40px;height:710px" },
 };
 
 async function seite(name) {

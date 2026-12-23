@@ -26,7 +26,7 @@ export function organizationNode(): JsonLdNode {
     url: `${origin}/`,
     telephone: getBusinessPhone().e164,
     logo: `${origin}/logo.png`,
-    image: [`${origin}/images/einsatz-glasfassade-hoehe.jpg`, `${origin}/images/einsatz-fensterreinigung-hero.jpg`],
+    image: [`${origin}/images/einsatz-glasfassade-hoehe.jpg`, `${origin}/images/einsatz-gruenanlagenpflege.jpg`],
     description:
       "Inhabergeführte Gebäudereinigung aus Meßstetten auf der Schwäbischen Alb: Unterhaltsreinigung, Glas, Raffstore, Treppenhaus, Hausmeisterservice, Grünpflege und Winterdienst.",
     address: {

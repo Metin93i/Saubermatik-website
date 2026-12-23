@@ -40,6 +40,8 @@ export function ObjektTour({ hero, children }: { hero: ReactNode; children: Reac
       const wide = window.matchMedia("(min-width: 64rem)").matches;
       const head = wide ? 0 : box.offsetHeight + (document.querySelector<HTMLElement>("body > header")?.offsetHeight ?? 0);
       line = (window.innerHeight + head) / 2;
+      // Ganz oben auf der Seite steht immer der Überblick, auch auf hohen Bildschirmen.
+      centers[0] = Math.max(centers[0], line);
       update();
     };
 
@@ -91,7 +93,7 @@ export function ObjektTour({ hero, children }: { hero: ReactNode; children: Reac
             priority
             parallax
             progress={progress}
-            sizes="(min-width: 64rem) 85vw, 100vw"
+            sizes="(min-width: 64rem) 96vw, 100vw"
           />
           <span aria-hidden className="tour__wisch" />
         </div>

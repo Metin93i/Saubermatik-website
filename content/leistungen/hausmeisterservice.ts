@@ -16,7 +16,7 @@ export const hausmeister: ServiceContent = {
     "Saubermatik kümmert sich um Häuser, die keinen eigenen Hausmeister haben. Wir machen Kontrollgänge, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden. Was dazugehört, steht in einem schriftlichen Plan.",
   bild: { scene: "objekt-hausmeister" },
   facts: [
-    { term: "Für wen", text: "Hausverwaltungen, WEG und Gewerbe" },
+    { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Gewerbe" },
     { term: "Grundlage", text: "Schriftlicher Plan je Objekt" },
     { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
@@ -32,7 +32,8 @@ export const hausmeister: ServiceContent = {
           head: ["Aufgabe", "Was wir tun"],
           rows: [
             ["Kontrollgang", "Wir gehen nach einer Liste durch das Objekt und achten auf Schäden, Schmutz und Stolperstellen."],
-            ["Mülltonnen", "Wir stellen die Tonnen zum Abfuhrtermin bereit und sehen im Müllraum nach dem Rechten."],
+            ["Mülltonnen", "Wir stellen die Tonnen zum Abfuhrtermin hinaus und nach der Leerung wieder zurück. Im Müllraum sehen wir nach dem Rechten."],
+            ["Gehweg", "Auf Wunsch entfernen wir Schmutz, Unkraut und Laub. Schnee und Eis gehören zum Winterdienst."],
             ["Kleine Arbeiten", "Zum Beispiel lose Türgriffe festziehen oder ein Schild befestigen."],
             ["Beleuchtung", "Wir achten auf ausgefallene Lampen und melden sie."],
             ["Zählerstände", "Wir lesen sie ab, wo es vereinbart ist."],

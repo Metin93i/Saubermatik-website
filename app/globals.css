@@ -75,7 +75,7 @@
   --breite-titel: 92%;
 
   /* Nie größer als die Zeile: Auch bei sehr großer Schrift im Browser passen lange Wörter noch. */
-  --text-gross: min(11vw, 3.25rem);
+  --text-gross: min((100vw - 2.5rem) / 8.15, 3.25rem);
   --text-h1: min(8.6vw, 3rem);
   --text-h1-lang: min(8vw, clamp(1.6rem, 7.4vw, 2.5rem));
   --text-h2: min(8.6vw, clamp(1.6rem, 0.67rem + 4.7vw, 2.25rem));
@@ -190,6 +190,10 @@
     :is(h1, h2, h3, p, li, dd) {
       overflow-wrap: anywhere;
     }
+
+    .btn {
+      overflow-wrap: normal;
+    }
   }
 
   strong {
@@ -257,6 +261,10 @@
 @utility type-lead {
   font-size: var(--text-lead);
   line-height: 1.5;
+
+  @media (min-width: 48rem) {
+    hyphens: manual;
+  }
 }
 
 @utility type-klein {

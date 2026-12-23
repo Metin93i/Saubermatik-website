@@ -137,6 +137,14 @@ export const treppenhaus: ServiceContent = {
         "Ja. [Hausmeisterservice](/leistungen/hausmeisterservice), [Grünanlagenpflege](/leistungen/gruenanlagenpflege) und [Winterdienst](/leistungen/winterdienst) lassen sich verbinden. Sie haben dann einen Ansprechpartner für das ganze Haus.",
     },
     {
+      question: "Gehört der Gehweg vor dem Haus dazu?",
+      answer: "Auf Wunsch ja. Dann reinigen wir ihn am selben Termin wie das Treppenhaus. Für Schnee und Eis gibt es den [Winterdienst](/leistungen/winterdienst).",
+    },
+    {
+      question: "Wie lange läuft der Vertrag?",
+      answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
+    },
+    {
       question: "Wer ist mein Ansprechpartner?",
       answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
     },
@@ -148,6 +156,6 @@ export const treppenhaus: ServiceContent = {
       { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Wege und Eingänge räumen und streuen." },
     ],
   },
-  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns Etagen, Wohnungen und Wunschturnus. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2026-12-23",
 };

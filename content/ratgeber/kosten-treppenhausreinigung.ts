@@ -196,6 +196,6 @@ export const kostenTreppenhaus: GuideContent = {
       { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
     ],
   },
-  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns Etagen, Wohnungen und Wunschturnus. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2026-12-23",
 };

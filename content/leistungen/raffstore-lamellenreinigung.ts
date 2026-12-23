@@ -143,7 +143,7 @@ export const raffstore: ServiceContent = {
           items: [
             { term: "Firmen", text: "Wir arbeiten die Fassade Seite für Seite ab. Die Termine legen wir so, dass Ihr Betrieb weiterlaufen kann." },
             { term: "Hausverwaltungen", text: "Wir legen die Wohnungen eines Hauses auf Sammeltermine. Sie haben dafür einen Ansprechpartner." },
-            { term: "Privathäuser", text: "Einmal oder jedes Jahr. Auf Wunsch reinigen wir die Fenster gleich mit." },
+            { term: "Privathäuser", text: "Einmalig oder zu festen Terminen im Jahr. Auf Wunsch reinigen wir die Fenster gleich mit." },
           ],
         },
       ],
@@ -174,9 +174,18 @@ export const raffstore: ServiceContent = {
         "Ja. Beides zusammen ist praktisch, weil wir nur einmal anfahren. Sagen Sie es gleich in der Anfrage, dann planen wir die [Fensterreinigung](/leistungen/fenster-glasreinigung) mit ein.",
     },
     {
+      question: "Was müssen wir vorbereiten?",
+      answer:
+        "Fahren Sie die Raffstores ganz herunter und schalten Sie die Automatik aus. Wir müssen ans Gebäude kommen. Ein Wasseranschluss am Gebäude hilft. Dabei sein müssen Sie meist nicht.",
+    },
+    {
+      question: "Was passiert bei schlechtem Wetter?",
+      answer: "Bei Frost, Sturm oder starkem Regen verschieben wir den Termin gemeinsam mit Ihnen.",
+    },
+    {
       question: "Kommen Sie auch für ein einzelnes Haus?",
       answer:
-        "Ja, im Zollernalbkreis und in der Nachbarschaft. In Stuttgart oder am Bodensee übernehmen wir vor allem größere Aufträge. Fragen Sie einfach an.",
+        "Ja, im Zollernalbkreis und in der Nachbarschaft. In Stuttgart oder am Bodensee übernehmen wir nur größere Aufträge. Fragen Sie einfach an.",
     },
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",

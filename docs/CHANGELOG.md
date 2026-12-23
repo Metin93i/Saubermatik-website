@@ -1,3 +1,7 @@
+2026-12-23 · bedienung · Eigene deutsche Fehlerseite: Fehlt nach schlechtem Netz oder einem Deploy eine Datei, lädt die Seite einmal von selbst neu und bietet sonst Neuladen und Anruf an
+2026-12-23 · anfrage · Senden läuft beim Seitenwechsel weiter, Vorauswahl trägt sich je Adresse nur einmal ein, früh gewählte Fotos gehen nicht verloren; Feld für mehrere Häuser, strengere Prüfung der Telefonnummer
+2026-12-23 · inhalte · Titel näher an den Suchwörtern, Antworten zu „Wer kommt zu uns?“, Vertrag, Gehweg, Vorbereitung und Wetter ergänzt; Aussagen ohne Beleg entfernt
+2026-12-23 · design · Eckdaten stehen am Rechner links unter den Knöpfen, Gebäude und Raffstore passen ganz ins Bildfenster, Kontaktseite und Rundgang stimmen auch auf sehr breiten und sehr hohen Bildschirmen
 2026-12-23 · tempo · Alle Stile in einer Datei statt zehn, Bilder laden nur noch für die geöffnete Seite; erster Bildaufbau am Handy 0,3 Sekunden schneller, gleiche Abstände auf jedem Weg zur Seite
 2026-12-23 · anfrage · Formular fragt nur, was zur Leistung passt, übernimmt Leistung, Gebäude und Ort von der Seite davor; die Mail an das Büro nennt die Seite, von der die Anfrage kommt
 2026-12-23 · inhalte · Neue Seite für Privathaushalte, Orte auf jeder Leistungsseite, alle Leistungen auf jeder Ortsseite, Muster für ein Leistungsverzeichnis, Verzeichnis in den Ratgebern, Texte nach zweiter Prüfung verbessert

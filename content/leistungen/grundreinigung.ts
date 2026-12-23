@@ -18,7 +18,7 @@ export const grund: ServiceContent = {
   facts: [
     { term: "Wann", text: "Nach Umbau, vor Einzug, nach Auszug" },
     { term: "Böden", text: "Zum Beispiel Linoleum, PVC, Stein und Fliesen" },
-    { term: "Ergebnis", text: "Vorher festgelegt, von besenrein bis bezugsfertig" },
+    { term: "Ergebnis", text: "Vorher festgelegt, zum Beispiel bezugsfertig" },
     { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
   ],
   sections: [

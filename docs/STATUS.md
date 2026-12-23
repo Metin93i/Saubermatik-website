@@ -29,6 +29,7 @@ Stand: **2026-12-23** · Branch `claude/sweet-dirac-cgtxav`
 1. Die Bremse für Formulare aus `ops/nginx-template.conf` auf dem Server übernehmen.
 2. Sitemap in der Google Search Console und in den Bing Webmaster Tools einreichen.
 3. Google-Unternehmensprofil auf gleichen Namen, gleiche Adresse und gleiche Telefonnummer prüfen.
+4. Auf dem Server `pm2 list` ansehen. Steht bei `saubermatik-web` eine hohe Zahl unter „↺“, starten Prozesse ständig neu. Mögliche Ursache: `ecosystem.config.js` startet `npm` mehrfach auf demselben Port 3000. Das war schon vor dem Umbau so und wurde nicht geändert.
 
 ## Offen
 

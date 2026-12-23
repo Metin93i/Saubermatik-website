@@ -30,7 +30,7 @@ export function Rueckruf() {
           <Eingabe name="thema" label="Worum geht es?" freiwillig enterKeyHint="send" maxLength={300} />
           <Falle />
           <p className="formular__text">
-            Wir verwenden Ihre Nummer nur für diesen Rückruf. Mehr dazu in der{" "}
+            Wir verwenden Ihre Telefonnummer nur für diesen Rückruf. Mehr dazu in der{" "}
             <DatenschutzLink />.
           </p>
           <div>

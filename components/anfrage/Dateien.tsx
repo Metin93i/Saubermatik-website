@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { LEERE_ABLAGE, beobachteAblage, entferne, fuegeHinzu, liesAblage } from "@/components/anfrage/ablage";
 import { useFormularKontext } from "@/components/anfrage/Felder";
 import { MAX_DATEIEN } from "@/lib/anfrage/felder";
@@ -25,7 +25,15 @@ export function DateienStand() {
 export function Dateien({ id }: { id: string }) {
   const { dateien, offen, hinweis } = useAblage();
   const { fehler, vergiss } = useFormularKontext();
+  const feld = useRef<HTMLInputElement>(null);
   const meldung = hinweis || fehler.dateien;
+
+  // Im langsamen Netz kann jemand Fotos wählen, bevor das Skript da ist. Diese Dateien übernehmen.
+  useEffect(() => {
+    if (!feld.current?.files?.length) return;
+    fuegeHinzu([...feld.current.files]);
+    feld.current.value = "";
+  }, []);
 
   return (
     <div className="feld">
@@ -62,6 +70,7 @@ export function Dateien({ id }: { id: string }) {
       ) : null}
       <div className="dateien__knopf">
         <input
+          ref={feld}
           type="file"
           id={id}
           name="dateien"

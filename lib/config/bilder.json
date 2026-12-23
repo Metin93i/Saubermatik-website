@@ -156,8 +156,8 @@
     "webp": 1280
   },
   "/3d/objekt.webp": {
-    "name": "objekt-16c0c52b",
-    "width": 2240,
+    "name": "objekt-8497bcf5",
+    "width": 2480,
     "height": 1400,
     "avif": [
       640,
@@ -169,14 +169,15 @@
     "webp": 1280
   },
   "/3d/raffstore.webp": {
-    "name": "raffstore-ead5b1aa",
-    "width": 1600,
+    "name": "raffstore-12f5ef93",
+    "width": 2160,
     "height": 1200,
     "avif": [
       640,
       960,
       1280,
-      1600
+      1680,
+      2160
     ],
     "webp": 1280
   },

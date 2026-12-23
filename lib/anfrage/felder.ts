@@ -19,7 +19,7 @@ export const LEISTUNGEN = [
 ] as const satisfies readonly (Wahl & { value: ServiceSlug | "sonstiges" })[];
 
 export const OBJEKTARTEN = [
-  { value: "wohnanlage", label: "Wohnanlage oder WEG" },
+  { value: "wohnanlage", label: "Mehrfamilienhaus oder Wohnanlage" },
   { value: "buero", label: "Büro oder Gewerbe" },
   { value: "praxis", label: "Praxis" },
   { value: "privat", label: "Privathaus oder Wohnung" },
@@ -44,10 +44,13 @@ export const HOEHEN = [
 
 export const INTERVALLE = [
   { value: "einmalig", label: "einmalig" },
-  { value: "mehrmals-woche", label: "mehrmals pro Woche" },
+  { value: "arbeitstag", label: "an jedem Arbeitstag" },
+  { value: "mehrmals-woche", label: "zwei- bis dreimal pro Woche" },
   { value: "woche", label: "jede Woche" },
   { value: "zwei-wochen", label: "alle zwei Wochen" },
   { value: "monat", label: "jeden Monat" },
+  { value: "mehrmals-jahr", label: "drei- bis viermal im Jahr" },
+  { value: "jahr", label: "ein- bis zweimal im Jahr" },
   { value: "saison", label: "nach Saison" },
   { value: "offen", label: "noch offen" },
 ] as const satisfies readonly Wahl[];
