@@ -122,9 +122,12 @@ export function SiteHeaderNav({ phone }: Props) {
         <a href={phone.telHref} className="kopf__telefon">
           {phone.display}
         </a>
-        <Button href={REQUEST_HREF} small className="kopf__knopf">
-          {REQUEST_LABEL}
-        </Button>
+        {/* Auf der Kontaktseite steht das Formular schon da. */}
+        {pathname === "/kontakt" ? null : (
+          <Button href={REQUEST_HREF} small className="kopf__knopf">
+            {REQUEST_LABEL}
+          </Button>
+        )}
         <button type="button" className="kopf__menue" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
           <span aria-hidden className="kopf__striche" />
           Menü

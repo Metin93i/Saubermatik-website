@@ -1,0 +1,21 @@
+import { after } from "next/server";
+import { QUELLEN } from "@/lib/anfrage/felder";
+import { vonEigenerSeite, weiter } from "@/lib/anfrage/http";
+import { ergaenzeQuelle, istNummer } from "@/lib/anfrage/speicher";
+import { verschickeQuelle } from "@/lib/anfrage/versand";
+
+export const runtime = "nodejs";
+
+/** Freiwillige Frage auf der Dankeseite: Wie sind Sie auf uns gekommen? */
+export async function POST(request: Request) {
+  if (!vonEigenerSeite(request)) return weiter("/kontakt");
+  const fd = await request.formData().catch(() => new FormData());
+  const nr = String(fd.get("nr") ?? "");
+  const quelle = String(fd.get("quelle") ?? "");
+  if (!istNummer(nr)) return weiter("/kontakt");
+  if (QUELLEN.some((q) => q.value === quelle)) {
+    const eintrag = await ergaenzeQuelle(nr, quelle).catch(() => null);
+    if (eintrag) after(() => verschickeQuelle(eintrag).catch(() => undefined));
+  }
+  return weiter(`/kontakt/danke?nr=${nr}&antwort=ja`);
+}

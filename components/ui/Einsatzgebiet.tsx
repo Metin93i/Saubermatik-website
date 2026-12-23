@@ -34,7 +34,7 @@ export function Einsatzgebiet({ highlight, title = "Zollernalbkreis und Nachbars
         <Orte cities={PROJECT_CITIES} here={highlight} />
         <p className="mt-8 max-w-[30rem]">
           Ihr Ort steht nicht dabei?{" "}
-          <Link href="/kontakt#kontakt-anfrage" className="link">
+          <Link href="/kontakt" className="link">
             Fragen Sie uns
           </Link>
           , wir sagen Ihnen ehrlich, ob es passt.

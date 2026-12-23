@@ -1,0 +1,83 @@
+/* Kontaktseite: Text und direkte Wege links, das Formular rechts im Fenster. */
+.kontakt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kontakt__text {
+  padding: 0 var(--rand-seite) 2rem;
+}
+
+.kontakt__text h1 {
+  margin-top: 1rem;
+}
+
+.kontakt__form {
+  padding: 1.75rem var(--rand-seite) 3.5rem;
+  background: var(--color-weiss);
+}
+
+.kontakt__wege {
+  margin-top: 1.5rem;
+}
+
+.kontakt__wege > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--color-linie);
+}
+
+.kontakt__wege > div:last-child {
+  border-bottom: 1px solid var(--color-linie);
+}
+
+.kontakt__wege dt {
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+.kontakt__wege dd {
+  font-weight: 600;
+}
+
+/* Auf dem Handy soll das Formular schnell kommen. Rückruf und Zeiten stehen weiter unten noch einmal. */
+@media (max-width: 63.99rem) {
+  .kontakt__wege > .kontakt__spaeter {
+    display: none;
+  }
+
+  .kontakt__wege > div:nth-child(2) {
+    border-bottom: 1px solid var(--color-linie);
+  }
+}
+
+@media (min-width: 64rem) {
+  .kontakt {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .kontakt__text {
+    grid-column: 2;
+    align-self: start;
+    position: sticky;
+    top: var(--kopf);
+    padding: 0 3rem 4rem 0;
+  }
+
+  .kontakt__text h1 {
+    margin-top: 1.375rem;
+  }
+
+  .kontakt__form {
+    grid-column: 3;
+    min-height: 44rem;
+    padding: 1.75rem max(var(--rand-seite), (100vw - 84rem) / 2) 4rem 3rem;
+  }
+
+  .kontakt__form > form {
+    max-width: 46rem;
+  }
+}

@@ -17,7 +17,8 @@ export const SITE_PHONE = "+4915129860059";
 
 /** Zeiten, in denen wir erreichbar sind. Eine Quelle für Text und strukturierte Daten. */
 export const SITE_HOURS = {
-  text: "Mo bis Sa, 8 bis 22 Uhr",
+  // Feste Leerzeichen, damit die Uhrzeit nicht umbricht.
+  text: "Mo bis Sa, 8\u00a0bis\u00a022\u00a0Uhr",
   days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   opens: "08:00",
   closes: "22:00",

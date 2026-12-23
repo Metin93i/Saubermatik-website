@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import { Button } from "@/components/ui/Button";
+import { Schritte } from "@/components/ui/Schritte";
+import { NACH_DER_ANFRAGE } from "@/content/seiten/kontakt";
+import { QUELLEN } from "@/lib/anfrage/felder";
+import { istNummer } from "@/lib/anfrage/speicher";
+import { SITE_HOURS } from "@/lib/config/site";
+import { getBusinessPhone, whatsappHref } from "@/lib/phone";
+import { pageMeta } from "@/lib/seo/meta";
+import "./danke.css";
+
+export const metadata: Metadata = pageMeta({
+  title: "Danke, wir haben Ihre Nachricht",
+  description: "Ihre Nachricht ist bei Saubermatik angekommen.",
+  path: "/kontakt/danke",
+  noindex: true,
+});
+
+const TEXTE = {
+  anfrage: { h1: "Danke, Ihre Anfrage ist angekommen", text: "Wir melden uns in der Regel innerhalb eines Werktags." },
+  rueckruf: { h1: "Danke, wir rufen Sie zurück", text: "In der Regel innerhalb eines Werktags und möglichst dann, wann es Ihnen passt." },
+  bewerbung: { h1: "Danke für Ihre Bewerbung", text: "Wir lesen sie in Ruhe und melden uns dann bei Ihnen." },
+} as const;
+
+type Suche = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function DankePage({ searchParams }: { searchParams: Suche }) {
+  const suche = await searchParams;
+  const nr = typeof suche.nr === "string" && istNummer(suche.nr) ? suche.nr : "";
+  const art = suche.art === "rueckruf" || suche.art === "bewerbung" ? suche.art : "anfrage";
+  const t = TEXTE[art];
+  const phone = getBusinessPhone();
+  return (
+    <div className="inhaltsseite">
+      <section className="wrap pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <svg viewBox="0 0 72 72" className="danke__haken" aria-hidden="true">
+          <rect width="72" height="72" fill="var(--color-orange)" />
+          <path d="m18 37 13 13 24-28" pathLength={1} />
+        </svg>
+        <h1 className="max-w-[13em]">{t.h1}</h1>
+        <p className="type-lead mt-5 max-w-[36rem]">{t.text}</p>
+        {nr ? (
+          <div className="mt-7">
+            <p className="danke__nummer">{nr}</p>
+            <p className="mt-3 max-w-[34rem] text-grau">Das ist Ihre Nummer. Nennen Sie sie bitte, wenn Sie uns anrufen oder schreiben.</p>
+          </div>
+        ) : null}
+        <div className="mt-7 flex flex-wrap gap-3">
+          {art === "anfrage" ? (
+            <Button href={whatsappHref(`Guten Tag, hier sind Fotos zu meiner Anfrage${nr ? ` ${nr}` : ""}.`)} variant="linie">
+              Fotos per WhatsApp senden
+            </Button>
+          ) : null}
+          <Button href={phone.telHref} variant="linie">
+            Anrufen: {phone.display}
+          </Button>
+        </div>
+        <p className="mt-3 text-grau">Erreichbar {SITE_HOURS.text}.</p>
+      </section>
+
+      {art === "anfrage" ? (
+        <section className="abschnitt bg-weiss" aria-labelledby="danach">
+          <div className="wrap">
+            <h2 id="danach" className="mb-9 lg:mb-14">
+              So geht es weiter
+            </h2>
+            <Schritte items={NACH_DER_ANFRAGE} breit />
+          </div>
+        </section>
+      ) : null}
+
+      {nr && art !== "bewerbung" ? (
+        <section className="abschnitt" aria-labelledby="quelle">
+          <div className="wrap">
+            {suche.antwort === "ja" ? (
+              <h2 id="quelle">Danke für Ihre Antwort</h2>
+            ) : (
+              <>
+                <h2 id="quelle">Eine Frage noch: Wie sind Sie auf uns gekommen?</h2>
+                <p className="mt-3 text-grau">Freiwillig. Es hilft uns zu verstehen, wo man uns findet.</p>
+                <form action="/api/lead/quelle" method="post" encType="multipart/form-data">
+                  <input type="hidden" name="nr" value={nr} />
+                  <div className="danke__quellen">
+                    {QUELLEN.map((q) => (
+                      <button key={q.value} type="submit" name="quelle" value={q.value} className="btn btn--linie btn--klein">
+                        {q.label}
+                      </button>
+                    ))}
+                  </div>
+                </form>
+              </>
+            )}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
