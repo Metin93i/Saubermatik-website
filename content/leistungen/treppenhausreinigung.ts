@@ -7,7 +7,7 @@ export const treppenhaus: ServiceContent = {
   meta: {
     title: "Treppenhausreinigung im Zollernalbkreis",
     description:
-      "Treppenhausreinigung für Hausverwaltungen, WEG und Vermieter: Stufen, Handläufe, Eingang und Briefkästen nach festem Plan. Ein Ansprechpartner, Angebot kostenlos.",
+      "Treppenhausreinigung für Hausverwaltungen, WEG und Vermieter: Stufen, Handläufe, Eingang und Briefkästen nach festem Plan. Angebot kostenlos.",
   },
   crumb: "Treppenhausreinigung",
   h1: "Treppenhausreinigung",

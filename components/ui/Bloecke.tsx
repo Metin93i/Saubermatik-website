@@ -81,6 +81,22 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
       );
     case "links":
       return <Zeilen items={block.items} />;
+    case "quellen":
+      return (
+        <div className="quellen">
+          <p>Quellen, geprüft im {block.stand}:</p>
+          <ul>
+            {block.items.map((q) => (
+              <li key={q.href}>
+                <a href={q.href} rel="noopener" className="link">
+                  {q.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {block.zusatz ? <p>{block.zusatz}</p> : null}
+        </div>
+      );
   }
 }
 

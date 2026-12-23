@@ -11,7 +11,7 @@ function group(id: ServiceGroup): Block {
 export const LEISTUNGEN: PageContent = {
   path: "/leistungen",
   meta: {
-    title: "Leistungen der Gebäudereinigung im Zollernalbkreis",
+    title: "Leistungen: Gebäudereinigung im Zollernalbkreis",
     description:
       "Glas, Raffstore, Fassade, Büro, Treppenhaus, Außenanlagen und Winterdienst: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
   },

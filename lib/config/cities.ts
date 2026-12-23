@@ -46,7 +46,9 @@ export type CityPageSlug = Extract<(typeof CITIES)[number], { page: true }>["slu
 export const REGULAR_CITIES = CITIES.filter((c) => c.tier === "regelmaessig");
 export const PROJECT_CITIES = CITIES.filter((c) => c.tier === "projekt");
 
-/** Wortgetreuer Absatz für Orte, in denen wir nur einzelne Aufträge übernehmen. */
-export function projektAbsatz(ort: string): string {
-  return `Unser Kernradius für die regelmäßige Unterhaltsreinigung liegt rund um Meßstetten auf der Schwäbischen Alb. In ${ort} übernehmen wir Projekt- und Sonderaufträge – zum Beispiel Glas- und Fensterreinigung, Raffstore-Reinigung, Grund- und Fassadenreinigung. Sie planen eine größere regelmäßige Betreuung in ${ort}? Sprechen Sie uns an – für passende Objekte bauen wir die Betreuung vor Ort gerne auf.`;
-}
+/** Pflichtabsatz für Orte, in denen wir nur einzelne Aufträge übernehmen. Wortlaut nicht ändern. */
+export const PROJEKT_ABSATZ = [
+  "Unser Kernradius für die regelmäßige Unterhaltsreinigung liegt rund um Meßstetten auf der Schwäbischen Alb.",
+  `In Reutlingen, Stuttgart, Villingen-Schwenningen und Überlingen übernehmen wir Projekt- und Sonderaufträge, zum Beispiel Glas- und Fensterreinigung, Raffstore-Reinigung, Grund- und Fassadenreinigung.`,
+  "Sie planen dort eine größere regelmäßige Betreuung? Sprechen Sie uns an. Für passende Objekte bauen wir die Betreuung vor Ort gerne auf.",
+] as const;

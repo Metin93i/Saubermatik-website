@@ -1,0 +1,20 @@
+import type { CityContent } from "@/content/types";
+import type { CityPageSlug } from "@/lib/config/cities";
+import { albstadt } from "./albstadt";
+import { balingen } from "./balingen";
+import { hechingen } from "./hechingen";
+import { rottweil } from "./rottweil";
+import { sigmaringen } from "./sigmaringen";
+import { tuebingen } from "./tuebingen";
+import { tuttlingen } from "./tuttlingen";
+
+/** Inhalte der Ortsseiten. Eine neue Ortsseite nur mit echten Angaben zum Ort anlegen. */
+export const CITY_CONTENT: Record<CityPageSlug, CityContent> = {
+  albstadt,
+  balingen,
+  hechingen,
+  sigmaringen,
+  rottweil,
+  tuttlingen,
+  tuebingen,
+};

@@ -1,5 +1,5 @@
 import type { SceneId } from "@/components/three/scenes";
-import type { CitySlug } from "@/lib/config/cities";
+import type { CityPageSlug, CitySlug } from "@/lib/config/cities";
 import type { PhotoId } from "@/lib/config/photos";
 import type { ServiceSlug } from "@/lib/config/services";
 import type { FaqItem } from "@/lib/seo/jsonld";
@@ -25,7 +25,11 @@ export type Block =
   | { kind: "foto"; photo: PhotoId; caption?: string }
   /** Rechtlicher oder sachlicher Hinweis in ruhiger Form. */
   | { kind: "hinweis"; text: Satz }
-  | { kind: "links"; items: readonly { href: string; title: string; line?: string }[] };
+  | { kind: "links"; items: readonly { href: string; title: string; line?: string }[] }
+  /** Belege für Zahlen und Regeln. `stand` nennt, wann sie geprüft wurden. */
+  | { kind: "quellen"; stand: string; items: readonly Quelle[]; zusatz?: string };
+
+export type Quelle = { href: string; title: string };
 
 export type Abschnitt = {
   id: string;
@@ -69,4 +73,16 @@ export type ServiceContent = PageContent & {
 export type AudienceContent = PageContent & {
   slug: string;
   serviceType: string;
+};
+
+export type CityContent = PageContent & {
+  slug: CityPageSlug;
+  /** Eine Zeile für die Übersicht der Orte. */
+  line: string;
+};
+
+export type GuideContent = PageContent & {
+  slug: string;
+  /** Eine Zeile für die Übersicht der Ratgeber. */
+  line: string;
 };

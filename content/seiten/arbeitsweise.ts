@@ -3,7 +3,7 @@ import type { PageContent } from "@/content/types";
 export const ARBEITSWEISE: PageContent = {
   path: "/qualitaetsmanagement",
   meta: {
-    title: "So arbeiten wir: Qualität in der Gebäudereinigung",
+    title: "So arbeiten wir: Qualität in der Reinigung",
     description:
       "Schriftlicher Plan, eigene Kontrolle in Anlehnung an DIN EN 13549 und klare Meldewege: So arbeitet Saubermatik vom ersten Gespräch bis zum laufenden Betrieb.",
   },

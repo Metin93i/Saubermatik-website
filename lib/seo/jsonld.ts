@@ -73,7 +73,14 @@ export function breadcrumbNode(items: readonly Crumb[]): JsonLdNode {
   };
 }
 
-export function serviceNode(input: { name: string; description: string; path: string; serviceType: string }): JsonLdNode {
+export function serviceNode(input: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  /** Nur ein Ort statt des ganzen Einsatzgebiets. */
+  city?: string;
+}): JsonLdNode {
   return {
     "@type": "Service",
     "@id": `${absoluteUrl(input.path)}#leistung`,
@@ -82,7 +89,7 @@ export function serviceNode(input: { name: string; description: string; path: st
     serviceType: input.serviceType,
     url: absoluteUrl(input.path),
     provider: { "@id": orgId() },
-    areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })),
+    areaServed: input.city ? { "@type": "City", name: input.city } : CITIES.map((c) => ({ "@type": "City", name: c.name })),
   };
 }
 

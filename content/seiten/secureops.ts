@@ -3,7 +3,7 @@ import type { PageContent } from "@/content/types";
 export const SECUREOPS: PageContent = {
   path: "/secureops",
   meta: {
-    title: "SecureOps: Kundenportal für die Gebäudereinigung",
+    title: "SecureOps: Kundenportal zur Gebäudereinigung",
     description:
       "SecureOps ist das Kundenportal von Saubermatik: Melde-QR ohne App, Anfragen mit Status und Dokumente als PDF. Es gehört zur Reinigung und kostet nicht extra.",
   },
