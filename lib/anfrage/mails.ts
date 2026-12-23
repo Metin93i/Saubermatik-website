@@ -10,7 +10,7 @@ import {
   ZEITEN,
   labelOf,
 } from "@/lib/anfrage/felder";
-import type { AnfrageDaten } from "@/lib/anfrage/pruefen";
+import { TELEFONNUMMER, type AnfrageDaten } from "@/lib/anfrage/pruefen";
 import type { Eintrag } from "@/lib/anfrage/speicher";
 import { SITE_HOURS, SITE_LEGAL_NAME, SITE_OFFICE, SITE_OWNER } from "@/lib/config/site";
 import { getBusinessPhone } from "@/lib/phone";
@@ -26,16 +26,17 @@ export function escapeHtml(s: string): string {
 
 const leistungen = (d: AnfrageDaten) => d.leistungen.map((l) => labelOf(LEISTUNGEN, l)).join(", ");
 
-/** Alle Angaben zum Umfang, die ausgefüllt sind. */
-function umfang(d: AnfrageDaten): Zeile[] {
+/** Alle Angaben zum Umfang, die ausgefüllt sind. `nurListen` lässt weg, was jemand frei eintippen konnte. */
+function umfang(d: AnfrageDaten, nurListen = false): Zeile[] {
+  const frei = (v: string) => (nurListen ? "" : v);
   const zeilen: Zeile[] = [
     ["Leistung", leistungen(d)],
     ["Gebäude", labelOf(OBJEKTARTEN, d.objektart)],
-    ["Ort", d.ort],
+    ["Ort", frei(d.ort)],
     ["Fläche", labelOf(FLAECHEN, d.flaeche)],
-    ["Etagen", d.etagen],
-    ["Wohnungen", d.wohnungen],
-    ["Anzahl", d.anzahl],
+    ["Etagen", frei(d.etagen)],
+    ["Wohnungen", frei(d.wohnungen)],
+    ["Anzahl", frei(d.anzahl)],
     ["Höhe", labelOf(HOEHEN, d.hoehe)],
     ["Wie oft", labelOf(INTERVALLE, d.intervall)],
     ["Ab wann", labelOf(STARTS, d.start)],
@@ -64,18 +65,28 @@ function rahmen(titel: string, inhalt: string): string {
 const absatz = (s: string) => `<p style="margin:0 0 16px">${escapeHtml(s).replaceAll("\n", "<br>")}</p>`;
 const zwischen = (s: string) => `<h2 style="margin:24px 0 8px;font-size:17px">${escapeHtml(s)}</h2>`;
 
-const telHref = (nummer: string) => `tel:${nummer.replace(/[^\d+]/g, "")}`;
-
-function waHref(nummer: string): string {
-  let d = nummer.replace(/\D/g, "").replace(/^00/, "");
-  if (d.startsWith("0")) d = `49${d.slice(1)}`;
-  return `https://wa.me/${d}`;
+/** Macht aus „+49 (0)151 234567 (ab 17 Uhr)“ die wählbare Nummer „+49151234567“. */
+function waehlbar(eingabe: string): string {
+  return (TELEFONNUMMER.exec(eingabe)?.[0] ?? "")
+    .replace(/^((?:\+|00)[\d\s]*)\(0\)/, "$1")
+    .replace(/(?!^\+)\D/g, "")
+    .replace(/^00/, "+")
+    .replace(/^49(?=[1-9]\d{8})/, "+49")
+    .replace(/^\+(49|43|41)0+/, "+$1");
 }
+
+/** Knöpfe zum Anrufen und für WhatsApp. WhatsApp braucht die Nummer mit Landesvorwahl und ohne Plus. */
+const anrufen = (nummer: string, haupt: boolean) => (waehlbar(nummer) ? knopf(`tel:${waehlbar(nummer)}`, "Anrufen", haupt) : "");
+const whatsapp = (nummer: string, haupt: boolean) =>
+  waehlbar(nummer) ? knopf(`https://wa.me/${waehlbar(nummer).replace("+", "").replace(/^0/, "49")}`, "WhatsApp", haupt) : "";
+/** Die Adresse wird verschlüsselt eingesetzt. Sonst könnte jemand über sie weitere Empfänger einschmuggeln. */
+const antworten = (adresse: string, betreff: string, haupt: boolean) =>
+  adresse ? knopf(`mailto:${encodeURIComponent(adresse).replace("%40", "@")}?subject=${encodeURIComponent(betreff)}`, "Antworten", haupt) : "";
 
 const hinweisZeile = (e: Eintrag) => (e.hinweise.length ? `Achtung, vielleicht Werbung: ${e.hinweise.join(", ")}.` : "");
 
-/** Nachricht an das Büro. Das Wichtigste steht im Betreff. */
-export function mailAnBuero(e: Eintrag): Mail {
+/** Nachricht an das Büro. Das Wichtigste steht im Betreff. `ohneAnhang`: Der Mail-Dienst hat die Dateien nicht angenommen. */
+export function mailAnBuero(e: Eintrag, { ohneAnhang = false } = {}): Mail {
   const vorn = e.hinweise.length ? "Prüfen: " : "";
   const eingang = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin" }).format(new Date(e.eingang));
   let subject: string;
@@ -83,7 +94,7 @@ export function mailAnBuero(e: Eintrag): Mail {
   let zeilen: Zeile[];
   let kontakt: Zeile[];
   let nachricht: string;
-  const knoepfe: string[] = [];
+  let knoepfe: string[];
 
   if (e.art === "anfrage") {
     const d = e.daten;
@@ -98,9 +109,11 @@ export function mailAnBuero(e: Eintrag): Mail {
       ["E-Mail", d.email],
     ];
     nachricht = d.nachricht;
-    if (d.telefon) knoepfe.push(knopf(telHref(d.telefon), "Anrufen", d.kanal === "telefon"));
-    if (d.telefon) knoepfe.push(knopf(waHref(d.telefon), "WhatsApp", d.kanal === "whatsapp"));
-    if (d.email) knoepfe.push(knopf(`mailto:${d.email}?subject=${encodeURIComponent(`Ihre Anfrage ${e.nr}`)}`, "Antworten", d.kanal === "email"));
+    knoepfe = [
+      anrufen(d.telefon, d.kanal === "telefon"),
+      whatsapp(d.telefon, d.kanal === "whatsapp"),
+      antworten(d.email, `Ihre Anfrage ${e.nr}`, d.kanal === "email"),
+    ];
   } else if (e.art === "rueckruf") {
     const d = e.daten;
     subject = `${vorn}Rückruf ${e.nr}: ${d.name}, ${d.telefon}${d.zeit ? `, ${labelOf(ZEITEN, d.zeit)}` : ""}`;
@@ -113,7 +126,7 @@ export function mailAnBuero(e: Eintrag): Mail {
       ["Thema", d.thema],
     ];
     nachricht = "";
-    knoepfe.push(knopf(telHref(d.telefon), "Anrufen", true));
+    knoepfe = [anrufen(d.telefon, true)];
   } else {
     const d = e.daten;
     subject = `${vorn}Bewerbung ${e.nr}: ${d.name}`;
@@ -125,8 +138,7 @@ export function mailAnBuero(e: Eintrag): Mail {
       ["E-Mail", d.email],
     ];
     nachricht = d.text;
-    knoepfe.push(knopf(telHref(d.telefon), "Anrufen", true));
-    if (d.email) knoepfe.push(knopf(`mailto:${d.email}?subject=${encodeURIComponent(`Ihre Bewerbung ${e.nr}`)}`, "Antworten"));
+    knoepfe = [anrufen(d.telefon, true), antworten(d.email, `Ihre Bewerbung ${e.nr}`, false)];
   }
 
   kontakt = kontakt.filter(([, v]) => v);
@@ -135,7 +147,9 @@ export function mailAnBuero(e: Eintrag): Mail {
     ["Eingang", eingang],
     ...(e.anhaenge.length ? [["Anhänge", e.anhaenge.map((a) => a.name).join(", ")] as Zeile] : []),
   ];
-  const warnung = hinweisZeile(e);
+  const warnung = [hinweisZeile(e), ohneAnhang ? `Die Dateien ließen sich nicht mitschicken. Sie liegen auf dem Server im Ordner dateien/${e.nr}.` : ""]
+    .filter(Boolean)
+    .join(" ");
   return {
     subject: subject.slice(0, 200),
     html: rahmen(
@@ -162,13 +176,14 @@ export function mailQuelle(e: Eintrag): Mail {
 }
 
 /**
- * Bestätigung an den Kunden. Nur ausgewählte Angaben, nie der freie Text.
- * Keine Werbung, sonst wäre eine Einwilligung nötig.
+ * Bestätigung an den Kunden. Enthält nichts, was jemand frei eintippen konnte, auch nicht Name und Ort.
+ * Sonst ließe sich über das Formular fremde Werbung unter unserem Namen verschicken.
+ * Auch keine eigene Werbung, dafür wäre eine Einwilligung nötig.
  */
 export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail {
   const phone = getBusinessPhone();
   const subject = `Ihre Anfrage bei Saubermatik ist angekommen (${e.nr})`;
-  const zeilen = umfang(e.daten);
+  const zeilen = umfang(e.daten, true);
   const schritte = [
     "Wir melden uns in der Regel innerhalb eines Werktags.",
     "Wir vereinbaren einen Termin für die kostenlose Besichtigung.",
@@ -179,7 +194,7 @@ export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail 
   const firma = `${SITE_LEGAL_NAME}, Inhaber ${SITE_OWNER}\n${SITE_OFFICE.streetAddress}, ${SITE_OFFICE.postalCode} ${SITE_OFFICE.locality}`;
   const grund =
     "Diese E-Mail wurde automatisch verschickt, weil über das Formular auf saubermatik-reinigung.de eine Anfrage mit dieser Adresse gestellt wurde. Waren Sie das nicht? Dann ignorieren Sie die Nachricht bitte.";
-  const anrede = `Guten Tag ${e.daten.name},`;
+  const anrede = "Guten Tag,";
   const dank = "vielen Dank für Ihre Anfrage. Sie ist bei uns angekommen.";
   return {
     subject,

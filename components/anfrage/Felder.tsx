@@ -1,21 +1,32 @@
 "use client";
 
 import { createContext, useContext, type ComponentProps, type ReactNode } from "react";
+import type { Werte } from "@/components/anfrage/useFormular";
 import type { Wahl } from "@/lib/anfrage/felder";
 import type { Fehler } from "@/lib/anfrage/pruefen";
 import { getBusinessPhone } from "@/lib/phone";
 
-/** Name des Formulars (für eindeutige IDs) und aktuelle Fehler. */
-const Kontext = createContext<{ id: string; fehler: Fehler }>({ id: "formular", fehler: {} });
+type FormularStand = {
+  /** Name des Formulars, für eindeutige IDs. */
+  id: string;
+  fehler: Fehler;
+  /** Eingaben von vorhin, wenn jemand auf die Seite zurückkommt. */
+  werte: Werte;
+  /** Nimmt den Fehler eines Feldes zurück. */
+  vergiss: (...namen: string[]) => void;
+};
+const Kontext = createContext<FormularStand>({ id: "formular", fehler: {}, werte: {}, vergiss: () => {} });
 export const FormularKontext = Kontext.Provider;
+export const useFormularKontext = () => useContext(Kontext);
 
 function useFeld(name: string, hinweis?: ReactNode) {
-  const { id, fehler } = useContext(Kontext);
+  const { id, fehler, werte } = useContext(Kontext);
   const feldId = `${id}-${name}`;
   const text = fehler[name];
   return {
     feldId,
     text,
+    vorher: werte[name],
     beschrieben: [hinweis ? `${feldId}-hinweis` : "", text ? `${feldId}-fehler` : ""].filter(Boolean).join(" ") || undefined,
   };
 }
@@ -41,7 +52,7 @@ const Freiwillig = () => <span className="feld__freiwillig"> (freiwillig)</span>
 type Basis = { name: string; label: string; hinweis?: ReactNode; freiwillig?: boolean; className?: string };
 
 export function Eingabe({ name, label, hinweis, freiwillig, className = "", ...rest }: Basis & Omit<ComponentProps<"input">, "name" | "id">) {
-  const { feldId, text, beschrieben } = useFeld(name, hinweis);
+  const { feldId, text, vorher, beschrieben } = useFeld(name, hinweis);
   return (
     <div className={`feld ${className}`}>
       <label htmlFor={feldId}>
@@ -49,14 +60,14 @@ export function Eingabe({ name, label, hinweis, freiwillig, className = "", ...r
         {freiwillig ? <Freiwillig /> : null}
       </label>
       <Hinweis id={feldId}>{hinweis}</Hinweis>
-      <input id={feldId} name={name} className="feld__eingabe" aria-invalid={text ? true : undefined} aria-describedby={beschrieben} {...rest} />
+      <input id={feldId} name={name} defaultValue={vorher?.[0]} className="feld__eingabe" aria-invalid={text ? true : undefined} aria-describedby={beschrieben} {...rest} />
       <FehlerText id={feldId} text={text} />
     </div>
   );
 }
 
 export function Textfeld({ name, label, hinweis, freiwillig, className = "", ...rest }: Basis & Omit<ComponentProps<"textarea">, "name" | "id">) {
-  const { feldId, text, beschrieben } = useFeld(name, hinweis);
+  const { feldId, text, vorher, beschrieben } = useFeld(name, hinweis);
   return (
     <div className={`feld ${className}`}>
       <label htmlFor={feldId}>
@@ -64,19 +75,19 @@ export function Textfeld({ name, label, hinweis, freiwillig, className = "", ...
         {freiwillig ? <Freiwillig /> : null}
       </label>
       <Hinweis id={feldId}>{hinweis}</Hinweis>
-      <textarea id={feldId} name={name} className="feld__eingabe" aria-invalid={text ? true : undefined} aria-describedby={beschrieben} {...rest} />
+      <textarea id={feldId} name={name} defaultValue={vorher?.[0]} className="feld__eingabe" aria-invalid={text ? true : undefined} aria-describedby={beschrieben} {...rest} />
       <FehlerText id={feldId} text={text} />
     </div>
   );
 }
 
 export function Liste({ name, label, hinweis, className = "", wahl }: Basis & { wahl: readonly Wahl[] }) {
-  const { feldId, beschrieben } = useFeld(name, hinweis);
+  const { feldId, vorher, beschrieben } = useFeld(name, hinweis);
   return (
     <div className={`feld ${className}`}>
       <label htmlFor={feldId}>{label}</label>
       <Hinweis id={feldId}>{hinweis}</Hinweis>
-      <select id={feldId} name={name} className="feld__eingabe" defaultValue="" aria-describedby={beschrieben}>
+      <select id={feldId} name={name} className="feld__eingabe" defaultValue={vorher?.[0] ?? ""} aria-describedby={beschrieben}>
         <option value="">Bitte wählen</option>
         {wahl.map((w) => (
           <option key={w.value} value={w.value}>
@@ -95,13 +106,12 @@ type AuswahlProps = Basis & {
   /** Gewählte Werte. Fehlt die Angabe, merkt sich der Browser die Auswahl selbst. */
   gewaehlt?: readonly string[];
   onWahl?: (value: string, an: boolean) => void;
-  vorgabe?: string;
   spalten?: 2 | 3;
 };
 
 /** Antworten als große Tasten. Dahinter stehen normale Auswahlfelder. */
-export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl, typ, gewaehlt, onWahl, vorgabe, spalten }: AuswahlProps) {
-  const { feldId, text, beschrieben } = useFeld(name, hinweis);
+export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl, typ, gewaehlt, onWahl, spalten }: AuswahlProps) {
+  const { feldId, text, vorher, beschrieben } = useFeld(name, hinweis);
   return (
     <fieldset className={`feld ${className}`} aria-describedby={beschrieben}>
       <legend>
@@ -118,7 +128,7 @@ export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl
               value={w.value}
               {...(gewaehlt
                 ? { checked: gewaehlt.includes(w.value), onChange: (e) => onWahl?.(w.value, e.currentTarget.checked) }
-                : { defaultChecked: vorgabe === w.value, onChange: onWahl && ((e) => onWahl(w.value, e.currentTarget.checked)) })}
+                : { defaultChecked: vorher?.includes(w.value), onChange: onWahl && ((e) => onWahl(w.value, e.currentTarget.checked)) })}
             />
             <span>{w.label}</span>
           </label>
@@ -129,7 +139,7 @@ export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl
   );
 }
 
-/** Öffnet einen neuen Tab. Sonst wären alle Eingaben weg, wenn jemand mitten im Formular nachliest. */
+/** Öffnet einen neuen Tab. So bleibt das Formular offen, wenn jemand mitten im Ausfüllen nachliest. */
 export function DatenschutzLink() {
   return (
     <a href="/datenschutz" target="_blank" className="link">
@@ -157,7 +167,7 @@ export function Sendefehler({ text }: { text: string }) {
     <div role="alert">
       {text ? (
         <p className="formular__meldung">
-          {text}{" "}
+          {text} Oder rufen Sie uns an:{" "}
           <a href={phone.telHref} className="link whitespace-nowrap font-semibold">
             {phone.display}
           </a>

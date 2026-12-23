@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { access, constants, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { AUFBEWAHRUNG_TAGE } from "@/lib/anfrage/felder";
@@ -12,7 +12,8 @@ import type { AnfrageDaten, BewerbungDaten, RueckrufDaten } from "@/lib/anfrage/
  *   versand/   wird gerade verschickt
  *   offen/     Versand fehlgeschlagen, wird später wiederholt
  *   gesendet/  erledigt
- * Nach AUFBEWAHRUNG_TAGE wird jede Anfrage gelöscht, auch eine nicht verschickte.
+ *   defekt/    Datei nicht lesbar, da muss ein Mensch nachsehen
+ * Nach AUFBEWAHRUNG_TAGE wird alles gelöscht, was zu einer Anfrage gehört, auch wenn sie nie verschickt wurde.
  * Verschieben ist ein einziger Schritt. So kann auch bei mehreren Prozessen (PM2-Cluster)
  * immer nur einer eine Anfrage verschicken.
  *
@@ -26,16 +27,20 @@ export type Eintrag = {
   hinweise: string[];
   anhaenge: Anhang[];
   quelle?: string;
+  /** Die E-Mail an das Büro ist raus. Dann fehlt höchstens noch die Bestätigung an den Kunden. */
+  imBuero?: true;
 } & (
   | { art: "anfrage"; daten: AnfrageDaten }
   | { art: "rueckruf"; daten: RueckrufDaten }
   | { art: "bewerbung"; daten: BewerbungDaten }
 );
 
-export type Ordner = "versand" | "offen" | "gesendet";
+const ORDNER = ["versand", "offen", "gesendet", "defekt"] as const;
+export type Ordner = (typeof ORDNER)[number];
 
 /** Nach dieser Zeit gilt ein Versand als abgebrochen. */
 const VERSAND_HAENGT_MS = 10 * 60_000;
+export const TAG_MS = 24 * 60 * 60_000;
 
 const NUMMER = /^SM-\d{6}-[A-Z2-9]{4}$/;
 export const istNummer = (nr: string) => NUMMER.test(nr);
@@ -55,20 +60,34 @@ export function neueNummer(jetzt = new Date()): string {
   return `SM-${jahr.slice(2)}${monat}${tag}-${rest}`;
 }
 
-async function schreibe(ordner: Ordner, eintrag: Eintrag) {
+export async function schreibe(ordner: Ordner, eintrag: Eintrag): Promise<void> {
   const ziel = jsonPfad(ordner, eintrag.nr);
-  await writeFile(`${ziel}.neu`, JSON.stringify(eintrag, null, 2), { mode: 0o600 });
+  // flush: Erst wenn die Daten wirklich auf der Platte sind, bekommt die Datei ihren Namen. So ist sie auch nach einem Stromausfall ganz.
+  await writeFile(`${ziel}.neu`, JSON.stringify(eintrag, null, 2), { mode: 0o600, flush: true });
   await rename(`${ziel}.neu`, ziel);
 }
 
-/** Legt eine Anfrage mit Anhängen ab. Wirft einen Fehler, wenn das nicht geht. */
+/** Legt die Ordner an und prüft, ob der Server dort schreiben darf. Wirft einen Fehler, wenn nicht. */
+export async function bereiteAblageVor(): Promise<void> {
+  for (const o of ORDNER) await mkdir(pfad(o), { recursive: true, mode: 0o700 });
+  await access(pfad("versand"), constants.W_OK);
+}
+
+/** Legt eine Anfrage mit Anhängen ab. Wirft einen Fehler, wenn das nicht geht. Dann bleiben auch keine Fotos zurück. */
 export async function speichere(eintrag: Eintrag, inhalte: readonly Uint8Array[]): Promise<void> {
-  for (const o of ["versand", "offen", "gesendet"]) await mkdir(pfad(o), { recursive: true, mode: 0o700 });
-  if (inhalte.length) {
-    await mkdir(dateienPfad(eintrag.nr), { recursive: true, mode: 0o700 });
-    await Promise.all(inhalte.map((inhalt, i) => writeFile(path.join(dateienPfad(eintrag.nr), eintrag.anhaenge[i].datei), inhalt, { mode: 0o600 })));
+  try {
+    await bereiteAblageVor();
+    if (inhalte.length) {
+      await mkdir(dateienPfad(eintrag.nr), { recursive: true, mode: 0o700 });
+      await Promise.all(inhalte.map((inhalt, i) => writeFile(path.join(dateienPfad(eintrag.nr), eintrag.anhaenge[i].datei), inhalt, { mode: 0o600 })));
+    }
+    await schreibe("versand", eintrag);
+  } catch (fehler) {
+    for (const rest of [dateienPfad(eintrag.nr), `${jsonPfad("versand", eintrag.nr)}.neu`]) {
+      await rm(rest, { recursive: true, force: true }).catch(() => undefined);
+    }
+    throw fehler;
   }
-  await schreibe("versand", eintrag);
 }
 
 /** Verschiebt eine Anfrage. `false`, wenn ein anderer Prozess schneller war. */
@@ -101,9 +120,10 @@ async function nummern(ordner: Ordner): Promise<string[]> {
   }
 }
 
-async function alterMs(ordner: Ordner, nr: string): Promise<number> {
+/** Wie lange die Anfrage schon in diesem Ordner liegt. Beim Verschieben beginnt die Zeit neu. */
+async function liegtSeitMs(ordner: Ordner, nr: string): Promise<number> {
   try {
-    return Date.now() - (await stat(jsonPfad(ordner, nr))).mtimeMs;
+    return Date.now() - (await stat(jsonPfad(ordner, nr))).ctimeMs;
   } catch {
     return 0;
   }
@@ -112,10 +132,25 @@ async function alterMs(ordner: Ordner, nr: string): Promise<number> {
 /** Nummern, deren Versand noch aussteht. Hängengebliebene kommen zurück in „offen“. */
 export async function offeneNummern(): Promise<string[]> {
   for (const nr of await nummern("versand")) {
-    if ((await alterMs("versand", nr)) > VERSAND_HAENGT_MS) await verschiebe(nr, "versand", "offen");
+    if ((await liegtSeitMs("versand", nr)) > VERSAND_HAENGT_MS) await verschiebe(nr, "versand", "offen");
   }
   return nummern("offen");
 }
+
+/** Anfragen, von denen das Büro noch nichts weiß, obwohl sie schon länger als `ms` da sind. */
+export async function ungelesenSeit(ms: number): Promise<string[]> {
+  const liste: string[] = [];
+  for (const ordner of ["versand", "offen"] as const) {
+    for (const nr of await nummern(ordner)) {
+      const e = await lies(ordner, nr);
+      if (e && !e.imBuero && Date.now() - Date.parse(e.eingang) > ms) liste.push(nr);
+    }
+  }
+  return liste;
+}
+
+/** Anfragen, deren Datei nicht lesbar ist. */
+export const defekte = () => nummern("defekt");
 
 /**
  * Wie viele Anfragen heute schon vor dieser mit derselben E-Mail-Adresse kamen. Schutz vor Missbrauch.
@@ -148,18 +183,22 @@ export async function ergaenzeQuelle(nr: string, quelle: string): Promise<Eintra
   return null;
 }
 
-/** Löscht Anfragen samt Anhängen nach Ablauf der Frist. */
-export async function raeumeAuf(): Promise<number> {
-  let n = 0;
-  for (const ordner of ["gesendet", "offen"] as const) {
-    for (const nr of await nummern(ordner)) {
-      const eintrag = await lies(ordner, nr);
-      const alt = eintrag && Date.now() - Date.parse(eintrag.eingang) > AUFBEWAHRUNG_TAGE * 86_400_000;
-      if (!alt) continue;
-      await rm(dateienPfad(nr), { recursive: true, force: true });
-      await rm(jsonPfad(ordner, nr), { force: true });
-      n++;
+/**
+ * Löscht nach Ablauf der Frist alles, was zu einer Anfrage gehört.
+ * Das Datum steht in der Nummer. Deshalb werden auch Fotos ohne Anfrage und kaputte Dateien gefunden.
+ * Gibt die Nummern zurück, die nie im Büro angekommen sind.
+ */
+export async function raeumeAuf(): Promise<string[]> {
+  const grenze = Date.now() - AUFBEWAHRUNG_TAGE * TAG_MS;
+  const verloren: string[] = [];
+  for (const ordner of [...ORDNER, "dateien"]) {
+    for (const name of await readdir(pfad(ordner)).catch(() => [])) {
+      const [, jahr, monat, tag] = /^SM-(\d{2})(\d{2})(\d{2})-/.exec(name) ?? [];
+      // Die Frist beginnt am Ende des Eingangstags.
+      if (!jahr || Date.UTC(2000 + Number(jahr), Number(monat) - 1, Number(tag) + 1) > grenze) continue;
+      await rm(pfad(ordner, name), { recursive: true, force: true });
+      if (ordner !== "gesendet" && ordner !== "dateien") verloren.push(name.slice(0, 14));
     }
   }
-  return n;
+  return verloren;
 }

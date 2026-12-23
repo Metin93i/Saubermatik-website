@@ -1,24 +1,15 @@
 import { after } from "next/server";
 import { zuViele } from "@/lib/anfrage/bremse";
+import { dateiart } from "@/lib/anfrage/dateien";
 import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
 import { fehlerSeite, vonEigenerSeite, weiter, willJson } from "@/lib/anfrage/http";
 import { pruefeAnfrage, pruefeBewerbung, pruefeRueckruf, spamHinweise, type Fehler } from "@/lib/anfrage/pruefen";
 import { neueNummer, speichere, type Anhang, type Eintrag } from "@/lib/anfrage/speicher";
-import { verschicke, verschickeGespeicherte } from "@/lib/anfrage/versand";
+import { verschickeDirekt, verschickeGespeicherte } from "@/lib/anfrage/versand";
 
 export const runtime = "nodejs";
 
-const NICHT_GESENDET = "Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie uns an.";
-
-/** Erkennt Fotos und PDF am Inhalt. Name und Angabe des Browsers zählen nicht. */
-function dateiTyp(b: Uint8Array): { typ: string; endung: string } | null {
-  const kopf = String.fromCharCode(...b.subarray(0, 12));
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { typ: "image/jpeg", endung: "jpg" };
-  if (kopf.startsWith("\x89PNG")) return { typ: "image/png", endung: "png" };
-  if (kopf.startsWith("RIFF") && kopf.slice(8, 12) === "WEBP") return { typ: "image/webp", endung: "webp" };
-  if (kopf.startsWith("%PDF-")) return { typ: "application/pdf", endung: "pdf" };
-  return null;
-}
+const NICHT_GESENDET = "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es noch einmal.";
 
 async function liesDateien(fd: FormData): Promise<{ anhaenge: Anhang[]; inhalte: Uint8Array[]; fehler?: string }> {
   const dateien = fd.getAll("dateien").filter((d): d is File => typeof d !== "string" && d.size > 0);
@@ -27,8 +18,8 @@ async function liesDateien(fd: FormData): Promise<{ anhaenge: Anhang[]; inhalte:
   if (dateien.length > MAX_DATEIEN) return { anhaenge, inhalte, fehler: `Bitte senden Sie höchstens ${MAX_DATEIEN} Dateien.` };
   for (const [i, d] of dateien.entries()) {
     const inhalt = new Uint8Array(await d.arrayBuffer());
-    const art = dateiTyp(inhalt);
-    if (!art) return { anhaenge, inhalte, fehler: "Bitte senden Sie nur Fotos (JPG, PNG, WebP) oder PDF." };
+    const art = dateiart(inhalt);
+    if (!art) return { anhaenge, inhalte, fehler: `„${d.name.slice(0, 60)}“ können wir nicht lesen. Bitte senden Sie Fotos (JPG, PNG, WebP) oder PDF.` };
     const name = d.name.replace(/\.[^.]*$/, "").replace(/[^\p{L}\p{N} _-]+/gu, "_").slice(0, 60) || `Datei ${i + 1}`;
     anhaenge.push({ datei: `${i + 1}.${art.endung}`, name: `${name}.${art.endung}`, typ: art.typ, bytes: inhalt.length });
     inhalte.push(inhalt);
@@ -45,7 +36,7 @@ export async function POST(request: Request) {
       : fehlerSeite(Object.keys(fehler).length ? Object.values(fehler) : [meldung], status);
 
   if (!vonEigenerSeite(request)) return ablehnen(403, "Bitte nutzen Sie das Formular auf unserer Website.");
-  if (zuViele(request)) return ablehnen(429, "Das waren viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten oder rufen Sie uns an.");
+  if (zuViele(request)) return ablehnen(429, "Das waren viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten.");
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES + 100_000) {
     return ablehnen(413, "Die Dateien sind zusammen zu groß.", { dateien: "Die Dateien sind zusammen zu groß. Bitte senden Sie weniger Fotos." });
   }
@@ -92,7 +83,7 @@ export async function POST(request: Request) {
     // Speichern ging nicht. Dann zählt nur, ob die E-Mail ankommt.
     console.error(`[anfrage] ${nr}: Speichern fehlgeschlagen (${(grund as NodeJS.ErrnoException).code ?? "unbekannt"})`);
     try {
-      await verschicke(eintrag, inhalte);
+      await verschickeDirekt(eintrag, inhalte);
     } catch {
       return ablehnen(503, NICHT_GESENDET);
     }

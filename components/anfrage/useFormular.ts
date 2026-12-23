@@ -5,7 +5,27 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, ty
 import type { Fehler } from "@/lib/anfrage/pruefen";
 
 const ZIEL = "/api/lead";
-const NICHT_GESENDET = "Das hat gerade nicht geklappt. Ihre Eingaben sind noch da. Bitte versuchen Sie es noch einmal oder rufen Sie uns an:";
+const NICHT_GESENDET = "Das hat gerade nicht geklappt. Ihre Eingaben sind noch da. Bitte versuchen Sie es noch einmal.";
+const ZU_VIELE = "Das waren viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten.";
+const ZU_GROSS = "Die Dateien sind zusammen zu groß. Bitte entfernen Sie einige. Sie können uns Fotos auch später per WhatsApp senden.";
+/** So lange darf das Senden dauern. Fünf Fotos brauchen in einem schwachen Netz schon mal eine Minute. */
+const ZEITGRENZE_MS = 3 * 60_000;
+
+/**
+ * Angefangene Formulare. Wer kurz auf eine andere Seite geht, findet seine Eingaben wieder.
+ * Steht nur im Arbeitsspeicher dieses Tabs, nie auf dem Gerät. Nach dem Absenden und nach dem Neuladen ist es weg.
+ */
+export type Werte = Readonly<Record<string, readonly string[] | undefined>>;
+const angefangen = new Map<string, { seit: number; werte: Werte }>();
+const LEER: Werte = {};
+
+function werteAus(form: HTMLFormElement): Werte {
+  const werte: Record<string, string[]> = {};
+  for (const [name, wert] of new FormData(form)) {
+    if (typeof wert === "string") (werte[name] ??= []).push(wert);
+  }
+  return werte;
+}
 
 const nichts = () => () => {};
 
@@ -18,36 +38,59 @@ export function useBereit(): boolean {
   );
 }
 
+/** Springt in das erste sichtbare Feld mit einem Fehler. */
+export function springeZumFehler(form: HTMLFormElement | null): boolean {
+  for (const text of form?.querySelectorAll<HTMLElement>(".feld__fehler") ?? []) {
+    const feld = text.offsetParent && text.closest(".feld")?.querySelector<HTMLElement>("input, select, textarea");
+    if (!feld) continue;
+    feld.focus();
+    return true;
+  }
+  return false;
+}
+
 type Antwort = { ok: true; ziel: string } | { ok: false; meldung: string; fehler?: Fehler };
 
-/**
- * Prüfen, Senden und Fehler anzeigen. Gemeinsam für Anfrage, Rückruf und Bewerbung.
- * `ergaenze` darf die Daten vor dem Senden ändern, zum Beispiel verkleinerte Fotos einsetzen.
- */
-export function useFormular(pruefe: (fd: FormData) => { fehler: Fehler }, ergaenze?: (fd: FormData) => void) {
+type Optionen = {
+  /** Eindeutiger Name. Unter ihm bleiben die Eingaben beim Seitenwechsel erhalten. */
+  id: string;
+  pruefe: (fd: FormData) => { fehler: Fehler };
+  /** Ergänzt die Daten vor dem Senden, zum Beispiel um verkleinerte Fotos. Gibt einen Hinweis zurück, wenn etwas fehlt. */
+  ergaenze?: (fd: FormData) => Promise<string>;
+  /** Die Nachricht ist angekommen. */
+  onGesendet?: () => void;
+};
+
+/** Prüfen, Senden und Fehler anzeigen. Gemeinsam für Anfrage, Rückruf und Bewerbung. */
+export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
   const router = useRouter();
   const bereit = useBereit();
   const formRef = useRef<HTMLFormElement>(null);
-  const geoeffnet = useRef(0);
+  const beruehrt = useRef(false);
+  const seit = useRef(0);
   const springen = useRef(false);
+  const [werte] = useState<Werte>(() => angefangen.get(id)?.werte ?? LEER);
   const [fehler, setFehler] = useState<Fehler>({});
   const [sendet, setSendet] = useState(false);
   const [meldung, setMeldung] = useState("");
 
+  // Beim Verlassen der Seite merken, was schon eingetragen ist.
   useEffect(() => {
-    geoeffnet.current = performance.now();
-  }, []);
+    const form = formRef.current;
+    const alt = angefangen.get(id);
+    seit.current = alt?.seit ?? performance.now();
+    beruehrt.current = Boolean(alt);
+    return () => {
+      if (form && beruehrt.current) angefangen.set(id, { seit: seit.current, werte: werteAus(form) });
+      else angefangen.delete(id);
+    };
+  }, [id]);
 
   // Nach einer Prüfung mit Fehlern: ins erste falsche Feld springen.
   useEffect(() => {
-    if (!springen.current || !formRef.current) return;
+    if (!springen.current) return;
     springen.current = false;
-    for (const feld of formRef.current.querySelectorAll<HTMLElement>("input, select, textarea")) {
-      if (fehler[feld.getAttribute("name") ?? ""]) {
-        feld.focus();
-        return;
-      }
-    }
+    springeZumFehler(formRef.current);
   }, [fehler]);
 
   function zeige(neu: Fehler) {
@@ -63,11 +106,15 @@ export function useFormular(pruefe: (fd: FormData) => { fehler: Fehler }, ergaen
   }
 
   function vergiss(...namen: string[]) {
-    setFehler((alt) => Object.fromEntries(Object.entries(alt).filter(([n]) => !namen.includes(n))));
+    setFehler((alt) => (namen.some((n) => n in alt) ? Object.fromEntries(Object.entries(alt).filter(([n]) => !namen.includes(n))) : alt));
   }
 
-  /** Beim Verlassen prüfen, aber nie ein leeres Feld anmeckern. Das kommt erst beim Absenden. */
+  /**
+   * Beim Verlassen prüfen, aber nie ein leeres Feld anmeckern. Das kommt erst beim Absenden.
+   * Führt der Klick auf einen Knopf, prüft der Knopf selbst. Sonst verrutscht er durch die Meldung und der Klick geht ins Leere.
+   */
   function onBlur(e: FocusEvent<HTMLFormElement>) {
+    if (e.relatedTarget instanceof HTMLButtonElement) return;
     const feld = e.target as unknown as HTMLInputElement;
     if (feld.name && feld.type !== "file" && (feld.value.trim() || fehler[feld.name])) pruefeFeld(feld.name);
   }
@@ -75,30 +122,42 @@ export function useFormular(pruefe: (fd: FormData) => { fehler: Fehler }, ergaen
   /** Ein Fehler verschwindet, sobald die Eingabe stimmt. */
   function onChange(e: ChangeEvent<HTMLFormElement>) {
     const feld = e.target as unknown as HTMLInputElement;
+    beruehrt.current = true;
     if (fehler[feld.name] && feld.type !== "file") pruefeFeld(feld.name);
   }
 
-  /** Sendet das Formular. Gibt Fehler vom Server zurück, sonst `null`. */
+  /** Sendet das Formular. Gibt Fehler zurück, die jemand berichtigen kann, sonst `null`. */
   async function sende(): Promise<Fehler | null> {
     if (sendet || !formRef.current) return null;
     const fd = new FormData(formRef.current);
-    const neu = pruefe(fd).fehler;
-    if (Object.keys(neu).length) {
-      zeige(neu);
-      return neu;
+    const falsch = pruefe(fd).fehler;
+    if (Object.keys(falsch).length) {
+      zeige(falsch);
+      return falsch;
     }
-    fd.set("dauer", String(Math.round(performance.now() - geoeffnet.current)));
-    ergaenze?.(fd);
+    fd.set("dauer", String(Math.round(performance.now() - seit.current)));
     setSendet(true);
     setMeldung("");
+    const hinweis = await ergaenze?.(fd);
+    if (hinweis) {
+      setSendet(false);
+      setMeldung(hinweis);
+      return null;
+    }
+
     let antwort: Antwort | null = null;
     try {
-      const r = await fetch(ZIEL, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-      antwort = (await r.json()) as Antwort;
+      const r = await fetch(ZIEL, { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: AbortSignal.timeout?.(ZEITGRENZE_MS) });
+      // Diese beiden kann auch der Server davor schicken. Dann steht keine lesbare Antwort darin.
+      if (r.status === 429) antwort = { ok: false, meldung: ZU_VIELE };
+      else if (r.status === 413) antwort = { ok: false, meldung: ZU_GROSS, fehler: { dateien: ZU_GROSS } };
+      else antwort = (await r.json()) as Antwort;
     } catch {
       // Keine Verbindung oder keine lesbare Antwort. Die Meldung unten sagt, was zu tun ist.
     }
     if (antwort?.ok) {
+      beruehrt.current = false;
+      onGesendet?.();
       router.push(antwort.ziel);
       return null;
     }
@@ -107,13 +166,14 @@ export function useFormular(pruefe: (fd: FormData) => { fehler: Fehler }, ergaen
       zeige(antwort.fehler);
       return antwort.fehler;
     }
-    setMeldung(NICHT_GESENDET);
+    setMeldung(antwort?.meldung || NICHT_GESENDET);
     return null;
   }
 
   return {
     bereit,
     formRef,
+    werte,
     fehler,
     sendet,
     meldung,
@@ -121,6 +181,8 @@ export function useFormular(pruefe: (fd: FormData) => { fehler: Fehler }, ergaen
     zeige,
     vergiss,
     setFehler,
+    /** Für FormularKontext. */
+    kontext: { id, fehler, werte, vergiss },
     /** Für das form-Element. Ohne JavaScript gehen die Daten direkt an den Server. */
     attribute: { action: ZIEL, method: "post", encType: "multipart/form-data", noValidate: bereit, onBlur, onChange } as const,
   };

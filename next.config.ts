@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          // Der Browser ruft die Seite ein halbes Jahr lang nur noch verschlüsselt auf. Unterseiten wie mail. sind nicht betroffen.
+          { key: "Strict-Transport-Security", value: "max-age=15552000" },
         ],
       },
       // Der Name enthält eine Prüfsumme, die Datei ändert sich nie.

@@ -56,9 +56,13 @@ function text(fd: FormData, feld: string, max: number): string {
   return typeof v === "string" ? v.replace(/\r\n/g, "\n").trim().slice(0, max) : "";
 }
 
-/** Einzeilig: Umbrüche und Steuerzeichen fallen weg. Wichtig für Betreffzeilen. */
+/** Zeichen, die niemand sieht. Sie kommen beim Kopieren mit und machen Adressen und Nummern unbrauchbar. */
+const UNSICHTBAR = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+
+/** Einzeilig: Umbrüche, Steuerzeichen und unsichtbare Zeichen fallen weg. Wichtig für Betreffzeilen. */
 function zeile(fd: FormData, feld: string, max: number): string {
   return text(fd, feld, max * 2)
+    .replace(UNSICHTBAR, "")
     .replace(/[\u0000-\u001f\u007f]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
@@ -70,14 +74,33 @@ function auswahl(fd: FormData, feld: string, liste: readonly Wahl[]): string {
   return liste.some((w) => w.value === v) ? v : "";
 }
 
-export function istEmail(v: string): boolean {
-  return v.length <= 254 && /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:.]{2,}$/.test(v);
+/** Eine Domain mit Umlaut wird so geschrieben, wie Mail-Dienste sie verstehen: müller.de wird zu xn--mller-kva.de. */
+function emailAus(fd: FormData): string {
+  const v = zeile(fd, "email", 254).replace(/\s/g, "");
+  const [vorn, domain, ...rest] = v.split("@");
+  if (!domain || rest.length || /^[\x20-\x7e]+$/.test(domain)) return v;
+  try {
+    return `${vorn}@${new URL(`https://${domain}`).hostname}`;
+  } catch {
+    return v;
+  }
 }
 
-export function istTelefon(v: string): boolean {
-  const ziffern = v.replace(/\D/g, "").length;
-  return ziffern >= 6 && ziffern <= 17 && /^[\d\s()+/.-]+$/.test(v);
+/** Striche, die nur so aussehen wie ein Bindestrich, werden zu einem. */
+const telefonAus = (fd: FormData) => zeile(fd, "telefon", 60).replace(/[\u2010-\u2015\u2212]/g, "-");
+
+/**
+ * Streng, denn der Mail-Dienst lehnt kaputte Adressen ab: vorn nur einfache Zeichen,
+ * keine zwei Punkte hintereinander und kein Punkt am Rand.
+ */
+export function istEmail(v: string): boolean {
+  if (v.length > 254 || v.indexOf("@") > 64) return false;
+  return /^[\w!#$%&'*+/=?^`{|}~-]+(\.[\w!#$%&'*+/=?^`{|}~-]+)*@([a-z\d]([a-z\d-]{0,61}[a-z\d])?\.)+[a-z]([a-z\d-]{0,61}[a-z\d])$/i.test(v);
 }
+
+/** Findet die Nummer auch in „0151 2345678 (ab 17 Uhr)“. Mindestens sechs Ziffern. */
+export const TELEFONNUMMER = /[+(]?\d(?:[\s()/.-]*\d){5,}/;
+export const istTelefon = (v: string): boolean => TELEFONNUMMER.test(v);
 
 const NAME = "Bitte geben Sie Ihren Namen ein.";
 const TELEFON = "Bitte geben Sie eine Telefonnummer mit Vorwahl ein, zum Beispiel 07431 123456.";
@@ -99,8 +122,8 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
     name: zeile(fd, "name", 120),
     firma: zeile(fd, "firma", 160),
     kanal: (auswahl(fd, "kanal", KANAELE) || "email") as Kanal,
-    email: zeile(fd, "email", 254),
-    telefon: zeile(fd, "telefon", 40),
+    email: emailAus(fd),
+    telefon: telefonAus(fd),
     zeit: auswahl(fd, "zeit", ZEITEN),
   };
   const fehler: Fehler = {};
@@ -109,14 +132,15 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
   if (daten.ort.length < 2) fehler.ort = "Bitte geben Sie Ort oder Postleitzahl ein, zum Beispiel 72469.";
   if (daten.name.length < 2) fehler.name = NAME;
   if (daten.email ? !istEmail(daten.email) : daten.kanal === "email") fehler.email = EMAIL;
-  if (daten.telefon ? !istTelefon(daten.telefon) : daten.kanal !== "email") fehler.telefon = TELEFON;
+  // Eine freiwillige Nummer hält niemanden auf.
+  if (daten.kanal !== "email" && !istTelefon(daten.telefon)) fehler.telefon = TELEFON;
   return { daten, fehler };
 }
 
 export function pruefeRueckruf(fd: FormData): Ergebnis<RueckrufDaten> {
   const daten: RueckrufDaten = {
     name: zeile(fd, "name", 120),
-    telefon: zeile(fd, "telefon", 40),
+    telefon: telefonAus(fd),
     zeit: auswahl(fd, "zeit", ZEITEN),
     thema: zeile(fd, "thema", 300),
   };
@@ -129,8 +153,8 @@ export function pruefeRueckruf(fd: FormData): Ergebnis<RueckrufDaten> {
 export function pruefeBewerbung(fd: FormData): Ergebnis<BewerbungDaten> {
   const daten: BewerbungDaten = {
     name: zeile(fd, "name", 120),
-    telefon: zeile(fd, "telefon", 40),
-    email: zeile(fd, "email", 254),
+    telefon: telefonAus(fd),
+    email: emailAus(fd),
     text: text(fd, "text", 4000),
   };
   const fehler: Fehler = {};
@@ -147,7 +171,8 @@ export function spamHinweise(fd: FormData): string[] {
   if (text(fd, "zusatz", 100)) hinweise.push("verstecktes Feld ausgefüllt");
   const dauer = Number(text(fd, "dauer", 12));
   if (dauer > 0 && dauer < 3000) hinweise.push("in weniger als drei Sekunden gesendet");
-  const alles = ["nachricht", "thema", "text", "name", "firma"].map((f) => text(fd, f, 4000)).join(" ");
-  if ((alles.match(/https?:\/\/|www\./gi) ?? []).length > 1) hinweise.push("mehrere Links im Text");
+  const links = (...felder: string[]) => felder.reduce((n, f) => n + (text(fd, f, 4000).match(/https?:\/\/|www\./gi)?.length ?? 0), 0);
+  // Ein Link in der Nachricht kann stimmen. In Name, Ort oder Anzahl hat er nichts zu suchen.
+  if (links("nachricht", "thema", "text", "firma") > 1 || links("name", "ort", "etagen", "wohnungen", "anzahl", "telefon")) hinweise.push("Links im Text");
   return hinweise;
 }

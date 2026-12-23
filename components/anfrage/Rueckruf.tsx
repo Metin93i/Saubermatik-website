@@ -8,9 +8,9 @@ import "./formular.css";
 
 /** Kurzes Formular: Name, Nummer, passende Zeit. */
 export function Rueckruf() {
-  const { formRef, fehler, sendet, meldung, sende, attribute } = useFormular(pruefeRueckruf);
+  const { formRef, sendet, meldung, sende, kontext, attribute } = useFormular({ id: "rueckruf", pruefe: pruefeRueckruf });
   return (
-    <FormularKontext value={{ id: "rueckruf", fehler }}>
+    <FormularKontext value={kontext}>
       <form
         ref={formRef}
         className="formular"
@@ -25,7 +25,7 @@ export function Rueckruf() {
         <div className="formular__felder">
           <div className="formular__paar">
             <Eingabe name="name" label="Ihr Name" autoComplete="name" autoCapitalize="words" enterKeyHint="next" maxLength={120} required />
-            <Eingabe name="telefon" label="Telefonnummer" type="tel" autoComplete="tel" enterKeyHint="next" maxLength={40} required />
+            <Eingabe name="telefon" label="Telefonnummer" type="tel" autoComplete="tel" enterKeyHint="next" maxLength={60} required />
           </div>
           <Auswahl name="zeit" typ="radio" label="Wann passt es Ihnen?" freiwillig wahl={ZEITEN} spalten={3} />
           <Eingabe name="thema" label="Worum geht es?" freiwillig enterKeyHint="send" maxLength={300} />

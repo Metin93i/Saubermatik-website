@@ -20,8 +20,8 @@ Stand: **2026-12-23** · Branch `claude/sweet-dirac-cgtxav`
 
 1. Pull Request ansehen und die Seite am Handy und am Rechner prüfen.
 2. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
-3. Pull Request annehmen. Der Deploy läuft danach von selbst.
-4. Eine Testanfrage mit Foto senden und die E-Mail prüfen.
+3. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
+4. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen. Kommt eine Meldung zur Größe, fehlt auf dem Server `client_max_body_size 10M` in der nginx-Datei.
 
 ## Nach dem Livegang
 

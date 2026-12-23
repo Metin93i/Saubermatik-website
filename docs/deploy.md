@@ -20,13 +20,14 @@ Push/Merge auf main
         ├─ pm2 reload saubermatik-web
         ├─ Health-Check http://127.0.0.1:3000/
         ├─ bei Erfolg → neue Seiten an Suchmaschinen melden (ops/indexnow.mjs)
+        ├─ danach prüfen, ob Anfragen im Büro ankommen (/api/lead/status)
         └─ bei Misserfolg → Rollback + erneuter Health-Check
 ```
 
 1. **CI grün auf `main`** — sonst startet kein Deploy.
 2. **GitHub Actions SSH** — holt `origin/main` nach `/var/www/saubermatik-web`.
 3. **`ops/deploy.sh`** — baut, lädt PM2 neu, prüft Port 3000 lokal.
-4. **Health OK** → `DEPLOY OK auf <sha>`, Run bleibt grün.
+4. **Health OK** → `DEPLOY OK auf <sha>`. Der Run bleibt grün, wenn auch Anfragen ankommen.
 5. **Health Fail** → Rollback auf gespeicherten SHA, Build + PM2, Run wird **rot**.
 
 ## Regel: Skript nur im Repo ändern
@@ -36,13 +37,25 @@ Der Deploy-Workflow lädt zuerst den aktuellen `main` und führt danach das vers
 
 ## Roter Deploy-Run — was tun?
 
-Ein roter Deploy bedeutet: Health-Check nach dem Reload ist fehlgeschlagen (oder der Rollback-Pfad hat gemeldet).
+Die letzte Zeile im Protokoll sagt, was passiert ist.
 
 | Situation | Bedeutung | Nächster Schritt |
 |-----------|-----------|------------------|
-| Build-Fehler vor PM2 | Meldung „BUILD FEHLGESCHLAGEN — Live-Stand unberührt“ | Live läuft weiter; Build-Log prüfen, Fix auf Branch/PR |
+| „WEBSITE IST ONLINE — ABER ANFRAGEN KOMMEN NICHT IM BÜRO AN“ | Die neue Seite läuft. Anfragen werden nur gespeichert, nicht verschickt | Grund steht in der Zeile darüber. Meist fehlt ein Wert in `.env.local`, siehe `.env.example`. Danach `pm2 reload saubermatik-web --update-env` |
+| „BUILD FEHLGESCHLAGEN“ | PM2 wurde nicht neu geladen, der alte Prozess läuft weiter. Gebaut wird aber im Live-Ordner. Deshalb können Besuchern Dateien fehlen | Build-Log prüfen, zügig beheben, Fix auf Branch/PR |
 | Health nach Deploy rot | Rollback wurde ausgeführt | Logs (`pm2 logs saubermatik-web`), Rollback-SHA prüfen, Ursache beheben |
 | Auch nach Rollback rot | Live ggf. beeinträchtigt | Sofort auf dem VPS prüfen (PM2-Status, curl 127.0.0.1:3000) — kein Blind-Redeploy |
+
+## Kommen Anfragen an?
+
+`/api/lead/status` antwortet mit 200, wenn alles in Ordnung ist. Sonst kommt 503 und ein Satz mit dem Grund:
+
+- E-Mail ist nicht eingerichtet.
+- Der Ordner für Anfragen ist nicht beschreibbar.
+- Eine Anfrage wartet seit mehr als 30 Minuten auf den Versand. Oft ist dann der Schlüssel von Resend ungültig.
+- Eine gespeicherte Anfrage ist nicht lesbar. Sie liegt im Ordner `defekt`.
+
+Die Adresse nennt keine Namen, Nummern oder Zahlen. Ein Überwachungsdienst kann sie regelmäßig abrufen und sich melden, sobald etwas nicht stimmt. Eingerichtet ist noch keiner.
 
 ## Neue Seiten melden (IndexNow)
 

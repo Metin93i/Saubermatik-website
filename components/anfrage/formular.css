@@ -70,27 +70,32 @@
 }
 
 /* ── Schritte ──
-   Mit JavaScript ist immer nur ein Schritt zu sehen, ohne stehen alle untereinander. */
+   Mit JavaScript ist immer nur ein Schritt zu sehen, ohne stehen alle untereinander.
+   Das gilt auch, wenn das Skript nicht ankommt. Dann setzt Anfrageformular.tsx data-alles. */
 .schritt + .schritt {
   margin-top: 3.5rem;
 }
 
-.formular[data-bereit] .schritt {
+.formular[data-bereit]:not([data-alles]) .schritt {
   margin-top: 0;
 }
 
-.formular[data-bereit] .schritt:not([data-aktiv]) {
+.formular[data-bereit]:not([data-alles]) .schritt:not([data-aktiv]) {
   display: none;
 }
 
 @media (scripting: enabled) {
-  .schritt {
+  .formular:not([data-alles]) .schritt {
     margin-top: 0;
   }
 
-  .schritt:not([data-aktiv]) {
+  .formular:not([data-alles]) .schritt:not([data-aktiv]) {
     display: none;
   }
+}
+
+.formular[data-alles] :is(.fortschritt, .nur-js) {
+  display: none;
 }
 
 @media (scripting: none) {
@@ -389,6 +394,10 @@ select.feld__eingabe {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.dateien__stand:not(:empty) {
+  margin-bottom: 1.25rem;
 }
 
 .dateien__knopf input:focus-visible + .btn {

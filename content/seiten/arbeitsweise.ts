@@ -115,6 +115,6 @@ export const ARBEITSWEISE: PageContent = {
       answer: "Auf Wunsch als Protokoll (PDF). Sie finden die Dokumente im [Kundenportal SecureOps](/secureops) oder bekommen sie auf Anfrage.",
     },
   ],
-  cta: { title: "Was ist Ihnen bei der Reinigung wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2026-12-23",
 };

@@ -1,11 +1,15 @@
+import { KOPF_BYTES, dateiart } from "@/lib/anfrage/dateien";
+
 const MAX_KANTE = 2000;
 
 /**
  * Verkleinert ein Foto im Browser, bevor es verschickt wird.
  * Dabei fallen Ort und Gerät aus den Bilddaten weg. PDF bleibt, wie es ist.
+ * Wirft einen Fehler, wenn der Browser die Datei nicht lesen kann.
  */
 export async function verkleinere(datei: File): Promise<File> {
-  if (datei.type === "application/pdf") return datei;
+  const art = dateiart(new Uint8Array(await datei.slice(0, KOPF_BYTES).arrayBuffer()));
+  if (art?.endung === "pdf") return datei.type === "application/pdf" ? datei : new File([datei], datei.name, { type: "application/pdf" });
   const url = URL.createObjectURL(datei);
   try {
     const bild = new Image();

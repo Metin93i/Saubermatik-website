@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { Dateien, type Datei } from "@/components/anfrage/Dateien";
+import { fertigeDateien, leereAblage } from "@/components/anfrage/ablage";
+import { Dateien, DateienStand } from "@/components/anfrage/Dateien";
 import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Liste, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
-import { useFormular } from "@/components/anfrage/useFormular";
+import { springeZumFehler, useFormular } from "@/components/anfrage/useFormular";
 import { FLAECHEN, HOEHEN, INTERVALLE, KANAELE, LEISTUNGEN, OBJEKTARTEN, STARTS, ZEITEN, type Kanal } from "@/lib/anfrage/felder";
 import { SCHRITT_VON, pruefeAnfrage } from "@/lib/anfrage/pruefen";
 import "./formular.css";
@@ -11,6 +12,10 @@ import "./formular.css";
 type SchrittNr = 1 | 2 | 3;
 const SCHRITTE = ["Leistung", "Umfang", "Kontakt"] as const;
 const ANKER = "#schritt-";
+const FORM_ID = "kontakt-anfrage";
+
+/** Kommt das Skript der Seite nicht an, stehen nach sechs Sekunden alle Fragen untereinander. Dann lässt sich das Formular auch so absenden. */
+const NOTFALL = `setTimeout(function(){var f=document.getElementById("${FORM_ID}");if(f&&!f.dataset.bereit)f.dataset.alles="ja"},6000)`;
 
 /** Welche Fragen zu welcher Leistung passen. */
 const FUER = {
@@ -26,14 +31,8 @@ function hoereAdresse(cb: () => void) {
 }
 
 /** Vorauswahl aus der Adresse, zum Beispiel /kontakt?leistung=winterdienst&objekt=wohnanlage&ort=Balingen */
-function useVorwahl(): { leistungen: string[]; objektart: string; ort: string } {
-  const query = new URLSearchParams(
-    useSyncExternalStore(
-      hoereAdresse,
-      () => window.location.search,
-      () => "",
-    ),
-  );
+function vorwahlAus(adresse: string): { leistungen: string[]; objektart: string; ort: string } {
+  const query = new URLSearchParams(adresse);
   const leistung = query.get("leistung") ?? "";
   const objekt = query.get("objekt") ?? "";
   return {
@@ -43,9 +42,14 @@ function useVorwahl(): { leistungen: string[]; objektart: string; ort: string } 
   };
 }
 
-function schrittAusAdresse(): SchrittNr {
+/** Diese Vorauswahl steht schon im Formular. Wer mit einer neuen zurückkommt, bekommt sie dazu. */
+let letzteVorwahl = "";
+
+/** Der Schritt aus der Adresse. Fehlt in Schritt 1 noch etwas, geht es dort weiter. */
+function schrittAusAdresse(form: HTMLFormElement | null): SchrittNr {
   const n = window.location.hash.startsWith(ANKER) ? Number(window.location.hash.slice(ANKER.length)) : 1;
-  return n === 2 || n === 3 ? n : 1;
+  if (!form || (n !== 2 && n !== 3)) return 1;
+  return Object.keys(pruefeAnfrage(new FormData(form)).fehler).some((feld) => SCHRITT_VON[feld] === 1) ? 1 : n;
 }
 
 /**
@@ -53,33 +57,49 @@ function schrittAusAdresse(): SchrittNr {
  * und das Formular geht direkt an den Server.
  */
 export function Anfrageformular() {
-  const vorwahl = useVorwahl();
+  const { bereit, formRef, werte, sendet, meldung, sende, zeige, vergiss, setFehler, kontext, attribute } = useFormular({
+    id: "anfrage",
+    pruefe: pruefeAnfrage,
+    ergaenze: async (fd) => {
+      const { dateien, hinweis } = await fertigeDateien();
+      fd.delete("dateien");
+      dateien.forEach((d) => fd.append("dateien", d));
+      return hinweis;
+    },
+    onGesendet: leereAblage,
+  });
+  const adresse = useSyncExternalStore(
+    hoereAdresse,
+    () => window.location.search,
+    () => "",
+  );
+  const vorwahl = vorwahlAus(adresse);
   const [schritt, setSchritt] = useState<SchrittNr>(1);
-  const [eigene, setEigene] = useState<string[] | null>(null);
-  const [eigenesObjekt, setEigenesObjekt] = useState<string | null>(null);
-  const [kanal, setKanal] = useState<Kanal>("email");
-  const [dateien, setDateien] = useState<Datei[]>([]);
+  const [alles, setAlles] = useState(false);
+  const [eigene, setEigene] = useState<readonly string[] | null>(werte.leistungen ?? null);
+  const [eigenesObjekt, setEigenesObjekt] = useState<string | null>(werte.objektart?.[0] ?? null);
+  const [kanal, setKanal] = useState<Kanal>((werte.kanal?.[0] as Kanal | undefined) ?? "email");
   const titel = useRef<(HTMLHeadingElement | null)[]>([]);
   const gewechselt = useRef(false);
 
-  const { bereit, formRef, fehler, sendet, meldung, sende, zeige, vergiss, setFehler, attribute } = useFormular(pruefeAnfrage, (fd) => {
-    fd.delete("dateien");
-    dateien.forEach((d) => fd.append("dateien", d.file));
-  });
-
   const leistungen = eigene ?? vorwahl.leistungen;
   const objektart = eigenesObjekt ?? vorwahl.objektart;
-  /** Ohne JavaScript und ohne passende Auswahl sind alle Fragen sichtbar. */
-  const passt = (welche: readonly string[]) => !bereit || leistungen.some((l) => welche.includes(l));
+  /** Stehen alle Schritte untereinander, sind auch alle Fragen sichtbar. */
+  const passt = (welche: readonly string[]) => !bereit || alles || leistungen.some((l) => welche.includes(l));
 
-  // Wer schon etwas ausgewählt hat, bevor das Skript geladen war, behält seine Auswahl. Ebenso nach dem Neuladen.
+  // Was schon ausgewählt ist, bleibt: von vorhin, nach dem Neuladen oder aus der Zeit, bevor das Skript geladen war.
   useLayoutEffect(() => {
-    if (!formRef.current) return;
-    const da = new FormData(formRef.current);
-    if (da.has("leistungen")) setEigene(da.getAll("leistungen").map(String));
+    const form = formRef.current;
+    if (!form) return;
+    const da = new FormData(form);
+    const neu = werte.leistungen && window.location.search !== letzteVorwahl ? vorwahlAus(window.location.search).leistungen : [];
+    letzteVorwahl = window.location.search;
+    if (da.has("leistungen")) setEigene([...new Set([...da.getAll("leistungen").map(String), ...neu])]);
     if (da.has("objektart")) setEigenesObjekt(String(da.get("objektart")));
     setKanal(da.get("kanal") as Kanal);
-  }, [formRef]);
+    setAlles(Boolean(form.dataset.alles));
+    setSchritt(schrittAusAdresse(form));
+  }, [formRef, werte]);
 
   // Der Ort aus der Adresse kommt nur in ein leeres Feld.
   useEffect(() => {
@@ -91,30 +111,31 @@ export function Anfrageformular() {
   useEffect(() => {
     const zurueck = () => {
       gewechselt.current = true;
-      setSchritt(schrittAusAdresse());
+      setSchritt(schrittAusAdresse(formRef.current));
     };
     window.addEventListener("popstate", zurueck);
     return () => window.removeEventListener("popstate", zurueck);
-  }, []);
+  }, [formRef]);
 
   useEffect(() => {
     if (!gewechselt.current) return;
     gewechselt.current = false;
-    const h = titel.current[schritt - 1];
-    h?.focus({ preventScroll: true });
-    h?.closest("form")?.scrollIntoView({ block: "start" });
-  }, [schritt]);
+    formRef.current?.scrollIntoView({ block: "start" });
+    if (!springeZumFehler(formRef.current)) titel.current[schritt - 1]?.focus({ preventScroll: true });
+  }, [formRef, schritt]);
 
-  function geheZu(n: SchrittNr) {
+  /** Jeder Schritt vorwärts bekommt einen eigenen Eintrag im Verlauf. Ein Sprung zu einem Fehler ersetzt den aktuellen. */
+  function geheZu(n: SchrittNr, sprung = false) {
+    if (sprung || window.location.hash !== `${ANKER}${schritt}`) window.history.replaceState(null, "", `${ANKER}${sprung ? n : schritt}`);
+    if (!sprung) window.history.pushState(null, "", `${ANKER}${n}`);
     gewechselt.current = true;
-    window.history.pushState(null, "", `${ANKER}${n}`);
     setSchritt(n);
   }
 
   function weiter() {
     if (!formRef.current) return;
-    const alle = pruefeAnfrage(new FormData(formRef.current)).fehler;
-    const hier = Object.fromEntries(Object.entries(alle).filter(([feld]) => SCHRITT_VON[feld] === schritt));
+    const { fehler } = pruefeAnfrage(new FormData(formRef.current));
+    const hier = Object.fromEntries(Object.entries(fehler).filter(([feld]) => SCHRITT_VON[feld] === schritt));
     if (Object.keys(hier).length) return zeige(hier);
     setFehler({});
     if (schritt < 3) geheZu((schritt + 1) as SchrittNr);
@@ -122,13 +143,10 @@ export function Anfrageformular() {
 
   async function absenden(e: FormEvent) {
     e.preventDefault();
-    if (schritt < 3) return weiter();
+    if (schritt < 3 && !alles) return weiter();
     const falsch = await sende();
     const erstes = Math.min(...Object.keys(falsch ?? {}).map((feld) => SCHRITT_VON[feld] ?? 3), 3) as SchrittNr;
-    if (falsch && erstes < schritt) {
-      gewechselt.current = true;
-      setSchritt(erstes);
-    }
+    if (falsch && erstes < schritt) geheZu(erstes, true);
   }
 
   function kopf(n: SchrittNr, text: string) {
@@ -147,8 +165,18 @@ export function Anfrageformular() {
   }
 
   return (
-    <FormularKontext value={{ id: "anfrage", fehler }}>
-      <form ref={formRef} id="kontakt-anfrage" className="formular" data-bereit={bereit || undefined} aria-label="Angebot anfragen" {...attribute} onSubmit={absenden}>
+    <FormularKontext value={kontext}>
+      <form
+        ref={formRef}
+        id={FORM_ID}
+        className="formular"
+        data-bereit={bereit || undefined}
+        data-alles={alles || undefined}
+        aria-label="Angebot anfragen"
+        {...attribute}
+        onSubmit={absenden}
+      >
+        {bereit ? null : <script dangerouslySetInnerHTML={{ __html: NOTFALL }} />}
         <input type="hidden" name="art" value="anfrage" />
         <ol className="fortschritt">
           {SCHRITTE.map((name, i) => (
@@ -203,7 +231,7 @@ export function Anfrageformular() {
             <Liste name="intervall" label="Wie oft?" wahl={INTERVALLE} />
             <Liste name="start" label="Ab wann?" wahl={STARTS} />
           </div>
-          <Dateien id="anfrage-dateien" dateien={dateien} onDateien={setDateien} />
+          <Dateien id="anfrage-dateien" />
           <Textfeld name="nachricht" label="Was sollten wir noch wissen?" hinweis="Zum Beispiel Zugang, gewünschte Zeiten oder Besonderheiten." rows={4} maxLength={2000} />
           <div className="formular__knoepfe nur-js">
             <button type="button" className="btn btn--orange" onClick={weiter}>
@@ -250,7 +278,7 @@ export function Anfrageformular() {
               type="tel"
               autoComplete="tel"
               enterKeyHint="send"
-              maxLength={40}
+              maxLength={60}
               freiwillig={kanal === "email"}
               required={bereit && kanal !== "email"}
             />
@@ -262,6 +290,7 @@ export function Anfrageformular() {
             <DatenschutzLink />.
           </p>
           <div>
+            <DateienStand />
             <Sendefehler text={meldung} />
             <div className="formular__knoepfe">
               <button type="submit" className="btn btn--orange" aria-disabled={sendet || undefined}>

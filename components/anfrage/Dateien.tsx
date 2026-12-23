@@ -1,62 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { verkleinere } from "@/components/anfrage/fotos";
-import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
-
-export type Datei = { id: string; file: File; vorschau: string };
+import { useSyncExternalStore } from "react";
+import { LEERE_ABLAGE, beobachteAblage, entferne, fuegeHinzu, liesAblage } from "@/components/anfrage/ablage";
+import { useFormularKontext } from "@/components/anfrage/Felder";
+import { MAX_DATEIEN } from "@/lib/anfrage/felder";
 
 const groesse = (bytes: number) => (bytes > 1e6 ? `${(bytes / 1e6).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(bytes / 1000))} KB`);
 
+const useAblage = () => useSyncExternalStore(beobachteAblage, liesAblage, () => LEERE_ABLAGE);
+
+/** Eine Zeile vor dem Absenden: Was geht mit, und hat etwas nicht geklappt? */
+export function DateienStand() {
+  const { dateien, offen, hinweis } = useAblage();
+  const stand = offen ? "Ihre Fotos werden noch vorbereitet." : dateien.length ? `Angehängt: ${dateien.length === 1 ? "1 Datei" : `${dateien.length} Dateien`}` : "";
+  return (
+    <div role="status" className="dateien__stand">
+      {stand ? <p>{stand}</p> : null}
+      {hinweis ? <p className="feld__fehler">{hinweis}</p> : null}
+    </div>
+  );
+}
+
 /** Fotos und PDF anhängen. Fotos werden sofort verkleinert, die Liste zeigt, was mitgeht. */
-export function Dateien({ id, dateien, onDateien }: { id: string; dateien: readonly Datei[]; onDateien: (d: Datei[]) => void }) {
-  const [laedt, setLaedt] = useState(false);
-  const [fehler, setFehler] = useState("");
-  const aktuell = useRef(dateien);
-
-  useEffect(() => {
-    aktuell.current = dateien;
-  }, [dateien]);
-
-  // Vorschaubilder beim Verlassen der Seite wieder freigeben.
-  useEffect(() => () => aktuell.current.forEach((d) => d.vorschau && URL.revokeObjectURL(d.vorschau)), []);
-
-  async function waehle(e: ChangeEvent<HTMLInputElement>) {
-    const feld = e.currentTarget;
-    const neu = [...(feld.files ?? [])];
-    feld.value = "";
-    if (!neu.length) return;
-    setFehler("");
-    setLaedt(true);
-    const liste = [...dateien];
-    let hinweis = "";
-    for (const file of neu) {
-      if (liste.length >= MAX_DATEIEN) {
-        hinweis = `Es sind höchstens ${MAX_DATEIEN} Dateien möglich.`;
-        break;
-      }
-      try {
-        const klein = await verkleinere(file);
-        if (liste.reduce((summe, d) => summe + d.file.size, klein.size) > MAX_BYTES) {
-          hinweis = `„${file.name}“ passt nicht mehr dazu. Zusammen sind 9 MB möglich.`;
-          continue;
-        }
-        liste.push({ id: crypto.randomUUID(), file: klein, vorschau: klein.type === "application/pdf" ? "" : URL.createObjectURL(klein) });
-      } catch {
-        hinweis = `„${file.name}“ können wir nicht lesen. Bitte wählen Sie ein Foto (JPG, PNG) oder ein PDF.`;
-      }
-    }
-    onDateien(liste);
-    setFehler(hinweis);
-    setLaedt(false);
-  }
-
-  function entferne(weg: Datei) {
-    if (weg.vorschau) URL.revokeObjectURL(weg.vorschau);
-    setFehler("");
-    onDateien(dateien.filter((d) => d.id !== weg.id));
-    document.getElementById(id)?.focus();
-  }
+export function Dateien({ id }: { id: string }) {
+  const { dateien, offen, hinweis } = useAblage();
+  const { fehler, vergiss } = useFormularKontext();
+  const meldung = hinweis || fehler.dateien;
 
   return (
     <div className="feld">
@@ -77,7 +46,14 @@ export function Dateien({ id, dateien, onDateien }: { id: string; dateien: reado
                 {d.file.name}
                 <small>{groesse(d.file.size)}</small>
               </span>
-              <button type="button" onClick={() => entferne(d)}>
+              <button
+                type="button"
+                onClick={() => {
+                  entferne(d.id);
+                  vergiss("dateien");
+                  document.getElementById(id)?.focus();
+                }}
+              >
                 Entfernen<span className="sr-only">: {d.file.name}</span>
               </button>
             </li>
@@ -91,17 +67,21 @@ export function Dateien({ id, dateien, onDateien }: { id: string; dateien: reado
           name="dateien"
           multiple
           accept="image/jpeg,image/png,image/webp,application/pdf"
-          onChange={waehle}
-          aria-describedby={`${id}-hinweis${fehler ? ` ${id}-fehler` : ""}`}
+          onChange={(e) => {
+            fuegeHinzu([...(e.currentTarget.files ?? [])]);
+            e.currentTarget.value = "";
+            vergiss("dateien");
+          }}
+          aria-describedby={`${id}-hinweis${meldung ? ` ${id}-fehler` : ""}`}
         />
         <label htmlFor={id} className="btn btn--linie btn--klein">
-          {laedt ? "Einen Moment" : dateien.length ? "Weitere hinzufügen" : "Fotos oder PDF hinzufügen"}
+          {offen ? "Wird vorbereitet" : dateien.length ? "Weitere hinzufügen" : "Fotos oder PDF hinzufügen"}
         </label>
       </div>
       <div role="status">
-        {fehler ? (
+        {meldung ? (
           <p id={`${id}-fehler`} className="feld__fehler">
-            {fehler}
+            {meldung}
           </p>
         ) : null}
       </div>

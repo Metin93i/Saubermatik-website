@@ -7,9 +7,9 @@ import "./formular.css";
 
 /** Kurze Bewerbung ohne Unterlagen. */
 export function Bewerbung() {
-  const { formRef, fehler, sendet, meldung, sende, attribute } = useFormular(pruefeBewerbung);
+  const { formRef, sendet, meldung, sende, kontext, attribute } = useFormular({ id: "bewerbung", pruefe: pruefeBewerbung });
   return (
-    <FormularKontext value={{ id: "bewerbung", fehler }}>
+    <FormularKontext value={kontext}>
       <form
         ref={formRef}
         className="formular"
@@ -24,7 +24,7 @@ export function Bewerbung() {
         <div className="formular__felder">
           <Eingabe name="name" label="Ihr Name" autoComplete="name" autoCapitalize="words" enterKeyHint="next" maxLength={120} required />
           <div className="formular__paar">
-            <Eingabe name="telefon" label="Telefonnummer" type="tel" autoComplete="tel" enterKeyHint="next" maxLength={40} required />
+            <Eingabe name="telefon" label="Telefonnummer" type="tel" autoComplete="tel" enterKeyHint="next" maxLength={60} required />
             <Eingabe name="email" label="E-Mail-Adresse" type="email" autoComplete="email" enterKeyHint="next" maxLength={254} freiwillig />
           </div>
           <Textfeld
