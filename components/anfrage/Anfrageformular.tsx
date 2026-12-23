@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Dateien, type Datei } from "@/components/anfrage/Dateien";
-import { Auswahl, Eingabe, Falle, FormularKontext, Liste, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
+import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Liste, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
 import { useFormular } from "@/components/anfrage/useFormular";
 import { FLAECHEN, HOEHEN, INTERVALLE, KANAELE, LEISTUNGEN, OBJEKTARTEN, STARTS, ZEITEN, type Kanal } from "@/lib/anfrage/felder";
 import { SCHRITT_VON, pruefeAnfrage } from "@/lib/anfrage/pruefen";
@@ -26,8 +25,8 @@ function hoereAdresse(cb: () => void) {
   return () => window.removeEventListener("popstate", cb);
 }
 
-/** Vorauswahl aus der Adresse, zum Beispiel /kontakt?leistung=winterdienst&ort=Balingen */
-function useVorwahl(): { leistungen: string[]; ort: string } {
+/** Vorauswahl aus der Adresse, zum Beispiel /kontakt?leistung=winterdienst&objekt=wohnanlage&ort=Balingen */
+function useVorwahl(): { leistungen: string[]; objektart: string; ort: string } {
   const query = new URLSearchParams(
     useSyncExternalStore(
       hoereAdresse,
@@ -36,7 +35,12 @@ function useVorwahl(): { leistungen: string[]; ort: string } {
     ),
   );
   const leistung = query.get("leistung") ?? "";
-  return { leistungen: LEISTUNGEN.some((l) => l.value === leistung) ? [leistung] : [], ort: (query.get("ort") ?? "").slice(0, 80) };
+  const objekt = query.get("objekt") ?? "";
+  return {
+    leistungen: LEISTUNGEN.some((l) => l.value === leistung) ? [leistung] : [],
+    objektart: OBJEKTARTEN.some((o) => o.value === objekt) ? objekt : "",
+    ort: (query.get("ort") ?? "").slice(0, 80),
+  };
 }
 
 function schrittAusAdresse(): SchrittNr {
@@ -52,7 +56,7 @@ export function Anfrageformular() {
   const vorwahl = useVorwahl();
   const [schritt, setSchritt] = useState<SchrittNr>(1);
   const [eigene, setEigene] = useState<string[] | null>(null);
-  const [objektart, setObjektart] = useState("");
+  const [eigenesObjekt, setEigenesObjekt] = useState<string | null>(null);
   const [kanal, setKanal] = useState<Kanal>("email");
   const [dateien, setDateien] = useState<Datei[]>([]);
   const titel = useRef<(HTMLHeadingElement | null)[]>([]);
@@ -64,8 +68,24 @@ export function Anfrageformular() {
   });
 
   const leistungen = eigene ?? vorwahl.leistungen;
+  const objektart = eigenesObjekt ?? vorwahl.objektart;
   /** Ohne JavaScript und ohne passende Auswahl sind alle Fragen sichtbar. */
   const passt = (welche: readonly string[]) => !bereit || leistungen.some((l) => welche.includes(l));
+
+  // Wer schon etwas ausgewählt hat, bevor das Skript geladen war, behält seine Auswahl. Ebenso nach dem Neuladen.
+  useLayoutEffect(() => {
+    if (!formRef.current) return;
+    const da = new FormData(formRef.current);
+    if (da.has("leistungen")) setEigene(da.getAll("leistungen").map(String));
+    if (da.has("objektart")) setEigenesObjekt(String(da.get("objektart")));
+    setKanal(da.get("kanal") as Kanal);
+  }, [formRef]);
+
+  // Der Ort aus der Adresse kommt nur in ein leeres Feld.
+  useEffect(() => {
+    const feld = formRef.current?.elements.namedItem("ort");
+    if (feld instanceof HTMLInputElement && !feld.value) feld.value = vorwahl.ort;
+  }, [formRef, vorwahl.ort]);
 
   // Die Zurück-Taste des Browsers geht einen Schritt zurück, statt das Formular zu verlassen.
   useEffect(() => {
@@ -150,12 +170,10 @@ export function Anfrageformular() {
             gewaehlt={leistungen}
             onWahl={(v, an) => setEigene(an ? [...leistungen, v] : leistungen.filter((l) => l !== v))}
           />
-          <Auswahl name="objektart" typ="radio" label="Um was für ein Gebäude geht es?" wahl={OBJEKTARTEN} spalten={3} onWahl={setObjektart} />
+          <Auswahl name="objektart" typ="radio" label="Um was für ein Gebäude geht es?" wahl={OBJEKTARTEN} spalten={3} gewaehlt={[objektart]} onWahl={setEigenesObjekt} />
           <Eingabe
-            key={vorwahl.ort}
             name="ort"
             label="Ort oder Postleitzahl des Gebäudes"
-            defaultValue={vorwahl.ort}
             autoComplete="address-level2"
             enterKeyHint="next"
             maxLength={80}
@@ -241,10 +259,7 @@ export function Anfrageformular() {
           <Falle />
           <p className="formular__text">
             Wir verwenden Ihre Angaben, um Ihre Anfrage zu bearbeiten und ein Angebot zu erstellen. Mehr dazu in der{" "}
-            <Link href="/datenschutz" className="link">
-              Datenschutzerklärung
-            </Link>
-            .
+            <DatenschutzLink />.
           </p>
           <div>
             <Sendefehler text={meldung} />

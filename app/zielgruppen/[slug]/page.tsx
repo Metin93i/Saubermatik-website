@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
 import { AUDIENCE_CONTENT } from "@/content/branchen";
+import { requestHref } from "@/lib/config/navigation";
 import { serviceNode } from "@/lib/seo/jsonld";
 import { contentMeta } from "@/lib/seo/meta";
 
@@ -31,6 +32,7 @@ export default async function BranchePage({ params }: Props) {
     <Inhaltsseite
       content={content}
       parents={[{ name: "Branchen", path: "/zielgruppen" }]}
+      request={requestHref({ objekt: content.objekt })}
       nodes={[
         serviceNode({ name: content.h1, description: content.meta.description, path: content.path, serviceType: content.serviceType }),
       ]}

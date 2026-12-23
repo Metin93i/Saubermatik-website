@@ -2,6 +2,7 @@ import type { AudienceContent } from "@/content/types";
 
 export const buero: AudienceContent = {
   slug: "buero-gewerbe",
+  objekt: "buero",
   path: "/zielgruppen/buero-gewerbe",
   serviceType: "Büroreinigung und Gewerbereinigung",
   meta: {

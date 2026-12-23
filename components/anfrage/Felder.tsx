@@ -129,6 +129,15 @@ export function Auswahl({ name, label, hinweis, freiwillig, className = "", wahl
   );
 }
 
+/** Öffnet einen neuen Tab. Sonst wären alle Eingaben weg, wenn jemand mitten im Formular nachliest. */
+export function DatenschutzLink() {
+  return (
+    <a href="/datenschutz" target="_blank" className="link">
+      Datenschutzerklärung<span className="sr-only"> (öffnet einen neuen Tab)</span>
+    </a>
+  );
+}
+
 /** Falle für Bots. Menschen sehen das Feld nicht, Vorlesehilfen überspringen es. */
 export function Falle() {
   return (

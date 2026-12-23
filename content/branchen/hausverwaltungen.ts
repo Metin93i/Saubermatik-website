@@ -2,6 +2,7 @@ import type { AudienceContent } from "@/content/types";
 
 export const hausverwaltungen: AudienceContent = {
   slug: "hausverwaltungen",
+  objekt: "wohnanlage",
   path: "/zielgruppen/hausverwaltungen",
   serviceType: "Gebäudereinigung und Objektbetreuung für Hausverwaltungen",
   meta: {

@@ -2,6 +2,7 @@ import type { AudienceContent } from "@/content/types";
 
 export const praxen: AudienceContent = {
   slug: "praxen-gesundheitswesen",
+  objekt: "praxis",
   path: "/zielgruppen/praxen-gesundheitswesen",
   serviceType: "Praxisreinigung",
   meta: {

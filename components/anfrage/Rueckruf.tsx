@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Auswahl, Eingabe, Falle, FormularKontext, Sendefehler } from "@/components/anfrage/Felder";
+import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Sendefehler } from "@/components/anfrage/Felder";
 import { useFormular } from "@/components/anfrage/useFormular";
 import { ZEITEN } from "@/lib/anfrage/felder";
 import { pruefeRueckruf } from "@/lib/anfrage/pruefen";
@@ -33,10 +32,7 @@ export function Rueckruf() {
           <Falle />
           <p className="formular__text">
             Wir verwenden Ihre Nummer nur für diesen Rückruf. Mehr dazu in der{" "}
-            <Link href="/datenschutz" className="link">
-              Datenschutzerklärung
-            </Link>
-            .
+            <DatenschutzLink />.
           </p>
           <div>
             <Sendefehler text={meldung} />

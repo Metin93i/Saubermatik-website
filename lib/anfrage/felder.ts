@@ -25,6 +25,7 @@ export const OBJEKTARTEN = [
   { value: "privat", label: "Privathaus oder Wohnung" },
   { value: "sonstiges", label: "Etwas anderes" },
 ] as const satisfies readonly Wahl[];
+export type Objektart = (typeof OBJEKTARTEN)[number]["value"];
 
 export const FLAECHEN = [
   { value: "bis-100", label: "bis 100 m²" },

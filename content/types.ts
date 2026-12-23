@@ -1,4 +1,5 @@
 import type { SceneId } from "@/components/three/scenes";
+import type { Objektart } from "@/lib/anfrage/felder";
 import type { CityPageSlug, CitySlug } from "@/lib/config/cities";
 import type { PhotoId } from "@/lib/config/photos";
 import type { ServiceSlug } from "@/lib/config/services";
@@ -75,6 +76,8 @@ export type ServiceContent = PageContent & {
 
 export type AudienceContent = PageContent & {
   slug: string;
+  /** Diese Gebäudeart ist im Formular schon ausgewählt. */
+  objekt: Objektart;
   serviceType: string;
 };
 

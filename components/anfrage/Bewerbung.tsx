@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Eingabe, Falle, FormularKontext, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
+import { DatenschutzLink, Eingabe, Falle, FormularKontext, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
 import { useFormular } from "@/components/anfrage/useFormular";
 import { pruefeBewerbung } from "@/lib/anfrage/pruefen";
 import "./formular.css";
@@ -39,10 +38,7 @@ export function Bewerbung() {
           <Falle />
           <p className="formular__text">
             Wir verwenden Ihre Angaben nur für Ihre Bewerbung. Bitte schicken Sie uns hier keine Angaben zur Gesundheit. Mehr dazu in der{" "}
-            <Link href="/datenschutz" className="link">
-              Datenschutzerklärung
-            </Link>
-            .
+            <DatenschutzLink />.
           </p>
           <div>
             <Sendefehler text={meldung} />
