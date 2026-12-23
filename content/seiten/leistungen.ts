@@ -18,14 +18,14 @@ function group(id: ServiceGroup): Block {
 export const LEISTUNGEN: PageContent = {
   path: "/leistungen",
   meta: {
-    title: "Leistungen: Gebäudereinigung im Zollernalbkreis",
+    title: "Leistungen von Glas bis Winterdienst",
     description:
       "Glas, Raffstore, Fassade, Büro, Treppenhaus, Außenanlagen und Winterdienst: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
   },
   crumb: "Leistungen",
   h1: "Reinigung innen, außen und im Winter",
   lead:
-    "Saubermatik reinigt und betreut Gebäude im Zollernalbkreis und in der Nachbarschaft. Sie können eine einzelne Leistung beauftragen oder mehrere verbinden. Der Vorteil: Sie haben einen Ansprechpartner, einen Plan und weniger Abstimmung. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Saubermatik reinigt und betreut Gebäude im Zollernalbkreis und in der Nachbarschaft. Sie können eine einzelne Leistung wählen oder mehrere verbinden. Ihr Ansprechpartner ist der Inhaber persönlich.",
   bild: { scene: "objekt" },
   sections: [
     { id: "glas", title: "Glas und Fassade", blocks: [group("glas")] },
@@ -45,7 +45,7 @@ export const LEISTUNGEN: PageContent = {
             ["[Mehrfamilienhaus](/zielgruppen/hausverwaltungen)", "Treppenhaus, Hausmeisterservice, Grünpflege, Winterdienst"],
             ["Laden und Ausstellung", "Schaufenster, Böden, Eingang"],
             ["Halle und Werkstatt", "Fassade, Fenster, Grundreinigung"],
-            ["Privathaus", "Raffstore, Fenster, Entrümpelung"],
+            ["[Privathaus](/zielgruppen/privathaushalte)", "Fenster, Raffstore, Grundreinigung, Entrümpelung"],
           ],
         },
       ],

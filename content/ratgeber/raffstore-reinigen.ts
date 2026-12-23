@@ -29,8 +29,8 @@ export const raffstoreReinigen: GuideContent = {
           items: [
             { title: "Herunterfahren", text: "Fahren Sie den Raffstore ganz herunter. Stellen Sie die Lamellen waagerecht. So kommen Sie an beide Seiten." },
             { title: "Strom aus", text: "Schalten Sie die Automatik aus und unterbrechen Sie den Strom. Sonst kann die Anlage von selbst losfahren." },
-            { title: "Groben Schmutz lösen", text: "Nehmen Sie eine weiche Bürste oder einen schwachen Wasserstrahl. Halten Sie Wasser von Motor, Kabeln und Oberschiene fern." },
-            { title: "Lamellen wischen", text: "Wischen Sie jede Lamelle einzeln mit einem weichen, feuchten Tuch. Bei Bedarf hilft ein mildes, stark verdünntes Mittel. Drücken Sie nicht fest, sonst knickt die Lamelle." },
+            { title: "Groben Schmutz lösen", text: "Nehmen Sie eine weiche Bürste oder einen schwachen Wasserstrahl. Halten Sie Wasser von Motor, Kabeln und Oberschiene fern. Die Führungsschienen reinigen Sie am besten trocken. ROMA schreibt das so vor." },
+            { title: "Lamellen wischen", text: "Wischen Sie jede Lamelle einzeln mit einem weichen, feuchten Tuch. Bei Bedarf hilft ein mildes, stark verdünntes Mittel. Drücken Sie nicht fest, sonst knickt die Lamelle. Vorsicht: Die Kanten flacher Lamellen sind scharf. Streichen Sie nicht darüber und greifen Sie nicht zwischen den Lamellen hindurch." },
             { title: "Klar nachspülen", text: "Spülen Sie mit klarem Wasser nach, bevor der gelöste Schmutz antrocknet. Kalkarmes Wasser ist am besten." },
             { title: "Trocknen und prüfen", text: "Öffnen und schließen Sie die Lamellen, damit das Wasser abläuft. Fahren Sie die Anlage danach einmal unter Aufsicht hoch und herunter." },
           ],
@@ -46,10 +46,10 @@ export const raffstoreReinigen: GuideContent = {
           caption: "Empfohlene Abstände für die Reinigung von Raffstores",
           head: ["Hersteller", "Empfehlung", "Öfter nötig"],
           rows: [
-            ["ROMA", "Spätestens einmal im Jahr, auch die seitlichen Führungen", "Nahe an Industrie oder Bahnstrecken"],
+            ["ROMA", "Spätestens einmal im Jahr, auch die seitlichen Führungen. Im eigenen Ratgeber nennt ROMA mindestens zweimal.", "Nahe an Industrie oder Bahnstrecken"],
             ["WAREMA", "Mindestens einmal im Jahr", "Nahe an Industrie oder stark befahrenen Straßen"],
-            ["Schlotterer", "Mindestens zweimal im Jahr, Behang und Führungen", "Keine Angabe"],
-            ["Griesser", "Meist einmal im Jahr, am besten im Frühling", "Zweimal unter Bäumen, an Hauptstraßen und auf der Wetterseite"],
+            ["Schlotterer", "Mindestens zweimal im Jahr, Behang und Führungen", "Nahe an viel befahrenen Straßen, Bahnstrecken oder Industrie"],
+            ["Griesser", "Allgemein meist einmal im Jahr, am besten im Frühling. Eine Anleitung für Lamellen nennt mehrmals im Jahr.", "Zweimal unter Bäumen, an Hauptstraßen und auf der Wetterseite"],
           ],
         },
         {
@@ -126,7 +126,7 @@ export const raffstoreReinigen: GuideContent = {
           kind: "text",
           text: [
             "Bei zwei Raffstores im Erdgeschoss brauchen Sie keine Firma. Anders ist es bei vielen Behängen, in oberen Stockwerken oder bei Schmutz aus mehreren Jahren.",
-            "Wir reinigen jede Lamelle einzeln, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Vorher sehen wir uns Lamellen, Bänder und Führungen auf sichtbare Schäden an.",
+            "Saubermatik reinigt jede Lamelle einzeln, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Vorher sehen wir uns Lamellen, Bänder und Führungen auf sichtbare Schäden an.",
           ],
         },
         {
@@ -152,6 +152,7 @@ export const raffstoreReinigen: GuideContent = {
             { href: "https://www.schlotterer.com/downloads/Service/Bedienungs-%20und%20Wartungsanleitungen/DE/8100001-BW-AT-Bedienung-Wartung-CE-VORO-RAFF-ZiP.pdf", title: "Schlotterer: Bedienungs- und Wartungsanleitung (PDF)" },
             { href: "https://www.schreinerei-schweitzer.de/cms/upload/mod_texte/hella-bedienungs--und-pflegehinweise-raffstores-und-aussenjalousien.pdf", title: "HELLA: Bedienungs- und Pflegehinweise (PDF, beim Fachhändler)" },
             { href: "https://www.griesser.com/ch/de/go/sonnenstoren-richtig-reinigen/", title: "Griesser: Sonnenstoren richtig reinigen" },
+            { href: "https://www.griesser.com/ch/wp-content/uploads/2026/03/Bedienungsanleitung_Solomatic-II.pdf", title: "Griesser: Bedienungsanleitung Solomatic II (PDF)" },
             { href: "https://rollladen-sonnenschutz.de/ratgeber/rolllaeden-und-markisen-reinigen/", title: "Bundesverband Rollladen und Sonnenschutz: Reinigen" },
             { href: "https://ivrsa.de/wp-content/uploads/VRSA_Raffstoren_22124.pdf", title: "IVRSA: Richtlinie Raffstoren und Außenjalousien (PDF)" },
           ],

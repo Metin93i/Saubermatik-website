@@ -1,3 +1,4 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
 
@@ -8,18 +9,18 @@ export const tuttlingen: CityContent = {
   meta: {
     title: "Gebäudereinigung Tuttlingen: Büro und Praxis",
     description:
-      "Gebäudereinigung in Tuttlingen, Möhringen, Nendingen und Eßlingen: Büro, Praxis, Treppenhaus, Glas und Winterdienst. Inhabergeführt, Angebot kostenlos.",
+      "Gebäudereinigung in Tuttlingen, Möhringen, Nendingen und Eßlingen: Büro, Praxis, Treppenhaus, Glas und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Tuttlingen",
   h1: "Gebäudereinigung in Tuttlingen",
   lead:
-    "In Tuttlingen reinigen wir Büros, Praxen und Treppenhäuser regelmäßig. Dazu kommen Fenster, Raffstores, Grundreinigung, Hausmeisterservice und Winterdienst. Wir arbeiten auch in Möhringen, Nendingen und Eßlingen. Unser Betrieb sitzt in Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Saubermatik reinigt in Tuttlingen, Möhringen, Nendingen und Eßlingen: Büros, Praxen und Treppenhäuser nach festem Plan. Dazu kommen Fenster, Raffstores, Hausmeisterservice und Winterdienst.",
   bild: { karte: "tuttlingen" },
   facts: [
     { term: "Wo", text: "Kernstadt, Möhringen, Nendingen, Eßlingen" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Hausmeister" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
   ],
   sections: [
     {
@@ -53,6 +54,7 @@ export const tuttlingen: CityContent = {
         },
       ],
     },
+    leistungenIn("Tuttlingen"),
     {
       id: "winter",
       title: "Räumen und Streuen in Tuttlingen: Was gilt?",
@@ -72,7 +74,7 @@ export const tuttlingen: CityContent = {
     },
     {
       id: "hoehe",
-      title: "Vom Donautal bis fast auf 930 Meter",
+      title: "Vom Donautal bis auf fast 930 Meter",
       blocks: [
         {
           kind: "text",
@@ -96,7 +98,7 @@ export const tuttlingen: CityContent = {
         {
           kind: "liste",
           items: [
-            "Am Abfuhrtag spätestens um 6 Uhr hinausstellen, mit geschlossenem Deckel.",
+            "Am Abfuhrtag früh hinausstellen, mit geschlossenem Deckel. Die Uhrzeit steht im Abfallkalender des Landkreises.",
             "Nach der Leerung zurück auf das Grundstück bringen.",
             "Im Müllraum nach dem Rechten sehen.",
           ],
@@ -110,7 +112,6 @@ export const tuttlingen: CityContent = {
               href: "https://www.tuttlingen.de/de/Die-Stadt/Tuttlingen-aktuell/Pressemitteilungen/Pressemitteilung?view=publish&item=article&id=6862",
               title: "Stadt Tuttlingen: Mülltonnen auf Gehwegen",
             },
-            { href: "https://www.rietheim-weilheim.de/leben-wohnen/bauen-info/abfall", title: "Gemeinde Rietheim-Weilheim: Abfuhr im Landkreis Tuttlingen" },
           ],
         },
       ],
@@ -118,13 +119,12 @@ export const tuttlingen: CityContent = {
   ],
   faq: [
     {
-      question: "Was passiert, wenn der Abfall im Winter in der Tonne festfriert?",
-      answer:
-        "Dann wird die Tonne vielleicht nicht ganz leer. Eine zusätzliche Abholung ist laut Landkreis nicht vorgesehen. Er rät, Abfälle trocken einzuwerfen und die Tonne geschützt aufzustellen.",
+      question: "Wann reinigen Sie Büros und Praxen in Tuttlingen?",
+      answer: "In der Regel vor oder nach der Arbeitszeit, in Praxen außerhalb der Sprechzeiten. Die Zeiten halten wir im Plan fest.",
     },
     {
       question: "Bis wann muss der Gehweg am Sonntag geräumt sein?",
-      answer: "In Tuttlingen bis 8.30 Uhr. Werktags ist es 7 Uhr. Je nach Bedarf gilt die Pflicht bis 21 Uhr.",
+      answer: "In Tuttlingen bis 8.30 Uhr. Werktags ist es 7 Uhr. Schneit es weiter, müssen Sie bis 21 Uhr nachräumen.",
     },
     {
       question: "Muss ich den Gehweg auch im Sommer sauber halten?",

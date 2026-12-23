@@ -68,9 +68,9 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
       {
         kind: "text",
         text: [
-          "Im Formular können Sie ein Angebot anfragen oder um einen Rückruf bitten. Wir verarbeiten die Angaben, die Sie dort eintragen. Dazu gehören Leistung, Art des Gebäudes, Ort, Name, Kontaktdaten und Ihre Nachricht.",
+          "Im Formular können Sie ein Angebot anfragen oder um einen Rückruf bitten. Wir verarbeiten die Angaben, die Sie dort eintragen. Dazu gehören Leistung, Art des Gebäudes, Ort, Name, Kontaktdaten und Ihre Nachricht. Mit der Anfrage speichern wir auch, von welcher Seite unserer Website aus Sie das Formular geöffnet haben.",
           "Freiwillige Felder sind so gekennzeichnet. Alle anderen Angaben brauchen wir, um zu antworten.",
-          "Ihre Anfrage bekommt eine Nummer. Wir speichern sie auf unserem Server und schicken sie per E-Mail an unser Büro. Sie bekommen eine Bestätigung, wenn Sie eine E-Mail-Adresse angegeben haben.",
+          "Ihre Anfrage bekommt eine Nummer. Wir speichern sie auf unserem Server und schicken sie per E-Mail an unser Büro. Haben Sie eine E-Mail-Adresse angegeben, bekommen Sie in der Regel eine Bestätigung.",
           `Auf dem Server löschen wir Ihre Anfrage nach ${AUFBEWAHRUNG_TAGE} Tagen automatisch. Die E-Mail löschen wir, wenn Ihr Anliegen erledigt ist. Wird daraus ein Auftrag, gelten die gesetzlichen Fristen. Sie stehen im Abschnitt [Wie lange speichern wir?](#speicherdauer)`,
           "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder ein Angebot geht. In anderen Fällen ist es unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
@@ -97,7 +97,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
     blocks: [
       {
         kind: "text",
-        text: "Nach dem Absenden fragen wir, wie Sie auf uns gekommen sind. Sie müssen nicht antworten. Ihre Antwort speichern wir bei der Anfrage. So sehen wir, wo man uns findet. Rechtsgrundlage ist dieses berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
+        text: "Nach dem Absenden fragen wir, wie Sie auf uns gekommen sind. Sie müssen nicht antworten. Ihre Antwort speichern wir bei der Anfrage und schicken sie per E-Mail an unser Büro. So sehen wir, wo man uns findet. Rechtsgrundlage ist dieses berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
       },
     ],
   },
@@ -109,7 +109,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         kind: "text",
         text: [
           "Anfragen, Bestätigungen und angehängte Dateien verschickt für uns ein Dienst. Dabei werden Ihre Daten auch in den USA verarbeitet.",
-          "Für den Versand setzen wir Resend, Inc. (USA) als Auftragsverarbeiter ein. Resend ist unter dem EU-U.S. Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023. Zusätzlich gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag. Eine Kopie bekommen Sie auf Anfrage von uns.",
+          "Der Dienst heißt Resend. Anbieter ist die Plus Five Five, Inc. (USA). Sie arbeitet als Auftragsverarbeiter für uns. Resend ist unter dem EU-U.S. Data Privacy Framework zertifiziert. Grundlage für die Übermittlung ist der Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023. Zusätzlich gelten die EU-Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag. Eine Kopie bekommen Sie auf Anfrage von uns.",
         ],
       },
     ],
@@ -122,7 +122,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         kind: "text",
         text: [
           "Im Formular gibt es ein Feld, das nur automatische Programme sehen. Wir messen auch, wie lange das Ausfüllen dauert, und zählen Links im Text. Auffällige Nachrichten markieren wir. Danach sieht sie sich ein Mensch an.",
-          "Der Server zählt außerdem für kurze Zeit, wie oft eine IP-Adresse das Formular absendet. Diese Zählung steht nur im Arbeitsspeicher und verfällt nach zehn Minuten. Ein fremder Dienst ist nicht beteiligt.",
+          "Der Server zählt außerdem für kurze Zeit, wie oft eine IP-Adresse das Formular absendet. Diese Zählung steht nur im Arbeitsspeicher und gilt nur zehn Minuten. Wir zählen auch, wie oft am Tag eine Anfrage mit derselben E-Mail-Adresse kommt. Ein fremder Dienst ist nicht beteiligt.",
           "Rechtsgrundlage ist unser berechtigtes Interesse am Schutz vor Werbung und Angriffen (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
       },
@@ -148,7 +148,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
       {
         kind: "text",
         text: [
-          "Sie können uns auch über WhatsApp schreiben. Das ist freiwillig. Auf unserer Website steht nur ein Link. Erst wenn Sie ihn öffnen, gehen Daten an WhatsApp.",
+          "Sie können uns auch über WhatsApp schreiben. Das ist freiwillig. Auf unserer Website steht nur ein Link. Daten gehen erst an WhatsApp, wenn Sie ihn öffnen. Wählen Sie im Formular WhatsApp als Antwortweg, schreiben wir Ihnen dort unter Ihrer Nummer.",
           "WhatsApp gehört zu Meta. Anbieter in der EU ist die WhatsApp Ireland Limited. Daten können auch außerhalb der EU verarbeitet werden, zum Beispiel in den USA. Dort gelten die Datenschutzregeln von WhatsApp.",
           "Wir verwenden Ihre Nummer, Ihren Namen und Ihre Nachricht, um Ihnen zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO). Telefon, E-Mail und Formular stehen Ihnen genauso offen.",
         ],
@@ -232,7 +232,9 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         items: [
           { term: "Hostinger", text: "Betrieb des Servers in Düsseldorf" },
           { term: "Resend", text: "Versand der E-Mails, Verarbeitung auch in den USA" },
-          { term: "WhatsApp", text: "Nur wenn Sie uns dort schreiben" },
+          // TODO Inhaber: Bei welchem Anbieter liegt das Postfach? Dann hier den Namen nennen.
+          { term: "Anbieter unseres Postfachs", text: "Dort kommen Ihre Anfragen und E-Mails an" },
+          { term: "WhatsApp", text: "Nur wenn Sie uns dort schreiben oder im Formular WhatsApp wählen" },
         ],
       },
       { kind: "text", text: "Sonst geben wir Ihre Daten nur weiter, wenn Sie einwilligen, wenn es für Ihren Auftrag nötig ist oder wenn ein Gesetz es verlangt. Wir verkaufen keine Daten." },

@@ -1,3 +1,4 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
 
@@ -8,18 +9,18 @@ export const balingen: CityContent = {
   meta: {
     title: "Gebäudereinigung Balingen: Büro, Praxis, Glas",
     description:
-      "Gebäudereinigung in Balingen und zwölf Stadtteilen: Büro, Praxis, Laden, Treppenhaus, Fenster und Winterdienst. Inhabergeführt, Angebot kostenlos.",
+      "Gebäudereinigung in Balingen und zwölf Stadtteilen: Büro, Praxis, Laden, Treppenhaus, Fenster und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Balingen",
   h1: "Gebäudereinigung in Balingen",
   lead:
-    "In Balingen reinigen wir Büros, Praxen, Läden und Treppenhäuser nach festem Plan. Dazu kommen Fenster, Raffstores, Grundreinigung und Winterdienst. Wir arbeiten in der Kernstadt und in allen zwölf Stadtteilen. Unser Betrieb sitzt in Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Büro, Laden oder Praxis: Saubermatik reinigt in der Kernstadt von Balingen und in allen zwölf Stadtteilen. Dazu kommen Treppenhäuser, Fenster, Raffstores und Winterdienst.",
   bild: { karte: "balingen" },
   facts: [
     { term: "Wo", text: "Kernstadt und zwölf Stadtteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Laden und Treppenhaus" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
   ],
   sections: [
     {
@@ -41,6 +42,7 @@ export const balingen: CityContent = {
         },
       ],
     },
+    leistungenIn("Balingen"),
     {
       id: "winter",
       title: "Räumen und Streuen in Balingen: Was gilt?",
@@ -65,8 +67,8 @@ export const balingen: CityContent = {
         {
           kind: "text",
           text: [
-            "An der Wetterstation in Heselwangen gab es im Mittel der Jahre 1991 bis 2020 rund 91 Frosttage im Jahr. Eine geschlossene Schneedecke lag an etwa 30 Tagen. In den Wintern 2023/24 und 2024/25 war es deutlich weniger Schnee.",
-            "Glatt werden kann es also auch in Wochen ohne Schnee. Deshalb legen wir im [Winterdienstplan](/leistungen/winterdienst) fest, bei welchen Kriterien wir ausrücken.",
+            "An der Wetterstation in Heselwangen gab es im Mittel der Jahre 1991 bis 2020 rund 91 Frosttage im Jahr. Eine geschlossene Schneedecke lag an etwa 30 Tagen. In den Wintern 2023/24 und 2024/25 lag deutlich weniger Schnee.",
+            "Glatt werden kann es also auch in Wochen ohne Schnee. Deshalb legen wir im [Winterdienstplan](/leistungen/winterdienst) fest, nach welchen Kriterien wir ausrücken.",
           ],
         },
         {
@@ -105,8 +107,8 @@ export const balingen: CityContent = {
         "In allen: Dürrwangen, Endingen, Engstlatt, Erzingen, Frommern, Heselwangen, Ostdorf, Roßwangen, Stockenhausen, Streichen, Weilstetten und Zillhausen. Und natürlich in der Kernstadt.",
     },
     {
-      question: "Darf ich in Balingen Salz auf den Gehweg streuen?",
-      answer: "In der Regel nicht. Erlaubt ist es laut Stadt nur an besonders gefährlichen Stellen oder bei Blitzeis. Die Stadt empfiehlt Splitt, Sand oder Asche.",
+      question: "Reinigen Sie in Balingen auch Schaufenster?",
+      answer: "Ja, innen und außen, einzeln oder mit festen Terminen über das Jahr.",
     },
     {
       question: "Wo gibt es in Balingen Streusplitt?",

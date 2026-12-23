@@ -26,6 +26,9 @@ export type Eintrag = {
   eingang: string;
   hinweise: string[];
   anhaenge: Anhang[];
+  /** Von dieser Seite unserer Website aus wurde das Formular geöffnet. */
+  seite?: string;
+  /** Antwort auf die Frage nach dem Absenden: Wie sind Sie auf uns gekommen? */
   quelle?: string;
   /** Die E-Mail an das Büro ist raus. Dann fehlt höchstens noch die Bestätigung an den Kunden. */
   imBuero?: true;

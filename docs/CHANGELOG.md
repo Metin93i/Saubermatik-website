@@ -1,3 +1,7 @@
+2026-12-23 · tempo · Alle Stile in einer Datei statt zehn, Bilder laden nur noch für die geöffnete Seite; erster Bildaufbau am Handy 0,3 Sekunden schneller, gleiche Abstände auf jedem Weg zur Seite
+2026-12-23 · anfrage · Formular fragt nur, was zur Leistung passt, übernimmt Leistung, Gebäude und Ort von der Seite davor; die Mail an das Büro nennt die Seite, von der die Anfrage kommt
+2026-12-23 · inhalte · Neue Seite für Privathaushalte, Orte auf jeder Leistungsseite, alle Leistungen auf jeder Ortsseite, Muster für ein Leistungsverzeichnis, Verzeichnis in den Ratgebern, Texte nach zweiter Prüfung verbessert
+2026-12-23 · design · Größere Seitenköpfe, Bilder über die volle Breite, Fotos werden beim Scrollen klar gewischt, neue Standbilder und Vorschaubilder; Überschriften, Schritte und SecureOps-Beispiel passen auch auf Tablets
 2026-12-23 · bedienung · Tastatur, große Schrift, Kontrastmodus und schmale Bildschirme verbessert: Fehler im Formular sind immer im Bild, „Zurück“ landet am Anfang des Schritts, Menü bleibt bei langsamer Maus offen und öffnet auch ohne Skript
 2026-12-23 · sicherheit · Next.js von 16.2.6 auf 16.5.3 aktualisiert, weil die alte Version mehrere bekannte Sicherheitslücken hat; sonst keine Paketwechsel
 2026-12-23 · 3d · Modell startet erst bei der ersten Bewegung, kommt nach dem Zurückscrollen wieder, bremst schwache Geräte nicht mehr aus und gibt seinen Speicher frei; Menü schließt beim Drehen des Tablets

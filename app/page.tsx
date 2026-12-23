@@ -13,7 +13,7 @@ import { faqNode } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta({
-  title: "Gebäudereinigung im Zollernalbkreis | Saubermatik",
+  title: "Gebäudereinigung Meßstetten & Zollernalbkreis | Saubermatik",
   description:
     "Gebäudereinigung aus Meßstetten für den Zollernalbkreis und die Region: innen, außen, Glas und Raffstore. Besichtigung und Angebot kostenlos.",
   path: "/",

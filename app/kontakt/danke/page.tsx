@@ -7,7 +7,6 @@ import { istNummer } from "@/lib/anfrage/speicher";
 import { SITE_HOURS } from "@/lib/config/site";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 import { pageMeta } from "@/lib/seo/meta";
-import "./danke.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Danke, Ihre Nachricht ist angekommen",
@@ -39,6 +38,11 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
         </svg>
         <h1 className="max-w-[13em]">{t.h1}</h1>
         <p className="type-lead mt-5 max-w-[36rem]">{t.text}</p>
+        {suche.mail === "ja" ? (
+          <p className="mt-4 max-w-[36rem]">
+            Sie bekommen in der Regel gleich eine Bestätigung per E-Mail. Ist nach ein paar Minuten nichts da? Dann sehen Sie bitte im Spam-Ordner nach oder rufen Sie uns an.
+          </p>
+        ) : null}
         {nr ? (
           <div className="mt-7">
             <p className="danke__nummer">{nr}</p>
@@ -81,6 +85,7 @@ export default async function DankePage({ searchParams }: { searchParams: Suche 
                 <form action="/api/lead/quelle" method="post" encType="multipart/form-data">
                   <input type="hidden" name="nr" value={nr} />
                   <input type="hidden" name="art" value={art} />
+                  {suche.mail === "ja" ? <input type="hidden" name="mail" value="ja" /> : null}
                   <div className="danke__quellen">
                     {QUELLEN.map((q) => (
                       <button key={q.value} type="submit" name="quelle" value={q.value} className="btn btn--linie btn--klein">

@@ -105,8 +105,8 @@
     --rand-seite: 3rem;
     --kopf: 4.75rem;
     --text-gross: clamp(2.75rem, 0.45rem + 3.72vw, 5rem);
-    --text-h1: clamp(3.25rem, 1rem + 4vw, 5.5rem);
-    --text-h1-lang: clamp(2.75rem, 1.4rem + 2.1vw, 4rem);
+    --text-h1: var(--text-gross);
+    --text-h1-lang: clamp(2.5rem, 0.9rem + 2.3vw, 3.75rem);
     /* So groß, dass „Treppenhausreinigung?“ in die linke Spalte passt. Nach einer Änderung bei 1024 und 1920 Pixeln prüfen. */
     --text-h2: clamp(1.75rem, 0.475rem + 2.04vw, 2.7rem);
   }
@@ -364,6 +364,12 @@
     text-decoration-thickness: 3px;
   }
 
+  /* Kräftige Linie über Linklisten, Tabellen und Angaben. */
+  .linie-oben {
+    position: relative;
+    border-top: 2px solid var(--color-tinte);
+  }
+
   /* ─── Fragen und Antworten ───────────────────────────────────────────── */
   .frage {
     border-top: 1px solid var(--color-linie);
@@ -488,15 +494,25 @@
       background-size: 230% 100%;
       animation: wisch linear both;
       animation-timeline: view();
-      animation-range: entry 45% cover 48%;
+      /* Fertig, bevor das Foto ganz im Bild ist. Wer anhält, soll kein halb beschlagenes Foto sehen. */
+      animation-range: entry 5% entry 65%;
     }
 
-    /* Linien ziehen sich beim Scrollen auf. */
-    .linie-zieht {
+    /* Die Linie über einer Liste zieht sich beim Scrollen auf. */
+    .linie-oben {
+      border-top-color: var(--color-linie);
+    }
+
+    .linie-oben::before {
+      content: "";
+      position: absolute;
+      inset: -2px 0 auto;
+      height: 2px;
+      background: var(--color-tinte);
       transform-origin: 0 50%;
       animation: linie linear both;
       animation-timeline: view();
-      animation-range: entry 20% cover 45%;
+      animation-range: entry 100% cover 45%;
     }
   }
 }
@@ -520,7 +536,8 @@
 }
 
 /* ─── Abschluss ──────────────────────────────────────────────────────────────
-   Die orange Fläche am Ende jeder Seite. Sie zieht sich schräg auf. */
+   Die orange Fläche am Ende jeder Seite. Sie zieht sich schräg auf.
+   Nur die Farbe bewegt sich. Text und Knopf sind immer ganz zu lesen. */
 .abschluss {
   background: var(--color-orange);
   color: var(--color-tinte);
@@ -529,6 +546,17 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .abschluss {
+      position: relative;
+      isolation: isolate;
+      background: none;
+    }
+
+    .abschluss::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-orange);
       animation: aufziehen linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 75%;

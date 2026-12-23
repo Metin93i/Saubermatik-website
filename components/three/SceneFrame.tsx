@@ -17,7 +17,6 @@ import {
 import { Bild } from "@/components/ui/Bild";
 import { releaseSlot, requestSlot } from "./runtime/budget";
 import { SCENES, sceneShot, type SceneId } from "./scenes";
-import "./scene-frame.css";
 
 const SceneRuntime = dynamic(() => import("./runtime/SceneRuntime"), { ssr: false });
 
@@ -35,7 +34,7 @@ type Props = {
   sizes?: string;
   /** Fortschritt der Kamerafahrt in Stationen. Kommt von der Seite (Scrollen). */
   progress?: RefObject<number>;
-  /** Alle Stationen der Kamerafahrt. Läuft kein bewegtes Modell, wechseln stattdessen ihre Standbilder. */
+  /** Alle Stationen der Kamerafahrt. Solange kein bewegtes Modell läuft, wechseln stattdessen ihre Standbilder. */
   stations?: readonly SceneId[];
   /** Nummer der gerade gezeigten Station. Nur zusammen mit `stations`. */
   station?: number;
@@ -270,12 +269,14 @@ export function SceneFrame({
     setFailed(true);
   }, []);
 
-  // Ohne bewegtes Modell zeigt die Bühne das Standbild der aktuellen Station.
-  // Das entscheidet erst der Browser. Sonst lüden alle Besucher ein zweites Bild, das die meisten nie sehen.
-  // Das nächste Bild lädt schon mit. Bis ein Bild da ist, bleibt das vorige stehen.
-  const useStills = inBrowser && Boolean(stations) && !isLive && (!capable || failed || waited);
+  // Solange kein bewegtes Modell läuft, zeigt die Bühne das Standbild der aktuellen Station.
+  // Kommt keines mehr, lädt das nächste Bild schon mit. Das entscheidet erst der Browser.
+  // Bis ein Bild da ist, bleibt das vorige stehen.
+  const nurStandbild = !capable || failed || waited;
+  const useStills = inBrowser && Boolean(stations) && !isLive && (nurStandbild || station > 0 || held > 0);
   if (useStills) {
-    const missing = [station, station + 1].filter((i) => i < (stations?.length ?? 0) && !wanted.includes(i));
+    const next = nurStandbild ? [station, station + 1] : [station];
+    const missing = next.filter((i) => i < (stations?.length ?? 0) && !wanted.includes(i));
     if (missing.length) setWanted([...wanted, ...missing]);
     if (held !== station && loaded.includes(station)) setHeld(station);
   }
@@ -303,7 +304,15 @@ export function SceneFrame({
             sizes={sizes}
             vorrang={priority && i === 0}
             loading={priority || i > 0 ? "eager" : "lazy"}
-            onLoad={i > 0 ? () => setLoaded((list) => (list.includes(i) ? list : [...list, i])) : undefined}
+            onLoad={
+              i > 0
+                ? (e) => {
+                    // Erst fertig entpacken, dann zeigen. Sonst ist das Fenster beim Wechsel kurz leer.
+                    const fertig = () => setLoaded((list) => (list.includes(i) ? list : [...list, i]));
+                    e.currentTarget.decode().then(fertig, fertig);
+                  }
+                : undefined
+            }
             draggable={false}
           />
         ) : null,

@@ -25,21 +25,27 @@ export function escapeHtml(s: string): string {
 }
 
 const leistungen = (d: AnfrageDaten) => d.leistungen.map((l) => labelOf(LEISTUNGEN, l)).join(", ");
+/** Wer „Etwas anderes“ wählt und das Gebäude nennt: Dann zählt nur die eigene Angabe. */
+const gebaeude = (d: AnfrageDaten, eigene: string) =>
+  (d.objektart === "sonstiges" && eigene ? [eigene] : [labelOf(OBJEKTARTEN, d.objektart), eigene]).filter(Boolean).join(": ");
 
 /** Alle Angaben zum Umfang, die ausgefüllt sind. `nurListen` lässt weg, was jemand frei eintippen konnte. */
 function umfang(d: AnfrageDaten, nurListen = false): Zeile[] {
   const frei = (v: string) => (nurListen ? "" : v);
   const zeilen: Zeile[] = [
     ["Leistung", leistungen(d)],
-    ["Gebäude", labelOf(OBJEKTARTEN, d.objektart)],
+    ["Wunsch", frei(d.wunsch)],
+    ["Gebäude", gebaeude(d, frei(d.gebaeude))],
     ["Ort", frei(d.ort)],
     ["Fläche", labelOf(FLAECHEN, d.flaeche)],
     ["Etagen", frei(d.etagen)],
     ["Wohnungen", frei(d.wohnungen)],
     ["Anzahl", frei(d.anzahl)],
     ["Höhe", labelOf(HOEHEN, d.hoehe)],
+    ["Außenflächen", frei(d.aussen)],
+    ["Zu räumen", frei(d.raeumen)],
     ["Wie oft", labelOf(INTERVALLE, d.intervall)],
-    ["Ab wann", labelOf(STARTS, d.start)],
+    ["Ab wann", [labelOf(STARTS, d.start), frei(d.termin)].filter(Boolean).join(": ")],
   ];
   return zeilen.filter(([, v]) => v);
 }
@@ -77,11 +83,14 @@ function waehlbar(eingabe: string): string {
 
 /** Knöpfe zum Anrufen und für WhatsApp. WhatsApp braucht die Nummer mit Landesvorwahl und ohne Plus. */
 const anrufen = (nummer: string, haupt: boolean) => (waehlbar(nummer) ? knopf(`tel:${waehlbar(nummer)}`, "Anrufen", haupt) : "");
-const whatsapp = (nummer: string, haupt: boolean) =>
-  waehlbar(nummer) ? knopf(`https://wa.me/${waehlbar(nummer).replace("+", "").replace(/^0/, "49")}`, "WhatsApp", haupt) : "";
+const whatsapp = (nummer: string) =>
+  waehlbar(nummer) ? knopf(`https://wa.me/${waehlbar(nummer).replace("+", "").replace(/^0/, "49")}`, "WhatsApp", true) : "";
 /** Die Adresse wird verschlüsselt eingesetzt. Sonst könnte jemand über sie weitere Empfänger einschmuggeln. */
 const antworten = (adresse: string, betreff: string, haupt: boolean) =>
   adresse ? knopf(`mailto:${encodeURIComponent(adresse).replace("%40", "@")}?subject=${encodeURIComponent(betreff)}`, "Antworten", haupt) : "";
+
+/** „/leistungen/winterdienst“ sagt mehr als ein Link. Die Startseite bekommt ihren Namen. */
+const seitenName = (pfad: string) => (pfad === "/" ? "Startseite" : pfad);
 
 const hinweisZeile = (e: Eintrag) => (e.hinweise.length ? `Achtung, vielleicht Werbung: ${e.hinweise.join(", ")}.` : "");
 
@@ -98,7 +107,7 @@ export function mailAnBuero(e: Eintrag, { ohneAnhang = false } = {}): Mail {
 
   if (e.art === "anfrage") {
     const d = e.daten;
-    subject = `${vorn}Anfrage ${e.nr}: ${leistungen(d)}, ${d.ort}, ${labelOf(OBJEKTARTEN, d.objektart)}`;
+    subject = `${vorn}Anfrage ${e.nr}: ${[leistungen(d), d.ort, d.objektart === "sonstiges" ? d.gebaeude : gebaeude(d, "")].filter(Boolean).join(", ")}`;
     titel = `Anfrage aus ${d.ort}`;
     zeilen = umfang(d);
     kontakt = [
@@ -111,7 +120,8 @@ export function mailAnBuero(e: Eintrag, { ohneAnhang = false } = {}): Mail {
     nachricht = d.nachricht;
     knoepfe = [
       anrufen(d.telefon, d.kanal === "telefon"),
-      whatsapp(d.telefon, d.kanal === "whatsapp"),
+      // Nur wer WhatsApp als Antwortweg wählt, wird dort angeschrieben. So steht es im Datenschutz.
+      d.kanal === "whatsapp" ? whatsapp(d.telefon) : "",
       antworten(d.email, `Ihre Anfrage ${e.nr}`, d.kanal === "email"),
     ];
   } else if (e.art === "rueckruf") {
@@ -145,6 +155,7 @@ export function mailAnBuero(e: Eintrag, { ohneAnhang = false } = {}): Mail {
   const fuss: Zeile[] = [
     ["Nummer", e.nr],
     ["Eingang", eingang],
+    ...(e.seite && e.art !== "bewerbung" ? [["Angefragt über", seitenName(e.seite)] as Zeile] : []),
     ...(e.anhaenge.length ? [["Anhänge", e.anhaenge.map((a) => a.name).join(", ")] as Zeile] : []),
   ];
   const warnung = [hinweisZeile(e), ohneAnhang ? `Die Dateien ließen sich nicht mitschicken. Sie liegen auf dem Server im Ordner dateien/${e.nr}.` : ""]

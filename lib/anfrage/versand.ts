@@ -89,9 +89,14 @@ async function anBuero(e: Eintrag, inhalte?: readonly Uint8Array[]): Promise<voi
   throw letzter;
 }
 
-/** Bestätigung an den Kunden. Nicht bei Verdacht auf Missbrauch und nur wenige je Adresse und Tag. */
+/** Wer bekommt eine Bestätigung? Alle Anfragen mit E-Mail-Adresse, außer es sieht nach Missbrauch aus. */
+export function bekommtBestaetigung(e: Eintrag): e is Extract<Eintrag, { art: "anfrage" }> {
+  return e.art === "anfrage" && Boolean(e.daten.email) && !e.hinweise.length;
+}
+
+/** Bestätigung an den Kunden. Nur wenige je Adresse und Tag. */
 async function anKunde(e: Eintrag): Promise<void> {
-  if (e.art !== "anfrage" || !e.daten.email || e.hinweise.length) return;
+  if (!bekommtBestaetigung(e)) return;
   if ((await fruehereHeute(e.nr, e.eingang, e.daten.email)) >= MAX_BESTAETIGUNGEN_PRO_TAG) return;
   await sende(mailBestaetigung(e), { an: e.daten.email, von: VON_KUNDE, antwortAn: bueroAdresse(), schluessel: `${e.nr}-kunde` });
 }

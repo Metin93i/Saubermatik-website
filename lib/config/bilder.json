@@ -1,6 +1,6 @@
 {
   "/3d/objekt-fenster.webp": {
-    "name": "objekt-fenster-e7337a31",
+    "name": "objekt-fenster-2fe8c2fe",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -13,7 +13,7 @@
     "webp": 1280
   },
   "/3d/objekt-glas.webp": {
-    "name": "objekt-glas-7ae2ba4d",
+    "name": "objekt-glas-cf844ec4",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -26,7 +26,7 @@
     "webp": 1280
   },
   "/3d/objekt-gruen.webp": {
-    "name": "objekt-gruen-6a6f792b",
+    "name": "objekt-gruen-96825633",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -39,7 +39,7 @@
     "webp": 1280
   },
   "/3d/objekt-grund.webp": {
-    "name": "objekt-grund-8bb1f70c",
+    "name": "objekt-grund-f6a79c8e",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -52,7 +52,7 @@
     "webp": 1280
   },
   "/3d/objekt-hausmeister.webp": {
-    "name": "objekt-hausmeister-67c9e1d4",
+    "name": "objekt-hausmeister-5bb6fe24",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -65,7 +65,7 @@
     "webp": 1280
   },
   "/3d/objekt-innen.webp": {
-    "name": "objekt-innen-40b29374",
+    "name": "objekt-innen-07ebd24e",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -78,7 +78,7 @@
     "webp": 1280
   },
   "/3d/objekt-melden.webp": {
-    "name": "objekt-melden-180b20a3",
+    "name": "objekt-melden-8a01570f",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -91,7 +91,7 @@
     "webp": 1280
   },
   "/3d/objekt-praxis.webp": {
-    "name": "objekt-praxis-9a717183",
+    "name": "objekt-praxis-3099d30f",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -104,7 +104,7 @@
     "webp": 1280
   },
   "/3d/objekt-raeumen.webp": {
-    "name": "objekt-raeumen-4fdf1513",
+    "name": "objekt-raeumen-411dd1f8",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -117,7 +117,7 @@
     "webp": 1280
   },
   "/3d/objekt-treppenhaus.webp": {
-    "name": "objekt-treppenhaus-ee4d8732",
+    "name": "objekt-treppenhaus-c89f213d",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -130,7 +130,7 @@
     "webp": 1280
   },
   "/3d/objekt-unterhalt.webp": {
-    "name": "objekt-unterhalt-7fafafd6",
+    "name": "objekt-unterhalt-493b6fc6",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -143,7 +143,7 @@
     "webp": 1280
   },
   "/3d/objekt-winter.webp": {
-    "name": "objekt-winter-2d41a55f",
+    "name": "objekt-winter-229d2c5a",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -156,7 +156,7 @@
     "webp": 1280
   },
   "/3d/objekt.webp": {
-    "name": "objekt-28891706",
+    "name": "objekt-16c0c52b",
     "width": 2240,
     "height": 1400,
     "avif": [
@@ -181,15 +181,14 @@
     "webp": 1280
   },
   "/images/einsatz-fensterreinigung-hero.jpg": {
-    "name": "einsatz-fensterreinigung-hero-408d7ba8",
-    "width": 836,
-    "height": 1024,
+    "name": "einsatz-fensterreinigung-hero-278d6d88",
+    "width": 512,
+    "height": 800,
     "avif": [
       480,
-      768,
-      836
+      512
     ],
-    "webp": 836
+    "webp": 512
   },
   "/images/einsatz-glasfassade-hoehe.jpg": {
     "name": "einsatz-glasfassade-hoehe-f33a35d5",

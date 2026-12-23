@@ -20,6 +20,7 @@ const SIZE = { width: 1200, height: 630 };
 /** Fotos, die eine Seite im Kopf zeigt. Der Name passt zu lib/config/photos.ts. */
 const FOTOS = {
   "foto-glasfassade": { datei: "einsatz-glasfassade-hoehe.jpg", position: "50% 96%" },
+  "foto-gruenpflege": { datei: "einsatz-gruenanlagenpflege.jpg", position: "50% 47%" },
 };
 
 const data = async (file, type) => `data:${type};base64,${(await readFile(path.join(ROOT, file))).toString("base64")}`;

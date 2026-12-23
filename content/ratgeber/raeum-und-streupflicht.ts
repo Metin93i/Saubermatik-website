@@ -24,9 +24,10 @@ export const raeumpflicht: GuideContent = {
   path: "/wissen/raeum-und-streupflicht",
   line: "Zeiten, Breiten und Streumittel in acht Städten.",
   meta: {
-    title: "Räum- und Streupflicht in acht Städten",
+    title: "Räumpflicht in Albstadt, Balingen, Hechingen: Zeiten",
+    absoluteTitle: true,
     description:
-      "Bis wann muss der Gehweg frei sein, wie breit und womit? Die Regeln für Albstadt, Balingen, Hechingen, Rottweil, Tübingen, Tuttlingen und Sigmaringen.",
+      "Bis wann muss der Gehweg frei sein, wie breit und womit? Für Albstadt, Balingen, Hechingen, Meßstetten, Rottweil, Sigmaringen, Tübingen und Tuttlingen.",
   },
   crumb: "Räum- und Streupflicht",
   h1: "Räum- und Streupflicht: Wer, bis wann und womit?",
@@ -77,8 +78,8 @@ export const raeumpflicht: GuideContent = {
           items: [
             { term: "Eigentümer", text: "Liegt Ihr Grundstück an der Straße, sind Sie Anlieger." },
             { term: "Mieter und Pächter", text: "Die Satzung kann auch sie verpflichten." },
-            { term: "Ein Gehweg", text: "Gibt es nur auf einer Straßenseite einen Gehweg, darf die Stadt die Pflicht auf diese Seite beschränken. In Hechingen, Tuttlingen und Meßstetten ist das so." },
-            { term: "Kein Gehweg", text: "Dann ist oft ein Streifen am Rand der Fahrbahn zu räumen. In Rottweil ist er 1 Meter breit, in Hechingen 2 Meter." },
+            { term: "Ein Gehweg", text: "Gibt es nur auf einer Straßenseite einen Gehweg, darf die Stadt die Pflicht auf diese Seite beschränken. In Albstadt, Hechingen, Meßstetten, Tübingen und Tuttlingen ist das so. In anderen Städten hilft ein Blick in die Satzung." },
+            { term: "Kein Gehweg", text: "Dann ist oft ein Streifen am Rand der Fahrbahn zu räumen. In Albstadt und Rottweil ist er 1 Meter breit, in Hechingen 2 Meter." },
             { term: "Streifen dazwischen", text: "Auch wenn ein unbebauter Streifen der Stadt dazwischenliegt, können Sie Anlieger sein. Das gilt in der Regel bis 10 Meter Abstand." },
           ],
         },
@@ -151,7 +152,7 @@ export const raeumpflicht: GuideContent = {
       blocks: [
         {
           kind: "text",
-          text: "Eine Firma kann das Räumen und Streuen übernehmen. Halten Sie Flächen, Zeiten und Streumittel vorher schriftlich fest. Für uns gilt dabei:",
+          text: "Eine Firma kann das Räumen und Streuen übernehmen. Halten Sie Flächen, Zeiten und Streumittel vorher schriftlich fest. Bei Saubermatik gilt dabei:",
         },
         {
           kind: "hinweis",
@@ -188,7 +189,7 @@ export const raeumpflicht: GuideContent = {
     {
       question: "Auf meiner Straßenseite gibt es keinen Gehweg. Muss ich räumen?",
       answer:
-        "Das hängt von der Stadt ab. In Hechingen, Tuttlingen und Meßstetten sind nur die Anlieger auf der Seite mit dem Gehweg zuständig. Gibt es auf keiner Seite einen Gehweg, müssen Sie meist einen Streifen am Fahrbahnrand räumen.",
+        "Das hängt von der Stadt ab. In Albstadt, Hechingen, Meßstetten, Tübingen und Tuttlingen sind nur die Anlieger auf der Seite mit dem Gehweg zuständig. In anderen Städten hilft ein Blick in die Satzung. Gibt es auf keiner Seite einen Gehweg, müssen Sie meist einen Streifen am Fahrbahnrand räumen.",
     },
     {
       question: "Wer bezahlt den Winterdienst im Mietshaus?",

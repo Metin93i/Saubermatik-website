@@ -1,0 +1,11 @@
+/* Links zu den Abschnitten einer langen Seite. Gehört zu Verzeichnis.tsx. */
+.verzeichnis {
+  display: grid;
+  gap: 0.375rem 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .verzeichnis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

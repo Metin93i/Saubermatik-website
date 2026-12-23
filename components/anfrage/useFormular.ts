@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent } from "react";
+import { seiteVorDemFormular } from "@/components/anfrage/herkunft";
 import type { Fehler } from "@/lib/anfrage/pruefen";
 
 const ZIEL = "/api/lead";
@@ -140,6 +141,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
       return falsch;
     }
     fd.set("dauer", String(Math.round(performance.now() - seit.current)));
+    fd.set("seite", seiteVorDemFormular());
     setSendet(true);
     setMeldung("");
     const hinweis = await ergaenze?.(fd);

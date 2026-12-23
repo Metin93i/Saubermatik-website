@@ -18,11 +18,14 @@ export function Kurzprofil() {
   return (
     <section className="abschnitt bg-weiss" aria-labelledby="kurzprofil">
       <div className="wrap grid gap-x-6 gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 id="kurzprofil">Ein Betrieb, ein Ansprechpartner</h2>
-          <p className="mt-4 max-w-[30rem]">
-            Saubermatik ist inhabergeführt. Sie sprechen direkt mit dem Inhaber. Was wir vereinbaren, steht schriftlich im Angebot.
+        <div className="lg:col-span-5 lg:pr-10">
+          <h2 id="kurzprofil">Ein Betrieb, ein{"\u00a0"}Ansprechpartner</h2>
+          <p className="mt-4 max-w-[32rem]">
+            Saubermatik ist eine inhabergeführte Reinigungsfirma aus Meßstetten. Wir reinigen Büros, Praxen, Treppenhäuser, Fenster und Raffstores im
+            Zollernalbkreis und in der Nachbarschaft, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Dazu kommen Hausmeisterservice,
+            Gartenpflege und Winterdienst.
           </p>
+          <p className="mt-4 max-w-[32rem]">Sie sprechen direkt mit dem Inhaber. Was wir vereinbaren, steht schriftlich im Angebot.</p>
           <p className="mt-4">
             <Link href="/ueber-uns" className="link font-semibold">
               Mehr über Saubermatik

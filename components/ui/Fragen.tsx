@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Satz } from "@/components/ui/Satz";
+import { Satz, fest } from "@/components/ui/Satz";
 import type { FaqItem } from "@/lib/seo/jsonld";
 
 /**
@@ -28,7 +28,7 @@ export function Fragen({
           {items.map((item) => (
             <details key={item.question} className="frage">
               <summary>
-                <h3 className="text-[length:inherit]">{item.question}</h3>
+                <h3 className="text-[length:inherit]">{fest(item.question)}</h3>
               </summary>
               <div>
                 <p>

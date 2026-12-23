@@ -3,9 +3,9 @@ import { zuViele } from "@/lib/anfrage/bremse";
 import { dateiart } from "@/lib/anfrage/dateien";
 import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
 import { fehlerSeite, vonEigenerSeite, weiter, willJson } from "@/lib/anfrage/http";
-import { pruefeAnfrage, pruefeBewerbung, pruefeRueckruf, spamHinweise, type Fehler } from "@/lib/anfrage/pruefen";
+import { pruefeAnfrage, pruefeBewerbung, pruefeRueckruf, seiteAus, spamHinweise, type Fehler } from "@/lib/anfrage/pruefen";
 import { neueNummer, speichere, type Anhang, type Eintrag } from "@/lib/anfrage/speicher";
-import { verschickeDirekt, verschickeGespeicherte } from "@/lib/anfrage/versand";
+import { bekommtBestaetigung, verschickeDirekt, verschickeGespeicherte } from "@/lib/anfrage/versand";
 
 export const runtime = "nodejs";
 
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     return ablehnen(400, NICHT_GESENDET);
   }
 
-  const kopf = { nr: neueNummer(), eingang: new Date().toISOString(), hinweise: spamHinweise(fd) };
+  const kopf = { nr: neueNummer(), eingang: new Date().toISOString(), hinweise: spamHinweise(fd), seite: seiteAus(fd) };
   let eintrag: Eintrag;
   let fehler: Fehler;
   let inhalte: Uint8Array[] = [];
@@ -89,6 +89,6 @@ export async function POST(request: Request) {
     }
   }
 
-  const ziel = `/kontakt/danke?nr=${nr}${art === "anfrage" ? "" : `&art=${art}`}`;
+  const ziel = `/kontakt/danke?nr=${nr}${art === "anfrage" ? "" : `&art=${art}`}${bekommtBestaetigung(eintrag) ? "&mail=ja" : ""}`;
   return json ? Response.json({ ok: true, nr, ziel }) : weiter(ziel);
 }

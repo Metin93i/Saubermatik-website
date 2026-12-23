@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ObjektTour } from "@/components/home/ObjektTour";
+import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
 import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
+import { PHOTOS, type PhotoId } from "@/lib/config/photos";
 import { getService, type ServiceSlug } from "@/lib/config/services";
 import { getBusinessPhone } from "@/lib/phone";
 
@@ -12,19 +14,22 @@ function Kapitel({
   title,
   children,
   services = [],
+  foto,
 }: {
   id: string;
   station: number;
   title: string;
   children: ReactNode;
   services?: ServiceSlug[];
+  /** Echtes Foto neben dem Modell. Der Ausschnitt steht in objekt-tour.css. */
+  foto?: PhotoId;
 }) {
   return (
     <section id={id} className="kapitel" data-station={station} aria-labelledby={`${id}-titel`}>
       <h2 id={`${id}-titel`}>{title}</h2>
       {children}
       {services.length > 0 ? (
-        <ul className="zeilen">
+        <ul className="zeilen linie-oben">
           {services.map((slug) => {
             const s = getService(slug);
             return (
@@ -37,6 +42,11 @@ function Kapitel({
             );
           })}
         </ul>
+      ) : null}
+      {foto ? (
+        <div className="kapitel__foto" data-foto={foto}>
+          <Bild src={PHOTOS[foto].src} alt={PHOTOS[foto].alt} sizes="(min-width: 64rem) 36rem, 100vw" />
+        </div>
       ) : null}
     </section>
   );
@@ -72,6 +82,7 @@ export function Startbereich() {
         station={1}
         title="Glas, Raffstore und Fassade"
         services={["fenster-glasreinigung", "raffstore-lamellenreinigung", "fassadenreinigung"]}
+        foto="glasfassade"
       >
         <p>
           Wir reinigen mit Reinwasser und Teleskopstangen. Viele Flächen erreichen wir so vom Boden aus. Raffstore und Lamellen sind unsere
@@ -91,6 +102,7 @@ export function Startbereich() {
         station={3}
         title="Außenanlagen und Hausmeisterservice"
         services={["gruenanlagenpflege", "hausmeisterservice", "entruempelung"]}
+        foto="gruenpflege"
       >
         <p>Wir mähen, schneiden und halten Wege sauber. Als Hausmeisterservice sehen wir regelmäßig nach Ihrem Objekt.</p>
       </Kapitel>

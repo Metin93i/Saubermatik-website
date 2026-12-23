@@ -1,8 +1,4 @@
 /* Formulare für Anfrage, Rückruf und Bewerbung. Gehört zu components/anfrage. */
-.formular {
-  scroll-margin-top: calc(var(--kopf) + 0.75rem);
-}
-
 .formular__titel {
   font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
 }

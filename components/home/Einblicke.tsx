@@ -9,9 +9,7 @@ export function Einblicke() {
         <div className="flex flex-col justify-between gap-10 max-lg:contents lg:col-span-6 lg:pl-10">
           <div className="max-lg:order-1">
             <h2 id="einblicke">So sieht unsere Arbeit aus</h2>
-            <p className="mt-4 max-w-[34rem]">
-              Diese Fotos zeigen echte Einsätze. Gekaufte Fotos verwenden wir nicht.
-            </p>
+            <p className="mt-4 max-w-[34rem]">Glasfassade, Fensterfront und Grünpflege. Alle drei Fotos stammen von unseren Einsätzen.</p>
           </div>
           <div className="grid grid-cols-2 items-start gap-4 max-lg:order-3 sm:gap-6">
             <Foto photo="fensterfront" ratio="3/4" sizes="(min-width: 64rem) 20rem, 50vw" />

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
 import { GUIDES } from "@/content/ratgeber";
 import { articleNode } from "@/lib/seo/jsonld";
-import { contentMeta } from "@/lib/seo/meta";
+import { contentMeta, vorschaubild } from "@/lib/seo/meta";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,8 +31,17 @@ export default async function RatgeberArtikelPage({ params }: Props) {
     <Inhaltsseite
       content={content}
       size="lang"
+      verzeichnis
       parents={[{ name: "Ratgeber", path: "/wissen" }]}
-      nodes={[articleNode({ headline: content.h1, description: content.meta.description, path: content.path, updatedAt: content.updatedAt })]}
+      nodes={[
+        articleNode({
+          headline: content.h1,
+          description: content.meta.description,
+          path: content.path,
+          image: vorschaubild(content.bild).url,
+          updatedAt: content.updatedAt,
+        }),
+      ]}
     />
   );
 }

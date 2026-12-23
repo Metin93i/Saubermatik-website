@@ -13,13 +13,13 @@ export const albstadt: CityContent = {
   crumb: "Albstadt",
   h1: "Gebäudereinigung in Albstadt",
   lead:
-    "Wir reinigen in allen neun Stadtteilen von Albstadt: Büros, Praxen, Treppenhäuser, Fenster und Raffstores. Auf Wunsch kümmern wir uns auch um Mülltonnen, Hecken und Winterdienst. Unser Betrieb sitzt nebenan in Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Saubermatik reinigt in allen neun Stadtteilen von Albstadt: Büros, Praxen, Treppenhäuser, Fenster und Raffstores. Auf Wunsch kümmern wir uns auch um Mülltonnen, Hecken und Winterdienst.",
   bild: { karte: "albstadt" },
   facts: [
     { term: "Wo", text: "In allen neun Stadtteilen" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Außenanlage" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, nebenan in Meßstetten" },
   ],
   sections: [
     {
@@ -35,12 +35,15 @@ export const albstadt: CityContent = {
             { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Räumen und Streuen nach schriftlicher Vereinbarung." },
           ],
         },
-        { kind: "text", text: "Das ist nur ein Teil. Alle zehn stehen in der [Übersicht der Leistungen](/leistungen)." },
+        {
+          kind: "text",
+          text: "Dazu kommen [Büroreinigung](/zielgruppen/buero-gewerbe), [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen), [Fensterreinigung](/leistungen/fenster-glasreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Hausmeisterservice](/leistungen/hausmeisterservice), [Gartenpflege](/leistungen/gruenanlagenpflege) und [Entrümpelung](/leistungen/entruempelung).",
+        },
       ],
     },
     {
       id: "stadtteile",
-      title: "Neun Stadtteile, im Tal und auf der Höhe",
+      title: "Neun Stadtteile, im\u00a0Tal und auf der Höhe",
       blocks: [
         {
           kind: "text",
@@ -84,6 +87,11 @@ export const albstadt: CityContent = {
     },
   ],
   faq: [
+    {
+      question: "Was kostet eine Gebäudereinigung in Albstadt?",
+      answer:
+        "Das hängt von Fläche, Zustand und Turnus ab. Wir sehen uns das Gebäude kostenlos an. Danach bekommen Sie ein schriftliches Angebot mit einem klaren Preis.",
+    },
     {
       question: "Kommen Sie auch nach Burgfelden, Margrethausen oder Onstmettingen?",
       answer: "Ja. Wir arbeiten in allen neun Stadtteilen von Albstadt.",

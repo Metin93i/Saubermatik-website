@@ -106,6 +106,11 @@
   background: var(--color-orange);
 }
 
+/* Am Schild mit dem QR-Code ist nichts orange. */
+.tour[data-active="5"] .tour__legende::before {
+  background: var(--color-ops);
+}
+
 .tour__stationen {
   display: none;
 }
@@ -154,7 +159,6 @@
 /* Liste der Leistungen im Rundgang */
 .zeilen {
   margin-top: 1.5rem;
-  border-top: 1px solid var(--color-tinte);
 }
 
 .zeilen a {
@@ -176,14 +180,75 @@
   color: var(--color-grau);
 }
 
+/* Echtes Foto unter der Liste: ein Streifen aus dem ganzen Bild. */
+.kapitel__foto {
+  --hoehe: 13rem;
+  height: var(--hoehe);
+  margin-top: 1.75rem;
+  overflow: clip;
+  view-timeline: --foto;
+}
+
+.kapitel__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  translate: 0 calc(var(--hoehe) - 100%);
+}
+
+.kapitel__foto[data-foto="gruenpflege"] img {
+  translate: 0 calc((var(--hoehe) - 100%) * 0.45);
+}
+
+/* Glasfassade: Beim Scrollen fährt der Blick an der Stange hoch, von der Person bis zur Bürste. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kapitel__foto[data-foto="glasfassade"] img {
+      animation: stange-hoch linear both;
+      animation-timeline: --foto;
+      animation-range: cover 12% cover 52%;
+    }
+
+    @media (min-width: 64rem) {
+      .kapitel__foto[data-foto="glasfassade"] img {
+        animation-range: cover 24% cover 80%;
+      }
+    }
+  }
+}
+
+@keyframes stange-hoch {
+  from {
+    translate: 0 calc(var(--hoehe) - 100%);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .kapitel {
     padding-block: 4rem;
+  }
+
+  .kapitel__foto {
+    --hoehe: 18rem;
+  }
+}
+
+/* Kleines Handy: weniger Modell, mehr Platz zum Lesen. */
+@media (max-width: 63.99rem) and (max-height: 43rem) {
+  .tour {
+    --buehne: 31svh;
   }
 }
 
 /* Quer gehaltenes Handy: Die Bühne klebt nicht. Sonst bleibt für den Text kein Platz. */
 @media (max-width: 63.99rem) and (max-height: 34rem) {
+  .tour {
+    --buehne: 14rem;
+  }
+
   .tour__buehne {
     position: relative;
     top: auto;
@@ -236,7 +301,7 @@
 
   .kapitel {
     display: flex;
-    min-height: 88svh;
+    min-height: 72svh;
     flex-direction: column;
     justify-content: center;
     padding-block: 3rem;

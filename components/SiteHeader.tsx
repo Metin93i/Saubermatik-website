@@ -2,7 +2,6 @@ import Link from "next/link";
 import { SaubermatikLogo } from "@/components/SaubermatikLogo";
 import { SiteHeaderNav } from "@/components/SiteHeaderNav";
 import { getBusinessPhone } from "@/lib/phone";
-import "./site-header.css";
 
 export function SiteHeader() {
   const phone = getBusinessPhone();

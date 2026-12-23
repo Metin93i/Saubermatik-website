@@ -4,6 +4,7 @@ export const grund: ServiceContent = {
   slug: "grundreinigung",
   path: "/leistungen/grundreinigung",
   serviceType: "Grundreinigung und Baureinigung",
+  wo: "Wo übernehmen wir die Grundreinigung?",
   meta: {
     title: "Grund- und Baureinigung im Zollernalbkreis",
     description:
@@ -12,13 +13,13 @@ export const grund: ServiceContent = {
   crumb: "Grundreinigung",
   h1: "Grundreinigung und Baureinigung",
   lead:
-    "Eine Grundreinigung holt heraus, was die normale Reinigung nicht mehr schafft: Baustaub, alte Pflegefilme und festsitzenden Schmutz. Sie lohnt sich nach einem Umbau, vor dem Einzug, nach dem Auszug oder vor dem Start einer regelmäßigen Reinigung. Verfahren und Mittel stimmen wir auf Ihren Boden ab. Wir arbeiten im Zollernalbkreis und in der Nachbarschaft.",
+    "Saubermatik holt heraus, was die normale Reinigung nicht mehr schafft: Baustaub, alte Pflegefilme und festsitzenden Schmutz. Das lohnt sich nach einem Umbau, vor dem Einzug oder nach dem Auszug. Verfahren und Mittel stimmen wir auf Ihren Boden ab.",
   bild: { scene: "objekt-grund" },
   facts: [
     { term: "Wann", text: "Nach Umbau, vor Einzug, nach Auszug" },
     { term: "Böden", text: "Zum Beispiel Linoleum, PVC, Stein und Fliesen" },
     { term: "Ergebnis", text: "Vorher festgelegt, von besenrein bis bezugsfertig" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
   ],
   sections: [
     {
@@ -96,6 +97,7 @@ export const grund: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet eine Grundreinigung?",
+      knopf: true,
       blocks: [
         {
           kind: "text",

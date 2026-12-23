@@ -12,16 +12,17 @@ Stand: **2026-12-23** · Branch `claude/sweet-dirac-cgtxav`
 - Neue Gestaltung für alle Seiten, ohne Emojis und ohne fremde Server.
 - Zwei bewegte 3D-Modelle: Gebäude auf der Startseite, Raffstore auf der Raffstore-Seite.
 - SecureOps als kurzer Abschnitt auf der Startseite und als eigene Seite mit Beispiel zum Ausprobieren.
-- Neue Texte für 38 Seiten, davon sechs Ratgeber und sieben Orte mit geprüften Angaben.
-- Anfrage in drei Schritten, Rückruf und Bewerbung. Anfragen werden gespeichert und dann verschickt.
+- Neue Texte für 39 Seiten, davon sechs Ratgeber und sieben Orte mit geprüften Angaben.
+- Anfrage in drei Schritten, Rückruf und Bewerbung. Das Formular fragt nur, was zur Leistung passt. Anfragen werden gespeichert und dann verschickt.
 - Weiterleitungen für alle früheren Adressen.
 
 ## Vor dem Livegang
 
 1. Pull Request ansehen und die Seite am Handy und am Rechner prüfen.
-2. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
-3. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
-4. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen. Kommt eine Meldung zur Größe, fehlt auf dem Server `client_max_body_size 10M` in der nginx-Datei.
+2. Jeden Quellenlink auf den Ratgebern und Ortsseiten einmal im Browser öffnen und mit dem Text vergleichen. Das ging in der Cloud-Sitzung nicht, dort waren fremde Seiten gesperrt.
+3. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
+4. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
+5. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen. Kommt eine Meldung zur Größe, fehlt auf dem Server `client_max_body_size 10M` in der nginx-Datei.
 
 ## Nach dem Livegang
 

@@ -83,7 +83,7 @@ function setup(shot: ObjektShot): StillSetup {
     case "treppenhaus":
       return {
         beat: "innen",
-        view: { target: [-5.6, 3.7, 4.6], yaw: -23, pitch: 9, distance: 23 },
+        view: { target: [-6.2, 3.6, 4.6], yaw: 8, pitch: 7, distance: 25 },
         keepRoof: true,
         worker: { kind: "mop", position: [-5.9, 0.06, 7.2], rotation: -2.3 },
       };
@@ -114,7 +114,7 @@ function setup(shot: ObjektShot): StillSetup {
     case "hausmeister":
       return {
         beat: "ueberblick",
-        view: { target: [-3.4, 1.7, 7.6], yaw: -25, pitch: 15, distance: 24 },
+        view: { target: [-1.4, 1.5, 8.6], yaw: -48, pitch: 12, distance: 21 },
         worker: { kind: null },
         extra: buildModel((b) => {
           const y = SIDEWALK.y;
@@ -128,7 +128,7 @@ function setup(shot: ObjektShot): StillSetup {
     case "raeumen":
       return {
         beat: "ueberblick",
-        view: { target: [-2.6, 1.9, 7.8], yaw: -25, pitch: 17, distance: 26 },
+        view: { target: [-1.3, 1.6, 8.9], yaw: 10, pitch: 14, distance: 23 },
         worker: { kind: null },
         extra: buildModel((b) => {
           b.at([1.1, 0.03, 10.6], 0, () => drawSkip(b, M));

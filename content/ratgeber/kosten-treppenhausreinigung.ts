@@ -12,7 +12,7 @@ export const kostenTreppenhaus: GuideContent = {
   crumb: "Kosten der Treppenhausreinigung",
   h1: "Was kostet eine Treppenhausreinigung?",
   lead:
-    "Der Preis hängt vor allem von der Zeit ab. Sie ergibt sich aus Fläche, Turnus und Umfang der Arbeit. Einen festen Preis kann eine Firma erst nennen, wenn sie das Haus kennt. Hier lesen Sie, was den Preis bestimmt, wie Sie ein Angebot nachrechnen und wer die Kosten am Ende trägt.",
+    "Der Preis hängt von der Zeit ab. Nach Richtwerten der RAL-Gütegemeinschaft dauert eine Reinigung bei 60 Quadratmetern Treppenhaus etwa 18 bis 28 Minuten, bei 100 Quadratmetern etwa 30 bis 46 Minuten. Dazu kommen Anfahrt, Fenster und Keller. Einen festen Preis nennt Saubermatik nach einer kostenlosen Besichtigung.",
   bild: { scene: "objekt-treppenhaus" },
   sections: [
     {
@@ -35,13 +35,13 @@ export const kostenTreppenhaus: GuideContent = {
         },
         {
           kind: "text",
-          text: "Dazu kommt der Turnus. Wer jede Woche reinigen lässt, zahlt im Monat mehr als bei einer Reinigung alle zwei Wochen. Pro Termin ist dafür weniger Schmutz da.",
+          text: "Dazu kommt der Turnus. Wer jede Woche reinigen lässt, zahlt im Monat mehr als bei einer Reinigung alle zwei Wochen. Dafür ist bei jedem Termin weniger Schmutz da.",
         },
       ],
     },
     {
       id: "rechnen",
-      title: "So rechnen Sie die Zeit selbst nach",
+      title: "So rechnen Sie die\u00a0Zeit selbst nach",
       blocks: [
         {
           kind: "text",
@@ -117,6 +117,7 @@ export const kostenTreppenhaus: GuideContent = {
     {
       id: "anfrage",
       title: "Diese Angaben helfen für ein Angebot",
+      knopf: true,
       blocks: [
         {
           kind: "liste",
@@ -130,7 +131,7 @@ export const kostenTreppenhaus: GuideContent = {
         },
         {
           kind: "text",
-          text: "Auf dieser Seite steht kein Preis, weil jedes Haus anders ist. Wir sehen es uns an und machen dann ein schriftliches Angebot. Beides ist kostenlos und unverbindlich.",
+          text: "Auf dieser Seite steht kein Preis, weil jedes Haus anders ist. Saubermatik sieht es sich an und macht dann ein schriftliches Angebot. Beides ist kostenlos und unverbindlich.",
         },
         {
           kind: "links",
@@ -154,8 +155,8 @@ export const kostenTreppenhaus: GuideContent = {
               title: "Bundesfinanzministerium: Einkommensteuer-Handbuch 2025, Anhang 27b",
             },
             {
-              href: "https://www.bundesfinanzhof.de/en/entscheidungen/entscheidungen-online/decision-detail/STRE202310138/",
-              title: "Bundesfinanzhof, 20. April 2023, VI R 24/20",
+              href: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE202310138?type=1646225765",
+              title: "Bundesfinanzhof, 20. April 2023, VI R 24/20 (PDF)",
             },
             {
               href: "https://haufe.de/recht/deutsches-anwalt-office-premium/reinigungskosten_idesk_PI17574_HI639295.html",

@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import type { CitySlug } from "@/lib/config/cities";
 import { AREA_POINTS, LAKES, MAP, MAP_CITIES, MAP_HOME, RIVERS } from "@/lib/config/map";
-import "./gebietskarte.css";
 
 const GANZ = `0 0 ${MAP.width} ${MAP.height}`;
 /** Ausschnitt von Tübingen bis Tuttlingen. */

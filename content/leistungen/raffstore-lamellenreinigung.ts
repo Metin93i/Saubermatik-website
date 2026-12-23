@@ -4,19 +4,20 @@ export const raffstore: ServiceContent = {
   slug: "raffstore-lamellenreinigung",
   path: "/leistungen/raffstore-lamellenreinigung",
   serviceType: "Raffstorereinigung",
+  wo: "Wo reinigen wir Raffstores?",
   meta: {
-    title: "Raffstore reinigen lassen mit Reinwasser",
+    title: "Raffstore reinigen lassen im Zollernalbkreis",
     description:
       "Raffstore und Lamellen reinigen lassen: jede Lamelle einzeln, mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck. Für Firmen und Privathäuser.",
   },
   crumb: "Raffstore- und Lamellenreinigung",
   h1: "Raffstore reinigen lassen",
   lead:
-    "Raffstores sind unsere Spezialität. Wir reinigen Raffstores, Außenjalousien und Lamellen direkt am Gebäude, bei Firmen und an Privathäusern. Jede Lamelle reinigen wir einzeln mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Regelmäßig arbeiten wir im Zollernalbkreis und in der Nachbarschaft, für größere Aufträge auch in Stuttgart und am Bodensee.",
+    "Raffstores sind die Spezialität von Saubermatik. Jede Lamelle reinigen wir einzeln, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht.",
   bild: { scene: "raffstore", live: true },
   facts: [
-    { term: "Verfahren", text: "Weiche Bürsten und entmineralisiertes Wasser" },
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge bis Stuttgart und Bodensee" },
     { term: "Wie oft", text: "Meist ein- bis zweimal im Jahr" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
@@ -51,7 +52,7 @@ export const raffstore: ServiceContent = {
         {
           kind: "liste",
           items: [
-            "In sauberen Führungen laufen die Lamellen leichter. Das schont den Antrieb.",
+            "Staub und Ruß verstärken den Abrieb an Lamellen und Bändern. Regelmäßige Reinigung beugt vor.",
             "Saubere Lamellen lassen das Haus gepflegt aussehen.",
             "Raffstores sind teuer. Regelmäßige Pflege hilft, sie lange zu nutzen.",
           ],
@@ -77,7 +78,9 @@ export const raffstore: ServiceContent = {
             ["Neben einer Baustelle", "Nach dem Ende der Bauarbeiten, danach wie gewohnt"],
           ],
         },
+        { kind: "text", text: "Nennt die Anleitung Ihrer Anlage kürzere Abstände, gelten diese." },
       ],
+      danach: { scene: "objekt-glas" },
     },
     {
       id: "selbst",
@@ -100,13 +103,14 @@ export const raffstore: ServiceContent = {
         },
         {
           kind: "text",
-          text: "Bei vielen Raffstores oder in oberen Stockwerken übernehmen besser wir das. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
+          text: "Bei vielen Raffstores oder in oberen Stockwerken lassen Sie das besser uns machen. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
         },
       ],
     },
     {
       id: "kosten",
       title: "Was kostet die Reinigung von Raffstores?",
+      knopf: true,
       blocks: [
         {
           kind: "text",
@@ -157,7 +161,7 @@ export const raffstore: ServiceContent = {
     {
       question: "Was ist Reinwasser?",
       answer:
-        "Reinwasser ist entmineralisiertes Wasser. Ihm fehlen Kalk und andere Mineralien. Deshalb nimmt es Schmutz gut auf und trocknet in der Regel ohne Flecken ab. Mehr dazu steht im [Ratgeber zum Reinwasser-Verfahren](/wissen/reinwasser-verfahren).",
+        "Reinwasser ist entmineralisiertes Wasser. Ihm fehlen Kalk und andere Mineralien. Deshalb trocknet es in der Regel ohne Flecken ab. Mehr dazu steht im [Ratgeber zum Reinwasser-Verfahren](/wissen/reinwasser-verfahren).",
     },
     {
       question: "Können die Lamellen dabei kaputtgehen?",

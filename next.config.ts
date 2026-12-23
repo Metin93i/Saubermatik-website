@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   // Alle Bilder liegen in fertigen Größen in public/bild, siehe scripts/bilder.mjs. Der Bilddienst von Next.js bleibt aus.
   images: { unoptimized: true },
+  // Sonst schreibt `next dev` eigene Abschnitte in AGENTS.md. Dort stehen nur die Regeln des Inhabers.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async redirects() {
     return WEITERLEITUNGEN;
   },

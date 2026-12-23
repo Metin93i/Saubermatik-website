@@ -16,9 +16,9 @@ export const EINSATZGEBIET: PageContent = {
       "Wo wir reinigen: regelmäßig rund um Meßstetten, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Größere Aufträge bis Stuttgart und Bodensee.",
   },
   crumb: "Einsatzgebiet",
-  h1: "Gebäudereinigung rund um Meßstetten",
+  h1: "Wo wir reinigen",
   lead:
-    "Unser Betrieb sitzt in Meßstetten auf der Schwäbischen Alb. Regelmäßige Reinigung übernehmen wir im Zollernalbkreis und in der Nachbarschaft, von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Für größere Aufträge wie Glas, Raffstores oder Fassaden kommen wir auch nach Stuttgart und an den Bodensee.",
+    "Saubermatik sitzt in Meßstetten auf der Schwäbischen Alb. Regelmäßig reinigen wir von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Für größere Aufträge kommen wir auch nach Stuttgart und an den Bodensee.",
   bild: { karte: "messstetten" },
   sections: [
     {

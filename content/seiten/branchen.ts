@@ -11,14 +11,14 @@ const BILDER: Record<(typeof AUDIENCES)[number]["slug"], Ansicht> = {
 export const BRANCHEN: PageContent = {
   path: "/zielgruppen",
   meta: {
-    title: "Gebäudereinigung für Verwaltung, Büro und Praxis",
+    title: "Reinigung für Verwaltungen, Büros und Praxen",
     description:
       "Für wen Saubermatik arbeitet: Hausverwaltungen und WEG, Büros und Gewerbe, Arztpraxen und Privathaushalte im Zollernalbkreis und in der Nachbarschaft.",
   },
   crumb: "Branchen",
   h1: "Für wen wir arbeiten",
   lead:
-    "Ein Wohnhaus braucht etwas anderes als eine Arztpraxis. Im Wohnhaus zählen kurze Wege und klare Kosten. In der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken. Hier steht, was wir für wen tun.",
+    "Saubermatik arbeitet für Hausverwaltungen, Firmen, Praxen und Privathaushalte. Im Wohnhaus zählen klare Kosten, in der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken.",
   sections: [
     {
       id: "gruppen",

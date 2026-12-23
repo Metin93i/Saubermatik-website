@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
+import { ortsliste } from "@/content/gebiet";
 import { SERVICE_CONTENT } from "@/content/leistungen";
 import { CITIES, REGULAR_CITIES } from "@/lib/config/cities";
-import { requestHref } from "@/lib/config/navigation";
 import { SERVICES, getService, isServiceSlug } from "@/lib/config/services";
 import { serviceNode } from "@/lib/seo/jsonld";
 import { contentMeta } from "@/lib/seo/meta";
@@ -30,18 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LeistungPage({ params }: Props) {
   const content = await getContent(params);
+  const { fern } = getService(content.slug);
   return (
     <Inhaltsseite
-      content={content}
+      content={{ ...content, sections: [...content.sections, ortsliste(content.wo, fern)] }}
       parents={[{ name: "Leistungen", path: "/leistungen" }]}
-      request={requestHref({ leistung: content.slug })}
       nodes={[
         serviceNode({
           name: content.crumb,
           description: content.meta.description,
           path: content.path,
           serviceType: content.serviceType,
-          orte: getService(content.slug).fern ? CITIES : REGULAR_CITIES,
+          orte: fern ? CITIES : REGULAR_CITIES,
         }),
       ]}
     />

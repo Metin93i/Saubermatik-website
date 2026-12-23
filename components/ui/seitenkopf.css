@@ -106,6 +106,11 @@
   line-height: 1.4;
 }
 
+.skopf__fakten--daneben {
+  margin-inline: var(--rand-seite);
+  border-bottom: 0;
+}
+
 .skopf[data-bild="nein"] {
   padding-bottom: 1rem;
 }
@@ -181,6 +186,42 @@
   .skopf__fakten dd {
     margin-top: 0.25rem;
   }
+
+  /* Neben der Karte stehen die Angaben links unter den Knöpfen. */
+  .skopf__fakten--daneben {
+    grid-row: 2;
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-self: start;
+    max-width: 38rem;
+    margin: 0 2.5rem 3rem 0;
+  }
+
+  .skopf__fakten--daneben > div {
+    display: grid;
+    padding-block: 0.875rem;
+  }
+
+  .skopf__fakten--daneben > div + div {
+    border-top: 1px solid var(--color-linie);
+  }
+
+  .skopf__fakten--daneben dt {
+    padding-top: 0.125rem;
+  }
+
+  .skopf__fakten--daneben dd {
+    margin-top: 0;
+  }
+
+  .skopf__zeile:has(> .skopf__fakten--daneben) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .skopf__fakten--daneben + .skopf__bild {
+    grid-row: 1 / 3;
+  }
 }
 
 /* Beschlag weg: Beim Öffnen der Seite wischt der Abzieher das Fenster einmal klar. */
@@ -194,5 +235,20 @@
     background-position: 0 0;
     pointer-events: none;
     animation: wisch 1.3s 0.15s var(--ease-glide) backwards;
+  }
+
+  /* Der Blick fährt beim Scrollen an der Stange hoch, von der Person bis zur Bürste. */
+  @supports (animation-timeline: scroll()) {
+    .skopf__bild[data-fahrt] img {
+      animation: foto-hoch linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 28rem;
+    }
+  }
+}
+
+@keyframes foto-hoch {
+  to {
+    object-position: 50% 8%;
   }
 }

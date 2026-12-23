@@ -2,24 +2,25 @@ import type { AudienceContent } from "@/content/types";
 
 export const hausverwaltungen: AudienceContent = {
   slug: "hausverwaltungen",
-  objekt: "wohnanlage",
   path: "/zielgruppen/hausverwaltungen",
   serviceType: "Gebäudereinigung und Objektbetreuung für Hausverwaltungen",
+  wo: "Wo betreuen wir Ihre Häuser?",
   meta: {
-    title: "Gebäudereinigung für Hausverwaltungen und WEG",
+    title: "Reinigung für Hausverwaltungen im Zollernalbkreis",
+    absoluteTitle: true,
     description:
       "Treppenhaus, Hausmeisterservice, Grünpflege und Winterdienst für Hausverwaltungen und WEG. Ein Ansprechpartner, Kosten je Objekt, Protokoll auf Wunsch.",
   },
   crumb: "Hausverwaltungen und WEG",
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
-    "Treppenhaus, Mülltonnen, Hecken, Schnee: Jedes Haus bringt viele kleine Aufgaben mit. Im Zollernalbkreis und in der Nachbarschaft übernehmen wir sie als ein Betrieb mit einem Ansprechpartner. Für jedes Objekt gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus. Wer im Haus etwas zur Reinigung melden möchte, scannt einen QR-Code und schreibt uns direkt.",
-  bild: { scene: "objekt-melden" },
+    "Treppenhaus, Mülltonnen, Hecken, Schnee: Saubermatik übernimmt das als ein Betrieb mit einem Ansprechpartner. Für jedes Haus gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus.",
+  bild: { scene: "objekt-hausmeister" },
   facts: [
-    { term: "Leistungen", text: "Innen, außen und im Winter" },
     { term: "Kosten", text: "Getrennt nach Objekt und Leistung" },
     { term: "Meldungen", text: "QR-Code im Haus, ohne App" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
   ],
   sections: [
     {
@@ -60,11 +61,11 @@ export const hausverwaltungen: AudienceContent = {
           text: "Das Kundenportal heißt [SecureOps](/secureops). Es gehört zu unserer Leistung und kostet nicht extra.",
         },
       ],
+      danach: { scene: "objekt-melden" },
     },
     {
       id: "pflicht",
-      // Mit weichen Trennzeichen, damit das Wort auf kleinen Handys umbricht.
-      title: "Wer trägt die Verkehrs\u00adsicherungs\u00adpflicht?",
+      title: "Wer sorgt für sichere Wege?",
       blocks: [
         {
           kind: "text",
@@ -97,15 +98,14 @@ export const hausverwaltungen: AudienceContent = {
     {
       id: "start",
       title: "So starten wir",
-      layout: "breit",
+      knopf: true,
       blocks: [
         {
-          kind: "schritte",
-          items: [
-            { title: "Liste schicken", text: "Adressen, Etagen, Wohnungen und was übernommen werden soll. Stichworte reichen." },
-            { title: "Ansehen", text: "Wir gehen gemeinsam durch die Objekte. Kostenlos und unverbindlich." },
-            { title: "Angebot je Objekt", text: "Sie sehen für jedes Haus, was wir tun und was es kostet." },
-            { title: "Übergabe", text: "Wir übernehmen Schlüssel und Kontakte. Auf Wunsch bringen wir einen Aushang für die Bewohner mit." },
+          kind: "text",
+          text: [
+            "Schicken Sie uns eine Liste mit Adressen, Etagen, Wohnungen und dem, was übernommen werden soll. Stichworte reichen. Danach gehen wir gemeinsam durch die Häuser. Das ist kostenlos und unverbindlich. Sie bekommen für jedes Haus ein eigenes Angebot.",
+            "Zum Start übernehmen wir Schlüssel und Kontakte. Auf Wunsch bringen wir einen Aushang für die Bewohner mit.",
+            "Sie holen mehrere Angebote ein? Ein [Muster für das Leistungsverzeichnis](/wissen/reinigungsangebote-vergleichen#muster) steht im Ratgeber. Wie es danach weitergeht, lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
       ],

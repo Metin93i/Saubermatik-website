@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SaubermatikLogo } from "@/components/SaubermatikLogo";
+import { merkeSeite } from "@/components/anfrage/herkunft";
 import { Button } from "@/components/ui/Button";
-import { MAIN_NAV, REQUEST_HREF, REQUEST_LABEL, SECOND_NAV } from "@/lib/config/navigation";
+import { MAIN_NAV, REQUEST_LABEL, SECOND_NAV, anfrageLink } from "@/lib/config/navigation";
 import { SERVICE_GROUPS, servicesInGroup, type ServiceGroup } from "@/lib/config/services";
 import { SITE_HOURS } from "@/lib/config/site";
 
@@ -40,6 +41,7 @@ export function SiteHeaderNav({ phone }: Props) {
 
   useEffect(() => {
     dialog.current?.close();
+    merkeSeite(pathname);
   }, [pathname]);
 
   // Passt nach dem Drehen eines Tablets das große Menü in den Kopf, ist der Dialog überflüssig.
@@ -154,9 +156,9 @@ export function SiteHeaderNav({ phone }: Props) {
         <a href={phone.telHref} className="kopf__telefon">
           {phone.display}
         </a>
-        {/* Auf der Kontaktseite steht das Formular schon da. */}
-        {pathname === "/kontakt" ? null : (
-          <Button href={REQUEST_HREF} small className="kopf__knopf">
+        {/* Auf der Kontaktseite steht das Formular schon da, auf der Dankeseite ist die Anfrage schon angekommen. */}
+        {pathname.startsWith("/kontakt") ? null : (
+          <Button href={anfrageLink(pathname)} small className="kopf__knopf">
             {REQUEST_LABEL}
           </Button>
         )}
@@ -232,7 +234,7 @@ export function SiteHeaderNav({ phone }: Props) {
             {SITE_HOURS.text}
           </p>
           <div className="menue__kontakt">
-            <Button href={REQUEST_HREF}>{REQUEST_LABEL}</Button>
+            <Button href={anfrageLink(pathname)}>{REQUEST_LABEL}</Button>
             <Button href={phone.telHref} variant="linie">
               Anrufen
             </Button>

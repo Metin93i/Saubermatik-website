@@ -8,18 +8,18 @@ export const sigmaringen: CityContent = {
   meta: {
     title: "Gebäudereinigung Sigmaringen: Büro, WEG, Glas",
     description:
-      "Gebäudereinigung in Sigmaringen und fünf Ortsteilen: Büro, Praxis, Treppenhaus, Fenster, Hausmeisterservice und Winterdienst. Angebot kostenlos.",
+      "Gebäudereinigung in Sigmaringen und fünf Ortsteilen: Büro, Praxis, Treppenhaus, Fenster und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Sigmaringen",
   h1: "Gebäudereinigung in Sigmaringen",
   lead:
-    "In Sigmaringen und den fünf Ortsteilen reinigen wir Büros, Praxen und Treppenhäuser regelmäßig. Auch Fenster, Raffstores, Hausmeisterservice, Grünpflege und Winterdienst übernehmen wir. Unser Betrieb sitzt in Meßstetten auf der Schwäbischen Alb. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "In Sigmaringen und den fünf Ortsteilen reinigt Saubermatik Büros, Praxen und Treppenhäuser regelmäßig. Auch Fenster, Raffstores, Hausmeisterservice, Gartenpflege und Winterdienst übernehmen wir.",
   bild: { karte: "sigmaringen" },
   facts: [
     { term: "Wo", text: "Kernstadt und fünf Ortsteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Hausmeister" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
   ],
   sections: [
     {
@@ -34,6 +34,10 @@ export const sigmaringen: CityContent = {
             { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge, Mülltonnen und kleine Arbeiten." },
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch in der Höhe, auf Wunsch mit Rahmen." },
           ],
+        },
+        {
+          kind: "text",
+          text: "Dazu kommen [Büroreinigung](/zielgruppen/buero-gewerbe), [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen), [Raffstore-Reinigung](/leistungen/raffstore-lamellenreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Gartenpflege](/leistungen/gruenanlagenpflege), [Winterdienst](/leistungen/winterdienst) und [Entrümpelung](/leistungen/entruempelung).",
         },
       ],
     },
@@ -107,8 +111,8 @@ export const sigmaringen: CityContent = {
       answer: "In der Kernstadt und in Gutenstein, Jungnau, Laiz, Oberschmeien und Unterschmeien.",
     },
     {
-      question: "Muss ich in Sigmaringen auch abends noch räumen?",
-      answer: "Ja, wenn es schneit oder glatt wird. Die Pflicht endet um 20 Uhr. In Albstadt und Hechingen endet sie erst um 21 Uhr.",
+      question: "Reicht eine Reinigung alle zwei Wochen?",
+      answer: "Im Treppenhaus oft ja. Büros und Praxen reinigen wir meist öfter. Nach der kostenlosen Besichtigung schlagen wir einen Abstand vor.",
     },
     {
       question: "Gehört das Laub auf dem Gehweg auch zu meinen Aufgaben?",

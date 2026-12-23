@@ -11,7 +11,7 @@ export const LEISTUNGEN = [
   { value: "grundreinigung", label: "Grundreinigung" },
   { value: "treppenhausreinigung", label: "Treppenhaus" },
   { value: "hausmeisterservice", label: "Hausmeister" },
-  { value: "gruenanlagenpflege", label: "Grünpflege" },
+  { value: "gruenanlagenpflege", label: "Garten und Grünpflege" },
   { value: "winterdienst", label: "Winterdienst" },
   { value: "fassadenreinigung", label: "Fassade" },
   { value: "entruempelung", label: "Entrümpelung" },

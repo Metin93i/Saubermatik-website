@@ -4,6 +4,7 @@ export const unterhalt: ServiceContent = {
   slug: "unterhaltsreinigung",
   path: "/leistungen/unterhaltsreinigung",
   serviceType: "Unterhaltsreinigung",
+  wo: "Wo übernehmen wir die Unterhaltsreinigung?",
   meta: {
     title: "Unterhaltsreinigung im Zollernalbkreis",
     description:
@@ -12,12 +13,12 @@ export const unterhalt: ServiceContent = {
   crumb: "Unterhaltsreinigung",
   h1: "Unterhaltsreinigung",
   lead:
-    "Unterhaltsreinigung heißt: Wir reinigen Ihre Räume regelmäßig nach einem festen Plan. Im Plan steht, was wir reinigen und wie oft. Dazu gehören Böden, Sanitärräume, Küchen, Arbeitsplätze und Eingänge. Wir kommen in Randzeiten, damit Ihr Betrieb ungestört läuft. Das machen wir für Büros, Praxen und Gewerbe im Zollernalbkreis und in der Nachbarschaft.",
+    "Unterhaltsreinigung heißt: Saubermatik reinigt Ihre Räume regelmäßig nach einem festen Plan. Darin steht, was wir reinigen und wie oft. Wir kommen in Randzeiten, damit Ihr Betrieb ungestört läuft.",
   bild: { scene: "objekt-unterhalt" },
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Grundlage", text: "Ein schriftlicher Plan für Ihre Räume" },
-    { term: "Hygiene", text: "Vier Tuchfarben für vier Bereiche" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
   ],
   sections: [
@@ -68,15 +69,12 @@ export const unterhalt: ServiceContent = {
     {
       id: "ablauf",
       title: "Vom ersten Rundgang bis zum Alltag",
-      layout: "breit",
       blocks: [
         {
-          kind: "schritte",
-          items: [
-            { title: "Rundgang", text: "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos." },
-            { title: "Plan und Angebot", text: "Sie bekommen ein Angebot mit Plan. Darin steht, was wir wann reinigen." },
-            { title: "Start", text: "Schlüssel, Zugang und Zeiten klären wir vorher. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich." },
-            { title: "Kontrolle", text: "Wir prüfen die Arbeit anhand des Plans, in Anlehnung an DIN EN 13549. Auf Wunsch bekommen Sie ein Protokoll als PDF." },
+          kind: "text",
+          text: [
+            "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos. Danach bekommen Sie ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+            "Im Alltag prüfen wir die Arbeit anhand des Plans, in Anlehnung an DIN EN 13549. Auf Wunsch bekommen Sie ein Protokoll als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
       ],
@@ -98,6 +96,7 @@ export const unterhalt: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet die Unterhaltsreinigung?",
+      knopf: true,
       blocks: [
         {
           kind: "text",

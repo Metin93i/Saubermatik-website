@@ -13,9 +13,9 @@ Stand: 2026-12-23. Beschreibt die Technik hinter der neuen Gestaltung. Was auf d
 
 | Ordner | Inhalt |
 |--------|--------|
-| `app/` | Adressen der Website. Eine Seitendatei holt nur den passenden Inhalt und gibt ihn an einen Baustein. |
-| `content/` | Alle Texte: `leistungen/`, `branchen/`, `orte/`, `ratgeber/`, `seiten/` und die Startseite. |
-| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Schaufenster, Tabelle, Fragen, Karte. |
+| `app/` | Adressen der Website. Eine Seitendatei holt nur den passenden Inhalt und gibt ihn an einen Baustein. Dazu Stile und Schrift. |
+| `content/` | Alle Texte: `leistungen/`, `branchen/`, `orte/`, `ratgeber/`, `seiten/` und die Startseite. `gebiet.ts` baut die Listen der Orte und Leistungen. |
+| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Bildband, Schaufenster, Tabelle, Schritte, Fragen, Karte. |
 | `components/home/` | Startseite mit dem Rundgang am Gebäude. |
 | `components/three/` | 3D-Modelle, Bühne und das Verzeichnis aller Ansichten (`scenes.ts`). |
 | `components/anfrage/` | Formulare: Angebot, Rückruf, Bewerbung. |
@@ -34,6 +34,11 @@ Besonderheiten:
 
 - Links im Text schreibt man als `[Text](/pfad)`.
 - Hat eine Linkliste zu jedem Eintrag ein Bild, zeigt sie automatisch das Schaufenster (`Schaufenster.tsx`).
+- `layout: "breit"` stellt die Überschrift über den Inhalt. `knopf: true` setzt „Angebot anfragen“ unter die Überschrift. Das gibt es nur dort, wo es um Preis oder Angebot geht.
+- `danach` zeigt nach einem Abschnitt ein Bild über die volle Breite (`Bildband.tsx`). Höchstens eines je Seite.
+- Seiten zu Leistungen und Branchen bekommen am Ende von selbst die Liste der Orte. Sie passt zu `areaServed` in den strukturierten Daten.
+- Ratgeber haben oben ein Verzeichnis ihrer Abschnitte (`Verzeichnis.tsx`).
+- Weiße und graue Abschnitte wechseln sich von selbst ab, auch bei den Fragen und bei „Passt dazu“.
 - `updatedAt` ist der echte Tag der letzten inhaltlichen Änderung. Er steht unten auf der Seite und in der Sitemap. Nie automatisch setzen.
 
 ### Rezepte
@@ -45,6 +50,13 @@ Besonderheiten:
 | Neuer Ort mit eigener Seite | In `lib/config/cities.ts` `page: true` setzen und einen Inhalt in `content/orte/` anlegen. Nur mit eigenen Tatsachen zum Ort, nie als Kopie. |
 | Adresse einer Seite ändern | Alte Adresse in `lib/seo/redirects.ts` eintragen. Dort nichts löschen. |
 | Foto tauschen | Foto in `public/images` ablegen, in `lib/config/photos.ts` eintragen, `node scripts/bilder.mjs` ausführen. |
+
+## Stile
+
+Alle Stile landen in einer Datei. `app/stile.css` ist die Liste, `app/globals.css` enthält Farben, Schrift, Raster und Knöpfe. Jeder Baustein hat seine eigene Stildatei daneben, zum Beispiel `components/ui/schritte.css`.
+
+- Eine neue Stildatei in `app/stile.css` eintragen und nicht im Baustein laden. Sonst holt jede Seite wieder viele kleine Dateien, bevor sie etwas zeigt. Außerdem hinge das Aussehen dann davon ab, von welcher Seite jemand kommt.
+- Farben und Abstände kommen aus den Werten in `globals.css`. Regeln dazu stehen in `AGENTS.md`.
 
 ## Anfragen
 
@@ -63,6 +75,9 @@ flowchart LR
 - **Eine Schnittstelle für alles:** `app/api/lead/route.ts`. Das Feld `art` unterscheidet `anfrage`, `rueckruf` und `bewerbung`.
 - **Erst speichern, dann verschicken.** Fällt der Mailversand aus, geht keine Anfrage verloren. Lehnt der Mail-Dienst eine Nachricht ab, geht sie noch einmal ohne Antwortadresse und dann ohne Anhänge hinaus. Eine vertippte Adresse oder ein kaputtes Foto hält so keine Anfrage auf.
 - **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet`, `defekt` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
+- **Fragen passen zur Leistung:** Schritt 2 zeigt nur, was zur Auswahl gehört. Beispiel: Beim Winterdienst fragt das Formular nach den Flächen draußen und nicht nach der Häufigkeit. Die Zuordnung steht oben in `Anfrageformular.tsx` (`FUER`).
+- **Vorauswahl:** Wer von einer Seite zu einer Leistung, Branche oder einem Ort kommt, findet das im Formular schon ausgewählt (`anfrageLink` in `lib/config/navigation.ts`).
+- **Herkunft:** Die Mail an das Büro nennt die Seite, von der aus jemand das Formular geöffnet hat (`herkunft.ts`). Rechtstexte zählen nicht mit.
 - **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
 - **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `ablage.ts`), nie auf dem Gerät.
 - **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
@@ -93,15 +108,18 @@ Der Bilddienst von Next.js ist aus. In Version 16.2.6 blieb ein Bild für alle B
 | Skript | Zweck | Wann |
 |--------|-------|------|
 | `scripts/standbilder.mjs` | Baut die Standbilder der 3D-Modelle (`public/3d`). Braucht `npm run dev` und Playwright. | Nach einer Änderung am Modell |
-| `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). | Nach jeder Änderung an `public/3d` oder an einem Foto |
+| `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). Mit `schnitt` zeigt die Seite nur einen Teil eines Fotos. Das Original bleibt, wie es ist. | Nach jeder Änderung an `public/3d` oder an einem Foto |
 | `scripts/vorschaubilder.mjs` | Baut die Vorschaubilder für geteilte Links (`public/og`). Braucht Playwright. | Nach einer Änderung an Motiven oder Logo |
 
 Alle erzeugten Dateien gehören mit ins Repository. Auf dem Server läuft keines dieser Skripte.
+
+Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das übernimmt `Vorladen.tsx` im Browser. Ein `preload` in einer Server-Komponente würde schon wirken, wenn irgendwo ein Link zu dieser Seite sichtbar ist. Dann laden Besucher Bilder, die sie nie sehen.
 
 ## 3D
 
 - `components/three/scenes.ts` ist das Verzeichnis aller Ansichten mit Standbild, Format und Bildbeschreibung.
 - `SceneFrame.tsx` zeigt immer zuerst das Standbild. Das bewegte Modell lädt erst, wenn es sichtbar ist und jemand die Maus bewegt, scrollt oder tippt.
+- Beim Rundgang gehört zu jeder Station ein Standbild. Es erscheint erst, wenn der Browser es fertig entpackt hat. So ist das Fenster beim Wechsel nie leer.
 - Kein bewegtes Modell bei „weniger Bewegung“, Datensparmodus, sehr langsamem Netz, zwei oder weniger Prozessorkernen, ohne WebGL 2 oder ohne Grafikkarte.
 - `runtime/Takt.tsx` zeichnet Bild für Bild und misst dabei. Schafft das Gerät keine 24 Bilder je Sekunde, verschwindet das Modell und das Standbild bleibt bis zum Neuladen. Das nächste Bild beginnt erst, wenn die Grafikkarte mit dem vorigen fertig ist. So bleiben Klicks und Scrollen auch auf schwachen Geräten frei.
 - Der Pausenknopf am Modell gilt für alle Modelle der Seite. Ein angehaltenes Modell zeichnet nach dem Neuladen ein Bild und wartet dann.
@@ -113,6 +131,7 @@ Alle erzeugten Dateien gehören mit ins Repository. Auf dem Server läuft keines
 
 - Alles geht mit Tastatur, Vorlesehilfe, großer Schrift und im Kontrastmodus des Geräts. Maßstab ist WCAG 2.2, Stufe AA.
 - Feste Leisten dürfen den Fokus nicht verdecken. Dafür sorgen `scroll-padding` in `app/globals.css` und im Menü.
+- Lange Wörter in Überschriften brauchen Platz. Sechs Schritte stehen am Rechner deshalb immer in zwei Reihen, fünf nur auf schmalen Rechnern (`schritte.css`).
 - Medienabfragen stehen in `rem`. Stellt jemand die Schrift im Browser größer, kommt das Layout für schmale Bildschirme. Geprüft bis 195 Pixel Breite, das entspricht doppelter Schrift auf dem Handy.
 - Fehler im Formular stehen bei langen Auswahlen über den Tasten. `springeZumFehler` holt Frage und Meldung zusammen ins Bild.
 - Das Menü auf dem Handy öffnet der Browser selbst (`command` und `commandfor`), auch bevor das Skript geladen ist.

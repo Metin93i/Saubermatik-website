@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
 import { CITY_CONTENT } from "@/content/orte";
 import { CITY_PAGES } from "@/lib/config/cities";
-import { requestHref } from "@/lib/config/navigation";
 import { serviceNode } from "@/lib/seo/jsonld";
 import { contentMeta } from "@/lib/seo/meta";
 
@@ -33,7 +32,6 @@ export default async function OrtPage({ params }: Props) {
     <Inhaltsseite
       content={content}
       parents={[{ name: "Einsatzgebiet", path: "/standorte" }]}
-      request={requestHref({ ort: content.crumb })}
       nodes={[
         serviceNode({
           name: content.h1,

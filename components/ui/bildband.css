@@ -1,0 +1,12 @@
+/* Bild über die volle Breite. Gehört zu Bildband.tsx. */
+.bildband {
+  height: clamp(16rem, 34vw, 32rem);
+  overflow: clip;
+  background: var(--grund, transparent);
+}
+
+.bildband img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -4,6 +4,7 @@ export const winter: ServiceContent = {
   slug: "winterdienst",
   path: "/leistungen/winterdienst",
   serviceType: "Winterdienst",
+  wo: "Wo übernehmen wir den Winterdienst?",
   meta: {
     title: "Winterdienst im Zollernalbkreis",
     description:
@@ -12,13 +13,13 @@ export const winter: ServiceContent = {
   crumb: "Winterdienst",
   h1: "Winterdienst",
   lead:
-    "Wir räumen und streuen Gehwege, Zufahrten, Eingänge und Parkflächen für Hausverwaltungen und Firmen im Zollernalbkreis und in der Nachbarschaft. Wann wir ausrücken, welche Flächen zuerst dran sind und welches Streumittel wir nutzen, steht vorher in einem schriftlichen Plan. Die Räum- und Streupflicht übernehmen wir nach schriftlicher Vereinbarung.",
+    "Saubermatik räumt und streut Gehwege, Zufahrten und Parkflächen für Hausverwaltungen und Firmen. Flächen, Zeiten und Streumittel stehen vorher in einem Plan. Die Räum- und Streupflicht übernehmen wir nach schriftlicher Vereinbarung.",
   bild: { scene: "objekt-winter" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG und Firmen" },
     { term: "Grundlage", text: "Schriftliche Vereinbarung mit Plan" },
     { term: "Nachweis", text: "Protokoll als PDF, Umfang je Objekt" },
-    { term: "Anfragen", text: "Am besten vor dem ersten Schnee" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
   ],
   sections: [
     {
@@ -62,15 +63,12 @@ export const winter: ServiceContent = {
     {
       id: "ablauf",
       title: "So kommen Sie gut durch den Winter",
-      layout: "breit",
       blocks: [
         {
-          kind: "schritte",
-          items: [
-            { title: "Anfragen", text: "Nennen Sie uns die Adresse und die Flächen. Am besten im Spätsommer oder Herbst." },
-            { title: "Ansehen", text: "Wir prüfen Wege, Gefälle, Engstellen und Platz für den Schnee." },
-            { title: "Vereinbaren", text: "Plan, Kriterien, Zeiten und Vertretung halten wir schriftlich fest." },
-            { title: "Räumen und streuen", text: "Bei Schnee und Glätte arbeiten wir nach dem vereinbarten Plan. Auf Wunsch bekommen Sie ein Protokoll als PDF." },
+          kind: "text",
+          text: [
+            "Fragen Sie am besten im Spätsommer oder Herbst an. Nennen Sie uns Adresse und Flächen. Wir sehen uns Wege, Gefälle, Engstellen und den Platz für den Schnee an.",
+            "Plan, Kriterien, Zeiten und Vertretung halten wir schriftlich fest. Bei Schnee und Glätte arbeiten wir danach. Auf Wunsch bekommen Sie ein Protokoll als PDF.",
           ],
         },
       ],
@@ -78,6 +76,7 @@ export const winter: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet Winterdienst?",
+      knopf: true,
       blocks: [
         {
           kind: "text",
@@ -111,7 +110,7 @@ export const winter: ServiceContent = {
     {
       question: "Räumen Sie auch an Sonn- und Feiertagen?",
       answer:
-        "Die Räumpflicht gilt auch an diesen Tagen, meist ab einer späteren Uhrzeit. Ob und wann wir dann kommen, legen wir in den Einsatzfenstern fest. Sagen Sie uns gleich in der Anfrage, was Sie brauchen.",
+        "Die Räumpflicht gilt auch an diesen Tagen. Der Gehweg muss dann meist etwas später frei sein, je nach Stadt bis 8, 8.30 oder 9 Uhr. Ob und wann wir dann kommen, legen wir in den Einsatzfenstern fest. Sagen Sie uns gleich in der Anfrage, was Sie brauchen.",
     },
     {
       question: "Was ist, wenn jemand krank wird?",

@@ -3,7 +3,7 @@ import type { CitySlug } from "@/lib/config/cities";
 
 /**
  * Räum- und Streupflicht auf Gehwegen. Eine Quelle für Ortsseiten und Ratgeber.
- * Geprüft im Dezember 2026 anhand der Angaben der Städte. Vor jedem Winter neu prüfen.
+ * Recherchiert im Dezember 2026. Vor jedem Winter jede Quelle öffnen und die Angaben vergleichen.
  */
 export const REGELN_STAND = "Dezember 2026";
 
@@ -25,7 +25,7 @@ export const RAEUMREGELN = {
     werktags: "bis 7 Uhr",
     sonntags: "bis 9 Uhr",
     ende: "21 Uhr",
-    breite: "In der Regel mindestens 1 Meter. Auch der Zugang vom Grundstück zur Fahrbahn muss 1 Meter breit frei sein.",
+    breite: "In der Regel mindestens 1 Meter. Auch der Zugang vom Grundstück zur Fahrbahn muss 1 Meter breit frei sein. Gibt es auf keiner Straßenseite einen Gehweg, ist ein 1 Meter breiter Streifen am Fahrbahnrand zu räumen.",
     streumittel: "Splitt, Sand oder Granulat. Salz ist nur ausnahmsweise erlaubt, zum Beispiel an Gefällstrecken, auf Treppen oder bei Eisregen.",
     quelle: { href: "https://www.albstadt.de/sicherheit-ordnung/", title: "Stadt Albstadt: Sicherheit und Ordnung" },
   },
@@ -67,7 +67,7 @@ export const RAEUMREGELN = {
     werktags: "bis 7 Uhr",
     sonntags: "bis 8 Uhr",
     ende: "20.30 Uhr",
-    breite: "Drei Viertel der Gehwegbreite, in der Regel mindestens 1,20 Meter. In einigen Straßen der Innenstadt gilt mehr.",
+    breite: "Drei Viertel der Gehwegbreite, in der Regel mindestens 1,20 Meter. In einigen Straßen der Innenstadt gilt mehr. Gibt es auf keiner Straßenseite einen Gehweg, ist ein 1 Meter breiter Streifen am Fahrbahnrand zu räumen.",
     streumittel: "Sand, Splitt, Asche oder Granulat. Salz ist nur bei Eisglätte erlaubt und nur, wenn dort keine Bäume oder Sträucher stehen.",
     quelle: { href: "https://www.rottweil.de/ceasy/modules/core/resources/main.php5?id=1225", title: "Stadt Rottweil: Streupflichtsatzung" },
   },
@@ -86,7 +86,8 @@ export const RAEUMREGELN = {
     sonntags: "bis 9 Uhr",
     ende: "21 Uhr",
     breite: "In der Regel mindestens 1,50 Meter, schmalere Gehwege ganz. Gibt es auf keiner Straßenseite einen Gehweg, ist ein 1,50 Meter breiter Streifen der Fahrbahn zu räumen.",
-    streumittel: "Salz ist nur in Ausnahmefällen erlaubt, zum Beispiel bei sehr starker Glätte, die sich anders nicht beseitigen lässt.",
+    streumittel:
+      "Zum Beispiel Splitt. Die Stadt stellt ihn an 19 Stellen kostenlos bereit. Salz ist nur in Ausnahmefällen erlaubt, zum Beispiel bei sehr starker Glätte, die sich anders nicht beseitigen lässt.",
     quelle: { href: "https://www.tuebingen.de/verwaltung/verfahren/winterdienst", title: "Stadt Tübingen: Winterdienst" },
   },
   messstetten: {
@@ -95,7 +96,7 @@ export const RAEUMREGELN = {
     sonntags: "bis 9 Uhr",
     ende: "21 Uhr",
     breite: "Mindestens 1 Meter. Auch der Zugang vom Haus zur Fahrbahn muss 1 Meter breit frei sein.",
-    streumittel: "Salz ist grundsätzlich verboten. Ausnahmen gibt es nur in bestimmten Fällen, zum Beispiel bei Eisregen.",
+    streumittel: "Zum Beispiel Splitt. Salz ist grundsätzlich verboten. Ausnahmen gibt es nur in bestimmten Fällen, zum Beispiel bei Eisregen.",
     quelle: {
       href: "https://stadt-messstetten.de/fileadmin/Dateien/Cross7/Startseite/Rathaus_und_Service/Burgerservice/Ortsrecht/Streupflichtsatzung_Neufassung_2015-1717410143.pdf",
       title: "Stadt Meßstetten: Streupflichtsatzung",
@@ -105,16 +106,15 @@ export const RAEUMREGELN = {
 
 export type RegelOrt = keyof typeof RAEUMREGELN;
 
-/** Die Regeln eines Ortes als Liste. `mehr` ergänzt Angaben, die es nur dort gibt. */
+/** Die Zeiten eines Ortes als Liste. Breite und Streumittel stehen im Ratgeber. `mehr` ergänzt, was es nur dort gibt. */
 export function regelAngaben(ort: RegelOrt, mehr: readonly Angabe[] = []): Angabe[] {
   const r: Raeumregel = RAEUMREGELN[ort];
   return [
     { term: "Werktags", text: `Der Gehweg muss ${r.werktags} geräumt und gestreut sein.` },
     { term: "Sonn- und Feiertage", text: `An diesen Tagen haben Sie ${r.sonntags} Zeit.` },
     { term: "Danach", text: `Schneit es weiter oder wird es glatt, müssen Sie nachräumen. Die Pflicht endet um ${r.ende}.` },
-    { term: "Breite", text: r.breite },
-    { term: "Streumittel", text: r.streumittel },
     ...mehr,
+    { term: "Breite und Streumittel", text: "Beides steht für jede Stadt im [Ratgeber zur Räum- und Streupflicht](/wissen/raeum-und-streupflicht)." },
   ];
 }
 

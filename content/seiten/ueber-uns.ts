@@ -10,15 +10,15 @@ const names = (list: readonly { name: string }[]) => list.map((c) => c.name).joi
 export const UEBER_UNS: PageContent = {
   path: "/ueber-uns",
   meta: {
-    title: "Über uns: Gebäudereinigung aus Meßstetten",
+    title: "Über uns: ein Betrieb, ein Ansprechpartner",
     description:
-      "Saubermatik ist ein inhabergeführter Reinigungsbetrieb aus Meßstetten auf der Schwäbischen Alb. Wer wir sind, was wir anbieten und was nicht.",
+      "Saubermatik ist eine inhabergeführte Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wer wir sind, was wir anbieten und was nicht.",
   },
   crumb: "Über uns",
-  h1: "Gebäudereinigung aus Meßstetten",
+  h1: "Über Saubermatik",
   lead:
-    "Saubermatik ist ein inhabergeführter Reinigungsbetrieb von der Schwäbischen Alb. Wir reinigen Glas, Raffstores, Fassaden und Innenräume und betreuen Gebäude über das ganze Jahr. Wer bei uns anfragt, spricht mit dem Inhaber persönlich. Das bleibt so, vom ersten Anruf bis zum laufenden Betrieb.",
-  bild: { karte: "messstetten" },
+    "Saubermatik ist eine inhabergeführte Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wir reinigen Glas, Raffstores, Fassaden und Innenräume und betreuen Gebäude über das ganze Jahr. Wer anfragt, spricht mit dem Inhaber persönlich.",
+  bild: { photo: "gruenpflege", position: "50% 52%" },
   facts: [
     { term: "Sitz", text: "Meßstetten im Zollernalbkreis" },
     { term: "Führung", text: "Inhabergeführt" },
@@ -49,13 +49,10 @@ export const UEBER_UNS: PageContent = {
     },
     {
       id: "arbeit",
-      title: "Echte Fotos von echten Einsätzen",
+      title: "Bei der Arbeit",
       blocks: [
-        {
-          kind: "text",
-          text: "Auf dieser Website sehen Sie zwei Arten von Bildern: Fotos von unseren Einsätzen und Ansichten eines Modells. Symbolbilder mit fremden Menschen verwenden wir nicht.",
-        },
-        { kind: "foto", photo: "fensterfront" },
+        { kind: "text", text: "Alle Fotos auf dieser Website stammen von unseren Einsätzen. Symbolbilder mit fremden Menschen verwenden wir nicht." },
+        { kind: "fotos", photos: ["glasfassade", "fensterfront"] },
       ],
     },
     {

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StructuredData } from "@/components/StructuredData";
 import { getSiteOrigin } from "@/lib/seo/site-origin";
-import "./globals.css";
+import "./stile.css";
 
 /** Archivo mit Breitenachse, selbst gehostet. Lizenz: app/fonts/OFL.txt */
 const archivo = localFont({

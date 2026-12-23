@@ -12,7 +12,6 @@ import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
 import { PHOTOS } from "@/lib/config/photos";
 import { getBusinessPhone } from "@/lib/phone";
 import type { Crumb } from "@/lib/seo/jsonld";
-import "./seitenkopf.css";
 
 const SIZES = "(min-width: 64rem) 60vw, 100vw";
 
@@ -27,7 +26,7 @@ function Fenster({ bild }: { bild: BildAngabe }) {
   if ("photo" in bild) {
     const p = PHOTOS[bild.photo];
     return (
-      <div className="skopf__bild">
+      <div className="skopf__bild" data-fahrt={bild.fahrt}>
         <Bild src={p.src} alt={p.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: bild.position }} />
       </div>
     );
@@ -41,6 +40,21 @@ function Fenster({ bild }: { bild: BildAngabe }) {
         <Bild src={s.poster} alt={s.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover object-left" />
       )}
     </div>
+  );
+}
+
+function Fakten({ facts, daneben = false }: { facts: readonly Angabe[]; daneben?: boolean }) {
+  return (
+    <dl className={`skopf__fakten ${daneben ? "skopf__fakten--daneben linie-oben" : ""}`} style={{ "--n": facts.length } as CSSProperties}>
+      {facts.map((f) => (
+        <div key={f.term}>
+          <dt>{f.term}</dt>
+          <dd>
+            <Satz>{f.text}</Satz>
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -62,6 +76,8 @@ type Props = {
 /** Kopf jeder Unterseite: Pfad, Titel über die ganze Breite, darunter Antwort links und Fenster rechts. */
 export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = REQUEST_HREF, size = "gross", children }: Props) {
   const phone = getBusinessPhone();
+  // Die Karte ist hoch. Daneben ist Platz für die Angaben, sonst stehen sie unter dem Bild.
+  const daneben = Boolean(facts?.length && bild && "karte" in bild);
   return (
     <header className="skopf" data-bild={bild || fenster ? "ja" : "nein"}>
       <div className="wrap">
@@ -84,21 +100,13 @@ export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = RE
             ) : null}
             {children}
           </div>
+          {facts && daneben ? <Fakten facts={facts} daneben /> : null}
           {fenster ?? (bild ? <Fenster bild={bild} /> : null)}
         </div>
       ) : null}
-      {facts?.length ? (
+      {facts?.length && !daneben ? (
         <div className="wrap">
-          <dl className="skopf__fakten" style={{ "--n": facts.length } as CSSProperties}>
-            {facts.map((f) => (
-              <div key={f.term}>
-                <dt>{f.term}</dt>
-                <dd>
-                  <Satz>{f.text}</Satz>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Fakten facts={facts} />
         </div>
       ) : null}
     </header>

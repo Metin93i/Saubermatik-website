@@ -1,3 +1,4 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
 
@@ -8,20 +9,39 @@ export const tuebingen: CityContent = {
   meta: {
     title: "Gebäudereinigung Tübingen: Büro, Praxis, WEG",
     description:
-      "Gebäudereinigung in Tübingen und acht Stadtteilen: Büro, Praxis, Treppenhaus, Glas und Raffstore, auch regelmäßig. Inhabergeführt, Angebot kostenlos.",
+      "Gebäudereinigung in Tübingen und acht Stadtteilen: Büro, Praxis, Treppenhaus, Glas und Raffstore, auch jede Woche. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Tübingen",
   h1: "Gebäudereinigung in Tübingen",
   lead:
-    "In Tübingen reinigen wir Büros, Praxen, Kanzleien und Treppenhäuser, auch regelmäßig jede Woche. Dazu kommen Fenster, Raffstores und Grundreinigung. Wir arbeiten in der Kernstadt und in allen acht Stadtteilen. Unser Betrieb sitzt in Meßstetten auf der Schwäbischen Alb. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Saubermatik reinigt in Tübingen Büros, Praxen, Kanzleien und Treppenhäuser, auch jede Woche. Dazu kommen Fenster, Raffstores und Grundreinigung, in der Kernstadt und in allen acht Stadtteilen.",
   bild: { karte: "tuebingen" },
   facts: [
     { term: "Wo", text: "Kernstadt und acht Stadtteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Kanzlei und Treppenhaus" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
   ],
   sections: [
+    {
+      id: "innenstadt",
+      title: "Reinigung in der Altstadt und in den Stadtteilen",
+      blocks: [
+        {
+          kind: "text",
+          text: "In der Altstadt sind die Gassen eng und Parkplätze knapp. Sagen Sie uns bei der Besichtigung, wo wir halten können und wo es einen Wasseranschluss gibt. Dann klappt auch die Glasreinigung ohne Umwege.",
+        },
+        {
+          kind: "links",
+          items: [
+            { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung", line: "Auch für Kanzleien, in der Regel vor oder nach der Arbeitszeit." },
+            { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxisreinigung", line: "Nach Ihrem Hygieneplan, in der Regel außerhalb der Sprechzeiten." },
+            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Am Bürogebäude und am Privathaus." },
+          ],
+        },
+      ],
+    },
+    leistungenIn("Tübingen"),
     {
       id: "gehweg",
       title: "Der Gehweg muss jede Woche gereinigt werden",
@@ -37,7 +57,7 @@ export const tuebingen: CityContent = {
           kind: "links",
           items: [
             { href: "/leistungen/treppenhausreinigung", title: "Treppenhausreinigung", line: "Auch als Ersatz für die Kehrwoche." },
-            { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Innen, außen und im Winter von einem Betrieb." },
+            { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
           ],
         },
         {
@@ -56,24 +76,6 @@ export const tuebingen: CityContent = {
         {
           kind: "hinweis",
           text: "Die Verkehrssicherungspflicht übernehmen wir nur auf Grundlage einer klaren schriftlichen Vereinbarung. Ihre Kontroll- und Überwachungspflicht als Auftraggeber bleibt bestehen.",
-        },
-      ],
-    },
-    {
-      id: "innenstadt",
-      title: "Reinigung in der Altstadt und in den Stadtteilen",
-      blocks: [
-        {
-          kind: "text",
-          text: "In der Altstadt sind die Gassen eng und Parkplätze knapp. Sagen Sie uns bei der Besichtigung, wo wir halten können und wo es einen Wasseranschluss gibt. Dann klappt auch die Glasreinigung ohne Umwege.",
-        },
-        {
-          kind: "links",
-          items: [
-            { href: "/zielgruppen/buero-gewerbe", title: "Büros und Kanzleien", line: "Regelmäßig, in der Regel vor oder nach der Arbeitszeit." },
-            { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxen", line: "Reinigung nach Ihrem Hygieneplan." },
-            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Am Bürogebäude und am Privathaus." },
-          ],
         },
       ],
     },

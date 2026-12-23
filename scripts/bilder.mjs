@@ -24,7 +24,12 @@ const MODELLE = { avif: [640, 960, 1280, 1680, 2240], webp: 1280, qualitaet: 58 
 const FOTOS = { avif: [480, 768, 1600], webp: 1024, qualitaet: 56 };
 
 const modelle = (await readdir(path.join(ROOT, "public/3d"))).filter((f) => f.endsWith(".webp")).sort().map((f) => ({ src: `/3d/${f}`, ...MODELLE }));
-const fotos = ["einsatz-fensterreinigung-hero.jpg", "einsatz-glasfassade-hoehe.jpg", "einsatz-gruenanlagenpflege.jpg"].map((f) => ({ src: `/images/${f}`, ...FOTOS }));
+/** `schnitt` zeigt nur einen Teil des Fotos. Das Original in public/images bleibt, wie es ist. */
+const fotos = [
+  { datei: "einsatz-fensterreinigung-hero.jpg", schnitt: { left: 0, top: 140, width: 512, height: 800 } },
+  { datei: "einsatz-glasfassade-hoehe.jpg" },
+  { datei: "einsatz-gruenanlagenpflege.jpg" },
+].map(({ datei, schnitt }) => ({ src: `/images/${datei}`, schnitt, ...FOTOS }));
 
 await mkdir(OUT, { recursive: true });
 const vorhanden = new Set(await readdir(OUT));
@@ -37,10 +42,13 @@ async function sichern(datei, bild) {
 }
 
 const liste = {};
-for (const { src, avif, webp, qualitaet } of [...modelle, ...fotos]) {
-  const quelle = await readFile(path.join(ROOT, "public", src));
+for (const { src, schnitt, avif, webp, qualitaet } of [...modelle, ...fotos]) {
+  const original = await readFile(path.join(ROOT, "public", src));
+  const quelle = schnitt ? await sharp(original).extract(schnitt).png().toBuffer() : original;
   const { width, height } = await sharp(quelle).metadata();
-  const name = `${path.parse(src).name}-${createHash("sha256").update(quelle).digest("hex").slice(0, 8)}`;
+  const summe = createHash("sha256").update(original);
+  if (schnitt) summe.update(JSON.stringify(schnitt));
+  const name = `${path.parse(src).name}-${summe.digest("hex").slice(0, 8)}`;
   const breiten = [...new Set(avif.map((b) => Math.min(b, width)))];
   const ersatz = Math.min(webp, width);
   await Promise.all([

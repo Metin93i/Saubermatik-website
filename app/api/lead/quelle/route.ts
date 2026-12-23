@@ -18,6 +18,8 @@ export async function POST(request: Request) {
     if (eintrag) after(() => verschickeQuelle(eintrag).catch(() => undefined));
   }
   const art = fd.get("art") === "rueckruf" ? "&art=rueckruf" : "";
+  // Der Hinweis auf die Bestätigung per E-Mail soll nach der Antwort stehen bleiben.
+  const mail = fd.get("mail") === "ja" ? "&mail=ja" : "";
   // Der Anker bringt die Antwort ins Bild. Sie steht weit unten auf der Seite.
-  return weiter(`/kontakt/danke?nr=${nr}${art}&antwort=ja#quelle`);
+  return weiter(`/kontakt/danke?nr=${nr}${art}${mail}&antwort=ja#quelle`);
 }

@@ -4,15 +4,16 @@ export const fenster: ServiceContent = {
   slug: "fenster-glasreinigung",
   path: "/leistungen/fenster-glasreinigung",
   serviceType: "Fensterreinigung und Glasreinigung",
+  wo: "Wo reinigen wir Fenster und Glas?",
   meta: {
     title: "Fenster- und Glasreinigung im Zollernalbkreis",
     description:
-      "Fenster und Glasfassaden reinigen lassen: außen mit Teleskopstange und entmineralisiertem Wasser, innen von Hand, auf Wunsch mit Rahmen. Angebot kostenlos.",
+      "Fenster putzen lassen im Zollernalbkreis: außen mit Teleskopstange und Reinwasser, innen von Hand. Für Firmen und Privathäuser. Angebot kostenlos.",
   },
   crumb: "Fenster- und Glasreinigung",
   h1: "Fenster- und Glasreinigung",
   lead:
-    "Wir reinigen Fenster, Schaufenster und Glasfassaden an Firmengebäuden, Praxen, Wohnanlagen und Privathäusern. Außen arbeiten wir mit Teleskopstange und entmineralisiertem Wasser, oft direkt vom Boden aus. Innen reinigen wir von Hand mit Einwascher und Abzieher. Rahmen, Falze und Fensterbänke nehmen wir auf Wunsch mit.",
+    "Saubermatik reinigt Fenster, Schaufenster und Glasfassaden an Firmengebäuden, Praxen und Privathäusern. Außen arbeiten wir mit Teleskopstange und entmineralisiertem Wasser, oft vom Boden aus. Innen reinigen wir von Hand.",
   bild: { scene: "objekt-fenster" },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
@@ -101,6 +102,7 @@ export const fenster: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet die Fensterreinigung?",
+      knopf: true,
       blocks: [
         {
           kind: "text",
@@ -140,7 +142,7 @@ export const fenster: ServiceContent = {
       answer: "Ja. Wir stimmen die Abstände mit Ihnen ab und schreiben sie ins Angebot. Sie müssen dann nicht mehr daran denken.",
     },
     {
-      question: "Kommen Sie auch für ein einzelnes Haus?",
+      question: "Kommt der Fensterputzer auch zu einem einzelnen Haus?",
       answer:
         "Ja, im Zollernalbkreis und in der Nachbarschaft. Haben Sie Raffstores oder Jalousien, reinigen wir sie am besten am selben Termin.",
     },

@@ -1,30 +1,31 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
 
 export const rottweil: CityContent = {
   slug: "rottweil",
   path: "/standorte/rottweil",
-  line: "Innenstadt, sechs Stadtteile und Gewerbe bei Zimmern.",
+  line: "Innenstadt, sechs Stadtteile und Gewerbegebiet bei Zimmern ob Rottweil.",
   meta: {
     title: "Gebäudereinigung Rottweil: Büro, WEG und Glas",
     description:
-      "Gebäudereinigung in Rottweil und sechs Stadtteilen: Büro, Praxis, Treppenhaus, Glas, Raffstore und Winterdienst. Fester Plan, Angebot kostenlos.",
+      "Gebäudereinigung in Rottweil und sechs Stadtteilen: Büro, Praxis, Treppenhaus, Glas, Raffstore und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Rottweil",
   h1: "Gebäudereinigung in Rottweil",
   lead:
-    "In Rottweil reinigen wir Büros, Praxen, Läden und Treppenhäuser nach festem Plan. Auch Glasfronten, Raffstores, Grundreinigung und Winterdienst übernehmen wir. Wir arbeiten in der Kernstadt und in allen sechs Stadtteilen. Unser Betrieb sitzt in Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Ob Büro in der Innenstadt oder Firmengebäude im Gewerbegebiet: Saubermatik reinigt in Rottweil nach einem Plan, den wir mit Ihnen abstimmen. Auch Glasfronten, Raffstores und Winterdienst übernehmen wir.",
   bild: { karte: "rottweil" },
   facts: [
     { term: "Wo", text: "Kernstadt und sechs Stadtteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Laden und Treppenhaus" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
   ],
   sections: [
     {
       id: "gewerbe",
-      title: "Für Betriebe in Rottweil und bei Zimmern",
+      title: "Für Betriebe in Rottweil und Zimmern ob Rottweil",
       blocks: [
         {
           kind: "text",
@@ -48,6 +49,7 @@ export const rottweil: CityContent = {
         },
       ],
     },
+    leistungenIn("Rottweil"),
     {
       id: "winter",
       title: "Räumen und Streuen in Rottweil: Was gilt?",

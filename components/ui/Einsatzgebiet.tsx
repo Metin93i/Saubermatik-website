@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
 import { PROJECT_CITIES, REGULAR_CITIES, type City, type CitySlug } from "@/lib/config/cities";
-import "./einsatzgebiet.css";
 
 function Orte({ cities, here }: { cities: readonly City[]; here?: CitySlug }) {
   return (

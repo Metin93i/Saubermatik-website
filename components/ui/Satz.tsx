@@ -5,7 +5,7 @@ import { Fragment } from "react";
  * Hält in einer Zeile, was zusammengehört: „E-Mail“, „112-198“, „§ 2“, „DIN EN 13549“, „22 Uhr“.
  * U+2060 verbietet den Umbruch nach einem Strich, U+00A0 ist ein Leerzeichen ohne Umbruch.
  */
-const fest = (text: string) =>
+export const fest = (text: string) =>
   text
     .replace(/\b(E|112)-(?=Mail|198)/g, "$1-\u2060")
     .replace(/\bDIN EN (?=\d)/g, "DIN\u00a0EN\u00a0")

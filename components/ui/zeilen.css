@@ -1,7 +1,6 @@
 /* Große Linkliste. Gehört zu Zeilen.tsx. */
 .bahnen {
   container-type: inline-size;
-  border-top: 1px solid var(--color-tinte);
 }
 
 .bahn {
@@ -26,6 +25,11 @@
   line-height: 1.15;
   letter-spacing: -0.012em;
   hyphens: manual;
+  /* Unterstrichen heißt auf der ganzen Website: Das ist ein Link. */
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-rand);
+  text-underline-offset: 0.2em;
 }
 
 .bahn__text {
@@ -37,6 +41,10 @@
   .bahn:hover {
     background-position: 0 0;
     padding-inline: 1rem;
+  }
+
+  .bahn:hover .bahn__titel {
+    text-decoration-color: currentColor;
   }
 
   .bahn:hover .bahn__text {

@@ -14,7 +14,7 @@
   max-width: 42rem;
 }
 
-/* Quadrate wie in der Legende am Modell: Orange zeigt, wo wir arbeiten. */
+/* Quadrate wie an den Schritten. Gefüllt heißt ja, nur ein Rahmen heißt nein. */
 .punkte {
   display: grid;
   gap: 0.6875rem;
@@ -36,13 +36,9 @@
   background: var(--color-tinte);
 }
 
-.punkte[data-art="ja"] li::before {
-  background: var(--color-orange);
-}
-
 .punkte[data-art="nein"] li::before {
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--color-rand);
+  box-shadow: inset 0 0 0 1.5px var(--color-tinte);
 }
 
 .umfang {

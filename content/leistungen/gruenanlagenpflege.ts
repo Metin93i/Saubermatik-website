@@ -3,20 +3,22 @@ import type { ServiceContent } from "@/content/types";
 export const gruen: ServiceContent = {
   slug: "gruenanlagenpflege",
   path: "/leistungen/gruenanlagenpflege",
-  serviceType: "Grünanlagenpflege",
+  serviceType: "Gartenpflege und Grünanlagenpflege",
+  wo: "Wo pflegen wir Gärten und Außenanlagen?",
   meta: {
-    title: "Grünanlagenpflege im Zollernalbkreis",
+    title: "Gartenpflege und Grünanlagenpflege im Zollernalbkreis",
+    absoluteTitle: true,
     description:
-      "Grünanlagenpflege für Wohnanlagen und Firmen: Rasen, Hecken, Beete, Wege und Laub nach einem Jahresplan. Ohne Herbizide. Besichtigung und Angebot kostenlos.",
+      "Gartenpflege und Grünanlagenpflege für Wohnanlagen und Firmen: Rasen, Hecken, Beete, Wege und Laub nach einem Jahresplan. Ohne Herbizide. Angebot kostenlos.",
   },
   crumb: "Grünanlagenpflege",
-  h1: "Grünanlagenpflege",
+  h1: "Gartenpflege und Grünanlagenpflege",
   lead:
-    "Wir pflegen die Außenanlagen von Wohnanlagen und Firmen im Zollernalbkreis und in der Nachbarschaft: Rasen, Hecken, Beete, Wege und Laub. Grundlage ist ein Jahresplan, den wir mit Ihnen abstimmen. So wissen Sie, was wann gemacht wird. Auf Wunsch übernehmen wir im Winter auch das Räumen und Streuen.",
+    "Saubermatik pflegt die Außenanlagen von Wohnanlagen und Firmen: Rasen, Hecken, Beete, Wege und Laub. Grundlage ist ein Jahresplan, den wir mit Ihnen abstimmen. So wissen Sie, was wann gemacht wird.",
   bild: { scene: "objekt-gruen" },
   facts: [
     { term: "Für wen", text: "Wohnanlagen, Hausverwaltungen und Firmen" },
-    { term: "Grundlage", text: "Ein Jahresplan für Ihre Anlage" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
     { term: "Wildkraut", text: "Mechanisch oder thermisch, ohne Herbizide" },
     { term: "Im Winter", text: "Räumen und Streuen auf Wunsch" },
   ],
@@ -69,15 +71,12 @@ export const gruen: ServiceContent = {
     {
       id: "ablauf",
       title: "So starten wir",
-      layout: "breit",
       blocks: [
         {
-          kind: "schritte",
-          items: [
-            { title: "Ansehen", text: "Wir gehen über die Anlage und nehmen Flächen, Hecken und Beete auf." },
-            { title: "Jahresplan", text: "Sie bekommen ein Angebot mit den Arbeiten für das ganze Jahr." },
-            { title: "Pflege", text: "Wir kommen in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage." },
-            { title: "Jahresgespräch", text: "Auf Wunsch besprechen wir einmal im Jahr, was gut lief und was sich ändern soll." },
+          kind: "text",
+          text: [
+            "Wir gehen über die Anlage und nehmen Flächen, Hecken und Beete auf. Danach bekommen Sie ein Angebot mit den Arbeiten für das ganze Jahr. Wir kommen in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage.",
+            "Auf Wunsch besprechen wir einmal im Jahr, was gut lief und was sich ändern soll. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
       ],
@@ -85,6 +84,7 @@ export const gruen: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet Grünanlagenpflege?",
+      knopf: true,
       blocks: [
         {
           kind: "text",

@@ -76,7 +76,7 @@ export const unterhaltOderGrund: GuideContent = {
         {
           kind: "text",
           text: [
-            "Nicht jede Firma meint mit demselben Wort dieselbe Arbeit. Ein Beispiel ist die Reinigung nach dem Bauen. Sie heißt Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Die RAL-Gütegemeinschaft meint mit allen drei Wörtern dasselbe.",
+            "Für dieselbe Arbeit gibt es oft mehrere Namen. Die Reinigung nach dem Bauen heißt zum Beispiel Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Die RAL-Gütegemeinschaft meint mit allen drei Wörtern dasselbe. Nicht jede Firma hält sich daran.",
             "Achten Sie deshalb nicht auf den Namen. Lassen Sie sich aufschreiben, welche Arbeiten enthalten sind. Mehr dazu steht im Ratgeber [Reinigungsangebote vergleichen](/wissen/reinigungsangebote-vergleichen).",
           ],
         },
@@ -84,7 +84,7 @@ export const unterhaltOderGrund: GuideContent = {
     },
     {
       id: "leistungen",
-      title: "Beides bekommen Sie bei uns",
+      title: "Beides bekommen Sie bei Saubermatik",
       blocks: [
         {
           kind: "links",
@@ -114,10 +114,6 @@ export const unterhaltOderGrund: GuideContent = {
             {
               href: "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/leitfaden_zur_nachhaltigen_oeffentlichen_beschaffung_von_reinigungsdienstleistungen.pdf",
               title: "Umweltbundesamt: Leitfaden zu Reinigungsdienstleistungen (PDF)",
-            },
-            {
-              href: "https://gebaeudedienstleister-duesseldorf.de/wp-content/uploads/2022/04/Richtlinien_2019.pdf",
-              title: "Richtlinien des Gebäudereiniger-Handwerks, 2019 (PDF)",
             },
           ],
         },

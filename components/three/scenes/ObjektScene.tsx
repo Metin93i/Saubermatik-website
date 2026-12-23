@@ -39,7 +39,7 @@ const VIEWS: Record<ObjektBeat, Orbit> = {
   glas: { target: [-4.4, 5.9, 4.4], yaw: -24, pitch: 9, distance: 40 },
   innen: { target: [1.3, 7.2, 0.2], yaw: 28, pitch: 50, distance: 42 },
   gruen: { target: [9.3, 2.0, 1.4], yaw: 43, pitch: 21, distance: 34 },
-  winter: { target: [-3.0, 1.6, 7.2], yaw: -27, pitch: 19, distance: 32 },
+  winter: { target: [-1.9, 1.5, 7.9], yaw: 42, pitch: 14, distance: 25 },
   melden: { target: [-4.6, 1.75, 5.0], yaw: 21, pitch: 6, distance: 14 },
 };
 
@@ -122,8 +122,6 @@ function createModel() {
     drawPlants(b, M, Z);
     drawFurniture(b, M);
     b.at([-10.9, 0.06, 4.0], Math.PI / 2, () => drawCar(b, M, Z.paint));
-    // Eine Person geht vorbei. Sie zeigt den Maßstab.
-    b.at([3.4, SIDEWALK.y, 8.5], -Math.PI / 2, () => drawFigure(b, M, "gehen"));
   });
 
   // Schneehauben: liegen immer da, sichtbar nur im Winter.
@@ -247,6 +245,8 @@ const SNOW_LANES = 2;
 const SNOW_HEIGHT = 0.2;
 /** Dauer einer Runde: auf der einen Spur hin, auf der anderen zurück. */
 const SHOVEL_ROUND = 28;
+/** Im Standbild ist die Person auf dem Rückweg. Vorn ist der Weg schon frei. */
+const SHOVEL_START = 0.72;
 /** Strecke vor dem Eingang. So bleibt die Person auf jeder Bildschirmbreite im Bild. */
 const SHOVEL_X0 = -10.2;
 const SHOVEL_X1 = 4.4;
@@ -376,7 +376,7 @@ export default function ObjektScene({ progress, pointer, still }: SceneProps & {
   const ring = useRef<THREE.Mesh>(null);
 
   const winter = useRef(0);
-  const shovelPhase = useRef(0.18);
+  const shovelPhase = useRef(SHOVEL_START);
   const slatTilt = useRef(0.85);
   const started = useRef(false);
   const now = useRef<{ target: THREE.Vector3; yaw: number; pitch: number; distance: number }>({
@@ -506,7 +506,7 @@ export default function ObjektScene({ progress, pointer, still }: SceneProps & {
     }
 
     // Winterdienst: auf der vorderen Spur hin, auf der hinteren zurück.
-    shovelPhase.current = wrap(t / SHOVEL_ROUND + 0.18);
+    shovelPhase.current = wrap(t / SHOVEL_ROUND + SHOVEL_START);
     if (shovelPerson.current) {
       const u = shovelPhase.current;
       const forward = u < 0.5;
@@ -518,6 +518,9 @@ export default function ObjektScene({ progress, pointer, still }: SceneProps & {
       shovelPerson.current.position.set(mix(SHOVEL_X0, SHOVEL_X1, along) + (forward ? -lead : lead), SIDEWALK.y, z);
       shovelPerson.current.rotation.y = forward ? Math.PI / 2 : -Math.PI / 2;
     }
+
+    // Die Person mit dem Handy steht nur am Schild, wenn es ums Melden geht.
+    model.visitor.visible = p > 4.45;
 
     // Melde-QR: ruhiger Ring.
     if (ring.current) {

@@ -1,3 +1,4 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
 
@@ -8,18 +9,18 @@ export const hechingen: CityContent = {
   meta: {
     title: "Gebäudereinigung Hechingen: Büro, Praxis, WEG",
     description:
-      "Gebäudereinigung in Hechingen und acht Stadtteilen: Büro, Praxis, Treppenhaus, Glas und Winterdienst. Fester Plan und der Inhaber als Ansprechpartner.",
+      "Gebäudereinigung in Hechingen und acht Stadtteilen: Büro, Praxis, Treppenhaus, Glas und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Hechingen",
   h1: "Gebäudereinigung in Hechingen",
   lead:
-    "In Hechingen reinigen wir Büros, Praxen und Treppenhäuser nach einem festen Plan. Auf Wunsch übernehmen wir auch Fenster, Raffstores, Grünpflege und Winterdienst. Wir kommen in die Kernstadt und in alle acht Stadtteile. Unser Betrieb sitzt in Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Saubermatik reinigt in Hechingen Büros, Praxen und Treppenhäuser nach einem festen Plan. Auf Wunsch übernehmen wir auch Fenster, Raffstores, Gartenpflege und Winterdienst.",
   bild: { karte: "hechingen" },
   facts: [
     { term: "Wo", text: "Kernstadt und acht Stadtteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Außenanlage" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Angebot", text: "Kostenlos und unverbindlich" },
+    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
   ],
   sections: [
     {
@@ -48,6 +49,7 @@ export const hechingen: CityContent = {
         },
       ],
     },
+    leistungenIn("Hechingen"),
     {
       id: "winter",
       title: "Räumen und Streuen in Hechingen: Was gilt?",
@@ -116,8 +118,8 @@ export const hechingen: CityContent = {
   ],
   faq: [
     {
-      question: "Nur eine Straßenseite hat einen Gehweg. Wer muss räumen?",
-      answer: "In Hechingen sind dann nur die Anlieger auf der Seite mit dem Gehweg verpflichtet.",
+      question: "Reinigen Sie in Hechingen auch kleine Büros?",
+      answer: "Ja, vom Einzelbüro bis zur Gewerbefläche. Wir sehen uns die Räume an und machen einen Plan, der zu Größe und Nutzung passt.",
     },
     {
       question: "Bis wann muss der Gehweg am Sonntag frei sein?",

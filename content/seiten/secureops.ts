@@ -10,7 +10,7 @@ export const SECUREOPS: PageContent = {
   crumb: "SecureOps",
   h1: "SecureOps, unser Kundenportal",
   lead:
-    "SecureOps ist unser Kundenportal für Meldungen, Anfragen und Dokumente. Wer im Haus etwas bemerkt, scannt einen QR-Code und schreibt uns direkt. Als Kunde sehen Sie Ihre Anfragen mit Status und finden Ihre Dokumente an einem Ort. Das Portal gehört zu unserer Leistung und kostet nicht extra.",
+    "SecureOps ist das Kundenportal von Saubermatik. Wer im Haus etwas bemerkt, scannt einen QR-Code und schreibt uns direkt. Sie sehen Ihre Anfragen mit Status und finden Ihre Dokumente an einem Ort. Das gehört zu unserer Leistung und kostet nicht extra.",
   sections: [
     {
       id: "funktionen",

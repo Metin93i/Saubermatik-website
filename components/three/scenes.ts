@@ -111,7 +111,7 @@ export const SCENES = {
     shot: "hausmeister",
     poster: "/3d/objekt-hausmeister.webp",
     ...STAGE,
-    alt: "Modell: Eine Person stellt Mülltonnen an die Straße. Dahinter der Eingang des Gebäudes.",
+    alt: "Modell: Eine Person schiebt eine Mülltonne an die Straße. Drei weitere Tonnen stehen schon dort.",
   },
   "objekt-raeumen": {
     module: "objekt-still",

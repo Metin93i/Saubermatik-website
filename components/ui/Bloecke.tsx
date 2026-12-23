@@ -6,7 +6,6 @@ import { Schritte } from "@/components/ui/Schritte";
 import { Tabelle } from "@/components/ui/Tabelle";
 import { Zeilen } from "@/components/ui/Zeilen";
 import type { Block } from "@/content/types";
-import "./bloecke.css";
 
 /** Farben der Tücher. Nur hier, sie gehören nicht zur Gestaltung der Seite. */
 const TUCH = { rot: "#c63b32", gelb: "#f2c230", blau: "#3d78b8", gruen: "#4f9358" } as const;
@@ -73,6 +72,14 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
       );
     case "foto":
       return <Foto photo={block.photo} caption={block.caption} sizes="(min-width: 64rem) 28rem, 100vw" className="max-w-md" />;
+    case "fotos":
+      return (
+        <div className="grid grid-cols-2 items-start gap-4 sm:gap-6">
+          {block.photos.map((photo) => (
+            <Foto key={photo} photo={photo} ratio="3/4" sizes="(min-width: 64rem) 24rem, 50vw" />
+          ))}
+        </div>
+      );
     case "hinweis":
       return (
         <p className="hinweis">
@@ -84,7 +91,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
     case "quellen":
       return (
         <div className="quellen">
-          <p>Quellen, geprüft im {block.stand}:</p>
+          <p>Quellen, recherchiert im {block.stand}:</p>
           <ul>
             {block.items.map((q) => (
               <li key={q.href}>

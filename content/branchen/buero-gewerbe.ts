@@ -2,9 +2,9 @@ import type { AudienceContent } from "@/content/types";
 
 export const buero: AudienceContent = {
   slug: "buero-gewerbe",
-  objekt: "buero",
   path: "/zielgruppen/buero-gewerbe",
   serviceType: "Büroreinigung und Gewerbereinigung",
+  wo: "Wo reinigen wir Büros?",
   meta: {
     title: "Büroreinigung im Zollernalbkreis",
     description:
@@ -13,13 +13,13 @@ export const buero: AudienceContent = {
   crumb: "Büro und Gewerbe",
   h1: "Büroreinigung und Gewerbereinigung",
   lead:
-    "Wir reinigen Büros, Kanzleien, Läden und Gewerbeflächen im Zollernalbkreis und in der Nachbarschaft. In der Regel kommen wir in Randzeiten, früh morgens oder nach Feierabend. Was gereinigt wird, steht in einem Plan, den wir gemeinsam aufstellen. Wünsche und Änderungen klären Sie direkt mit dem Inhaber.",
+    "Saubermatik reinigt Büros, Kanzleien, Läden und Gewerbeflächen, in der Regel früh morgens oder nach Feierabend. Was gereinigt wird, steht in einem Plan. Wünsche und Änderungen klären Sie direkt mit dem Inhaber.",
   bild: { scene: "objekt-innen" },
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Umfang", text: "Fester Plan, jederzeit anpassbar" },
     { term: "Größe", text: "Vom Einzelbüro bis zur Gewerbefläche" },
-    { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
   ],
   sections: [
     {
@@ -84,6 +84,7 @@ export const buero: AudienceContent = {
     {
       id: "angebot",
       title: "So bekommen Sie schnell ein Angebot",
+      knopf: true,
       blocks: [
         {
           kind: "text",

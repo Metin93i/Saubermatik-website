@@ -25,14 +25,20 @@ function adresse(request: Request): string {
   return anschluss(request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || request.headers.get("x-real-ip") || "");
 }
 
-export function zuViele(request: Request, jetzt = Date.now()): boolean {
+function vergissAlte(jetzt: number) {
   for (const [ip, zeiten] of versuche) {
-    if (zeiten[zeiten.length - 1] < jetzt - ZEITRAUM_MS) versuche.delete(ip);
+    if (zeiten[zeiten.length - 1] <= jetzt - ZEITRAUM_MS) versuche.delete(ip);
   }
+}
+
+export function zuViele(request: Request, jetzt = Date.now()): boolean {
+  vergissAlte(jetzt);
   const ip = adresse(request);
   if (!ip) return false;
   const zeiten = (versuche.get(ip) ?? []).filter((t) => t > jetzt - ZEITRAUM_MS);
   if (zeiten.length >= HOECHSTENS) return true;
   versuche.set(ip, [...zeiten, jetzt]);
+  // Auch wenn danach niemand mehr etwas absendet, ist die Adresse nach zehn Minuten weg.
+  setTimeout(() => vergissAlte(Date.now()), ZEITRAUM_MS + 1000).unref();
   return false;
 }

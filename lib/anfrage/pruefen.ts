@@ -18,13 +18,18 @@ export type AnfrageDaten = {
   leistungen: string[];
   objektart: string;
   ort: string;
+  wunsch: string;
+  gebaeude: string;
   flaeche: string;
   etagen: string;
   wohnungen: string;
   anzahl: string;
   hoehe: string;
+  aussen: string;
+  raeumen: string;
   intervall: string;
   start: string;
+  termin: string;
   nachricht: string;
   name: string;
   firma: string;
@@ -111,13 +116,18 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
     leistungen: LEISTUNGEN.map((l) => l.value as string).filter((v) => fd.getAll("leistungen").includes(v)),
     objektart: auswahl(fd, "objektart", OBJEKTARTEN),
     ort: zeile(fd, "ort", 80),
+    wunsch: zeile(fd, "wunsch", 300),
+    gebaeude: zeile(fd, "gebaeude", 120),
     flaeche: auswahl(fd, "flaeche", FLAECHEN),
     etagen: zeile(fd, "etagen", 20),
     wohnungen: zeile(fd, "wohnungen", 20),
     anzahl: zeile(fd, "anzahl", 80),
     hoehe: auswahl(fd, "hoehe", HOEHEN),
+    aussen: zeile(fd, "aussen", 300),
+    raeumen: zeile(fd, "raeumen", 300),
     intervall: auswahl(fd, "intervall", INTERVALLE),
     start: auswahl(fd, "start", STARTS),
+    termin: zeile(fd, "termin", 80),
     nachricht: text(fd, "nachricht", 2000),
     name: zeile(fd, "name", 120),
     firma: zeile(fd, "firma", 160),
@@ -173,6 +183,17 @@ export function spamHinweise(fd: FormData): string[] {
   if (dauer > 0 && dauer < 3000) hinweise.push("in weniger als drei Sekunden gesendet");
   const links = (...felder: string[]) => felder.reduce((n, f) => n + (text(fd, f, 4000).match(/https?:\/\/|www\./gi)?.length ?? 0), 0);
   // Ein Link in der Nachricht kann stimmen. In Name, Ort oder Anzahl hat er nichts zu suchen.
-  if (links("nachricht", "thema", "text", "firma") > 1 || links("name", "ort", "etagen", "wohnungen", "anzahl", "telefon")) hinweise.push("Links im Text");
+  if (
+    links("nachricht", "thema", "text", "firma", "wunsch") > 1 ||
+    links("name", "ort", "gebaeude", "etagen", "wohnungen", "anzahl", "aussen", "raeumen", "termin", "telefon")
+  ) {
+    hinweise.push("Links im Text");
+  }
   return hinweise;
+}
+
+/** Die Seite unserer Website, von der aus jemand das Formular geöffnet hat. Alles, was nicht wie eine Adresse von uns aussieht, fällt weg. */
+export function seiteAus(fd: FormData): string | undefined {
+  const v = text(fd, "seite", 120);
+  return /^\/[a-z0-9/-]*$/.test(v) ? v : undefined;
 }

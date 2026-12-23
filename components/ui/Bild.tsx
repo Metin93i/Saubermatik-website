@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
-import { preload } from "react-dom";
+import { Vorladen } from "@/components/ui/Vorladen";
 import BILDER from "@/lib/config/bilder.json";
 
 export type BildSrc = keyof typeof BILDER;
@@ -19,20 +19,22 @@ export function Bild({ src, alt, sizes, vorrang = false, loading = vorrang ? "ea
   const { name, width, height, avif, webp } = BILDER[src];
   const srcSet = avif.map((breite) => `/bild/${name}-${breite}.avif ${breite}w`).join(", ");
   const ersatz = `/bild/${name}-${webp}.webp`;
-  if (vorrang) preload(ersatz, { as: "image", type: "image/avif", imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
   return (
-    <picture>
-      <source type="image/avif" srcSet={srcSet} sizes={sizes} />
-      <img
-        loading={loading}
-        decoding="async"
-        fetchPriority={vorrang ? "high" : undefined}
-        width={width}
-        height={height}
-        alt={alt}
-        src={ersatz}
-        {...rest}
-      />
-    </picture>
+    <>
+      {vorrang ? <Vorladen src={ersatz} srcSet={srcSet} sizes={sizes} /> : null}
+      <picture>
+        <source type="image/avif" srcSet={srcSet} sizes={sizes} />
+        <img
+          loading={loading}
+          decoding="async"
+          fetchPriority={vorrang ? "high" : undefined}
+          width={width}
+          height={height}
+          alt={alt}
+          src={ersatz}
+          {...rest}
+        />
+      </picture>
+    </>
   );
 }

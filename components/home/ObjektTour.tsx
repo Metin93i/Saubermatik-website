@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SceneFrame } from "@/components/three/SceneFrame";
 import { OBJEKT_STATIONS } from "@/components/three/scenes";
-import "./objekt-tour.css";
 
 const NAMES = ["Überblick", "Glas", "Innen", "Außen", "Winter", "Melden"];
+const MELDEN = NAMES.indexOf("Melden");
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -96,7 +96,7 @@ export function ObjektTour({ hero, children }: { hero: ReactNode; children: Reac
           <span aria-hidden className="tour__wisch" />
         </div>
         <div className="tour__leiste">
-          <p className="tour__legende">Orange zeigt, wo wir arbeiten.</p>
+          <p className="tour__legende">{active === MELDEN ? "Blau gehört zu SecureOps." : "Orange zeigt, wo wir arbeiten."}</p>
           <ol className="tour__stationen">
             {NAMES.map((name, i) => (
               <li key={name}>

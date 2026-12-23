@@ -7,7 +7,6 @@ import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Liste, Sende
 import { springeZumFehler, useFormular } from "@/components/anfrage/useFormular";
 import { FLAECHEN, HOEHEN, INTERVALLE, KANAELE, LEISTUNGEN, OBJEKTARTEN, STARTS, ZEITEN, type Kanal } from "@/lib/anfrage/felder";
 import { SCHRITT_VON, pruefeAnfrage } from "@/lib/anfrage/pruefen";
-import "./formular.css";
 
 type SchrittNr = 1 | 2 | 3;
 const SCHRITTE = ["Leistung", "Umfang", "Kontakt"] as const;
@@ -17,13 +16,20 @@ const FORM_ID = "kontakt-anfrage";
 /** Kommt das Skript der Seite nicht an, stehen nach sechs Sekunden alle Fragen untereinander. Dann lässt sich das Formular auch so absenden. */
 const NOTFALL = `setTimeout(function(){var f=document.getElementById("${FORM_ID}");if(f&&!f.dataset.bereit)f.dataset.alles="ja"},6000)`;
 
+type Leistung = (typeof LEISTUNGEN)[number]["value"];
+
 /** Welche Fragen zu welcher Leistung passen. */
-const FUER = {
+const FUER: Record<string, readonly Leistung[]> = {
+  wunsch: ["sonstiges"],
   flaeche: ["unterhaltsreinigung", "grundreinigung"],
   haus: ["treppenhausreinigung", "hausmeisterservice"],
   anzahl: ["fenster-glasreinigung", "raffstore-lamellenreinigung"],
   hoehe: ["fenster-glasreinigung", "raffstore-lamellenreinigung", "fassadenreinigung"],
+  aussen: ["gruenanlagenpflege", "winterdienst"],
+  raeumen: ["entruempelung"],
 };
+/** Hier ist „Wie oft?“ keine sinnvolle Frage: Der Winterdienst richtet sich nach dem Wetter, geräumt wird einmal. */
+const OHNE_TURNUS: readonly string[] = ["winterdienst", "entruempelung"] satisfies readonly Leistung[];
 
 function hoereAdresse(cb: () => void) {
   window.addEventListener("popstate", cb);
@@ -79,13 +85,15 @@ export function Anfrageformular() {
   const [eigene, setEigene] = useState<readonly string[] | null>(werte.leistungen ?? null);
   const [eigenesObjekt, setEigenesObjekt] = useState<string | null>(werte.objektart?.[0] ?? null);
   const [kanal, setKanal] = useState<Kanal>((werte.kanal?.[0] as Kanal | undefined) ?? "email");
+  const [start, setStart] = useState(werte.start?.[0] ?? "");
   const titel = useRef<(HTMLHeadingElement | null)[]>([]);
   const gewechselt = useRef<"" | "vor" | "zurueck">("");
 
   const leistungen = eigene ?? vorwahl.leistungen;
   const objektart = eigenesObjekt ?? vorwahl.objektart;
   /** Stehen alle Schritte untereinander, sind auch alle Fragen sichtbar. */
-  const passt = (welche: readonly string[]) => !bereit || alles || leistungen.some((l) => welche.includes(l));
+  const alleFragen = !bereit || alles;
+  const passt = (welche: readonly string[]) => alleFragen || leistungen.some((l) => welche.includes(l));
 
   // Was schon ausgewählt ist, bleibt: von vorhin, nach dem Neuladen oder aus der Zeit, bevor das Skript geladen war.
   useLayoutEffect(() => {
@@ -97,6 +105,7 @@ export function Anfrageformular() {
     if (da.has("leistungen")) setEigene([...new Set([...da.getAll("leistungen").map(String), ...neu])]);
     if (da.has("objektart")) setEigenesObjekt(String(da.get("objektart")));
     setKanal(da.get("kanal") as Kanal);
+    setStart(String(da.get("start") ?? ""));
     setAlles(Boolean(form.dataset.alles));
     setSchritt(schrittAusAdresse(form));
   }, [formRef, werte]);
@@ -229,6 +238,16 @@ export function Anfrageformular() {
         <div className="schritt" data-aktiv={schritt === 2 || undefined}>
           {kopf(2, "Erzählen Sie uns etwas mehr")}
           <p className="formular__text">Alles in diesem Schritt ist freiwillig. Was Sie nicht wissen, klären wir bei der Besichtigung.</p>
+          {passt(FUER.wunsch) ? <Eingabe name="wunsch" label={alleFragen ? "Etwas anderes: Was brauchen Sie?" : "Was brauchen Sie?"} maxLength={300} /> : null}
+          {objektart === "sonstiges" || alleFragen ? (
+            <Eingabe
+              name="gebaeude"
+              label={alleFragen ? "Etwas anderes: Was für ein Gebäude ist es?" : "Was für ein Gebäude ist es?"}
+              hinweis="Zum Beispiel Vereinsheim, Schule oder Halle."
+              maxLength={120}
+              className="feld--schmal"
+            />
+          ) : null}
           {passt(FUER.flaeche) ? <Auswahl name="flaeche" typ="radio" label="Wie groß ist die Fläche ungefähr?" wahl={FLAECHEN} spalten={3} /> : null}
           {passt(FUER.haus) ? (
             <div className="formular__paar formular__paar--kurz">
@@ -238,9 +257,12 @@ export function Anfrageformular() {
           ) : null}
           {passt(FUER.anzahl) ? <Eingabe name="anzahl" label="Wie viele Fenster oder Raffstores ungefähr?" maxLength={80} className="feld--schmal" /> : null}
           {passt(FUER.hoehe) ? <Auswahl name="hoehe" typ="radio" label="Wie hoch liegen die Flächen?" wahl={HOEHEN} spalten={2} /> : null}
+          {passt(FUER.aussen) ? <Eingabe name="aussen" label="Welche Flächen draußen sind es?" hinweis="Zum Beispiel 40 Meter Gehweg und 8 Stellplätze." maxLength={300} /> : null}
+          {passt(FUER.raeumen) ? <Eingabe name="raeumen" label="Was soll geräumt werden?" hinweis="Zum Beispiel ein Keller und drei Zimmer im 2. Stock." maxLength={300} /> : null}
           <div className="formular__paar">
-            <Liste name="intervall" label="Wie oft?" wahl={INTERVALLE} />
-            <Liste name="start" label="Ab wann?" wahl={STARTS} />
+            {alleFragen || leistungen.some((l) => !OHNE_TURNUS.includes(l)) ? <Liste name="intervall" label="Wie oft?" wahl={INTERVALLE} /> : null}
+            <Liste name="start" label="Ab wann?" wahl={STARTS} onWahl={setStart} />
+            {start === "termin" ? <Eingabe name="termin" label="Welcher Termin?" hinweis="Zum Beispiel 15. März oder Ende Mai." maxLength={80} /> : null}
           </div>
           <Dateien id="anfrage-dateien" />
           <Textfeld name="nachricht" label="Was sollten wir noch wissen?" hinweis="Zum Beispiel Zugang, gewünschte Zeiten oder Besonderheiten." rows={4} maxLength={2000} />

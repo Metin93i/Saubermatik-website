@@ -7,7 +7,7 @@ import { SITE_NAME } from "@/lib/config/site";
 /** Vorschaubilder für geteilte Links, 1200 × 630. Die Dateien baut scripts/vorschaubilder.mjs. */
 const STANDARDBILD = { url: "/og/saubermatik.jpg", alt: "Modell eines Bürogebäudes. Daneben steht: Gebäudereinigung im Zollernalbkreis." };
 
-function vorschaubild(bild?: Bild) {
+export function vorschaubild(bild?: Bild) {
   if (bild && "scene" in bild) return { url: `/og/${bild.scene}.jpg`, alt: SCENES[bild.scene].alt };
   if (bild && "photo" in bild) return { url: `/og/foto-${bild.photo}.jpg`, alt: PHOTOS[bild.photo].alt };
   return STANDARDBILD;

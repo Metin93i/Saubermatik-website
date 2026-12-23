@@ -27,7 +27,6 @@
 }
 
 .tabelle thead :is(th, td) {
-  border-bottom-color: var(--color-tinte);
   color: var(--color-grau);
   font-size: 0.9375rem;
   font-weight: 560;
@@ -66,10 +65,6 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-  }
-
-  .tabelle tbody {
-    border-top: 1px solid var(--color-tinte);
   }
 
   .tabelle tr {

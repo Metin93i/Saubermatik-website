@@ -4,7 +4,6 @@ import { Auswahl, DatenschutzLink, Eingabe, Falle, FormularKontext, Sendefehler 
 import { useFormular } from "@/components/anfrage/useFormular";
 import { ZEITEN } from "@/lib/anfrage/felder";
 import { pruefeRueckruf } from "@/lib/anfrage/pruefen";
-import "./formular.css";
 
 /** Kurzes Formular: Name, Nummer, passende Zeit. */
 export function Rueckruf() {

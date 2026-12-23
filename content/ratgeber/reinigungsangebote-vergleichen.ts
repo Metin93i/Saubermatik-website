@@ -7,7 +7,7 @@ export const angeboteVergleichen: GuideContent = {
   meta: {
     title: "Reinigungsangebote richtig vergleichen",
     description:
-      "So vergleichen Sie Angebote für Gebäudereinigung: gleiche Raumliste, Besichtigung, eingeplante Zeit und klarer Umfang. Mit Richtwerten und Checkliste.",
+      "So vergleichen Sie Angebote für Gebäudereinigung: gleiche Raumliste, Besichtigung, eingeplante Zeit und klarer Umfang. Mit Muster fürs Treppenhaus.",
   },
   crumb: "Angebote vergleichen",
   h1: "Reinigungsangebote vergleichen: Darauf kommt es an",
@@ -55,8 +55,37 @@ export const angeboteVergleichen: GuideContent = {
       ],
     },
     {
+      id: "muster",
+      title: "Muster: Leistungsverzeichnis für ein Treppenhaus",
+      layout: "breit",
+      blocks: [
+        {
+          kind: "text",
+          text: "So kann eine Liste für ein Wohnhaus aussehen. Übernehmen Sie, was passt, und ändern Sie den Rest. Geben Sie dann allen Firmen dieselbe Fassung.",
+        },
+        {
+          kind: "tabelle",
+          caption: "Muster für ein Leistungsverzeichnis im Treppenhaus eines Wohnhauses",
+          head: ["Bereich", "Arbeit", "Häufigkeit"],
+          rows: [
+            ["Eingang", "Boden wischen, Matte saugen, Türgriffe abwischen, Glas der Tür reinigen", "Jede Woche"],
+            ["Stufen und Podeste", "Kehren oder saugen, dann feucht wischen", "Jede Woche"],
+            ["Handläufe und Geländer", "Feucht abwischen", "Jede Woche"],
+            ["Aufzug", "Boden wischen, Tasten und Spiegel reinigen", "Jede Woche"],
+            ["Briefkästen, Klingeln, Lichtschalter", "Abwischen", "Einmal im Monat"],
+            ["Kellergang und Nebenräume", "Kehren, Spinnweben entfernen", "Einmal im Monat"],
+            ["Fenster im Treppenhaus", "Glas und Rahmen reinigen", "Zweimal im Jahr"],
+          ],
+        },
+        {
+          kind: "text",
+          text: "Schreiben Sie dazu: Adresse, Zahl der Etagen und Wohnungen, Boden und ungefähre Fläche. Und ob es im Haus Wasser und Strom gibt.",
+        },
+      ],
+    },
+    {
       id: "zeit",
-      title: "Rechnen Sie die Zeit nach",
+      title: "Rechnen Sie die\u00a0Zeit nach",
       blocks: [
         {
           kind: "text",
@@ -65,11 +94,11 @@ export const angeboteVergleichen: GuideContent = {
         {
           kind: "tabelle",
           caption: "Richtwerte der RAL-Gütegemeinschaft aus dem Jahr 2020",
-          head: ["Raum", "Quadratmeter je Stunde"],
+          head: ["Raum", "Fläche in einer Stunde"],
           rows: [
-            ["Büro", "160 bis 230"],
-            ["Toiletten und Waschräume", "60 bis 120"],
-            ["Treppenhaus", "130 bis 200"],
+            ["Büro", "160 bis 230 Quadratmeter"],
+            ["Toiletten und Waschräume", "60 bis 120 Quadratmeter"],
+            ["Treppenhaus", "130 bis 200 Quadratmeter"],
           ],
         },
         {
@@ -111,10 +140,11 @@ export const angeboteVergleichen: GuideContent = {
     {
       id: "bei-uns",
       title: "So bekommen Sie ein Angebot von uns",
+      knopf: true,
       blocks: [
         {
           kind: "text",
-          text: "Wir sehen uns die Räume an und hören zu. Danach bekommen Sie ein schriftliches Angebot. Darin steht, was wir tun, wie oft und was es kostet. Beides ist kostenlos und unverbindlich.",
+          text: "Saubermatik sieht sich die Räume an und hört zu. Danach bekommen Sie ein schriftliches Angebot. Darin steht, was wir tun, wie oft und was es kostet. Beides ist kostenlos und unverbindlich.",
         },
         {
           kind: "links",

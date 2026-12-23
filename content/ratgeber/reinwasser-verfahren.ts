@@ -51,13 +51,13 @@ export const reinwasser: GuideContent = {
         },
         {
           kind: "text",
-          text: "Keines der beiden ist immer besser. An vielen Gebäuden nutzen wir beides: außen die Stange, innen den Abzieher.",
+          text: "Keines der beiden ist immer besser. Saubermatik nutzt an vielen Gebäuden beides: außen die Stange, innen den Abzieher.",
         },
       ],
     },
     {
       id: "sicherheit",
-      title: "Sicherer, weil die Leiter oft wegfällt",
+      title: "Sicherer, weil die\u00a0Leiter oft wegfällt",
       blocks: [
         {
           kind: "text",
@@ -132,7 +132,7 @@ export const reinwasser: GuideContent = {
     {
       question: "Kann man auch Raffstores mit Reinwasser reinigen?",
       answer:
-        "Ja. WAREMA empfiehlt für seine Raffstores kalkarmes Wasser. Wir reinigen die Lamellen einzeln mit weichen Bürsten. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
+        "Ja, so arbeiten wir. Wir reinigen die Lamellen einzeln mit weichen Bürsten und spülen mit entmineralisiertem Wasser. WAREMA rät allgemein zu kalkarmem Wasser. Von Reinwasser spricht der Hersteller nicht. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
     },
     {
       question: "Geht das auch im Winter?",

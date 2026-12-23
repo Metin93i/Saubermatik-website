@@ -2,6 +2,7 @@
  * Echte Fotos von Einsätzen. Nur diese Bilder zeigen, keine Symbolbilder und keine KI-Bilder.
  * Die Bildzeile nennt nur, was zu sehen ist.
  *
+ * `width` und `height` gelten für das fertige Bild. `fensterfront` ist ein Ausschnitt, siehe `scripts/bilder.mjs`.
  * `einsatz-fensterreinigung-reinwasser.jpg` nicht verwenden: Dort ist eine fremde Werbetafel lesbar.
  */
 export const PHOTOS = {
@@ -14,9 +15,9 @@ export const PHOTOS = {
   },
   fensterfront: {
     src: "/images/einsatz-fensterreinigung-hero.jpg",
-    width: 836,
-    height: 1024,
-    alt: "Eine Person mit Saubermatik-Jacke reinigt die Fensterfront eines Gewerbegebäudes mit einer Teleskopstange. Ein Wasserschlauch liegt auf dem Hof.",
+    width: 512,
+    height: 800,
+    alt: "Eine Person mit Saubermatik-Jacke reinigt die Fensterfront eines Gewerbegebäudes mit einer Teleskopstange.",
     caption: "Glasfront an einem Gewerbegebäude.",
   },
   gruenpflege: {

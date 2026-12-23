@@ -1,5 +1,4 @@
 import type { SceneId } from "@/components/three/scenes";
-import type { Objektart } from "@/lib/anfrage/felder";
 import type { CityPageSlug, CitySlug } from "@/lib/config/cities";
 import type { PhotoId } from "@/lib/config/photos";
 import type { ServiceSlug } from "@/lib/config/services";
@@ -24,11 +23,13 @@ export type Block =
   /** Vier Tuchfarben für vier Bereiche. */
   | { kind: "tuecher"; items: readonly { farbe: "rot" | "gelb" | "blau" | "gruen"; title: string; text: Satz }[] }
   | { kind: "foto"; photo: PhotoId; caption?: string }
+  /** Zwei Fotos nebeneinander, im selben Ausschnitt. */
+  | { kind: "fotos"; photos: readonly [PhotoId, PhotoId] }
   /** Rechtlicher oder sachlicher Hinweis in ruhiger Form. */
   | { kind: "hinweis"; text: Satz }
   /** Haben alle Zeilen ein `bild`, steht links ein Schaufenster. Es zeigt das Bild der Zeile, auf die jemand zeigt. */
   | { kind: "links"; items: readonly Linkzeile[] }
-  /** Belege für Zahlen und Regeln. `stand` nennt, wann sie geprüft wurden. */
+  /** Belege für Zahlen und Regeln. `stand` nennt, wann sie recherchiert wurden. */
   | { kind: "quellen"; stand: string; items: readonly Quelle[]; zusatz?: string };
 
 export type Quelle = { href: string; title: string };
@@ -41,21 +42,33 @@ export type Abschnitt = {
   blocks: readonly Block[];
   /** „breit“: Überschrift oben, Inhalt über die ganze Breite. Sonst steht die Überschrift links. */
   layout?: "breit";
+  /** Knopf „Angebot anfragen“ zu diesem Abschnitt. Nur dort, wo es um Preis oder Angebot geht. */
+  knopf?: true;
+  /** Bild über die volle Breite nach diesem Abschnitt. Höchstens eines je Seite. */
+  danach?: Ansicht;
 };
 
 /** Ansicht des Modells oder echtes Foto. */
-export type Ansicht = { scene: SceneId; live?: boolean } | { photo: PhotoId; position?: string };
+export type Ansicht =
+  | { scene: SceneId; live?: boolean; position?: string }
+  /** `fahrt`: Im Seitenkopf fährt der Blick beim Scrollen von unten nach oben über das Foto. */
+  | { photo: PhotoId; position?: string; fahrt?: true };
 
 /** Was im Fenster des Seitenkopfs steht: Ansicht des Modells, echtes Foto oder Karte. */
 export type Bild = Ansicht | { karte: CitySlug };
 
 export type PageContent = {
   path: string;
-  meta: { title: string; description: string };
+  /** `absoluteTitle`: Der Titel ist schon lang genug. Der Zusatz „| Saubermatik“ entfällt. */
+  meta: { title: string; description: string; absoluteTitle?: true };
   /** Name im Seitenpfad. */
   crumb: string;
   h1: string;
-  /** Antwortet in 40 bis 70 Wörtern: was, für wen, wie, wo und wie es weitergeht. */
+  /**
+   * Die kurze Antwort: höchstens drei Sätze, etwa 220 Zeichen. Der Name „Saubermatik“ steht im ersten Satz.
+   * So passt der Seitenkopf aufs Handy, und eine KI-Suche kann den Text für sich allein zitieren.
+   * Ratgeber beantworten hier die Frage der Überschrift. Dort sind es bis zu 350 Zeichen.
+   */
   lead: Satz;
   bild?: Bild;
   /** Vier kurze Angaben unter dem Seitenkopf. */
@@ -68,18 +81,17 @@ export type PageContent = {
   updatedAt: string;
 };
 
-export type ServiceContent = PageContent & {
-  slug: ServiceSlug;
+/** Seiten zu einer Leistung oder Branche. Die Vorlage hängt die Liste der Orte an, siehe content/gebiet.ts. */
+type MitOrten = PageContent & {
   /** Bezeichnung der Leistung in den strukturierten Daten. */
   serviceType: string;
+  /** Überschrift der Ortsliste, als Frage. */
+  wo: string;
 };
 
-export type AudienceContent = PageContent & {
-  slug: string;
-  /** Diese Gebäudeart ist im Formular schon ausgewählt. */
-  objekt: Objektart;
-  serviceType: string;
-};
+export type ServiceContent = MitOrten & { slug: ServiceSlug };
+
+export type AudienceContent = MitOrten & { slug: string };
 
 export type CityContent = PageContent & {
   slug: CityPageSlug;

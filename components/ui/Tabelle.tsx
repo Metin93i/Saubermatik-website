@@ -1,5 +1,4 @@
 import { Satz } from "@/components/ui/Satz";
-import "./tabelle.css";
 
 /**
  * Tabelle mit Kopfzeile. Auf dem Handy wird jede Zeile zu einem kleinen Block.
@@ -9,7 +8,7 @@ export function Tabelle({ caption, head, rows }: { caption: string; head: readon
   // Lange Wörter im Tabellenkopf passen auf dem Handy nicht neben den Text. Dann stehen sie darüber.
   const langerKopf = head.slice(1).some((h) => h.split(/[\s-]/).some((wort) => wort.length > 15));
   return (
-    <table role="table" className="tabelle" data-spalten={head.length} data-kopf={langerKopf ? "lang" : undefined}>
+    <table role="table" className="tabelle linie-oben" data-spalten={head.length} data-kopf={langerKopf ? "lang" : undefined}>
       <caption>{caption}</caption>
       <thead role="rowgroup">
         <tr role="row">

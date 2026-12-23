@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
 import { Bild, type BildSrc } from "@/components/ui/Bild";
-import "./schaufenster.css";
 
 export type Auslage = { href: string; src: BildSrc; grund: string; position: string };
 

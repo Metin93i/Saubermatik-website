@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { REQUEST_HREF } from "@/lib/config/navigation";
+import { REQUEST_LABEL, anfrageLink, whatsappSatz } from "@/lib/config/navigation";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
 const OHNE_LEISTE = ["/kontakt", "/impressum", "/datenschutz"];
 
-const CELL = "flex min-h-14 items-center justify-center px-2 text-base font-bold";
+const CELL = "flex min-h-14 items-center justify-center px-1 text-center text-base leading-tight font-bold";
 
 /**
  * Leiste am unteren Rand auf dem Handy: anrufen, schreiben, anfragen.
@@ -45,15 +45,15 @@ export function MobileStickyCta() {
         away ? "translate-y-full" : ""
       }`}
     >
-      <div className="grid grid-cols-[1fr_1fr_1.25fr]">
+      <div className="grid grid-cols-[1fr_1.05fr_1.7fr]">
         <a href={getBusinessPhone().telHref} className={`${CELL} border-r border-linie`}>
           Anrufen
         </a>
-        <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={CELL}>
+        <a href={whatsappHref(whatsappSatz(pathname))} target="_blank" rel="noopener noreferrer" className={CELL}>
           WhatsApp
         </a>
-        <Link href={REQUEST_HREF} className={`${CELL} bg-orange`}>
-          Angebot
+        <Link href={anfrageLink(pathname)} className={`${CELL} bg-orange`}>
+          {REQUEST_LABEL}
         </Link>
       </div>
     </nav>

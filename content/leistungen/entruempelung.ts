@@ -4,20 +4,22 @@ export const entruempelung: ServiceContent = {
   slug: "entruempelung",
   path: "/leistungen/entruempelung",
   serviceType: "Entrümpelung und Haushaltsauflösung",
+  wo: "Wo räumen wir Wohnungen und Häuser?",
   meta: {
-    title: "Entrümpelung und Haushaltsauflösung",
+    title: "Entrümpelung und Haushaltsauflösung im Zollernalbkreis",
+    absoluteTitle: true,
     description:
       "Entrümpelung von Wohnung, Haus, Keller und Gewerbe: vorher ansehen, sortieren, räumen und besenrein übergeben. Zollernalbkreis und Umgebung. Angebot kostenlos.",
   },
   crumb: "Entrümpelung",
   h1: "Entrümpelung und Haushaltsauflösung",
   lead:
-    "Wir räumen Wohnungen, Häuser, Keller und Gewerberäume im Zollernalbkreis und in der Nachbarschaft und übergeben sie besenrein. Vorher gehen wir mit Ihnen durch die Räume und klären, was bleibt und was wegkann. Wertstoffe, Sperrmüll und Restmüll trennen wir. Container und Termine mit Entsorgern stimmen wir ab. Auf Wunsch reinigen wir die Räume danach gründlich.",
+    "Saubermatik räumt Wohnungen, Häuser, Keller und Gewerberäume und übergibt sie besenrein. Vor einer Wohnungsauflösung gehen wir mit Ihnen durch die Räume und klären, was bleibt. Auf Wunsch reinigen wir danach gründlich.",
   bild: { scene: "objekt-raeumen" },
   facts: [
-    { term: "Räume", text: "Wohnung, Haus, Keller und Gewerbe" },
+    { term: "Entsorgung", text: "Getrennt nach Wertstoffen, Sperrmüll und Restmüll" },
     { term: "Ergebnis", text: "Besenreine Übergabe" },
-    { term: "Danach", text: "Grundreinigung auf Wunsch" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
     { term: "Angebot", text: "Nach kostenloser Besichtigung" },
   ],
   sections: [
@@ -86,6 +88,7 @@ export const entruempelung: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet eine Entrümpelung?",
+      knopf: true,
       blocks: [
         {
           kind: "text",

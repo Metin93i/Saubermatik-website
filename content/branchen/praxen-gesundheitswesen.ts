@@ -2,24 +2,24 @@ import type { AudienceContent } from "@/content/types";
 
 export const praxen: AudienceContent = {
   slug: "praxen-gesundheitswesen",
-  objekt: "praxis",
   path: "/zielgruppen/praxen-gesundheitswesen",
   serviceType: "Praxisreinigung",
+  wo: "Wo reinigen wir Praxen?",
   meta: {
-    title: "Praxisreinigung im Zollernalbkreis",
+    title: "Praxisreinigung Zollernalbkreis und Tübingen",
     description:
       "Praxisreinigung nach Ihrem Hygieneplan: Wartezimmer, Behandlungsräume und Sanitär, in der Regel außerhalb der Sprechzeiten. Besichtigung und Angebot kostenlos.",
   },
   crumb: "Praxen und Gesundheitswesen",
   h1: "Praxisreinigung",
   lead:
-    "Wir reinigen Praxen im Zollernalbkreis und in der Nachbarschaft: Empfang, Wartezimmer, Behandlungsräume und Sanitärräume. Grundlage ist ein Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und mit welchen Mitteln, legen wir vorher gemeinsam fest.",
+    "Saubermatik reinigt Praxen nach einem Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und womit, legen wir vorher gemeinsam fest.",
   bild: { scene: "objekt-praxis" },
   facts: [
     { term: "Grundlage", text: "Ihr Hygieneplan" },
     { term: "Zeiten", text: "In der Regel außerhalb der Sprechzeiten" },
     { term: "Nachweis", text: "Auf Wunsch Protokoll als PDF" },
-    { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+    { term: "Gebiet", text: "Zollernalbkreis, Tübingen und Nachbarschaft" },
   ],
   sections: [
     {

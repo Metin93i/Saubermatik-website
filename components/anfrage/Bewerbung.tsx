@@ -3,7 +3,6 @@
 import { DatenschutzLink, Eingabe, Falle, FormularKontext, Sendefehler, Textfeld } from "@/components/anfrage/Felder";
 import { useFormular } from "@/components/anfrage/useFormular";
 import { pruefeBewerbung } from "@/lib/anfrage/pruefen";
-import "./formular.css";
 
 /** Kurze Bewerbung ohne Unterlagen. */
 export function Bewerbung() {

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
 import { AUDIENCE_CONTENT } from "@/content/branchen";
+import { ortsliste } from "@/content/gebiet";
 import { REGULAR_CITIES } from "@/lib/config/cities";
-import { requestHref } from "@/lib/config/navigation";
 import { serviceNode } from "@/lib/seo/jsonld";
 import { contentMeta } from "@/lib/seo/meta";
 
@@ -31,9 +31,8 @@ export default async function BranchePage({ params }: Props) {
   const content = await getContent(params);
   return (
     <Inhaltsseite
-      content={content}
+      content={{ ...content, sections: [...content.sections, ortsliste(content.wo, false)] }}
       parents={[{ name: "Branchen", path: "/zielgruppen" }]}
-      request={requestHref({ objekt: content.objekt })}
       nodes={[
         serviceNode({
           name: content.h1,

@@ -81,13 +81,20 @@ export function Textfeld({ name, label, hinweis, freiwillig, className = "", ...
   );
 }
 
-export function Liste({ name, label, hinweis, className = "", wahl }: Basis & { wahl: readonly Wahl[] }) {
+export function Liste({ name, label, hinweis, className = "", wahl, onWahl }: Basis & { wahl: readonly Wahl[]; onWahl?: (value: string) => void }) {
   const { feldId, vorher, beschrieben } = useFeld(name, hinweis);
   return (
     <div className={`feld ${className}`}>
       <label htmlFor={feldId}>{label}</label>
       <Hinweis id={feldId}>{hinweis}</Hinweis>
-      <select id={feldId} name={name} className="feld__eingabe" defaultValue={vorher?.[0] ?? ""} aria-describedby={beschrieben}>
+      <select
+        id={feldId}
+        name={name}
+        className="feld__eingabe"
+        defaultValue={vorher?.[0] ?? ""}
+        aria-describedby={beschrieben}
+        onChange={onWahl && ((e) => onWahl(e.currentTarget.value))}
+      >
         <option value="">Bitte wählen</option>
         {wahl.map((w) => (
           <option key={w.value} value={w.value}>

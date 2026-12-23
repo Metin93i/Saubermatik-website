@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useBereit } from "@/components/anfrage/useFormular";
 import { SecureOpsZeichen } from "./Zeichen";
-import "./melde-probe.css";
 
 const MELDUNGEN = [
   { id: "container", text: "Der Container ist voll", ort: "Müllraum" },

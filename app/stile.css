@@ -1,0 +1,24 @@
+/* Alle Stile der Website. Der Browser lädt so eine Datei statt zehn kleiner. Das spart am Handy fast eine halbe Sekunde.
+   Eine neue Stildatei hier eintragen, nicht im Baustein. Bei gleichem Gewicht gewinnt die spätere Zeile. */
+@import "./globals.css";
+@import "../components/site-header.css";
+
+@import "../components/ui/seitenkopf.css";
+@import "../components/ui/bildband.css";
+@import "../components/ui/bloecke.css";
+@import "../components/ui/zeilen.css";
+@import "../components/ui/tabelle.css";
+@import "../components/ui/schritte.css";
+@import "../components/ui/schaufenster.css";
+@import "../components/ui/verzeichnis.css";
+@import "../components/ui/rechtstext.css";
+@import "../components/ui/gebietskarte.css";
+@import "../components/ui/einsatzgebiet.css";
+
+@import "../components/three/scene-frame.css";
+@import "../components/home/objekt-tour.css";
+@import "../components/secureops/melde-probe.css";
+@import "../components/anfrage/formular.css";
+
+@import "./kontakt/kontakt.css";
+@import "./kontakt/danke/danke.css";

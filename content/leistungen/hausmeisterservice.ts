@@ -4,6 +4,7 @@ export const hausmeister: ServiceContent = {
   slug: "hausmeisterservice",
   path: "/leistungen/hausmeisterservice",
   serviceType: "Hausmeisterservice",
+  wo: "Wo übernehmen wir den Hausmeisterservice?",
   meta: {
     title: "Hausmeisterservice im Zollernalbkreis",
     description:
@@ -12,12 +13,12 @@ export const hausmeister: ServiceContent = {
   crumb: "Hausmeisterservice",
   h1: "Hausmeisterservice",
   lead:
-    "Wir kümmern uns um Wohnanlagen und Gewerbeobjekte im Zollernalbkreis und in der Nachbarschaft, die keinen eigenen Hausmeister haben. Wir gehen regelmäßig durch das Objekt, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden. Was dazugehört, steht in einem schriftlichen Plan. Arbeiten an Elektrik, Sanitär, Brandschutz und Sicherheitstechnik bleiben bei Fachbetrieben.",
+    "Saubermatik kümmert sich um Häuser, die keinen eigenen Hausmeister haben. Wir machen Kontrollgänge, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden. Was dazugehört, steht in einem schriftlichen Plan.",
   bild: { scene: "objekt-hausmeister" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG und Gewerbe" },
     { term: "Grundlage", text: "Schriftlicher Plan je Objekt" },
-    { term: "Meldungen", text: "Telefon, WhatsApp oder QR-Code im Haus" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
   ],
   sections: [
@@ -77,15 +78,12 @@ export const hausmeister: ServiceContent = {
     {
       id: "ablauf",
       title: "So starten wir an Ihrem Objekt",
-      layout: "breit",
       blocks: [
         {
-          kind: "schritte",
-          items: [
-            { title: "Rundgang", text: "Wir gehen mit Ihnen durch Haus und Außenanlage. Das ist kostenlos." },
-            { title: "Plan", text: "Wir halten Aufgaben, Abstände, Meldewege und Vertretung schriftlich fest." },
-            { title: "Übergabe", text: "Wir übernehmen Schlüssel und Kontakte. Die Bewohner erfahren, an wen sie sich wenden." },
-            { title: "Laufender Betrieb", text: "Wir arbeiten nach Plan und melden, was auffällt. Auf Wunsch bekommen Sie Protokolle als PDF." },
+          kind: "text",
+          text: [
+            "Wir gehen mit Ihnen durch Haus und Außenanlage. Das ist kostenlos. Aufgaben, Abstände, Meldewege und Vertretung halten wir schriftlich fest. Zum Start übernehmen wir Schlüssel und Kontakte. Die Bewohner erfahren, an wen sie sich wenden.",
+            "Danach arbeiten wir nach Plan und melden, was auffällt. Auf Wunsch bekommen Sie Protokolle als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
       ],
@@ -106,6 +104,7 @@ export const hausmeister: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet ein Hausmeisterservice?",
+      knopf: true,
       blocks: [
         {
           kind: "text",

@@ -38,11 +38,18 @@ export function organizationNode(): JsonLdNode {
       addressCountry: "DE",
     },
     areaServed: staedte(CITIES),
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: SITE_HOURS.days,
-      opens: SITE_HOURS.opens,
-      closes: SITE_HOURS.closes,
+    // Die Zeiten gelten fürs Telefon. Öffnungszeiten eines Ladens gibt es nicht.
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: getBusinessPhone().e164,
+      availableLanguage: "de",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: SITE_HOURS.days,
+        opens: SITE_HOURS.opens,
+        closes: SITE_HOURS.closes,
+      },
     },
   };
 }
@@ -94,14 +101,15 @@ export function serviceNode(input: {
   };
 }
 
-/** Für Ratgeber. Das Datum steht sichtbar auf der Seite. */
-export function articleNode(input: { headline: string; description: string; path: string; updatedAt: string }): JsonLdNode {
+/** Für Ratgeber. Das Datum steht sichtbar auf der Seite, das Bild ist das aus dem Seitenkopf. */
+export function articleNode(input: { headline: string; description: string; path: string; image: string; updatedAt: string }): JsonLdNode {
   return {
     "@type": "Article",
     "@id": `${absoluteUrl(input.path)}#artikel`,
     headline: input.headline,
     description: input.description,
     url: absoluteUrl(input.path),
+    image: absoluteUrl(input.image),
     dateModified: input.updatedAt,
     inLanguage: "de-DE",
     author: { "@id": orgId() },

@@ -4,6 +4,7 @@ export const fassade: ServiceContent = {
   slug: "fassadenreinigung",
   path: "/leistungen/fassadenreinigung",
   serviceType: "Fassadenreinigung",
+  wo: "Wo reinigen wir Fassaden?",
   meta: {
     title: "Fassadenreinigung im Zollernalbkreis",
     description:
@@ -12,10 +13,10 @@ export const fassade: ServiceContent = {
   crumb: "Fassadenreinigung",
   h1: "Fassadenreinigung",
   lead:
-    "Staub, Ruß, Algen und Moos lassen eine Fassade alt aussehen. Wir reinigen Flächen aus Glas, Metall, Klinker und Putz an Firmengebäuden und Wohnanlagen. Das Material bestimmt das Verfahren. Deshalb sehen wir uns die Fassade zuerst an. Danach bekommen Sie ein schriftliches Angebot. Bevor wir anfangen, testen wir an einer kleinen Stelle.",
-  bild: { photo: "glasfassade", position: "50% 92%" },
+    "Saubermatik reinigt Fassaden aus Glas, Metall, Klinker und Putz an Firmengebäuden und Wohnanlagen. Das Material bestimmt das Verfahren. Bevor wir anfangen, testen wir an einer kleinen Stelle.",
+  bild: { photo: "glasfassade", position: "50% 92%", fahrt: true },
   facts: [
-    { term: "Flächen", text: "Glas, Metall, Klinker und Putz" },
+    { term: "Schmutz", text: "Staub, Ruß, Algen und Moos" },
     { term: "Vorgehen", text: "Ansehen, testen, dann reinigen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
     { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
@@ -83,6 +84,7 @@ export const fassade: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet eine Fassadenreinigung?",
+      knopf: true,
       blocks: [
         {
           kind: "text",

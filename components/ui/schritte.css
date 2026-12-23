@@ -37,11 +37,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.schritte li:last-child .schritte__zahl {
-  background: var(--color-orange);
-  color: var(--color-tinte);
-}
-
 .schritte h3 {
   padding-top: 0.3125rem;
 }
@@ -53,8 +48,19 @@
 
 @media (min-width: 64rem) {
   .schritte--breit {
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 0;
+    grid-template-columns: repeat(var(--spalten, var(--n)), minmax(0, 1fr));
+    gap: 3rem 0;
+  }
+
+  /* Sechs Schritte stehen immer in zwei Reihen, fünf nur auf schmalen Rechnern. Sonst werden die Spalten zu eng. */
+  .schritte--breit[data-n="6"] {
+    --spalten: 3;
+  }
+
+  @media (max-width: 79.99rem) {
+    .schritte--breit[data-n="5"] {
+      --spalten: 3;
+    }
   }
 
   .schritte--breit li {
@@ -76,6 +82,17 @@
       animation-range: cover 12% cover 46%;
     }
 
+    /* Eine Nummer füllt sich, wenn die Linie bei ihr ankommt. Lesbar ist sie immer. */
+    .schritte__zahl {
+      animation: schritte-zahl steps(2, jump-none) both;
+      animation-timeline: view();
+      animation-range: cover 34% cover 36%;
+    }
+
+    .schritte li:first-child .schritte__zahl {
+      animation-range: cover 10% cover 12%;
+    }
+
     @media (min-width: 64rem) {
       .schritte--breit {
         view-timeline: --schritte block;
@@ -87,7 +104,25 @@
         animation-timeline: --schritte;
         animation-range: cover calc(18% + var(--i) * 32% / (var(--n) - 1)) cover calc(18% + (var(--i) + 1) * 32% / (var(--n) - 1));
       }
+
+      .schritte--breit li .schritte__zahl,
+      .schritte--breit li:first-child .schritte__zahl {
+        animation-timeline: --schritte;
+        animation-range: cover calc(17% + var(--i) * 32% / (var(--n) - 1)) cover calc(18% + var(--i) * 32% / (var(--n) - 1));
+      }
     }
+  }
+}
+
+@keyframes schritte-zahl {
+  from {
+    background: var(--color-weiss);
+    box-shadow: inset 0 0 0 2px var(--color-tinte);
+    color: var(--color-tinte);
+  }
+  to {
+    background: var(--color-tinte);
+    color: #fff;
   }
 }
 

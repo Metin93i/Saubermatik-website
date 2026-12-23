@@ -1,5 +1,7 @@
+import { Button } from "@/components/ui/Button";
 import { Schritte } from "@/components/ui/Schritte";
 import type { Schritt } from "@/content/types";
+import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
 
 const SCHRITTE: readonly Schritt[] = [
   {
@@ -25,6 +27,9 @@ export function Ablauf() {
           In drei Schritten zum Angebot
         </h2>
         <Schritte items={SCHRITTE} breit className="mt-10 lg:mt-16" />
+        <Button href={REQUEST_HREF} className="mt-10 lg:mt-14">
+          {REQUEST_LABEL}
+        </Button>
       </div>
     </section>
   );

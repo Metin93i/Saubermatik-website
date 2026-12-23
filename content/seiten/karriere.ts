@@ -9,7 +9,7 @@ export const KARRIERE = {
   },
   crumb: "Karriere",
   h1: "Bei uns arbeiten",
-  lead: "Zurzeit schreiben wir keine festen Stellen aus. Eine Initiativbewerbung ist jederzeit möglich. Dafür brauchen Sie keine Mappe. Ein paar Sätze und eine Telefonnummer reichen.",
+  lead: "Saubermatik schreibt zurzeit keine festen Stellen aus. Eine Initiativbewerbung ist jederzeit möglich. Dafür brauchen Sie keine Mappe, ein paar Sätze und eine Telefonnummer reichen.",
   updatedAt: "2026-12-23",
 } as const;
 

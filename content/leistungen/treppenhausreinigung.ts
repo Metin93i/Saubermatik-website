@@ -4,6 +4,7 @@ export const treppenhaus: ServiceContent = {
   slug: "treppenhausreinigung",
   path: "/leistungen/treppenhausreinigung",
   serviceType: "Treppenhausreinigung",
+  wo: "Wo reinigen wir Treppenhäuser?",
   meta: {
     title: "Treppenhausreinigung im Zollernalbkreis",
     description:
@@ -12,12 +13,12 @@ export const treppenhaus: ServiceContent = {
   crumb: "Treppenhausreinigung",
   h1: "Treppenhausreinigung",
   lead:
-    "Wir reinigen Treppenhäuser in Mehrfamilienhäusern und Gewerbeobjekten nach einem festen Plan. Dazu gehören Stufen, Podeste, Handläufe, Eingang und Briefkästen. Auf Wunsch nehmen wir Fenster, Keller und Waschraum dazu. Wir arbeiten für Hausverwaltungen, Eigentümergemeinschaften und Vermieter im Zollernalbkreis und in der Nachbarschaft.",
+    "Saubermatik reinigt Treppenhäuser in Mehrfamilienhäusern und Gewerbeobjekten nach einem festen Plan. Dazu gehören Stufen, Podeste, Handläufe, Eingang und Briefkästen. Auf Wunsch nehmen wir Fenster, Keller und Waschraum dazu.",
   bild: { scene: "objekt-treppenhaus" },
   facts: [
     { term: "Turnus", text: "Üblich ist jede Woche oder alle zwei Wochen" },
     { term: "Abrechnung", text: "Getrennt nach Objekt" },
-    { term: "Nachweis", text: "Auf Wunsch Protokoll als PDF" },
+    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
   ],
   sections: [
@@ -69,6 +70,7 @@ export const treppenhaus: ServiceContent = {
           text: "Ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV.",
         },
       ],
+      danach: { scene: "objekt-hausmeister" },
     },
     {
       id: "nachweis",
@@ -95,6 +97,7 @@ export const treppenhaus: ServiceContent = {
     {
       id: "kosten",
       title: "Was kostet die Treppenhausreinigung?",
+      knopf: true,
       blocks: [
         {
           kind: "text",
