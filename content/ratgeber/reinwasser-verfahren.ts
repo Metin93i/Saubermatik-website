@@ -57,7 +57,7 @@ export const reinwasser: GuideContent = {
     },
     {
       id: "sicherheit",
-      title: "Sicherer, weil niemand auf die Leiter muss",
+      title: "Sicherer, weil die Leiter oft wegfällt",
       blocks: [
         {
           kind: "text",

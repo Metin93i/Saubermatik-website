@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 import { mailAnBuero, mailBestaetigung, mailQuelle, type Mail } from "@/lib/anfrage/mails";
 import {
-  bestaetigungenHeute,
+  fruehereHeute,
   lies,
   liesAnhang,
   offeneNummern,
@@ -59,7 +59,7 @@ export async function verschicke(e: Eintrag, inhalte?: readonly Uint8Array[]): P
   // Keine Bestätigung bei Verdacht auf Missbrauch. Scheitert sie, zählt die Anfrage trotzdem als verschickt.
   if (e.art !== "anfrage" || !kunde || e.hinweise.length) return;
   try {
-    if ((await bestaetigungenHeute(kunde, e.nr)) >= MAX_BESTAETIGUNGEN_PRO_TAG) return;
+    if ((await fruehereHeute(e.nr, e.eingang, kunde)) >= MAX_BESTAETIGUNGEN_PRO_TAG) return;
     await sende(mailBestaetigung(e), { an: kunde, von: VON_KUNDE, antwortAn: buero, schluessel: `${e.nr}-kunde` });
   } catch (fehler) {
     protokoll(e.nr, `Bestätigung nicht verschickt (${fehler instanceof Error ? fehler.message : "unbekannt"})`);

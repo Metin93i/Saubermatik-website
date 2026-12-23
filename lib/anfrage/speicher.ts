@@ -117,16 +117,22 @@ export async function offeneNummern(): Promise<string[]> {
   return nummern("offen");
 }
 
-/** Wie oft diese Adresse heute schon eine Bestätigung bekommen hat. Schutz vor Missbrauch. */
-export async function bestaetigungenHeute(email: string, nr: string): Promise<number> {
-  const heute = nr.slice(0, 9);
-  let n = 0;
-  for (const andere of await nummern("gesendet")) {
-    if (!andere.startsWith(heute)) continue;
-    const e = await lies("gesendet", andere);
-    if (e?.art === "anfrage" && e.daten.email.toLowerCase() === email.toLowerCase()) n++;
+/**
+ * Wie viele Anfragen heute schon vor dieser mit derselben E-Mail-Adresse kamen. Schutz vor Missbrauch.
+ * Zählt auch, was gerade noch verschickt wird. Sonst kämen viele gleichzeitige Anfragen am Limit vorbei.
+ */
+export async function fruehereHeute(nr: string, eingang: string, email: string): Promise<number> {
+  const tag = nr.slice(0, 9);
+  const fruehere = new Set<string>();
+  for (const ordner of ["versand", "offen", "gesendet"] as const) {
+    for (const andere of await nummern(ordner)) {
+      if (andere === nr || !andere.startsWith(tag)) continue;
+      const e = await lies(ordner, andere);
+      if (e?.art !== "anfrage" || e.hinweise.length || e.daten.email.toLowerCase() !== email.toLowerCase()) continue;
+      if (e.eingang < eingang || (e.eingang === eingang && andere < nr)) fruehere.add(andere);
+    }
   }
-  return n;
+  return fruehere.size;
 }
 
 /** Trägt die Antwort von der Dankeseite nach. `null`, wenn es die Anfrage nicht gibt oder schon eine Antwort da ist. */
