@@ -6,6 +6,7 @@ import { FitZoom, Stage } from "../kit/Stage";
 import type { SceneProps } from "../scene-types";
 import type { SceneModuleId } from "../scenes";
 import { loadScene } from "./loaders";
+import { Takt } from "./Takt";
 
 export type SceneRuntimeProps = SceneProps & {
   module: SceneModuleId;
@@ -15,7 +16,7 @@ export type SceneRuntimeProps = SceneProps & {
   safeAspect: number;
   /** Bis zu diesem Seitenverhältnis bleibt der linke Rand stehen. 0: immer mittig. */
   anchorAspect?: number;
-  /** false: Bildfolge anhalten (außerhalb des Sichtbereichs oder pausiert). */
+  /** false: Bewegung anhalten (außerhalb des Sichtbereichs oder pausiert). */
   running: boolean;
   /** Standbild-Modus: Die Zeit steht. Für die Erzeugung der Standbilder. */
   frozen?: boolean;
@@ -23,7 +24,10 @@ export type SceneRuntimeProps = SceneProps & {
   frozenTime?: number;
   /** Kleinere Schatten und Auflösung für schwächere Geräte. */
   lowPower?: boolean;
+  /** Das Modell läuft flüssig und darf das Standbild ablösen. */
   onReady?: () => void;
+  /** Das Gerät ist zu langsam für das Modell. */
+  onSlow?: () => void;
   /** Der Browser hat der Canvas die Grafikkarte entzogen. Dann zeigt der Rahmen wieder das Standbild. */
   onLost?: () => void;
 };
@@ -64,6 +68,7 @@ export default function SceneRuntime({
   frozenTime = 0,
   lowPower = false,
   onReady,
+  onSlow,
   onLost,
   progress,
   pointer,
@@ -76,13 +81,16 @@ export default function SceneRuntime({
   return (
     <Canvas
       shadows="variance"
-      frameloop={frozen ? "never" : running ? "always" : "never"}
+      frameloop="never"
       dpr={lowPower ? [1, 1.5] : [1, 1.75]}
       camera={{ position: cfg.position, fov: cfg.fov, near: 1, far: 300 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true }}
       resize={{ scroll: false, debounce: { scroll: 0, resize: 120 } }}
       onCreated={({ gl }) => {
-        gl.domElement.addEventListener("webglcontextlost", () => onLost?.(), { once: true });
+        // Auch beim normalen Abbau meldet der Browser einen Verlust. Dann ist die Zeichenfläche aber schon weg.
+        gl.domElement.addEventListener("webglcontextlost", () => {
+          if (gl.domElement.isConnected) onLost?.();
+        });
       }}
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       aria-hidden
@@ -93,13 +101,13 @@ export default function SceneRuntime({
         lightPosition={cfg.light}
         liveShadows={!frozen && Boolean(cfg.liveShadows)}
         shadowMapSize={lowPower ? 1024 : 2048}
-        onFirstFrame={frozen ? undefined : onReady}
         groundY={cfg.groundY}
       />
       <FitZoom safeAspect={safeAspect} anchorAspect={anchorAspect} />
       <LookAt target={cfg.target} />
-      {frozen ? <FrozenDriver time={frozenTime} onDone={onReady} /> : null}
       <Scene progress={progress ?? fixed} pointer={pointer} shot={shot} />
+      {/* Zuletzt, damit beim ersten Bild alles steht. */}
+      {frozen ? <FrozenDriver time={frozenTime} onDone={onReady} /> : <Takt running={running} onReady={onReady} onSlow={onSlow} />}
     </Canvas>
   );
 }

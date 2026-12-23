@@ -51,3 +51,8 @@ export function kitMaterials(): KitMaterials {
   if (!cache) cache = createMaterials();
   return cache;
 }
+
+/** Löst die geteilten Materialien vom Renderer. Der nächste lädt sie von selbst neu. */
+export function gibMaterialienFrei() {
+  if (cache) for (const m of Object.values(cache)) m.dispose();
+}

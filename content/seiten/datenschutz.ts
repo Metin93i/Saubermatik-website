@@ -85,7 +85,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         kind: "text",
         text: [
           `Sie können bis zu ${MAX_DATEIEN} Fotos oder PDF anhängen. Das ist freiwillig. Bitte achten Sie darauf, dass keine Personen und keine Kennzeichen zu sehen sind.`,
-          "Ihr Browser verkleinert Fotos, bevor er sie sendet. Dabei fallen Angaben zum Aufnahmeort weg. Ist JavaScript ausgeschaltet, kommt das Original bei uns an.",
+          "Ihr Browser verkleinert Fotos, bevor er sie sendet. Dabei fallen Angaben zum Aufnahmeort weg. Läuft in Ihrem Browser kein JavaScript, kommt das Original bei uns an.",
           "Die Dateien speichern und löschen wir zusammen mit Ihrer Anfrage.",
         ],
       },
@@ -178,6 +178,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         text: [
           "Diese Website setzt keine Cookies.",
           "Auf einigen Seiten bewegt sich ein Modell. Wenn Sie es anhalten, merkt sich Ihr Browser das unter dem Namen „sm-3d-pause“. Der Eintrag bleibt auf Ihrem Gerät und verschwindet, wenn Sie den Tab schließen. Das ist nötig, damit Ihre Einstellung gilt (§ 25 Abs. 2 Nr. 2 TDDDG).",
+          "Wenn Sie ein Formular anfangen und kurz auf eine andere Seite gehen, bleiben Ihre Eingaben erhalten. Sie stehen nur im Arbeitsspeicher des offenen Tabs. Wenn Sie die Seite neu laden oder den Tab schließen, sind sie weg.",
         ],
       },
     ],
@@ -188,7 +189,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
     blocks: [
       {
         kind: "text",
-        text: "Das Modell zeichnet Ihr Browser selbst. Vorher prüft er, ob Ihr Gerät schnell genug ist und ob Sie weniger Bewegung oder weniger Daten eingestellt haben. Sonst sehen Sie ein Standbild. Das Ergebnis bleibt auf Ihrem Gerät. An uns wird nichts übertragen.",
+        text: "Das Modell zeichnet Ihr Browser selbst. Vorher prüft er, ob Ihr Gerät dafür geeignet ist und ob Sie weniger Bewegung oder weniger Daten eingestellt haben. Beim Start misst er, ob das Modell flüssig läuft. Sonst sehen Sie ein Standbild. Das Ergebnis bleibt auf Ihrem Gerät. An uns wird nichts übertragen.",
       },
     ],
   },

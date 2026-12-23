@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import type { V3 } from "../scene-types";
 import { buildEnvironment } from "./env";
+import { gibFormenFrei } from "./geo";
+import { gibMaterialienFrei } from "./materials";
 
 // Weiche Schatten (VSM) lassen an Kanten etwas Licht durchscheinen. Eine höhere Schwelle verhindert helle Säume.
 const chunk = THREE.ShaderChunk as { shadowmap_pars_fragment: string };
@@ -13,25 +15,28 @@ chunk.shadowmap_pars_fragment = chunk.shadowmap_pars_fragment.replace(
   "( softness_probability - 0.55 ) / ( 0.97 - 0.55 )",
 );
 
+/** Geteilte Formen und Materialien vom Renderer lösen. Sonst hält three.js ihn nach dem Verlassen der Seite im Speicher. */
+function gibGeteiltesFrei() {
+  gibFormenFrei();
+  gibMaterialienFrei();
+}
+
 type StageProps = {
   /** Halbe Kantenlänge des Schattenbereichs um den Ursprung. */
   extent?: number;
   lightPosition?: V3;
   /** true: Schatten laufen mit bewegten Teilen mit. false: Schatten einmal rechnen. */
   liveShadows?: boolean;
-  /** Wird nach dem ersten fertigen Bild einmal gerufen. */
-  onFirstFrame?: () => void;
   shadowMapSize?: number;
   /** Höhe der unsichtbaren Fläche, die den Schatten des Modells auffängt. */
   groundY?: number;
 };
 
 /** Tageslicht, weiche Schatten und Farbwiedergabe für alle Modelle. */
-export function Stage({ extent = 18, lightPosition = [-13, 24, 15], liveShadows = false, onFirstFrame, shadowMapSize = 2048, groundY }: StageProps) {
+export function Stage({ extent = 18, lightPosition = [-13, 24, 15], liveShadows = false, shadowMapSize = 2048, groundY }: StageProps) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const frames = useRef(0);
-  const told = useRef(false);
 
   useEffect(() => {
     gl.toneMapping = THREE.NeutralToneMapping;
@@ -55,11 +60,9 @@ export function Stage({ extent = 18, lightPosition = [-13, 24, 15], liveShadows 
     // Stehende Schatten: in den ersten Bildern nachziehen, bis alles aufgebaut ist.
     if (!liveShadows && frames.current < 4) gl.shadowMap.needsUpdate = true;
     frames.current += 1;
-    if (!told.current && frames.current === 2) {
-      told.current = true;
-      onFirstFrame?.();
-    }
   });
+
+  useEffect(() => gibGeteiltesFrei, []);
 
   // Enger Tiefenbereich für die Schattenkarte. Sonst reicht ihre Genauigkeit nicht und Flächen beschatten sich selbst.
   const distance = Math.hypot(...lightPosition);

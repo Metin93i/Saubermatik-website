@@ -51,8 +51,19 @@ const PAUSE_KEY = "sm-3d-pause";
 const subscribeNever = () => () => {};
 const always = () => true;
 
+/** Einmal zu langsam heißt: Bis zum Neuladen bleiben alle Modelle Standbilder. */
+let zuLangsam = false;
+
+/** Rechnet hier eine Grafikkarte? Ohne sie, zum Beispiel bei Fernzugriff, würde das Modell die ganze Seite ausbremsen. */
+function hatGrafikkarte(): boolean {
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return Boolean(gl);
+}
+
 /** Darf dieses Gerät bewegtes 3D zeigen? Sonst bleibt das Standbild. */
 function canAnimate(): boolean {
+  if (zuLangsam) return false;
   if (!("WebGL2RenderingContext" in window)) return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
@@ -169,18 +180,24 @@ export function SceneFrame({
     let wait = 0;
     let leave = 0;
     let slow = 0;
-    // Auf dem Handy startet das Modell erst, wenn jemand scrollt oder tippt. Das spart Daten und Akku.
-    let touched = !lowPower;
+    // Das Modell startet erst, wenn jemand die Maus bewegt, scrollt oder tippt. Bis dahin steht das gleiche Bild da. Das spart Daten und Akku.
+    let touched = navigator.userActivation?.hasBeenActive ?? false;
     let pending = false;
     const ask = () => {
       if (!touched) {
         pending = true;
         return;
       }
+      // Erst hier prüfen, nicht schon beim Laden der Seite. Die Prüfung kostet einen Moment.
+      if (!hatGrafikkarte()) {
+        zuLangsam = true;
+        setFailed(true);
+        return;
+      }
       requestSlot(slot, limit, () => setGranted(true), priority);
       slow = window.setTimeout(() => setWaited(true), 3500);
     };
-    const signals = ["scroll", "pointerdown", "keydown"] as const;
+    const signals = ["scroll", "pointermove", "pointerdown", "keydown"] as const;
     const onSignal = () => {
       signals.forEach((name) => window.removeEventListener(name, onSignal));
       touched = true;
@@ -200,14 +217,17 @@ export function SceneFrame({
             else wait = window.setTimeout(ask, 200);
           }
         } else if (asked && !leave) {
-          // Kurz warten, damit schnelles Hin- und Herscrollen das Modell nicht ständig neu startet.
-          leave = window.setTimeout(() => {
-            leave = 0;
-            asked = false;
-            releaseSlot(slot, limit);
-            setGranted(false);
-            setReady(false);
-          }, 1500);
+          // Kurz warten, damit schnelles Hin- und Herscrollen das Modell nicht ständig neu startet. Handys brauchen den Speicher eher zurück.
+          leave = window.setTimeout(
+            () => {
+              leave = 0;
+              asked = false;
+              releaseSlot(slot, limit);
+              setGranted(false);
+              setReady(false);
+            },
+            lowPower ? 1500 : 10_000,
+          );
         }
       },
       { rootMargin: "120px 0px" },
@@ -245,6 +265,10 @@ export function SceneFrame({
     if (isPosterMode()) (window as unknown as { __sceneReady?: boolean }).__sceneReady = true;
   }, []);
   const onError = useCallback(() => setFailed(true), []);
+  const onSlow = useCallback(() => {
+    zuLangsam = true;
+    setFailed(true);
+  }, []);
 
   // Ohne bewegtes Modell zeigt die Bühne das Standbild der aktuellen Station.
   // Das entscheidet erst der Browser. Sonst lüden alle Besucher ein zweites Bild, das die meisten nie sehen.
@@ -293,11 +317,13 @@ export function SceneFrame({
                 fixedProgress={meta.progress}
                 safeAspect={meta.safe}
                 anchorAspect={meta.anchor}
-                running={inView && !paused}
+                // Auch ein angehaltenes Modell zeichnet zuerst ein Bild. Danach erscheint der Knopf zum Fortsetzen.
+                running={inView && !(paused && ready)}
                 frozen={frozen}
                 frozenTime={frozen ? posterTime() : 0}
                 lowPower={lowPower}
                 onReady={onReady}
+                onSlow={onSlow}
                 onLost={onError}
                 progress={progress}
                 pointer={parallax ? pointer : undefined}

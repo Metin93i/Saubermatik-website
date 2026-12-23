@@ -20,6 +20,11 @@ export function unitSphere() {
   return (sphere ??= new THREE.SphereGeometry(0.5, 28, 20));
 }
 
+/** Löst die geteilten Formen vom Renderer. Der nächste lädt sie von selbst neu. */
+export function gibFormenFrei() {
+  for (const g of [box, cyl, sphere]) g?.dispose();
+}
+
 /** Quader mit echten runden Kanten. Wird je Maß einmal gebaut und geteilt. */
 export function roundedBox(w: number, h: number, d: number, radius: number, segments = 3) {
   const key = `${w}|${h}|${d}|${radius}|${segments}`;

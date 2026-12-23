@@ -1,3 +1,7 @@
+2026-12-23 · 3d · Modell startet erst bei der ersten Bewegung, kommt nach dem Zurückscrollen wieder, bremst schwache Geräte nicht mehr aus und gibt seinen Speicher frei; Menü schließt beim Drehen des Tablets
+2026-12-23 · anfrage · Formular: Eingaben und Fotos bleiben beim Zurückgehen, Fehler führen zum richtigen Schritt, ohne JavaScript erscheinen alle Fragen auf einer Seite
+2026-12-23 · anfrage · Versand: abgelehnte Mails gehen in vereinfachter Form noch einmal raus, Bestätigung ohne frei getippten Text und höchstens dreimal je Adresse und Tag, Prüfadresse /api/lead/status, Deploy wird rot, wenn Anfragen nicht ankommen
+2026-12-23 · inhalte · Texte nach unabhängiger Prüfung überarbeitet: klarere Sätze, Fachangaben genauer, feste Leerzeichen in Paragrafen und Normen
 2026-12-23 · doku · Regeln für Gestaltung in AGENTS.md neu, IST-Stand, Architektur, Deploy, Status und README nachgeführt; Dokumente zur früheren Website als veraltet markiert
 2026-12-23 · deploy · Nach einem erfolgreichen Deploy meldet ops/indexnow.mjs neue und geänderte Seiten an Bing und andere; ein Fehler dabei stört den Deploy nicht
 2026-12-23 · suche · Weiterleitungen für alle früheren Adressen, Sitemap mit echtem Änderungstag, llms.txt, robots.txt, Vorschaubilder, strukturierte Daten nur für sichtbare Angaben

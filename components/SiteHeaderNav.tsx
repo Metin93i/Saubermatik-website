@@ -32,6 +32,14 @@ export function SiteHeaderNav({ phone }: Props) {
     dialog.current?.close();
   }, [pathname]);
 
+  // Passt nach dem Drehen eines Tablets das große Menü in den Kopf, ist der Dialog überflüssig.
+  useEffect(() => {
+    const breit = window.matchMedia("(min-width: 64rem)");
+    const schliesse = () => dialog.current?.close();
+    breit.addEventListener("change", schliesse);
+    return () => breit.removeEventListener("change", schliesse);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {

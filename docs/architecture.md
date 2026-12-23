@@ -57,13 +57,16 @@ flowchart LR
   S --> V[E-Mail an das Büro]
   V -->|klappt| G[Bestätigung an den Kunden]
   V -->|klappt nicht| W[Wiederholen alle 10 Minuten]
+  W --> V
 ```
 
 - **Eine Schnittstelle für alles:** `app/api/lead/route.ts`. Das Feld `art` unterscheidet `anfrage`, `rueckruf` und `bewerbung`.
-- **Erst speichern, dann verschicken.** Fällt der Mailversand aus, geht keine Anfrage verloren.
-- **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
-- **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite.
-- **Schutz:** Nur Sendungen von der eigenen Seite, höchstens 8 je IP-Adresse in 10 Minuten, höchstens 3 Bestätigungen je Empfänger und Tag. Dateien werden am Inhalt erkannt, nicht am Namen. Verdächtige Anfragen werden markiert, nicht gelöscht. Sie bekommen keine Bestätigung.
+- **Erst speichern, dann verschicken.** Fällt der Mailversand aus, geht keine Anfrage verloren. Lehnt der Mail-Dienst eine Nachricht ab, geht sie noch einmal ohne Antwortadresse und dann ohne Anhänge hinaus. Eine vertippte Adresse oder ein kaputtes Foto hält so keine Anfrage auf.
+- **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet`, `defekt` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
+- **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
+- **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `ablage.ts`), nie auf dem Gerät.
+- **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
+- **Schutz:** Nur Sendungen von der eigenen Seite, höchstens 8 je IP-Adresse in 10 Minuten, höchstens 3 Bestätigungen je Empfänger und Tag. Die Bestätigung enthält nichts, was jemand frei eintippen konnte. Sonst ließe sich damit fremde Werbung verschicken. Dateien werden am Inhalt erkannt, nicht am Namen. Verdächtige Anfragen werden markiert, nicht gelöscht. Sie bekommen keine Bestätigung.
 - **Protokoll:** Im Serverlog stehen nur Nummer und Zustand, nie Namen oder Adressen.
 - **E-Mail:** Resend. Schlüssel und Empfänger stehen in `.env.local` auf dem Server, siehe `.env.example`.
 
@@ -98,9 +101,11 @@ Alle erzeugten Dateien gehören mit ins Repository. Auf dem Server läuft keines
 ## 3D
 
 - `components/three/scenes.ts` ist das Verzeichnis aller Ansichten mit Standbild, Format und Bildbeschreibung.
-- `SceneFrame.tsx` zeigt immer zuerst das Standbild. Das bewegte Modell lädt erst, wenn es sichtbar ist und das Gerät es schafft.
-- Kein bewegtes Modell bei „weniger Bewegung“, Datensparmodus, sehr langsamem Netz, zwei oder weniger Prozessorkernen oder ohne WebGL 2.
-- Der Pausenknopf am Modell gilt für alle Modelle der Seite.
+- `SceneFrame.tsx` zeigt immer zuerst das Standbild. Das bewegte Modell lädt erst, wenn es sichtbar ist und jemand die Maus bewegt, scrollt oder tippt.
+- Kein bewegtes Modell bei „weniger Bewegung“, Datensparmodus, sehr langsamem Netz, zwei oder weniger Prozessorkernen, ohne WebGL 2 oder ohne Grafikkarte.
+- `runtime/Takt.tsx` zeichnet Bild für Bild und misst dabei. Schafft das Gerät keine 24 Bilder je Sekunde, verschwindet das Modell und das Standbild bleibt bis zum Neuladen. Das nächste Bild beginnt erst, wenn die Grafikkarte mit dem vorigen fertig ist. So bleiben Klicks und Scrollen auch auf schwachen Geräten frei.
+- Der Pausenknopf am Modell gilt für alle Modelle der Seite. Ein angehaltenes Modell zeichnet nach dem Neuladen ein Bild und wartet dann.
+- Formen und Materialien in `kit/geo.ts` und `kit/materials.ts` sind geteilt. `Stage` gibt sie beim Verlassen der Seite frei. Neue geteilte Formen gehören in `gibFormenFrei()`, sonst bleibt der alte Renderer im Speicher.
 - `three` und `@react-three/fiber` laden nur auf der Startseite und auf der Raffstore-Seite.
 - `/modell/<kennung>?poster` zeigt eine Ansicht einzeln. Diese Adresse gibt es nur beim Entwickeln.
 
