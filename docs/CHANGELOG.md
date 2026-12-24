@@ -1,3 +1,5 @@
+2026-12-24 · bedienung · Das aufgeklappte Menü „Leistungen“ bleibt zu, wenn jemand mit der Zurück-Taste auf die Seite davor kommt
+2026-12-24 · anfrage · Kein Klick bricht mehr den Weg zur Dankeseite ab; eine Fehlermeldung, die das offene Menü verdeckt hat, kommt beim Weitergehen noch einmal ins Bild
 2026-12-23 · bedienung · Die Zurück-Taste stimmt auch nach einem Sprung auf derselben Seite, zum Beispiel aus dem Verzeichnis eines Ratgebers; die Fehlerseite steht immer oben im Bild und führt zu einer angefangenen Anfrage zurück
 2026-12-23 · anfrage · Fehlermeldungen kommen immer ins Bild, ein Doppelklick wählt nichts im nächsten Schritt aus, spät gewählte Fotos halten die nächste Anfrage nicht auf; Nummern wie „49 0151 …“ lassen sich aus der Mail anrufen
 2026-12-23 · anfrage · „Zurück“, Seitenwechsel oder Funkloch beim Senden: Es bleibt bei einer Anfrage, die Dankeseite kommt, eine Fehlermeldung steht immer im Bild; die Fehlerseite lädt nicht von selbst neu, solange eine Anfrage angefangen ist

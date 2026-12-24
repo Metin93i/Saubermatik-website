@@ -26,10 +26,10 @@ const offen = new Map<string, HTMLFormElement>();
 /** Das Senden ist gescheitert, als eine andere Seite offen war. Das Formular holt den Besucher zurück. */
 const zurueckgeholt = new Set<string>();
 /**
- * Die Antwort ist da, aber es lädt schon eine andere Seite, weil jemand kurz vorher auf einen Link getippt hat.
- * Verschwindet das Formular, geht es von dort weiter zur Dankeseite oder zurück zur Meldung. Sonst erfährt es niemand.
+ * Das Senden ist gescheitert, aber die Meldung hat noch niemand gesehen. Vielleicht lädt schon eine andere Seite oder das Menü ist offen.
+ * Verschwindet das Formular, geht es von dort zurück zur Meldung. Sonst hält jemand seine Nachricht für angekommen.
  */
-const beimVerlassen = new Map<string, () => void>();
+const ungesehen = new Map<string, () => void>();
 
 function werteAus(form: HTMLFormElement): Werte {
   const werte: Record<string, string[]> = {};
@@ -89,15 +89,43 @@ function holeMeldungInsBild(form: HTMLFormElement) {
   });
 }
 
-/** Wer nach der Meldung tippt, klickt oder „Zurück“ drückt, hat sie gesehen und darf gehen. */
-function bisGesehen(id: string, zurueckholen: () => void) {
+/** Steht die Meldung oder ein Fehler am Feld frei im Bild? Das offene Menü verdeckt sie. */
+function stehtFrei(form: HTMLFormElement): boolean {
+  const text = [...form.querySelectorAll<HTMLElement>(".formular__meldung, .feld__fehler")].find((t) => t.offsetParent);
+  if (!text) return false;
+  const lage = text.getBoundingClientRect();
+  return text.contains(document.elementFromPoint(lage.left + lage.width / 2, lage.top + lage.height / 2));
+}
+
+/** Wer die Meldung im Bild hatte und danach tippt, klickt oder „Zurück“ drückt, hat sie gesehen und darf gehen. */
+function bisGesehen(id: string, form: HTMLFormElement, zurueckholen: () => void) {
   const arten = ["pointerdown", "click", "keydown", "popstate"];
   const gesehen = () => {
-    if (beimVerlassen.get(id) === zurueckholen) beimVerlassen.delete(id);
+    if (ungesehen.get(id) === zurueckholen) ungesehen.delete(id);
     arten.forEach((art) => window.removeEventListener(art, gesehen, true));
   };
-  beimVerlassen.set(id, zurueckholen);
-  arten.forEach((art) => window.addEventListener(art, gesehen, true));
+  ungesehen.set(id, zurueckholen);
+  const uhr = setInterval(() => {
+    const nochOffen = ungesehen.get(id) === zurueckholen;
+    if (nochOffen && !stehtFrei(form)) return;
+    clearInterval(uhr);
+    if (nochOffen) arten.forEach((art) => window.addEventListener(art, gesehen, true));
+  }, 200);
+}
+
+/** Ein Link, ein Schritt im anderen Formular oder die Zurück-Taste bricht den Wechsel zur Dankeseite ab. Dann noch einmal dorthin, bis sie da ist. */
+function bisZurDankeseite(zumDank: () => void) {
+  const nochmal = (e: Event) => {
+    if (e.type === "popstate" || (e.target instanceof Element && e.target.closest("a, form"))) zumDank();
+  };
+  window.addEventListener("popstate", nochmal);
+  window.addEventListener("click", nochmal);
+  const uhr = setInterval(() => {
+    if (window.location.pathname !== DANKESEITE) return;
+    clearInterval(uhr);
+    window.removeEventListener("popstate", nochmal);
+    window.removeEventListener("click", nochmal);
+  }, 100);
 }
 
 type Antwort = { ok: true; ziel: string } | { ok: false; meldung: string; fehler?: Fehler };
@@ -137,7 +165,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
   const springen = useRef(false);
   const [werte] = useState<Werte>(() => angefangen.get(id)?.werte ?? LEER);
   const [fehler, setFehler] = useState<Fehler>({});
-  const { sendet, meldung, ziel } = useSyncExternalStore(
+  const { sendet, meldung, angekommen } = useSyncExternalStore(
     beobachteStand,
     () => liesStand(id),
     () => RUHE,
@@ -156,7 +184,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     seit.current = angefangen.get(id)?.seit ?? performance.now();
     return () => {
       if (offen.get(id) === form) offen.delete(id);
-      if (hatEingaben(id) && !liesStand(id).ziel) {
+      if (hatEingaben(id) && !liesStand(id).angekommen) {
         angefangen.set(id, { seit: seit.current, werte: werteAus(form) });
       } else {
         angefangen.delete(id);
@@ -164,9 +192,9 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
       }
       // Einen Augenblick später: Bei der Zurück-Taste wechselt Next.js die Seite, bevor bisGesehen() davon erfährt.
       setTimeout(() => {
-        const dannNoch = beimVerlassen.get(id);
-        beimVerlassen.delete(id);
-        dannNoch?.();
+        const zurueckholen = ungesehen.get(id);
+        ungesehen.delete(id);
+        zurueckholen?.();
       });
     };
   }, [id]);
@@ -178,14 +206,6 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     });
     return () => cancelAnimationFrame(bild);
   }, [id]);
-
-  // Wer „Zurück“ drückt, während die Dankeseite lädt, bricht den Wechsel ab. Dann noch einmal dorthin.
-  useEffect(() => {
-    if (!ziel) return;
-    const zumDank = () => router.replace(ziel);
-    window.addEventListener("popstate", zumDank);
-    return () => window.removeEventListener("popstate", zumDank);
-  }, [router, ziel]);
 
   // Nach einer Prüfung mit Fehlern: ins erste falsche Feld springen.
   useEffect(() => {
@@ -247,6 +267,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     fd.set("seite", seiteVorDemFormular());
     const hier = dieseAdresse();
     merkeEingabe(id);
+    ungesehen.delete(id);
     setzeStand(id, { sendet: true, meldung: "" });
     // Nach fünf Minuten holt Next.js die Seite neu. Sonst kostet das nichts.
     ladeVorab();
@@ -256,18 +277,13 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     window.removeEventListener("beforeunload", nichtSchliessen);
 
     if (antwort?.ok) {
-      const zumDank = () => router.push(antwort.ziel);
       angefangen.delete(id);
       vergissStand(id);
       onGesendet?.();
       // Steht noch ein Formular da, bleibt es gesperrt, bis die Dankeseite kommt.
-      if (offen.has(id)) {
-        setzeStand(id, { sendet: true, meldung: "", ziel: antwort.ziel });
-        beimVerlassen.set(id, () => {
-          if (window.location.pathname !== DANKESEITE) zumDank();
-        });
-      }
-      zumDank();
+      if (offen.has(id)) setzeStand(id, { sendet: true, meldung: "", angekommen: true });
+      router.push(antwort.ziel);
+      bisZurDankeseite(() => router.replace(antwort.ziel));
       return null;
     }
 
@@ -283,7 +299,7 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
       zurueckholen();
       return null;
     }
-    bisGesehen(id, zurueckholen);
+    bisGesehen(id, form, zurueckholen);
     // Fehler an einzelnen Feldern kann nur das Formular zeigen, das sie abgeschickt hat.
     const falsche = formRef.current ? antwort?.fehler : undefined;
     if (falsche && Object.keys(falsche).length) {
@@ -310,6 +326,6 @@ export function useFormular({ id, pruefe, ergaenze, onGesendet }: Optionen) {
     /** Für FormularKontext. */
     kontext: { id, fehler, werte, vergiss },
     /** Für das form-Element. Ohne JavaScript gehen die Daten direkt an den Server. Ist die Nachricht angekommen, nimmt es nichts mehr an. */
-    attribute: { action: ZIEL, method: "post", encType: "multipart/form-data", noValidate: bereit, inert: Boolean(ziel), onBlur, onChange } as const,
+    attribute: { action: ZIEL, method: "post", encType: "multipart/form-data", noValidate: bereit, inert: angekommen, onBlur, onChange } as const,
   };
 }

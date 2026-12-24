@@ -3,8 +3,8 @@
  * Liegt neben den Formularen, damit es einen Seitenwechsel übersteht. Nur im Arbeitsspeicher dieses Tabs, nie auf dem Gerät.
  */
 
-/** `ziel`: Die Nachricht ist angekommen, gleich kommt die Dankeseite. */
-export type Stand = Readonly<{ sendet: boolean; meldung: string; ziel?: string }>;
+/** `angekommen`: Die Nachricht ist beim Betrieb, gleich kommt die Dankeseite. */
+export type Stand = Readonly<{ sendet: boolean; meldung: string; angekommen?: boolean }>;
 export const RUHE: Stand = { sendet: false, meldung: "" };
 
 const staende = new Map<string, Stand>();

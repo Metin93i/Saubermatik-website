@@ -38,6 +38,8 @@ export function SiteHeaderNav({ phone }: Props) {
   // Offen gilt nur für die Seite, auf der geöffnet wurde. So schließt das Menü beim Seitenwechsel von selbst.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  // Sonst ginge es wieder auf, sobald jemand mit der Zurück-Taste auf diese Seite kommt.
+  if (openOn && !open) setOpenOn(null);
 
   useEffect(() => {
     dialog.current?.close();

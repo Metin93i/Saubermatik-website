@@ -81,7 +81,8 @@ flowchart LR
 - **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
 - **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `stand.ts`, `ablage.ts`), nie auf dem Gerät.
 - **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht. Das Formular bleibt gesperrt, bis die Dankeseite da ist, auch nach der Zurück-Taste (`stand.ts`).
-- **Wechsel genau im falschen Augenblick:** Kommt die Antwort, während schon eine andere Seite lädt, geht es von dort weiter zur Dankeseite oder zurück zur Meldung (`beimVerlassen` in `useFormular.ts`). Wer die Meldung gesehen hat und danach tippt, darf gehen.
+- **Klick genau im falschen Augenblick:** Die Dankeseite braucht im schwachen Netz etwa eine Sekunde. Bricht ein Link oder die Zurück-Taste den Wechsel ab, geht es noch einmal dorthin (`bisZurDankeseite` in `useFormular.ts`).
+- **Niemand geht, ohne die Meldung gesehen zu haben:** Scheitert das Senden, während schon eine andere Seite lädt oder das Menü die Meldung verdeckt, führt die Website dorthin zurück (`bisGesehen` in `useFormular.ts`). Wer die Meldung im Bild hatte und danach tippt, darf gehen.
 - **Funkloch:** Das Formular lädt seine eigene Seite beim ersten Eintrag vorab, etwa 6 KB. So klappt der Weg zurück zur Meldung auch ohne Netz.
 - **Doppelklick:** Nach jedem Schrittwechsel nimmt das Formular eine halbe Sekunde keine Klicks an. Sonst träfe der zweite Klick eine Antwort im nächsten Schritt (`ruhe` in `Anfrageformular.tsx`).
 - **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
