@@ -1,6 +1,6 @@
 # STATUS · saubermatik-website
 
-Stand: **2026-12-23** · Branch `claude/sweet-dirac-cgtxav`
+Stand: **2026-12-25** · Branch `claude/sweet-dirac-cgtxav`
 
 ## Wo wir stehen
 
@@ -15,6 +15,13 @@ Stand: **2026-12-23** · Branch `claude/sweet-dirac-cgtxav`
 - Neue Texte für 39 Seiten, davon sechs Ratgeber und sieben Orte mit geprüften Angaben.
 - Anfrage in drei Schritten, Rückruf und Bewerbung. Das Formular fragt nur, was zur Leistung passt. Anfragen werden gespeichert und dann verschickt.
 - Weiterleitungen für alle früheren Adressen.
+
+## Geprüft am 2026-12-25
+
+- Alle 39 Seiten in Firefox 162 und WebKitGTK (die Technik hinter Safari) bei vier Breiten: keine Fehler gefunden.
+- Anfrage mit Foto, Rückruf, Bewerbung und Menü in beiden Browsern. E-Mails gingen an einen nachgestellten Versanddienst.
+- Build und Formulare auch mit Node 24.
+- Noch offen: echtes iPhone und Safari auf dem Mac, echter Versand über Resend, das bewegte 3D-Modell auf einem Gerät mit Grafikkarte in Firefox und Safari, die Quellenlinks.
 
 ## Vor dem Livegang
 
