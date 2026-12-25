@@ -9,6 +9,9 @@ on:
     branches:
       - main
 
+# Der Lauf braucht keine Rechte auf das Repository. Er meldet sich nur per SSH am Server an.
+permissions: {}
+
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -17,12 +20,16 @@ jobs:
   deploy:
     name: Deploy via SSH
     runs-on: ubuntu-latest
-    # Nur bei grünem CI-Lauf — rote/abgebrochene CI-Runs triggern kein Deploy.
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    # Nur bei grünem CI-Lauf nach einem Push in diesem Repository.
+    # Ein Pull Request aus einer fremden Kopie darf nie deployen, auch wenn sein Zweig „main“ heißt.
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository }}
 
     steps:
       - name: Deploy on VPS
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17 # v1.2.0
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
