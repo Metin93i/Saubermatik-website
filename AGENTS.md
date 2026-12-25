@@ -2,7 +2,8 @@
 
 ## Stack
 
-- **Next.js 16.2.6** (App Router), **React 19**, **TypeScript 5**, **Tailwind CSS 4**, **npm**
+- **Next.js 16.5.3** (App Router), **React 19**, **TypeScript 5**, **Tailwind CSS 4**, **npm**
+- 3D: **three** und **@react-three/fiber** (nur für zwei Modelle, siehe „Gestaltung“)
 - Deploy: Hostinger-VPS, PM2-App **`saubermatik-web`** auf Port **3000**
   (siehe `ecosystem.config.js`, `.github/workflows/deploy.yml`)
 - Next.js 16 weicht von älterem Wissen ab — bei Unklarheit
@@ -13,6 +14,7 @@
 | Quelle | Rolle |
 |--------|--------|
 | `docs/AUDIT-WEBSEITE.md` | **IST**-Zustand. Bei Widerspruch zum Code: Audit nachführen. |
+| `docs/architecture.md` | Technik: Aufbau, Anfrageweg, Suche, Bilder, 3D. |
 | `docs/CHANGELOG.md` | **1 Zeile pro Schritt** (Pflicht): `YYYY-MM-DD · thema · Kurzbeschreibung` |
 
 ## Arbeitsregeln
@@ -42,35 +44,62 @@ Verboten im sichtbaren Frontend: leere Farb-/Deko-Flächen, rotierte Panels, ges
 
 Das Layout muss ohne Bild vollständig aussehen: Sektion einspaltig bzw. Text über die volle Inhaltsbreite. TODO-Vermerke gehören ausschließlich in Code-Kommentare oder `docs/`, nie ins UI.
 
-## Design-System Leitstand
+## Gestaltung
 
-Tokens (CSS-Variablen + Tailwind `@theme`):
+**Grundgedanke:** Eine seriöse Reinigungsfirma aus der Region. Ruhige Flächen, große klare Schrift, echte Fotos und ein weißes Architekturmodell. **Orange zeigt, wo wir arbeiten.**
+
+**Vorgaben des Inhabers (2026-12-23):** 3D sparsam. Die Seite muss seriös wirken. Animationen sind erlaubt. Keine Emojis. SecureOps steht im Hintergrund, wird aber gut erklärt.
+
+### Farben
+
+Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwind sind abgeschaltet.
 
 | Token | Wert | Rolle |
-|-------|------|--------|
-| `--nacht` | `#13181d` | Basis dunkel, Footer, dunkle Klammern |
-| `--anthrazit` | `#1e242e` | Karten / Verlauf auf dunkel |
-| `--navy` | `#0d2745` | SecureOps-Flächen |
-| `--secureops` | `#0066b3` | SecureOps-Interaktion |
-| `--glow` | `#67bfff` | Akzent hellblau, sparsam |
-| `--orange` | `#f47920` | CTA/Signal, **nur für Aktionen** |
-| `--text-dunkel` | `#cfd2d8` | Sekundärtext auf dunkel (Kontrast-Minimum) |
-| `--hell` | `#f6f7f9` | Helle Sektionsfläche |
+|-------|------|-------|
+| `tinte` | `#0e0f10` | Text und Knopflinien |
+| `papier` / `weiss` | `#f3f5f4` / `#ffffff` | Grundfläche / Wechselfläche |
+| `stein` | `#e6e8e5` | Hinweisfläche |
+| `grau` | `#4d5552` | Nebentext auf hell |
+| `linie` / `rand` | `#d2d8d5` / `#7d8683` | Trennlinien / Rahmen von Feldern |
+| `kohle` / `kohle-text` | `#161615` / `#b9bfbc` | Dunkle Flächen / Nebentext darauf |
+| `orange` / `orange-tief` | `#f47920` / `#e06a12` | Handlung und Arbeit / beim Überfahren |
+| `ops` / `ops-papier` / `ops-tinte` | `#0066b3` / `#e8f1f8` / `#0d2745` | Nur SecureOps |
+| `fehler` | `#b3261e` | Nur Fehler in Formularen |
 
-Regeln:
+- **Orange ist immer Fläche**, nie Schrift und nie eine dünne Linie auf hellem Grund. Auf Orange steht dunkle Schrift, nie weiße.
+- **Blau gehört nur zu SecureOps.**
+- Helle Schrift steht nur auf `kohle`, `ops` oder `ops-tinte`. Der Kontrast ist mindestens 4,5 zu 1.
+- Keine zusammengesetzten Klassennamen mit Farben (`` `bg-${farbe}` ``). Tailwind entfernt sie beim Build.
 
-- **Orange nur für Aktionen** (Buttons, aktive Signale, Spezialität-Badge).
-- **Navy = SecureOps-Welt** (Statuskarte, SecureOps-Sektionen, `/secureops`-Hero).
-- Raster nur über feste Flächen-Klassen (`.surface-nacht` / `.surface-hero` / `.surface-navy`).
-- Fonts: Space Grotesk (500/700) für alle Überschriften; Inter (400/500/600) als Body.
-- Buttons über `LeitstandButton`: `primary` · `secondary-on-dark` · `secondary-on-light`.
-- Bild-Fallback-Regel gilt weiter (kein Bildbereich ohne echtes Asset).
+### Schrift und Aufbau
 
-## Kontrast-Pflicht
+- Eine Schrift: **Archivo**, selbst gehostet in `app/fonts`. Überschriften sind breit und kräftig, auf dem Handy schmaler.
+- Keine Großbuchstaben als Stilmittel. „Meßstetten“ würde sonst zu „MESSSTETTEN“.
+- Keine kleinen Zeilen über Überschriften, keine Symbole neben Leistungen, keine Pfeile hinter Links, keine gleichförmigen Kartenraster.
+- Überschrift links, Inhalt rechts. Im Seitenkopf steht der Text links und ein Bildfenster rechts.
+- Lange Wörter dürfen in Überschriften nicht umbrechen. Nach einer Änderung an Größe oder Spalte bei 320, 1024 und 1920 Pixeln prüfen, zum Beispiel mit „Treppenhausreinigung“.
+- Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt überall **„Angebot anfragen“**.
 
-- Helle Textfarben (`text-white`, `text-text-dunkel`, `text-glow`) nur mit explizit dunklem Hintergrund (`surface-nacht` / `surface-hero` / `surface-navy` / `bg-navy` / `bg-nacht`) im selben Render-Baum.
-- Keine dynamisch zusammengesetzten Tailwind-Klassennamen mit Token-Farben (werden gepurged).
-- Nach jedem UI-PR Sichtprüfung durch den Inhaber auf `/`, `/secureops`, `/kontakt`.
+### 3D und Bewegung
+
+- **Genau zwei bewegte Modelle:** das Gebäude auf der Startseite und der Raffstore auf der Raffstore-Seite. Alle anderen Seiten zeigen Standbilder desselben Gebäudes, ein echtes Foto oder die Karte. Formulare bekommen kein 3D.
+- Das Modell ist weiß und grau. Orange ist nur die Stelle, an der gearbeitet wird. In jedem Bild ist höchstens eine Person zu sehen.
+- Ohne WebGL, bei wenig Leistung und bei „weniger Bewegung“ bleibt das Standbild stehen.
+- Bewegung läuft über CSS, ohne Animationsbibliothek. Alles ist auch ohne Animation sichtbar und nur innerhalb von `prefers-reduced-motion: no-preference` bewegt.
+- Titel und Hauptknopf erscheinen sofort. Die Seite übernimmt nie das Scrollen. Was länger als fünf Sekunden läuft, lässt sich anhalten.
+
+### Bilder
+
+- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos.
+- Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.
+
+### Nach jeder Änderung an der Oberfläche
+
+Sichtprüfung durch den Inhaber auf `/`, `/leistungen/raffstore-lamellenreinigung`, `/secureops` und `/kontakt`, am Handy und am Rechner.
+
+## Keine fremden Server
+
+Die Seite lädt nichts von anderen Anbietern: keine Schriften, Karten, Videos, Statistik oder Chats. Deshalb braucht sie kein Cookie-Banner. Die Regel ist in `next.config.ts` (Content-Security-Policy) technisch abgesichert und steht so in der Datenschutzerklärung. Wer das ändern will, braucht vorher einen Auftrag, einen neuen Abschnitt im Datenschutz und meist eine Einwilligung der Besucher.
 
 ## CI
 

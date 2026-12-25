@@ -1,5 +1,7 @@
 # Lead-Funnel Spezifikation (`components/LeadFunnel.tsx`)
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 ## Einbindung auf `/kontakt` (Dual-Funnel)
 
 - **Standard (`/kontakt`):** `LeadFunnel` (Kunden-Leads), Anker-ID **`kontakt-anfrage`**. Deep-Link von Unterseiten: **`/kontakt#kontakt-anfrage`**.

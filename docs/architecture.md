@@ -1,191 +1,168 @@
-# Architektur: Saubermatik Webplattform
+# Architektur der Website
 
-Technisches Referenzdokument (DDD). Dateibaum: `docs/project_structure.md`. Änderungen am Systemfluss **immer** hier und in den fachlichen Docs (`docs/site_architecture.md`, `docs/lead_funnel_spec.md`) nachziehen.
+Stand: 2026-12-23. Beschreibt die Technik hinter der neuen Gestaltung. Was auf den Seiten steht, zeigt `docs/AUDIT-WEBSEITE.md`. Regeln für Farben, Schrift, 3D und Bewegung stehen in `AGENTS.md` unter „Gestaltung“.
 
-## Tech-Stack
+## Kurz gesagt
 
-| Schicht | Technologie |
-|--------|-------------|
-| Framework | **Next.js 16** (App Router, RSC-first) |
-| Sprache | **TypeScript** (strict) |
-| Styling | **Tailwind CSS v4** (`@import "tailwindcss"`, `@theme` in `app/globals.css`) |
-| E-Mail (Transaktional) | **Resend** (`resend`-Paket, Node-Runtime in Route Handlers) |
-| Deployment-Ziel | **Hostinger VPS** (PM2 + Nginx); alternativ Vercel-kompatibel (keine DB im UI-Pfad) |
-| Security Headers | `next.config.ts` → `headers()` (u. a. `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) |
-| AEO | `app/llms.txt/route.ts` → `/llms.txt` (Plaintext aus `lib/seo/llms-content.ts`) |
-| Engagement | `components/EngagementCalculator.tsx` (`"use client"`) — Navboost/Dwell-Time |
-| Hero Quick-Search | `components/HeroQuickSearch.tsx` (`"use client"`) — B2B-Leiste Startseite → **Next.js Routing** (`/standorte/[city]/[service]`, `/standorte/[city]`, `/leistungen/[slug]`) |
-| Freshness | `lib/utils/date.ts`, `FreshnessBadge`, `dateModified` im globalen JSON-LD |
-| Lexikon | `app/wissen/*`, `lib/config/lexikon.ts` (Wiki 2.0, 8 Terms) |
-| B2B-Onboarding | `components/B2BOnboardingProcess.tsx`, `lib/seo/b2b-onboarding.ts` (HowTo JSON-LD) |
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4.
+- Alle Seiten entstehen beim Build als fertiges HTML. Dynamisch sind nur die Dankeseite und die Schnittstellen für Formulare.
+- Texte liegen als Daten in `content/`. Die Bausteine in `components/` zeigen sie an.
+- Die Seite lädt nichts von fremden Servern. Eine Content-Security-Policy sichert das ab.
 
-## Datenfluss: Lead-Erfassung (Kunde)
+## Ordner
 
-```mermaid
-flowchart LR
-  A[LeadFunnel Client] -->|POST JSON| B["/api/lead"]
-  B --> C[parseLeadSubmission]
-  C --> D{RESEND_API_KEY?}
-  D -->|nein| E[console.dir + HTTP 200 emailed:false]
-  D -->|ja| F[Resend.send]
-  F --> G[HTTP 200 emailed:true]
-```
+| Ordner | Inhalt |
+|--------|--------|
+| `app/` | Adressen der Website. Eine Seitendatei holt nur den passenden Inhalt und gibt ihn an einen Baustein. Dazu Stile und Schrift. |
+| `content/` | Alle Texte: `leistungen/`, `branchen/`, `orte/`, `ratgeber/`, `seiten/` und die Startseite. `gebiet.ts` baut die Listen der Orte und Leistungen. |
+| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Bildband, Schaufenster, Tabelle, Schritte, Fragen, Karte. |
+| `components/home/` | Startseite mit dem Rundgang am Gebäude. |
+| `components/three/` | 3D-Modelle, Bühne und das Verzeichnis aller Ansichten (`scenes.ts`). |
+| `components/anfrage/` | Formulare: Angebot, Rückruf, Bewerbung. |
+| `components/secureops/` | Beispielansicht des Kundenportals zum Ausprobieren. |
+| `lib/anfrage/` | Prüfen, Speichern und Verschicken von Anfragen. |
+| `lib/config/` | Stammdaten: Leistungen, Orte, Branchen, Telefon, Zeiten, Menü. |
+| `lib/seo/` | Titel, strukturierte Daten, Seitenliste, Weiterleitungen. |
+| `scripts/` | Werkzeuge für Bilder. Laufen nur von Hand. |
+| `ops/` | Deploy, nginx-Vorlage, Meldung neuer Seiten an Suchmaschinen. |
 
-1. Nutzer durchläuft **`components/LeadFunnel.tsx`** (Client): Leistung → Fläche → Timing → Kontakt (+ optionale Objekthinweise).
-2. **`POST /api/lead`** (`app/api/lead/route.ts`) parst den Body mit **`parseLeadSubmission`** (`lib/lead/submission.ts`).
-3. Bei konfiguriertem Key: HTML via **`buildGfLeadNotificationHtml`** / Betreff **`getLeadEmailSubject`** (`lib/lead/email.ts`), Absender **`RESEND_FROM_LIVE`**, Empfänger **`LEAD_EMAIL_RECIPIENT`** (Fallback `LEAD_NOTIFICATION_EMAIL`).
-4. Antwort: `{ ok, message, emailed? }` → UI zeigt Erfolg oder Hinweis.
+## Aufbau einer Seite
 
-## Datenfluss: Bewerbung (Karriere)
+Eine Unterseite ist ein Objekt vom Typ `PageContent` (`content/types.ts`): Titel, Beschreibung, H1, Einleitung, Abschnitte, Fragen und Abschluss. `components/ui/Inhaltsseite.tsx` macht daraus die Seite, `lib/seo/meta.ts` den Kopf für Suchmaschinen und `lib/seo/jsonld.ts` die strukturierten Daten.
 
-```mermaid
-flowchart LR
-  A[CareerForm Client] -->|POST JSON| B["/api/career"]
-  B --> C[parseCareerSubmission]
-  C --> D{RESEND_API_KEY?}
-  D -->|nein| E[console.dir + HTTP 200 emailed:false]
-  D -->|ja| F[Resend.send]
-  F --> G[HTTP 200 emailed:true]
-```
+Besonderheiten:
 
-- Validierung: **`lib/career/submission.ts`** (E-Mail-Format geteilt mit Lead über **`isValidEmailFormat`**).
-- Mail: **`lib/career/email.ts`** — Betreff `📝 BEWERBUNG: [Name]`, HTML-Layout für HR.
-- Empfänger-Priorität: **`CAREER_EMAIL_RECIPIENT`** → sonst **`LEAD_EMAIL_RECIPIENT`** → **`LEAD_NOTIFICATION_EMAIL`**.
+- Links im Text schreibt man als `[Text](/pfad)`.
+- Hat eine Linkliste zu jedem Eintrag ein Bild, zeigt sie automatisch das Schaufenster (`Schaufenster.tsx`).
+- `layout: "breit"` stellt die Überschrift über den Inhalt. `knopf: true` setzt „Angebot anfragen“ unter die Überschrift. Das gibt es nur dort, wo es um Preis oder Angebot geht.
+- `danach` zeigt nach einem Abschnitt ein Bild über die volle Breite (`Bildband.tsx`). Höchstens eines je Seite.
+- Seiten zu Leistungen und Branchen bekommen am Ende von selbst die Liste der Orte. Sie passt zu `areaServed` in den strukturierten Daten.
+- Ratgeber haben oben ein Verzeichnis ihrer Abschnitte (`Verzeichnis.tsx`).
+- Weiße und graue Abschnitte wechseln sich von selbst ab, auch bei den Fragen und bei „Passt dazu“.
+- `updatedAt` ist der echte Tag der letzten inhaltlichen Änderung. Er steht unten auf der Seite und in der Sitemap. Nie automatisch setzen.
 
-## Routing & Rendering
+### Rezepte
 
-- **SSG:** `app/leistungen/[slug]/page.tsx` — `generateStaticParams` aus **`LEISTUNG_SLUGS`** (ohne dedizierte Routen: `unterhaltsreinigung`, `fenster-glasreinigung`, `hausmeisterservice`, `gruenanlagenpflege`). Rendert **`LeistungFaqJsonLd`**, **`LeistungSgeTldr`** (SGE-Kurzblock), **`BreadcrumbJsonLd`**, **`SeoCrossLinks`** (`type="location"`).
-- **SSG:** `app/leistungen/hausmeisterservice/page.tsx`, `app/leistungen/gruenanlagenpflege/page.tsx` — **Deep-Content-Landings** (500+ Wörter, eigene Hero-Bilder aus **`lib/config/leistung-images.ts`**).
-- **SSG:** Alle **10 Leistungs-Slugs** aus **`lib/config/services.ts`** haben dedizierte Deep-Content-Routen unter `app/leistungen/[slug]/page.tsx` bzw. eigene Ordner – **`app/leistungen/[slug]/page.tsx`** (dynamisch) dient nur noch als Fallback (`notFound`).
-- **Deep-Content-Template:** **`components/LeistungDeepPage.tsx`** + **`lib/seo/leistung-deep-content.ts`** (6 Services); Unterhalt, Glas, Hausmeister, Grün manuell erweitert.
-- **Position-0-Tabellen:** **`components/SnippetBaitTable.tsx`** — Varianten pro Service (unterhalt, glas, treppenhaus, winterdienst, grundreinigung, fassade, entruempelung, sonstiges).
-- **SSG:** `app/zielgruppen/hausverwaltungen/page.tsx` — **B2B-Zielgruppen-Silo** (800+ Wörter) + **`Service`** JSON-LD (`lib/seo/hausverwaltungen-schema.ts`).
-- **SSG:** `app/standorte/[city]/page.tsx` — **16 Städte**, **600+ Wörter** via **`buildStandortDeepContent`**; Kernstädte mit **`LOCAL_ENTITIES_BY_CITY`** (Industry Mapping); **`LocalCityFaq`** + FAQPage JSON-LD; **`BreadcrumbJsonLd`**, **`SeoCrossLinks`**.
-- **SSG:** `app/standorte/[city]/[service]/page.tsx` — **160 Matrix-Routen** (16×10), **800+ Wörter** via **`buildMatrixDeepContent`** (`lib/seo/matrix-content.ts`); **`MatrixDeepPage`** mit **`EngagementCalculator`**, **`B2BOnboardingProcess`**, **`LeadFunnel`**; `generateStaticParams` aus **`generateMatrixStaticParams()`**.
-- **SSG:** `app/standorte/page.tsx` — **Standort-Hub** (`/standorte`): Liste aller City-Spokes + Stuttgart-Spezial.
-- **SSG:** `app/standorte/stuttgart/page.tsx` — **Hyper-Local Hub** (kein Eintrag in `STANDORT_CITIES`; feste Route, keine dynamische `[city]`-Kollision). **`SeoCrossLinks`** (`type="service"`).
-- **SSG:** `app/expertise/page.tsx` — EEAT-/Standards-Hub (statisch).
-- **Hybrid / dynamisch:** **`app/kontakt/page.tsx`** nutzt **`await searchParams`** für serverseitige Text-/Link-Weiche (Karriere vs. Kunde) und rendert das Formular rechts in **`Suspense`** mit Client-**`useSearchParams`** (`components/KontaktFormSwitch.tsx`), damit Client-Navigation und Doku-Vorgabe (Suspense + `useSearchParams`) erfüllt sind.
+| Vorhaben | Schritte |
+|----------|----------|
+| Text ändern | Datei in `content/` ändern, `updatedAt` auf den Tag setzen. |
+| Neuer Ratgeber | Datei in `content/ratgeber/` anlegen und in `index.ts` eintragen. Seite, Übersicht, Sitemap und llms.txt folgen von selbst. |
+| Neuer Ort mit eigener Seite | In `lib/config/cities.ts` `page: true` setzen und einen Inhalt in `content/orte/` anlegen. Nur mit eigenen Tatsachen zum Ort, nie als Kopie. |
+| Adresse einer Seite ändern | Alte Adresse in `lib/seo/redirects.ts` eintragen. Dort nichts löschen. |
+| Foto tauschen | Foto in `public/images` ablegen, in `lib/config/photos.ts` eintragen, `node scripts/bilder.mjs` ausführen. |
 
-## Formular-Logik: Kontaktseite
+## Stile
 
-| URL | Linke Spalte (Server) | Rechte Spalte (`Suspense` → `KontaktFormSwitch`) |
-|-----|------------------------|--------------------------------------------------|
-| `/kontakt` | Kunden-Copy | **`LeadFunnel`** (`#kontakt-anfrage`) |
-| `/kontakt?type=karriere` | Karriere-Copy + Link zurück | **`CareerForm`** (`#bewerbung`) |
+Alle Stile landen in einer Datei. `app/stile.css` ist die Liste, `app/globals.css` enthält Farben, Schrift, Raster und Knöpfe. Jeder Baustein hat seine eigene Stildatei daneben, zum Beispiel `components/ui/schritte.css`.
 
-- **`KontaktFormFallback`**: serverkompatibler Platzhalter; **`isCareer`** kommt aus demselben **`searchParams`**-Snapshot wie die linke Spalte, um UI-Flashes zu minimieren.
+- Eine neue Stildatei in `app/stile.css` eintragen und nicht im Baustein laden. Sonst holt jede Seite wieder viele kleine Dateien, bevor sie etwas zeigt. Außerdem hinge das Aussehen dann davon ab, von welcher Seite jemand kommt.
+- Farben und Abstände kommen aus den Werten in `globals.css`. Regeln dazu stehen in `AGENTS.md`.
 
-## Konfiguration „Single Source of Truth“
-
-- Leistungen inkl. Funnel-Kacheln: **`lib/config/services.ts`** → **`LEAD_SERVICE_TYPES`**, **`FUNNEL_SERVICE_OPTIONS`**, **`LEISTUNGEN_BY_SLUG`** (`lib/routes/leistungen.ts`).
-- Firmenadresse / Karte: **`lib/config/site.ts`**.
-- Lead-/Karriere-Submit: relative same-origin URLs **`/api/lead`** und **`/api/career`** (kein externes API-Host).
-- Telefon-Links: **`lib/phone.ts`** (`buildTelHref`).
-- JSON-LD **`OfferCatalog`**: aus **`SERVICES`** generiert (`lib/seo/global-jsonld.ts`, eingebunden über **`components/StructuredData.tsx`**) — neue Slugs erscheinen automatisch im Schema. Absolute URLs nutzen **`getSiteOrigin()`** (`lib/seo/site-origin.ts`).
-
-## Client-Bundle (bewusst minimal)
-
-| `"use client"` | Grund |
-|----------------|--------|
-| `HeroQuickSearch` | Service/Standort-Auswahl, **`useRouter().push`** zu Leistungs- oder Standort-Spoke |
-| `ClientLoginButton` | SaaS-Kundenlogin (`NEXT_PUBLIC_PLATFORM_URL`, neuer Tab) |
-| `LeadFunnel` | Multi-Step-State, `fetch`, liest optional Kalkulator-Prefill aus `sessionStorage` |
-| `CareerForm` | Formular-State, `fetch` |
-| `SiteHeaderNav` | Mobile-Menü, Scroll-Lock, Tastatur (Escape), **Hover-Prefetch** (`PrefetchLink`), **aria-label** auf Menü-Button |
-| `EngagementCalculator` | 3-Schritt-Kostenrechner (m² oder **WE** für MFH), Scroll + **sessionStorage**-Prefill zum Lead-Funnel |
-| `KontaktFormSwitch` | **`useSearchParams`** für `/kontakt`-Weiche |
-| `PrefetchLink` | `next/link` + `useRouter().prefetch` auf `pointerenter` für Kern-Routen (Header/Footer) |
-
-Alle übrigen Seiten unter `app/` sind Server Components (inkl. eingebundene **`SeoCrossLinks`**, **`BreadcrumbJsonLd`**, **`LeistungSgeTldr`**, **`B2BOnboardingProcess`**).
-
-## Enterprise B2B-Module (Datenfluss)
-
-```mermaid
-flowchart TB
-  subgraph config [Single Source]
-    L[lib/config/lexikon.ts]
-    O[lib/seo/b2b-onboarding.ts]
-  end
-  subgraph ui [Server Components]
-    W[app/wissen/term/page.tsx]
-    B[B2BOnboardingProcess]
-  end
-  subgraph seo [Discovery]
-    S[app/sitemap.ts]
-    H[HowTo JSON-LD]
-  end
-  L --> W
-  L --> S
-  O --> B
-  O --> H
-```
-
-- **Lexikon:** `LEXIKON_TERMS` erweitert → `generateStaticParams` auf **`/wissen/[term]`** rendert alle Spokes statisch; **`app/sitemap.ts`** mappt dieselbe Liste (keine Duplikation).
-- **HowTo:** `B2B_ONBOARDING_STEPS` speist UI-Timeline und `buildB2BOnboardingHowToJsonLd(pagePath)` — `pagePath` pro Einbindung (`/`, `/qualitaetsmanagement`) für korrekte Step-URLs.
-
-## Hero Trust-Stack (Startseite)
-
-**Layout:** Linker Hero-Stack unter CTAs — kompakt (`gap-2.5`), rechter Hero **`EngagementCalculator`** (`compact`).
-
-| Modul | Komponente | Zweck |
-|-------|------------|--------|
-| ESG | **`EsgComplianceStatement`** | Osmose, VAH, CSRD/ESG-Rohdaten |
-| App-Signal | **`AppMockup`** | Geneigtes Smartphone-Bild (QM-Dashboard) |
-
-## EngagementCalculator — WE-Modus (Hausverwaltung)
-
-| Schritt | Standard (Büro/Glas/Treppe) | B2B MFH (`hausverwaltung`) |
-|---------|-----------------------------|----------------------------|
-| 1 | Objekttyp-Kachel | Objekttyp-Kachel |
-| 2 | Slider **50–2500 m²** | Slider **4–100 WE** (Label: „Anzahl der Wohneinheiten (WE)“) |
-| 3 | `monthly = m² × ratePerSqm` | `monthly = WE × ratePerWe(WE)` mit Staffel **18 / 16 / 14 €** pro WE |
-| CTA | Scroll `#kontakt-anfrage` + Prefill | Scroll + Prefill; Link **`/zielgruppen/hausverwaltungen#kontakt-anfrage`** |
-
-Prefill-Key: **`saubermatik-calc-prefill`** → **`LeadFunnel`** setzt `objectNotes` und optional `serviceType`, dann entfernt den Key.
-
-## HeroQuickSearch — B2B-Routing-Leiste (Startseite)
-
-**Layout:** Volle Breite im Hero (`app/page.tsx`), **außerhalb** des 2-Spalten-Grids; Startseiten-Container **`max-w-[100rem]`** mit **`px-4 sm:px-8 lg:px-16`**. Hero-Grid: links Trust-Stack (Copy, CTAs, ESG, App-Mockup), rechts **`EngagementCalculator`** (`compact`, `lg:sticky`).
+## Anfragen
 
 ```mermaid
 flowchart LR
-  Q[HeroQuickSearch submit] --> R{Stadt gewählt?}
-  R -->|ja: Kernstadt-Slug| S["router.push /standorte/citySlug"]
-  R -->|Alle Standorte| H["router.push /standorte"]
-  R -->|nein: Region gesamt| L["router.push /leistungen/serviceSlug"]
+  F[Formular] -->|POST /api/lead| P[Prüfen]
+  P -->|Fehler| F
+  P --> S[Speichern auf dem Server]
+  S --> D[Dankeseite mit Nummer]
+  S --> V[E-Mail an das Büro]
+  V -->|klappt| G[Bestätigung an den Kunden]
+  V -->|klappt nicht| W[Wiederholen alle 10 Minuten]
+  W --> V
 ```
 
-| Feld | Quelle | Routing |
-|------|--------|---------|
-| Leistung | **`SERVICES`** | `/leistungen/[serviceSlug]` wenn keine Stadt |
-| Standort | **`QUICK_SEARCH_CITIES`** | `/standorte/[citySlug]` — **Priorität** vor Leistung |
-| „Alle Standorte“ | — | `/standorte` (Hub) |
-| CTA | „Jetzt finden“ | **`useRouter`** aus `next/navigation` (Client Component) |
+- **Eine Schnittstelle für alles:** `app/api/lead/route.ts`. Das Feld `art` unterscheidet `anfrage`, `rueckruf` und `bewerbung`.
+- **Erst speichern, dann verschicken.** Fällt der Mailversand aus, geht keine Anfrage verloren. Lehnt der Mail-Dienst eine Nachricht ab, geht sie noch einmal ohne Antwortadresse und dann ohne Anhänge hinaus. Eine vertippte Adresse oder ein kaputtes Foto hält so keine Anfrage auf.
+- **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet`, `defekt` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
+- **Fragen passen zur Leistung:** Schritt 2 zeigt nur, was zur Auswahl gehört. Beispiel: Beim Winterdienst fragt das Formular nach den Flächen draußen und nicht nach der Häufigkeit. Die Zuordnung steht oben in `Anfrageformular.tsx` (`FUER`).
+- **Vorauswahl:** Wer von einer Seite zu einer Leistung, Branche oder einem Ort kommt, findet das im Formular schon ausgewählt (`anfrageLink` in `lib/config/navigation.ts`). Jede Adresse trägt ihre Vorauswahl nur einmal ein. Was jemand selbst wählt, einträgt oder abwählt, bleibt.
+- **Herkunft:** Die Mail an das Büro nennt die Seite, von der aus jemand das Formular geöffnet hat (`herkunft.ts`). Rechtstexte zählen nicht mit.
+- **Störungen fallen auf:** `/api/lead/status` meldet, ob Anfragen im Büro ankommen. Der Deploy fragt dort nach, siehe `docs/deploy.md`.
+- **Eingaben bleiben erhalten**, wenn jemand kurz auf eine andere Seite geht. Sie stehen nur im Arbeitsspeicher des Tabs (`useFormular.ts`, `stand.ts`, `ablage.ts`), nie auf dem Gerät.
+- **Senden läuft weiter**, wenn jemand dabei die Seite wechselt. Klappt es, kommt die Dankeseite. Klappt es nicht, führt die Website zurück zum Formular und zeigt dort die Meldung. Eine zweite Anfrage entsteht dabei nicht. Das Formular bleibt gesperrt, bis die Dankeseite da ist, auch nach der Zurück-Taste (`stand.ts`).
+- **Klick genau im falschen Augenblick:** Die Dankeseite braucht im schwachen Netz etwa eine Sekunde. Bricht ein Link oder die Zurück-Taste den Wechsel ab, geht es noch einmal dorthin (`bisZurDankeseite` in `useFormular.ts`).
+- **Niemand geht, ohne die Meldung gesehen zu haben:** Scheitert das Senden, während schon eine andere Seite lädt oder das Menü die Meldung verdeckt, führt die Website dorthin zurück (`bisGesehen` in `useFormular.ts`). Wer die Meldung im Bild hatte und danach tippt, darf gehen.
+- **Funkloch:** Das Formular lädt seine eigene Seite beim ersten Eintrag vorab, etwa 6 KB. So klappt der Weg zurück zur Meldung auch ohne Netz.
+- **Doppelklick:** Nach jedem Schrittwechsel nimmt das Formular eine halbe Sekunde keine Klicks an. Sonst träfe der zweite Klick eine Antwort im nächsten Schritt (`ruhe` in `Anfrageformular.tsx`).
+- **Ohne JavaScript** funktionieren die Formulare ebenfalls. Dann antwortet der Server mit einer eigenen Seite. Kommt das Skript nicht an, stehen nach sechs Sekunden alle Fragen untereinander.
+- **Schutz:** Nur Sendungen von der eigenen Seite, höchstens 8 je IP-Adresse in 10 Minuten, höchstens 3 Bestätigungen je Empfänger und Tag. Die Bestätigung enthält nichts, was jemand frei eintippen konnte. Sonst ließe sich damit fremde Werbung verschicken. Dateien werden am Inhalt erkannt, nicht am Namen. Verdächtige Anfragen werden markiert, nicht gelöscht. Sie bekommen keine Bestätigung.
+- **Protokoll:** Im Serverlog stehen nur Nummer und Zustand, nie Namen oder Adressen.
+- **E-Mail:** Resend. Schlüssel und Empfänger stehen in `.env.local` auf dem Server, siehe `.env.example`.
 
-Routing-Logik (Single Source: **`lib/hero/quick-search.ts`** → **`resolveQuickSearchRoute`**).
+## Suche und KI-Suche
 
-**Hinweis:** SessionStorage-Prefill (`saubermatik-calc-prefill`, `saubermatik-quick-search-calc`) bleibt für **`EngagementCalculator`** → **`LeadFunnel`**; die Hero-Leiste nutzt kein Scroll-Prefill mehr.
+| Baustein | Datei |
+|----------|-------|
+| Liste aller Seiten, Quelle für Sitemap und llms.txt | `lib/seo/pages.ts` |
+| Titel, Beschreibung, Vorschaubild, kanonische Adresse | `lib/seo/meta.ts` |
+| Strukturierte Daten: ein Betrieb, eine Adresse, Leistungen, Fragen, Pfad | `lib/seo/jsonld.ts` |
+| Weiterleitungen der alten Adressen | `lib/seo/redirects.ts` |
+| Text für KI-Systeme | `app/llms.txt/route.ts` |
+| Regeln für Suchmaschinen und KI-Dienste | `app/robots.ts` |
+| Meldung neuer und geänderter Seiten an Bing und andere | `ops/indexnow.mjs` |
 
-## Deployment — Hostinger VPS
+Es gibt genau einen `LocalBusiness`-Eintrag mit der echten Adresse. Orte im Einsatzgebiet stehen in `areaServed`, nie als eigener Betrieb. Bewertungen, Preise und Sterne gibt es nicht, weil es dafür keine Grundlage auf der Seite gibt.
 
-```mermaid
-flowchart LR
-  GH[GitHub push main] --> GA[GitHub Actions deploy.yml]
-  GA -->|SSH| VPS[Hostinger VPS]
-  VPS --> PULL[git pull + npm ci + npm run build]
-  PULL --> PM2[pm2 reload ecosystem.config.js]
-  PM2 --> NX[Next.js :3000]
-  NG[Nginx :80] --> NX
-  USER[Besucher] --> NG
-```
+`htmlLimitedBots: /.*/` in `next.config.ts` sorgt dafür, dass Titel und Beschreibung für jeden Besucher im ersten HTML stehen.
 
-| Datei | Zweck |
-|-------|--------|
-| **`ecosystem.config.js`** | PM2: App `saubermatik-web`, `npm start`, Cluster, Port 3000 |
-| **`.github/workflows/deploy.yml`** | CI/CD: SSH → pull → build → pm2 reload |
-| **`ops/nginx-template.conf`** | Reverse Proxy Port 80 → localhost:3000 |
-| **`docs/devops_handbuch_fuer_einsteiger.md`** | Einsteiger-Erklärung (VPS, PM2, Nginx, CI/CD) |
+## Bilder
 
-**GitHub Secrets:** `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `DEPLOY_PATH`, optional `SSH_PORT`.  
-**Server-Umgebung:** `.env.local` auf dem VPS mit `RESEND_API_KEY`, `NEXT_PUBLIC_*`, etc.
+Der Bilddienst von Next.js ist aus. In Version 16.2.6 blieb ein Bild für alle Besucher hängen, wenn jemand die Seite während des ersten Ladens verließ. Stattdessen liegen alle Größen fertig in `public/bild`.
+
+| Skript | Zweck | Wann |
+|--------|-------|------|
+| `scripts/standbilder.mjs` | Baut die Standbilder der 3D-Modelle (`public/3d`). Braucht `npm run dev` und Playwright. | Nach einer Änderung am Modell |
+| `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). Mit `schnitt` zeigt die Seite nur einen Teil eines Fotos. Das Original bleibt, wie es ist. | Nach jeder Änderung an `public/3d` oder an einem Foto |
+| `scripts/vorschaubilder.mjs` | Baut die Vorschaubilder für geteilte Links (`public/og`). Braucht Playwright. | Nach einer Änderung an Motiven oder Logo |
+
+Alle erzeugten Dateien gehören mit ins Repository. Auf dem Server läuft keines dieser Skripte.
+
+Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das übernimmt `Vorladen.tsx` im Browser. Ein `preload` in einer Server-Komponente würde schon wirken, wenn irgendwo ein Link zu dieser Seite sichtbar ist. Dann laden Besucher Bilder, die sie nie sehen.
+
+## 3D
+
+- `components/three/scenes.ts` ist das Verzeichnis aller Ansichten mit Standbild, Format und Bildbeschreibung.
+- `SceneFrame.tsx` zeigt immer zuerst das Standbild. Das bewegte Modell lädt erst, wenn es sichtbar ist und jemand die Maus bewegt, scrollt oder tippt.
+- Beim Rundgang gehört zu jeder Station ein Standbild. Es erscheint erst, wenn der Browser es fertig entpackt hat. So ist das Fenster beim Wechsel nie leer.
+- Kein bewegtes Modell bei „weniger Bewegung“, Datensparmodus, sehr langsamem Netz, zwei oder weniger Prozessorkernen, ohne WebGL 2 oder ohne Grafikkarte.
+- Das Netz zählt nur vor dem Start. Ein laufendes Modell bleibt, auch wenn das Netz schlechter wird. Schaltet jemand „weniger Bewegung“ ein, verschwindet es sofort.
+- `runtime/Takt.tsx` zeichnet Bild für Bild und misst dabei. Schafft das Gerät keine 24 Bilder je Sekunde, verschwindet das Modell und das Standbild bleibt bis zum Neuladen. Das nächste Bild beginnt erst, wenn die Grafikkarte mit dem vorigen fertig ist. So bleiben Klicks und Scrollen auch auf schwachen Geräten frei.
+- Der Pausenknopf am Modell gilt für alle Modelle der Seite. Ein angehaltenes Modell zeichnet nach dem Neuladen ein Bild und wartet dann.
+- Formen und Materialien in `kit/geo.ts` und `kit/materials.ts` sind geteilt. `Stage` gibt sie beim Verlassen der Seite frei. Neue geteilte Formen gehören in `gibFormenFrei()`, sonst bleibt der alte Renderer im Speicher.
+- `three` und `@react-three/fiber` laden nur auf der Startseite und auf der Raffstore-Seite.
+- `/modell/<kennung>?poster` zeigt eine Ansicht einzeln. Diese Adresse gibt es nur beim Entwickeln.
+- Für eine ganz neue Ansicht braucht `public/3d` zuerst irgendein Bild unter dem neuen Namen. Dann `bilder.mjs`, `standbilder.mjs` und noch einmal `bilder.mjs` ausführen. Sonst lädt die Vorlage für das Standbild nicht.
+
+## Wenn etwas nicht lädt
+
+| Datei | Wann sie erscheint |
+|-------|--------------------|
+| `app/not-found.tsx` | Die Adresse gibt es nicht. |
+| `app/error.tsx` | Eine Datei fehlt oder eine Seite stürzt ab. Kopf und Fuß bleiben stehen. |
+| `app/global-error.tsx` | Auch Kopf oder Fuß lassen sich nicht zeigen. Letzter Ausweg, deshalb mit eigenen Stilen. |
+
+Eine Datei fehlt zum Beispiel bei schlechtem Handynetz oder kurz nach einem Deploy. Antwortet der Server, lädt `error.tsx` die Seite einmal von selbst neu. Sonst stehen dort ein Knopf zum Neuladen und die Telefonnummer. Hat jemand eine Anfrage angefangen, lädt nichts von selbst neu. Sonst wären die Eingaben weg. Stattdessen führt ein Knopf zurück zum Formular. Ohne diese Dateien zeigt Next.js eine englische Meldung.
+
+## Sprünge auf derselben Seite
+
+Für einen Link wie `#rueckruf` legt der Browser selbst einen Eintrag im Verlauf an. Next.js kennt ihn nicht. Mit der Zurück-Taste bliebe sonst die falsche Seite unter der richtigen Adresse stehen, oder das Formular lädt neu und ist leer. `components/Sprungmarken.tsx` trägt den Eintrag nach. Die Datei gehört in `app/layout.tsx` und gilt für alle Seiten.
+
+## Bedienung für alle
+
+- Alles geht mit Tastatur, Vorlesehilfe, großer Schrift und im Kontrastmodus des Geräts. Maßstab ist WCAG 2.2, Stufe AA.
+- Feste Leisten dürfen den Fokus nicht verdecken. Dafür sorgen `scroll-padding` in `app/globals.css` und im Menü.
+- Lange Wörter in Überschriften brauchen Platz. Sechs Schritte stehen am Rechner deshalb immer in zwei Reihen, fünf nur auf schmalen Rechnern (`schritte.css`).
+- Medienabfragen stehen in `rem`. Stellt jemand die Schrift im Browser größer, kommt das Layout für schmale Bildschirme. Geprüft bis 195 Pixel Breite, das entspricht doppelter Schrift auf dem Handy. Unter 20, 16,5 und 13 `rem` trennen immer kürzere Wörter mit Strich, und unter 16,5 `rem` stehen Fußbereich, Schritte und Bildpaare einspaltig.
+- Fehler im Formular stehen bei langen Auswahlen über den Tasten. `springeZumFehler` holt Frage und Meldung zusammen ins Bild.
+- Das Menü auf dem Handy öffnet der Browser selbst (`command` und `commandfor`), auch bevor das Skript geladen ist.
+
+## Sicherheit und Datenschutz
+
+- `next.config.ts` setzt die Content-Security-Policy und weitere Kopfzeilen.
+- Keine Cookies, keine Statistik, keine fremden Schriften oder Karten. Im Browser liegt nur ein Eintrag: ob das 3D-Modell angehalten ist (`sm-3d-pause`, bis zum Schließen des Tabs).
+- Die Karte des Einsatzgebiets ist selbst gezeichnet (`Gebietskarte.tsx`).
+
+## Deploy
+
+Siehe `docs/deploy.md`.

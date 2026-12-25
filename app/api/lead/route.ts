@@ -1,119 +1,99 @@
-import { Resend } from "resend";
-import {
-  RESEND_FROM_LIVE,
-  buildGfLeadNotificationHtml,
-  getLeadEmailSubject,
-} from "@/lib/lead/email";
-import { parseLeadSubmission } from "@/lib/lead/submission";
+import { after } from "next/server";
+import { zuViele } from "@/lib/anfrage/bremse";
+import { dateiart } from "@/lib/anfrage/dateien";
+import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
+import { fehlerSeite, vonEigenerSeite, weiter, willJson } from "@/lib/anfrage/http";
+import { pruefeAnfrage, pruefeBewerbung, pruefeRueckruf, seiteAus, spamHinweise, type Fehler } from "@/lib/anfrage/pruefen";
+import { neueNummer, speichere, type Anhang, type Eintrag } from "@/lib/anfrage/speicher";
+import { bekommtBestaetigung, verschickeDirekt, verschickeGespeicherte } from "@/lib/anfrage/versand";
 
 export const runtime = "nodejs";
 
+const NICHT_GESENDET = "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es noch einmal.";
+
+async function liesDateien(fd: FormData): Promise<{ anhaenge: Anhang[]; inhalte: Uint8Array[]; fehler?: string }> {
+  const dateien = fd.getAll("dateien").filter((d): d is File => typeof d !== "string" && d.size > 0);
+  const anhaenge: Anhang[] = [];
+  const inhalte: Uint8Array[] = [];
+  if (dateien.length > MAX_DATEIEN) return { anhaenge, inhalte, fehler: `Bitte senden Sie höchstens ${MAX_DATEIEN} Dateien.` };
+  for (const [i, d] of dateien.entries()) {
+    const inhalt = new Uint8Array(await d.arrayBuffer());
+    const art = dateiart(inhalt);
+    if (!art) return { anhaenge, inhalte, fehler: `„${d.name.slice(0, 60)}“ können wir nicht lesen. Bitte senden Sie Fotos (JPG, PNG, WebP) oder PDF.` };
+    const name = d.name.replace(/\.[^.]*$/, "").replace(/[^\p{L}\p{N} _-]+/gu, "_").slice(0, 60) || `Datei ${i + 1}`;
+    anhaenge.push({ datei: `${i + 1}.${art.endung}`, name: `${name}.${art.endung}`, typ: art.typ, bytes: inhalt.length });
+    inhalte.push(inhalt);
+  }
+  return { anhaenge, inhalte };
+}
+
+/** Nimmt Anfrage, Rückrufbitte und Bewerbung an. Erst speichern, dann verschicken. */
 export async function POST(request: Request) {
-  let json: unknown;
+  const json = willJson(request);
+  const ablehnen = (status: number, meldung: string, fehler: Fehler = {}) =>
+    json
+      ? Response.json({ ok: false, meldung, fehler }, { status })
+      : fehlerSeite(Object.keys(fehler).length ? Object.values(fehler) : [meldung], status);
+
+  if (!vonEigenerSeite(request)) return ablehnen(403, "Bitte nutzen Sie das Formular auf unserer Website.");
+  if (zuViele(request)) return ablehnen(429, "Das waren viele Versuche in kurzer Zeit. Bitte warten Sie ein paar Minuten.");
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES + 100_000) {
+    return ablehnen(413, "Die Dateien sind zusammen zu groß.", { dateien: "Die Dateien sind zusammen zu groß. Bitte senden Sie weniger Fotos." });
+  }
+
+  let fd: FormData;
   try {
-    json = await request.json();
+    fd = await request.formData();
   } catch {
-    return Response.json(
-      { ok: false, message: "Ungültiges JSON." },
-      { status: 400 },
-    );
+    return ablehnen(400, NICHT_GESENDET);
   }
 
-  const parsed = parseLeadSubmission(json);
-  if (!parsed.ok) {
-    return Response.json(
-      { ok: false, message: parsed.error },
-      { status: parsed.status },
-    );
-  }
-
-  const lead = parsed.data;
-  if (parsed.spam) {
-    return Response.json({
-      ok: true,
-      message: "Anfrage erfolgreich übermittelt.",
-      emailed: true,
-    });
-  }
-
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  /** Live-Eingang: primär `LEAD_EMAIL_RECIPIENT` (z. B. info@saubermatik-reinigung.de). */
-  const recipient =
-    process.env.LEAD_EMAIL_RECIPIENT?.trim() ||
-    process.env.LEAD_NOTIFICATION_EMAIL?.trim();
-
-  console.log("[lead] Eingang verarbeitet", {
-    hasApiKey: Boolean(apiKey),
-    hasRecipient: Boolean(recipient),
-    from: RESEND_FROM_LIVE.split("<")[1]?.replace(">", "") ?? RESEND_FROM_LIVE,
-  });
-
-  if (!apiKey) {
-    console.log(
-      "[lead] Kein RESEND_API_KEY – Fallback: Lead strukturiert geloggt (HTTP 200 für UI).",
-    );
-    console.dir(
-      { receivedAt: new Date().toISOString(), ...lead },
-      { depth: null },
-    );
-    return Response.json({
-      ok: true,
-      message:
-        "Anfrage übermittelt. (Entwicklung: E-Mail nicht konfiguriert – Daten in der Server-Konsole.)",
-      emailed: false,
-    });
-  }
-
-  if (!recipient) {
-    console.warn(
-      "[lead] RESEND_API_KEY gesetzt, aber LEAD_EMAIL_RECIPIENT (oder Legacy LEAD_NOTIFICATION_EMAIL) fehlt – Lead:",
-    );
-    console.dir(
-      { receivedAt: new Date().toISOString(), ...lead },
-      { depth: null },
-    );
-    return Response.json({
-      ok: true,
-      message:
-        "Anfrage übermittelt. (Hinweis: LEAD_EMAIL_RECIPIENT fehlt – siehe Server-Logs.)",
-      emailed: false,
-    });
-  }
-
-  const resend = new Resend(apiKey);
-  const { data, error } = await resend.emails.send({
-    from: RESEND_FROM_LIVE,
-    to: [recipient],
-    subject: getLeadEmailSubject(lead),
-    html: buildGfLeadNotificationHtml(lead),
-  });
-
-  if (error) {
-    console.error("[lead] Resend send failed — structured error:");
-    try {
-      console.error(JSON.stringify(error, null, 2));
-    } catch {
-      console.error(String(error));
+  const kopf = { nr: neueNummer(), eingang: new Date().toISOString(), hinweise: spamHinweise(fd), seite: seiteAus(fd) };
+  let eintrag: Eintrag;
+  let fehler: Fehler;
+  let inhalte: Uint8Array[] = [];
+  switch (fd.get("art")) {
+    case "rueckruf": {
+      const r = pruefeRueckruf(fd);
+      fehler = r.fehler;
+      eintrag = { ...kopf, art: "rueckruf", daten: r.daten, anhaenge: [] };
+      break;
     }
-    console.error("[lead] Resend send failed — raw object:", error);
-    return Response.json(
-      {
-        ok: false,
-        message:
-          "Die Benachrichtigungs-E-Mail konnte nicht versendet werden. Bitte später erneut versuchen oder telefonisch melden.",
-      },
-      { status: 502 },
-    );
+    case "bewerbung": {
+      const r = pruefeBewerbung(fd);
+      fehler = r.fehler;
+      eintrag = { ...kopf, art: "bewerbung", daten: r.daten, anhaenge: [] };
+      break;
+    }
+    default: {
+      const r = pruefeAnfrage(fd);
+      const d = await liesDateien(fd);
+      fehler = d.fehler ? { ...r.fehler, dateien: d.fehler } : r.fehler;
+      inhalte = d.inhalte;
+      eintrag = { ...kopf, art: "anfrage", daten: r.daten, anhaenge: d.anhaenge };
+    }
+  }
+  if (Object.keys(fehler).length) return ablehnen(422, "Bitte prüfen Sie Ihre Angaben.", fehler);
+
+  const { nr, art, anhaenge } = eintrag;
+  try {
+    await speichere(eintrag, inhalte);
+    after(() => verschickeGespeicherte(nr));
+  } catch (grund) {
+    // Speichern ging nicht. Dann zählt nur, ob die E-Mail ankommt.
+    console.error(`[anfrage] ${nr}: Speichern fehlgeschlagen (${(grund as NodeJS.ErrnoException).code ?? "unbekannt"})`);
+    try {
+      await verschickeDirekt(eintrag, inhalte);
+    } catch {
+      return ablehnen(503, NICHT_GESENDET);
+    }
   }
 
-  console.log("[lead] Resend: E-Mail akzeptiert", {
-    id: data?.id ?? null,
-    to: recipient,
-  });
-
-  return Response.json({
-    ok: true,
-    message: "Anfrage erfolgreich übermittelt.",
-    emailed: true,
-  });
+  const ziel = [
+    `/kontakt/danke?nr=${nr}`,
+    art === "anfrage" ? "" : `&art=${art}`,
+    bekommtBestaetigung(eintrag) ? "&mail=ja" : "",
+    anhaenge.length ? `&dateien=${anhaenge.length}` : "",
+  ].join("");
+  return json ? Response.json({ ok: true, nr, ziel }) : weiter(ziel);
 }

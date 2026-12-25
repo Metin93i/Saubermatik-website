@@ -1,59 +1,63 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LeitstandButton } from "@/components/LeitstandButton";
-import { buildTelHref } from "@/lib/phone";
+import { REQUEST_LABEL, anfrageLink, whatsappSatz } from "@/lib/config/navigation";
+import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
+const OHNE_LEISTE = ["/kontakt", "/impressum", "/datenschutz"];
+
+/** `wrap-normal`: Auch bei großer Schrift bricht kein Wort mitten durch. */
+const CELL = "flex min-h-14 items-center justify-center px-1 text-center text-base leading-tight font-bold wrap-normal";
+
+/**
+ * Leiste am unteren Rand auf dem Handy: anrufen, schreiben, anfragen.
+ * Sie kommt erst, wenn die Knöpfe im Seitenkopf aus dem Bild sind.
+ * Auf der Kontaktseite stört sie das Formular. Impressum und Datenschutz bleiben ganz frei.
+ * Bei starker Vergrößerung fällt WhatsApp weg, damit die beiden anderen lesbar bleiben.
+ */
 export function MobileStickyCta() {
-  const raw = process.env.NEXT_PUBLIC_BUSINESS_PHONE?.trim();
-  const telHref = raw ? buildTelHref(raw) : null;
+  const pathname = usePathname();
+  const [away, setAway] = useState(true);
+  const hidden = OHNE_LEISTE.some((p) => pathname.startsWith(p));
 
-  const [weg, setWeg] = useState(false);
-
-  // Kommt die Fußzeile ins Bild, gleitet die Leiste weg, damit Impressum und
-  // Datenschutz frei antippbar sind. Ohne JavaScript bleibt sie sichtbar, die
-  // Fußzeile hat dafür unten Abstand (SiteFooter).
+  // Die Leiste ist weg, solange die Knöpfe im Seitenkopf oder der Fuß zu sehen sind.
   useEffect(() => {
-    const fusszeile = document.querySelector("footer");
-    if (!fusszeile || typeof IntersectionObserver === "undefined") return;
-    const beobachter = new IntersectionObserver(([eintrag]) => {
-      setWeg(eintrag.isIntersecting);
+    if (hidden) return;
+    const targets = document.querySelectorAll("[data-kopfknoepfe], body > footer");
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setAway(visible.size > 0);
     });
-    beobachter.observe(fusszeile);
-    return () => beobachter.disconnect();
-  }, []);
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, [hidden, pathname]);
 
+  if (hidden) return null;
   return (
-    <div
-      className={`fixed inset-x-0 bottom-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden ${
-        weg ? "pointer-events-none translate-y-full" : "translate-y-0"
+    <nav
+      aria-label="Schnell Kontakt aufnehmen"
+      inert={away}
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-tinte bg-weiss pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-(--ease-ruhig) md:hidden ${
+        away ? "translate-y-full" : ""
       }`}
-      aria-hidden={weg || undefined}
-      inert={weg}
     >
-      <nav
-        className="border-t border-zinc-200 bg-background px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
-        aria-label="Schnellaktionen Mobil"
-      >
-        <div className="mx-auto flex max-w-lg gap-2">
-          {telHref ? (
-            <LeitstandButton
-              variant="primary"
-              href={telHref}
-              className="h-12 min-h-12 flex-1"
-            >
-              Jetzt anrufen
-            </LeitstandButton>
-          ) : null}
-          <LeitstandButton
-            variant="secondary-on-light"
-            href="/kontakt#kontakt-anfrage"
-            className={`h-12 min-h-12 ${telHref ? "flex-1" : "w-full"}`}
-          >
-            Anfrage stellen
-          </LeitstandButton>
-        </div>
-      </nav>
-    </div>
+      <div className="grid grid-cols-[1fr_1.05fr_1.7fr] max-[15rem]:grid-cols-[1fr_1.7fr]">
+        <a href={getBusinessPhone().telHref} className={`${CELL} border-r border-linie`}>
+          Anrufen
+        </a>
+        <a href={whatsappHref(whatsappSatz(pathname))} target="_blank" rel="noopener noreferrer" className={`${CELL} max-[15rem]:hidden`}>
+          WhatsApp
+        </a>
+        <Link href={anfrageLink(pathname)} className={`${CELL} bg-orange`}>
+          {REQUEST_LABEL}
+        </Link>
+      </div>
+    </nav>
   );
 }

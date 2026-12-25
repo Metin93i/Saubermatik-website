@@ -1,312 +1,248 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import { PrefetchLink } from "@/components/PrefetchLink";
-import { ClientLoginButton } from "@/components/ClientLoginButton";
-import { SERVICES } from "@/lib/config/services";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { SaubermatikLogo } from "@/components/SaubermatikLogo";
+import { merkeSeite } from "@/components/anfrage/herkunft";
+import { Button } from "@/components/ui/Button";
+import { MAIN_NAV, REQUEST_LABEL, SECOND_NAV, anfrageLink } from "@/lib/config/navigation";
+import { SERVICE_GROUPS, servicesInGroup, type ServiceGroup } from "@/lib/config/services";
+import { SITE_HOURS } from "@/lib/config/site";
 
-const NAV_LINK_CLASS =
-  "rounded-sm px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900";
+const GROUPS = Object.keys(SERVICE_GROUPS) as ServiceGroup[];
 
-const DESKTOP_NAV_ITEM =
-  "whitespace-nowrap rounded-sm px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900";
+/**
+ * Damit öffnet und schließt der Browser das Menü selbst, auch bevor das Skript geladen ist oder ganz ohne Skript.
+ * Ältere Browser kennen das nicht. Für sie gibt es zusätzlich `onClick`.
+ */
+const MENUE_ID = "menue";
+const OEFFNE = { command: "show-modal", commandfor: MENUE_ID };
+const SCHLIESSE = { command: "close", commandfor: MENUE_ID };
 
-const DROPDOWN_LINK =
-  "flex items-start gap-2 border-b border-slate-100 px-4 py-2.5 text-sm text-slate-700 transition last:border-b-0 hover:bg-slate-50 hover:text-slate-900";
+type Props = { phone: { display: string; telHref: string } };
 
-/** Kundenportal im Header. Vorübergehend ausgeblendet; Freigabe: auf true setzen. */
-const SHOW_HEADER_CLIENT_LOGIN = false;
-
-const MAIN_PAGES = [
-  { href: "/zielgruppen", label: "Branchen" },
-  { href: "/secureops", label: "SecureOps" },
-  { href: "/qualitaetsmanagement", label: "Qualitätsmanagement" },
-  { href: "/ueber-uns", label: "Über uns" },
-  { href: "/karriere", label: "Karriere" },
-  { href: "/kontakt", label: "Kontakt" },
-] as const;
-
-const DESKTOP_CLOSE_MS = 150;
-
-const subscribeNoop = () => () => {};
-function useIsClient() {
-  return useSyncExternalStore(subscribeNoop, () => true, () => false);
-}
-
-export function SiteHeaderNav() {
-  const isClient = useIsClient();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [leistungenOpen, setLeistungenOpen] = useState(false);
-  const [desktopLeistungenOpen, setDesktopLeistungenOpen] = useState(false);
+/**
+ * Menü. Alle Links stehen schon im HTML vom Server, auch die eingeklappten.
+ * Am großen Bildschirm klappt „Leistungen“ auf. Auf kleinen Bildschirmen öffnet ein Dialog.
+ */
+export function SiteHeaderNav({ phone }: Props) {
+  const pathname = usePathname();
   const panelId = useId();
-  const desktopPanelId = useId();
-  const desktopCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const area = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const timer = useRef(0);
+  /** Das Menü ist nur durch Zeigen offen. Der erste Klick auf den Pfeil lässt es dann offen. */
+  const gezeigt = useRef(false);
+  // Offen gilt nur für die Seite, auf der geöffnet wurde. So schließt das Menü beim Seitenwechsel von selbst.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  // Sonst ginge es wieder auf, sobald jemand mit der Zurück-Taste auf diese Seite kommt.
+  if (openOn && !open) setOpenOn(null);
 
-  const clearDesktopCloseTimer = useCallback(() => {
-    if (desktopCloseTimer.current !== null) {
-      clearTimeout(desktopCloseTimer.current);
-      desktopCloseTimer.current = null;
-    }
-  }, []);
+  useEffect(() => {
+    dialog.current?.close();
+    merkeSeite(pathname);
+  }, [pathname]);
 
-  const openDesktopLeistungen = useCallback(() => {
-    clearDesktopCloseTimer();
-    setDesktopLeistungenOpen(true);
-  }, [clearDesktopCloseTimer]);
-
-  const scheduleCloseDesktopLeistungen = useCallback(() => {
-    clearDesktopCloseTimer();
-    desktopCloseTimer.current = setTimeout(() => {
-      setDesktopLeistungenOpen(false);
-      desktopCloseTimer.current = null;
-    }, DESKTOP_CLOSE_MS);
-  }, [clearDesktopCloseTimer]);
-
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
-    setLeistungenOpen(false);
+  // Passt nach dem Drehen eines Tablets das große Menü in den Kopf, ist der Dialog überflüssig.
+  useEffect(() => {
+    const breit = window.matchMedia("(min-width: 64rem)");
+    const schliesse = () => dialog.current?.close();
+    breit.addEventListener("change", schliesse);
+    return () => breit.removeEventListener("change", schliesse);
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenOn(null);
+      if (area.current?.contains(document.activeElement)) toggle.current?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!area.current?.contains(e.target as Node)) setOpenOn(null);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
     };
-  }, [mobileOpen]);
+  }, [open]);
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeMobile();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen, closeMobile]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  useEffect(() => {
-    if (!desktopLeistungenOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        clearDesktopCloseTimer();
-        setDesktopLeistungenOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [desktopLeistungenOpen, clearDesktopCloseTimer]);
+  // Mit der Maus reicht Zeigen. Kurz warten, damit es beim Vorbeifahren nicht zuckt.
+  const hover = (next: boolean) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(
+      () => {
+        if (next && !open) gezeigt.current = true;
+        setOpenOn(next ? pathname : null);
+      },
+      next ? 90 : 220,
+    );
+  };
 
-  useEffect(() => {
-    return () => clearDesktopCloseTimer();
-  }, [clearDesktopCloseTimer]);
+  function klickAufPfeil(e: React.MouseEvent) {
+    window.clearTimeout(timer.current);
+    // Bei der Tastatur ist `detail` 0. Dort schaltet jeder Druck um.
+    const bleibt = gezeigt.current && e.detail > 0;
+    setOpenOn(open && !bleibt ? null : pathname);
+    gezeigt.current = false;
+  }
+
+  const isCurrent = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
     <>
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-2 lg:gap-4">
-        <nav
-          className="hidden items-center md:flex md:flex-nowrap"
-          aria-label="Hauptnavigation"
-        >
-          <div
-            className="relative"
-            onMouseEnter={openDesktopLeistungen}
-            onMouseLeave={scheduleCloseDesktopLeistungen}
-            onBlur={(e) => {
-              const next = e.relatedTarget as Node | null;
-              if (!e.currentTarget.contains(next)) {
-                scheduleCloseDesktopLeistungen();
-              }
-            }}
-          >
-            <button
-              type="button"
-              className={`${DESKTOP_NAV_ITEM} cursor-pointer`}
-              aria-expanded={desktopLeistungenOpen}
-              aria-controls={desktopPanelId}
-              onClick={() => {
-                clearDesktopCloseTimer();
-                setDesktopLeistungenOpen((open) => !open);
+      <nav className="kopf__nav" aria-label="Hauptmenü">
+        <ul className="kopf__liste">
+          <li>
+            <div
+              ref={area}
+              className="kopf__auf"
+              onPointerEnter={hover(true)}
+              onPointerLeave={hover(false)}
+              onBlur={(e) => {
+                if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpenOn(null);
               }}
-              onFocus={openDesktopLeistungen}
             >
-              Leistungen
-              <span
-                className={`ml-0.5 inline-block text-[10px] text-slate-400 transition-transform ${desktopLeistungenOpen ? "rotate-180" : ""}`}
-                aria-hidden
-              >
-                ▾
-              </span>
-            </button>
-            {desktopLeistungenOpen ? (
-              <div
-                id={desktopPanelId}
-                className="absolute left-0 top-full z-50 mt-1 w-[min(100vw-2rem,22rem)] overflow-hidden rounded-sm border border-slate-200 bg-white py-1 shadow-sm lg:left-auto lg:right-0"
-              >
-                <ul className="max-h-[min(70vh,24rem)] overflow-y-auto py-1">
-                  {SERVICES.map((s) => (
-                    <li key={s.slug}>
-                      <PrefetchLink
-                        href={`/leistungen/${s.slug}`}
-                        className={DROPDOWN_LINK}
-                      >
-                        <span
-                          className="shrink-0 text-base leading-none opacity-80"
-                          aria-hidden
-                        >
-                          {s.emoji}
-                        </span>
-                        <span className="min-w-0 leading-snug">{s.title}</span>
-                      </PrefetchLink>
-                    </li>
+              <Link href="/leistungen" className="kopf__link" aria-current={isCurrent("/leistungen")}>
+                Leistungen
+              </Link>
+              <button
+                ref={toggle}
+                type="button"
+                className="kopf__pfeil"
+                aria-expanded={open}
+                aria-controls={panelId}
+                aria-label={open ? "Leistungen einklappen" : "Leistungen aufklappen"}
+                onClick={klickAufPfeil}
+              />
+              <div id={panelId} className="kopf__feld" data-open={open}>
+                <div className="wrap kopf__gruppen">
+                  {GROUPS.map((group) => (
+                    <div key={group}>
+                      <p className="kopf__gruppe">{SERVICE_GROUPS[group]}</p>
+                      <ul>
+                        {servicesInGroup(group).map((s) => (
+                          <li key={s.slug}>
+                            <Link href={`/leistungen/${s.slug}`} className="kopf__leistung" aria-current={isCurrent(`/leistungen/${s.slug}`)}>
+                              <span className="link">{s.title}</span>
+                              <span className="kopf__zusatz">{s.line}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
-                <div className="border-t border-slate-100 px-2 py-2">
-                  <PrefetchLink
-                    href="/leistungen"
-                    className="block rounded-sm px-3 py-2 text-center text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
-                  >
-                    Zur Leistungsübersicht →
-                  </PrefetchLink>
                 </div>
               </div>
-            ) : null}
-          </div>
-
-          {MAIN_PAGES.map((item) => (
-            <PrefetchLink
-              key={item.href}
-              href={item.href}
-              className={DESKTOP_NAV_ITEM}
-            >
-              {item.label}
-            </PrefetchLink>
+            </div>
+          </li>
+          {MAIN_NAV.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="kopf__link" aria-current={isCurrent(item.href)}>
+                {item.label}
+              </Link>
+            </li>
           ))}
-        </nav>
+        </ul>
+      </nav>
 
-        {SHOW_HEADER_CLIENT_LOGIN ? (
-          <ClientLoginButton className="hidden shrink-0 md:inline-flex" />
-        ) : null}
-
+      <div className="kopf__aktion">
+        <a href={phone.telHref} className="kopf__telefon">
+          {phone.display}
+        </a>
+        {/* Auf der Kontaktseite steht das Formular schon da, auf der Dankeseite ist die Anfrage schon angekommen. */}
+        {pathname.startsWith("/kontakt") ? null : (
+          <Button href={anfrageLink(pathname)} small className="kopf__knopf">
+            {REQUEST_LABEL}
+          </Button>
+        )}
         <button
           type="button"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 md:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls={panelId}
-          aria-label="Hauptmenü öffnen"
-          onClick={() => setMobileOpen(true)}
+          className="kopf__menue"
+          aria-haspopup="dialog"
+          onClick={() => {
+            if (!dialog.current?.open) dialog.current?.showModal();
+          }}
+          {...OEFFNE}
         >
-          <span className="sr-only">Menü öffnen</span>
-          <span aria-hidden className="flex flex-col gap-1">
-            <span className="h-0.5 w-5 bg-slate-700" />
-            <span className="h-0.5 w-5 bg-slate-700" />
-            <span className="h-0.5 w-5 bg-slate-700" />
-          </span>
+          <span aria-hidden className="kopf__striche" />
+          Menü
         </button>
       </div>
 
-      {/* Overlay auf body: backdrop-filter am Header würde position:fixed sonst clippen. */}
-      {isClient && mobileOpen
-        ? createPortal(
-            <div
-              className="fixed inset-0 z-[100] md:hidden"
-              role="dialog"
-              aria-modal="true"
-            >
-              <button
-                type="button"
-                className="absolute inset-0 bg-slate-950/40 backdrop-blur-[1px]"
-                aria-label="Menü schließen"
-                onClick={closeMobile}
-              />
-              <div
-                id={panelId}
-                className="absolute right-0 top-0 flex h-full w-full max-w-sm flex-col border-l border-slate-200 bg-white shadow-xl"
-              >
-                <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
-                    Menü
-                  </p>
-                  <button
-                    type="button"
-                    className="flex h-9 w-9 items-center justify-center rounded-sm text-lg text-slate-500 transition hover:bg-slate-50 hover:text-slate-900"
-                    onClick={closeMobile}
-                    aria-label="Menü schließen"
-                  >
-                    ×
-                  </button>
-                </div>
-
-                <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                  <div className="flex flex-col gap-0.5">
-                    {MAIN_PAGES.map((item) => (
-                      <PrefetchLink
-                        key={item.href}
-                        href={item.href}
-                        className={NAV_LINK_CLASS}
-                        onClick={closeMobile}
-                      >
-                        {item.label}
-                      </PrefetchLink>
-                    ))}
-                  </div>
-
-                  <div className="mt-2 border-t border-slate-100 pt-2">
-                    <button
-                      type="button"
-                      className="flex w-full items-center justify-between rounded-sm px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:text-slate-900"
-                      aria-expanded={leistungenOpen}
-                      onClick={() => setLeistungenOpen((o) => !o)}
-                    >
-                      Leistungen
-                      <span className="text-slate-400" aria-hidden>
-                        {leistungenOpen ? "▾" : "▸"}
-                      </span>
-                    </button>
-                    {leistungenOpen ? (
-                      <ul className="mt-1 max-h-60 space-y-0.5 overflow-y-auto border-l border-slate-200 pl-3">
-                        {SERVICES.map((s) => (
-                          <li key={s.slug}>
-                            <PrefetchLink
-                              href={`/leistungen/${s.slug}`}
-                              className="block rounded-sm py-1.5 pl-2 text-sm text-slate-600 transition hover:text-slate-900"
-                              onClick={closeMobile}
-                            >
-                              {s.title}
-                            </PrefetchLink>
-                          </li>
-                        ))}
-                        <li>
-                          <PrefetchLink
-                            href="/leistungen"
-                            className="block rounded-sm py-2 pl-2 text-sm font-medium text-slate-700 transition hover:text-slate-900"
-                            onClick={closeMobile}
-                          >
-                            Alle Leistungen →
-                          </PrefetchLink>
-                        </li>
-                      </ul>
-                    ) : null}
-                  </div>
-
-                  {SHOW_HEADER_CLIENT_LOGIN ? (
-                    <div className="mt-auto border-t border-slate-100 pt-4">
-                      <ClientLoginButton
-                        className="h-10 w-full"
-                        onNavigate={closeMobile}
-                      />
-                      <p className="mt-2 text-center text-xs text-slate-400">
-                        Kundenportal — öffnet in neuem Tab
-                      </p>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
+      <dialog
+        ref={dialog}
+        id={MENUE_ID}
+        className="menue"
+        aria-label="Menü"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+          else if ((e.target as HTMLElement).closest("a")) e.currentTarget.close();
+        }}
+      >
+        <div className="menue__blatt">
+          <div className="menue__kopf">
+            <SaubermatikLogo />
+            <button type="button" className="kopf__menue kopf__menue--zu" onClick={() => dialog.current?.close()} {...SCHLIESSE}>
+              <span aria-hidden className="kopf__kreuz" />
+              Schließen
+            </button>
+          </div>
+          <nav aria-label="Menü">
+            <p className="menue__titel">
+              <Link href="/leistungen">Leistungen</Link>
+            </p>
+            <ul className="menue__leistungen">
+              {GROUPS.flatMap((group) =>
+                servicesInGroup(group).map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/leistungen/${s.slug}`} aria-current={isCurrent(`/leistungen/${s.slug}`)}>
+                      {s.title}
+                    </Link>
+                  </li>
+                )),
+              )}
+            </ul>
+            <ul className="menue__seiten">
+              {MAIN_NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={isCurrent(item.href)}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="menue__zweite">
+              {SECOND_NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={isCurrent(item.href)}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="menue__zeit">
+            {phone.display}
+            <br />
+            {SITE_HOURS.text}
+          </p>
+          <div className="menue__kontakt">
+            <Button href={anfrageLink(pathname)}>{REQUEST_LABEL}</Button>
+            <Button href={phone.telHref} variant="linie">
+              Anrufen
+            </Button>
+          </div>
+        </div>
+      </dialog>
     </>
   );
 }

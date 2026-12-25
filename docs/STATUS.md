@@ -1,24 +1,43 @@
 # STATUS · saubermatik-website
 
-Living Doc nach Bau-Schritten. Stand: **2026-08-24** · Branch `fix/lead-relative-url`.
+Stand: **2026-12-25** · Branch `claude/sweet-dirac-cgtxav`
 
-## Live-Stand
+## Wo wir stehen
 
-- Kontrast-Fix (PR #23): dunkle Flächen als `.surface-hero` / `.surface-navy` / `.surface-nacht`.
-- Header: Kundenportal vorübergehend ausgeblendet.
-- Lead-Formular postet same-origin an `/api/lead` (kein externes API-Host).
+- Live ist noch die frühere Website (Stand 2026-11-27).
+- Die neue Website ist fertig gebaut und liegt im Branch oben. Sie geht erst online, wenn der Inhaber den Pull Request annimmt.
 
-## Erledigt (dieser PR)
+## In diesem Schritt entstanden
 
-- `KontaktForm` und `CareerForm` fetchen relative Routen `/api/lead` bzw. `/api/career`.
-- Externe API-Basis-URL (Client-Env) aus Code, Env-Vorlage und Docs entfernt.
-- Hartes IP-Fallback in `lib/config/platform.ts` entfernt.
+- Neue Gestaltung für alle Seiten, ohne Emojis und ohne fremde Server.
+- Zwei bewegte 3D-Modelle: Gebäude auf der Startseite, Raffstore auf der Raffstore-Seite.
+- SecureOps als kurzer Abschnitt auf der Startseite und als eigene Seite mit Beispiel zum Ausprobieren.
+- Neue Texte für 39 Seiten, davon sechs Ratgeber und sieben Orte mit geprüften Angaben.
+- Anfrage in drei Schritten, Rückruf und Bewerbung. Das Formular fragt nur, was zur Leistung passt. Anfragen werden gespeichert und dann verschickt.
+- Weiterleitungen für alle früheren Adressen.
 
-## Nächste Schritte
+## Geprüft am 2026-12-25
 
-- PR mergen, Live-Formular unter HTTPS prüfen.
-- Kundenportal im Header wieder einblenden, sobald freigegeben.
+- Alle 39 Seiten in Firefox 162 und WebKitGTK (die Technik hinter Safari) bei vier Breiten: keine Fehler gefunden.
+- Anfrage mit Foto, Rückruf, Bewerbung und Menü in beiden Browsern. E-Mails gingen an einen nachgestellten Versanddienst.
+- Build und Formulare auch mit Node 24.
+- Noch offen: echtes iPhone und Safari auf dem Mac, echter Versand über Resend, das bewegte 3D-Modell auf einem Gerät mit Grafikkarte in Firefox und Safari, die Quellenlinks.
 
-## Offen & Risiken
+## Vor dem Livegang
 
-- Stellenliste auf `/karriere` zeigt Leerzustand; es gibt in diesem Repo keine Jobs-API.
+1. Pull Request ansehen und die Seite am Handy und am Rechner prüfen.
+2. Jeden Quellenlink auf den Ratgebern und Ortsseiten einmal im Browser öffnen und mit dem Text vergleichen. Das ging in der Cloud-Sitzung nicht, dort waren fremde Seiten gesperrt.
+3. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
+4. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
+5. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen. Kommt eine Meldung zur Größe, fehlt auf dem Server `client_max_body_size 10M` in der nginx-Datei.
+
+## Nach dem Livegang
+
+1. Die Bremse für Formulare aus `ops/nginx-template.conf` auf dem Server übernehmen.
+2. Sitemap in der Google Search Console und in den Bing Webmaster Tools einreichen.
+3. Google-Unternehmensprofil auf gleichen Namen, gleiche Adresse und gleiche Telefonnummer prüfen.
+4. Auf dem Server `pm2 list` ansehen. Steht bei `saubermatik-web` eine hohe Zahl unter „↺“, starten Prozesse ständig neu. Mögliche Ursache: `ecosystem.config.js` startet `npm` mehrfach auf demselben Port 3000. Das war schon vor dem Umbau so und wurde nicht geändert.
+
+## Offen
+
+Fragen an den Inhaber stehen in `docs/AUDIT-WEBSEITE.md`, Abschnitt G.

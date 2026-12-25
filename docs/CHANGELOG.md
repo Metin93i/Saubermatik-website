@@ -1,3 +1,35 @@
+2026-12-24 · bedienung · Das aufgeklappte Menü „Leistungen“ bleibt zu, wenn jemand mit der Zurück-Taste auf die Seite davor kommt
+2026-12-24 · anfrage · Kein Klick bricht mehr den Weg zur Dankeseite ab; eine Fehlermeldung, die das offene Menü verdeckt hat, kommt beim Weitergehen noch einmal ins Bild
+2026-12-23 · bedienung · Die Zurück-Taste stimmt auch nach einem Sprung auf derselben Seite, zum Beispiel aus dem Verzeichnis eines Ratgebers; die Fehlerseite steht immer oben im Bild und führt zu einer angefangenen Anfrage zurück
+2026-12-23 · anfrage · Fehlermeldungen kommen immer ins Bild, ein Doppelklick wählt nichts im nächsten Schritt aus, spät gewählte Fotos halten die nächste Anfrage nicht auf; Nummern wie „49 0151 …“ lassen sich aus der Mail anrufen
+2026-12-23 · anfrage · „Zurück“, Seitenwechsel oder Funkloch beim Senden: Es bleibt bei einer Anfrage, die Dankeseite kommt, eine Fehlermeldung steht immer im Bild; die Fehlerseite lädt nicht von selbst neu, solange eine Anfrage angefangen ist
+2026-12-23 · anfrage · Bestätigung und Dankeseite nennen die Zahl der Dateien; bei Wohnanlagen fragt das Formular nach Etagen je Haus und Wohnungen insgesamt; alle Antworten passen in ihre Felder
+2026-12-23 · design · Neues Standbild auf der Raffstore-Seite: Eine Person reinigt die Lamellen mit der Bürste; Bilder über die volle Breite und die Karte passen auch auf sehr breite Bildschirme
+2026-12-23 · inhalte · Antwort „Wer kommt zu uns?“ entfernt, weil der Inhaber sie erst bestätigen muss; dafür erklärt die Büroseite, wie wir Schlüssel und Zugang regeln
+2026-12-23 · bedienung · Handy auf 150 oder 200 Prozent vergrößert: Lange Wörter trennen mit Strich, Fußbereich, Schritte und Bildpaare stehen einspaltig
+2026-12-23 · bedienung · Eigene deutsche Fehlerseite: Fehlt nach schlechtem Netz oder einem Deploy eine Datei, lädt die Seite einmal von selbst neu und bietet sonst Neuladen und Anruf an
+2026-12-23 · anfrage · Senden läuft beim Seitenwechsel weiter, Vorauswahl trägt sich je Adresse nur einmal ein, früh gewählte Fotos gehen nicht verloren; Feld für mehrere Häuser, strengere Prüfung der Telefonnummer
+2026-12-23 · inhalte · Titel näher an den Suchwörtern, Antworten zu „Wer kommt zu uns?“, Vertrag, Gehweg, Vorbereitung und Wetter ergänzt; Aussagen ohne Beleg entfernt
+2026-12-23 · design · Eckdaten stehen am Rechner links unter den Knöpfen, Gebäude und Raffstore passen ganz ins Bildfenster, Kontaktseite und Rundgang stimmen auch auf sehr breiten und sehr hohen Bildschirmen
+2026-12-23 · tempo · Alle Stile in einer Datei statt zehn, Bilder laden nur noch für die geöffnete Seite; erster Bildaufbau am Handy 0,3 Sekunden schneller, gleiche Abstände auf jedem Weg zur Seite
+2026-12-23 · anfrage · Formular fragt nur, was zur Leistung passt, übernimmt Leistung, Gebäude und Ort von der Seite davor; die Mail an das Büro nennt die Seite, von der die Anfrage kommt
+2026-12-23 · inhalte · Neue Seite für Privathaushalte, Orte auf jeder Leistungsseite, alle Leistungen auf jeder Ortsseite, Muster für ein Leistungsverzeichnis, Verzeichnis in den Ratgebern, Texte nach zweiter Prüfung verbessert
+2026-12-23 · design · Größere Seitenköpfe, Bilder über die volle Breite, Fotos werden beim Scrollen klar gewischt, neue Standbilder und Vorschaubilder; Überschriften, Schritte und SecureOps-Beispiel passen auch auf Tablets
+2026-12-23 · bedienung · Tastatur, große Schrift, Kontrastmodus und schmale Bildschirme verbessert: Fehler im Formular sind immer im Bild, „Zurück“ landet am Anfang des Schritts, Menü bleibt bei langsamer Maus offen und öffnet auch ohne Skript
+2026-12-23 · sicherheit · Next.js von 16.2.6 auf 16.5.3 aktualisiert, weil die alte Version mehrere bekannte Sicherheitslücken hat; sonst keine Paketwechsel
+2026-12-23 · 3d · Modell startet erst bei der ersten Bewegung, kommt nach dem Zurückscrollen wieder, bremst schwache Geräte nicht mehr aus und gibt seinen Speicher frei; Menü schließt beim Drehen des Tablets
+2026-12-23 · anfrage · Formular: Eingaben und Fotos bleiben beim Zurückgehen, Fehler führen zum richtigen Schritt, ohne JavaScript erscheinen alle Fragen auf einer Seite
+2026-12-23 · anfrage · Versand: abgelehnte Mails gehen in vereinfachter Form noch einmal raus, Bestätigung ohne frei getippten Text und höchstens dreimal je Adresse und Tag, Prüfadresse /api/lead/status, Deploy wird rot, wenn Anfragen nicht ankommen
+2026-12-23 · inhalte · Texte nach unabhängiger Prüfung überarbeitet: klarere Sätze, Fachangaben genauer, feste Leerzeichen in Paragrafen und Normen
+2026-12-23 · doku · Regeln für Gestaltung in AGENTS.md neu, IST-Stand, Architektur, Deploy, Status und README nachgeführt; Dokumente zur früheren Website als veraltet markiert
+2026-12-23 · deploy · Nach einem erfolgreichen Deploy meldet ops/indexnow.mjs neue und geänderte Seiten an Bing und andere; ein Fehler dabei stört den Deploy nicht
+2026-12-23 · suche · Weiterleitungen für alle früheren Adressen, Sitemap mit echtem Änderungstag, llms.txt, robots.txt, Vorschaubilder, strukturierte Daten nur für sichtbare Angaben
+2026-12-23 · bilder · Feste Bildgrößen in public/bild statt Bilddienst von Next.js (dort blieb ein Bild nach einem abgebrochenen Laden hängen)
+2026-12-23 · recht · Impressum und Datenschutzerklärung an die neue Website angepasst, keine fremden Server, Content-Security-Policy
+2026-12-23 · anfrage · Anfrage in drei Schritten mit Fotos, Rückruf und Bewerbung; erst speichern, dann verschicken; Wiederholung bei Mailfehlern; Löschung nach 180 Tagen
+2026-12-23 · inhalte · Alle Texte neu: zehn Leistungen, drei Branchen, sieben Orte, sechs Ratgeber, SecureOps, Über uns, Karriere; 160 fast gleiche Seiten „Leistung in Stadt“ entfallen
+2026-12-23 · 3d · Weißes Architekturmodell mit Rundgang auf der Startseite, Raffstore-Modell auf der Raffstore-Seite, sonst Standbilder
+2026-12-23 · design · Neue Gestaltung: Archivo, helle Flächen, Orange zeigt Arbeit und Handlung, keine Emojis, SecureOps im Hintergrund
 2026-11-26 · inhalte · Texte zum Kundenportal aktualisiert: Zusatz „im Aufbau“ und „künftig“ entfallen, Umfang unverändert (Melde-QR, Anfragen mit Status, Dokumente); Zugang wird zum Start der Zusammenarbeit eingerichtet
 2026-11-25 · mobil · Fester Knopf „Anfrage stellen“ gleitet weg, sobald die Fußzeile sichtbar ist; Fußzeile hat mobil unten Abstand in Knopfhöhe, Impressum/Datenschutz wieder antippbar
 2026-10-28 · inhalte · Versprechen wahrheitsgemäß: keine Teams/Vertretungsteam/Key Account, kein „haftungssicher“, Portal „im Aufbau“ ohne App-/Foto-/Zeitstempel-Nachweise, DIN EN 13549 nur Reinigung, Grünpflege/Winterdienst rechtssicher, keine unbelegten Referenzen
@@ -24,3 +56,4 @@
 2026-07-19 · ci-gate · Hartes CI-Gate (lint+build bei PR/main); Lint-Altlasten in ClientLoginButton, EngagementCalculator, LeadFunnel bereinigt; AGENTS.md
 
 2026-07-12 · trust-cleanup · aggregateRating (4.9/124) aus globalem JSON-LD und Beispiel-Testimonial-Sektion auf der Startseite entfernt
+2026-12-25 · deploy · SSH-Action auf festen Stand gepinnt, Deploy nur noch nach Push im eigenen Repository

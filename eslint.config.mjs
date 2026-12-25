@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // 3D-Szenen (React Three Fiber) bewegen Kamera, Materialien und Netze
+    // absichtlich direkt in der Bildschleife. Das ist dort der vorgesehene Weg.
+    files: ["components/three/**/*.{ts,tsx}"],
+    rules: {
+      "react-hooks/immutability": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

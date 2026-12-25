@@ -1,153 +1,102 @@
 /**
- * Zentrales Facility- & Reinigungsportfolio (Slugs, Marketingtexte).
- *
- * `includeInMatrix: false` → keine `/standorte/[city]/[service]`-Routen (E3-Kuration).
+ * Alle Leistungen in fester Reihenfolge. Eine Quelle für Menü, Fuß, Formular und Seiten.
+ * Die Texte der Leistungsseiten liegen in `content/leistungen/`.
+ * `fern: true` heißt: Größere Aufträge übernehmen wir auch in den Orten weiter weg, zum Beispiel in Stuttgart.
  */
+export type ServiceGroup = "glas" | "innen" | "objekt";
+
+export const SERVICE_GROUPS: Record<ServiceGroup, string> = {
+  glas: "Glas und Fassade",
+  innen: "Innenräume",
+  objekt: "Rund ums Objekt",
+};
+
 export const SERVICES = [
   {
     slug: "unterhaltsreinigung",
-    title: "Unterhalts- & Büroreinigung",
-    funnelLabel: "Unterhalt & Büro",
-    emoji: "🏢",
-    summary:
-      "Intervallbasierte Sauberkeit für Büros, Praxen und Gewerbeflächen – mit dokumentierten Einsätzen und festem Ansprechpartner.",
-    body: [
-      "Staubwischen, Sanitär, Bodenpflege und Verbrauchsmaterial nach Plan: Sie behalten die Kontrolle über Qualität und Budget.",
-      "Ideal, wenn Sie keine Überraschungen wollen – sondern einen Partner, der mitdenkt.",
-    ],
+    title: "Unterhaltsreinigung",
+    line: "Regelmäßige Reinigung von Büro, Praxis und Gewerbe",
+    group: "innen",
+    fern: false,
   },
   {
     slug: "fenster-glasreinigung",
-    title: "Fenster- & Glasreinigung",
-    funnelLabel: "Fenster & Glas",
-    emoji: "🪟",
-    summary:
-      "Streifenfreie Scheiben innen und außen – sicher, materialschonend und termintreu.",
-    body: [
-      "Von Schaufenster bis Wintergarten: Wir arbeiten mit professioneller Logistik und klaren Zugangszeiten.",
-      "Repräsentative Glasflächen sind Ihr Aushängeschild – wir halten sie dauerhaft wettbewerbsfähig.",
-    ],
+    title: "Fenster- und Glasreinigung",
+    line: "Fenster und Glasflächen, auch in der Höhe",
+    group: "glas",
+    fern: true,
   },
   {
     slug: "raffstore-lamellenreinigung",
-    title: "Raffstore- & Lamellenreinigung",
-    funnelLabel: "Raffstore & Lamellen",
-    emoji: "☀️",
-    summary:
-      "Schonende Reinigung von Außenraffstoren im Reinwasser-Verfahren – für Gewerbe und Privat.",
-    body: [
-      "Wir reinigen Außenraffstoren schonend im Reinwasser-Verfahren – ohne Chemie und ohne Risiko für die Mechanik.",
-      "Für Firmen und Privathaushalte, von Meßstetten aus auf der Schwäbischen Alb und im Umkreis.",
-    ],
-    includeInMatrix: false,
+    title: "Raffstore- und Lamellenreinigung",
+    line: "Außenliegender Sonnenschutz, Lamelle für Lamelle",
+    group: "glas",
+    fern: true,
   },
   {
     slug: "grundreinigung",
-    title: "Grund- & Baureinigung",
-    funnelLabel: "Grund & Bau",
-    emoji: "🧱",
-    summary:
-      "Tiefenreinigung, Übergabe nach Bau oder Sanierung – termingetrieben und abnahmefertig.",
-    body: [
-      "Wir entfernen Baustaub, Schutzfolien und Verschmutzungen materialspezifisch – ohne Ihre Oberflächen zu riskieren.",
-      "Klare Meilensteine und Abstimmung mit Ihrem Projektleiter halten den Zeitplan stabil.",
-    ],
+    title: "Grundreinigung",
+    line: "Einmal gründlich, zum Beispiel nach Umbau oder Auszug",
+    group: "innen",
+    fern: true,
   },
   {
     slug: "treppenhausreinigung",
     title: "Treppenhausreinigung",
-    funnelLabel: "Treppenhaus",
-    emoji: "🪜",
-    summary:
-      "Repräsentative Eingangsbereiche und Treppenhäuser für WEG, Miethäuser und Gewerbeimmobilien.",
-    body: [
-      "Geländer, Bodenbeläge, Spiegel und Zugänge werden intervalbasiert gepflegt – ohne Störung der Mieterströme.",
-      "Dokumentierte Touren und ein fester Ansprechpartner reduzieren Verwaltungsaufwand.",
-    ],
+    line: "Für Hausverwaltungen, Vermieter und Eigentümergemeinschaften",
+    group: "innen",
+    fern: false,
   },
   {
     slug: "hausmeisterservice",
-    title: "Hausmeisterservice & Objektbetreuung",
-    funnelLabel: "Hausmeister",
-    emoji: "🔧",
-    summary:
-      "Einfache Kleinreparaturen, Kontrollgänge, Schlüssel- und Lieferantenlogistik – Fachgewerke koordinieren wir nach Freigabe.",
-    body: [
-      "Wir entlasten Eigentümer und Facility-Teams bei den Aufgaben zwischen den großen Gewerken.",
-      "Abgestimmte Eskalationswege: Wenn etwas auffällig wird, wissen Sie es frühzeitig – nicht erst beim Mieter.",
-    ],
+    title: "Hausmeisterservice",
+    line: "Regelmäßige Kontrolle und kleine Arbeiten am Objekt",
+    group: "objekt",
+    fern: false,
   },
   {
     slug: "gruenanlagenpflege",
     title: "Grünanlagenpflege",
-    funnelLabel: "Grünanlagen",
-    emoji: "🌿",
-    summary:
-      "Pflege von Außenanlagen, Zufahrten und Außenauftritten – sauber, ordentlich, wertstabil.",
-    body: [
-      "Rasen, Beete, Hecken und Wege: wir halten Ihr Objekt optisch auf Top-Niveau – abgestimmt auf die Jahreszeit.",
-      "Koordination mit Winterdienst und Reinigung aus einem Portfolio vermeidet Schnittstellenchaos.",
-    ],
+    line: "Gartenpflege für Wohnanlagen und Firmen: Rasen, Hecken, Beete und Wege",
+    group: "objekt",
+    fern: false,
   },
   {
     slug: "winterdienst",
     title: "Winterdienst",
-    funnelLabel: "Winterdienst",
-    emoji: "❄️",
-    summary:
-      "Räum- und Streupflicht nach schriftlicher Vereinbarung – dokumentiert, mit Einsatzauslösung nach vereinbarten Kriterien und schriftlich vereinbarten Einsatzfenstern.",
-    body: [
-      "Einsatzpläne, Meldewege und Nachweise als Protokoll (PDF): Räumen und Streuen bleiben nachvollziehbar dokumentiert.",
-      "Kombinierbar mit Außenanlagen- und Gebäudeservice für eine durchgängige Objektstrategie.",
-    ],
+    line: "Räumen und Streuen nach schriftlicher Vereinbarung",
+    group: "objekt",
+    fern: false,
   },
   {
     slug: "fassadenreinigung",
     title: "Fassadenreinigung",
-    funnelLabel: "Fassade",
-    emoji: "🏗️",
-    summary:
-      "Wiederherstellung und Erhalt der Fassadenoptik – von Naturstein bis Metall und Glas.",
-    body: [
-      "Materialgerechte Verfahren und Arbeitssicherheit stehen im Vordergrund – inklusive Zuwegungsplanung.",
-      "Saubere Fassaden schützen Substanz und Image – besonders bei Einzelhandel und Head Offices.",
-    ],
+    line: "Schonende Reinigung von Fassadenflächen",
+    group: "glas",
+    fern: true,
   },
   {
     slug: "entruempelung",
-    title: "Entrümpelung & Haushaltsauflösung",
-    funnelLabel: "Entrümpelung",
-    emoji: "📦",
-    summary:
-      "Besenreine Übergaben nach Haushaltsauflösung, Nachlass oder Gewerberäumung – terminiert, versichert und dokumentiert.",
-    body: [
-      "Wir koordinieren Sortierung, fachgerechte Entsorgung und Endreinigung – damit Sie oder Ihre Mandanten einen stressfreien Abschluss erleben.",
-      "Kombinierbar mit Grundreinigung und Objektbetreuung aus einer Hand.",
-    ],
+    title: "Entrümpelung",
+    line: "Räumen und besenrein übergeben",
+    group: "objekt",
+    fern: true,
   },
-  {
-    slug: "sonstiges",
-    title: "Sonstiges / Spezialanfrage",
-    funnelLabel: "Sonstiges",
-    emoji: "✨",
-    summary:
-      "Individuelle Reinigungs- oder Serviceprojekte außerhalb der Standardkategorien – wir strukturieren Ihr Anliegen.",
-    body: [
-      "Events, Sonderflächen oder Ausschreibungen: wir übersetzen Ihr Briefing in ein klares Leistungsbild mit transparentem Angebot.",
-      "Nutzen Sie diesen Einstieg, wenn Sie unsicher sind, welche Leistung passt – wir ordnen ein.",
-    ],
-  },
-] as const;
+] as const satisfies readonly { slug: string; title: string; line: string; group: ServiceGroup; fern: boolean }[];
 
-export type ServiceSlug = (typeof SERVICES)[number]["slug"];
+export type Service = (typeof SERVICES)[number];
+export type ServiceSlug = Service["slug"];
 
-/** Services mit Stadt×Leistung-Matrix (`includeInMatrix` nicht `false`). */
-export type MatrixServiceSlug = Exclude<
-  ServiceSlug,
-  "raffstore-lamellenreinigung"
->;
+export function getService(slug: ServiceSlug): Service {
+  const found = SERVICES.find((s) => s.slug === slug);
+  if (!found) throw new Error(`Unbekannte Leistung: ${slug}`);
+  return found;
+}
 
-export const MATRIX_SERVICES = SERVICES.filter(
-  (s): s is (typeof SERVICES)[number] & { slug: MatrixServiceSlug } =>
-    !("includeInMatrix" in s && s.includeInMatrix === false),
-);
+export function isServiceSlug(value: string): value is ServiceSlug {
+  return SERVICES.some((s) => s.slug === value);
+}
+
+export function servicesInGroup(group: ServiceGroup): Service[] {
+  return SERVICES.filter((s) => s.group === group);
+}

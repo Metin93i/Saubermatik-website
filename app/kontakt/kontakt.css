@@ -1,0 +1,131 @@
+/* Kontaktseite: Text und direkte Wege links, das Formular rechts im Fenster. */
+.kontakt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kontakt__text {
+  padding: 0 var(--rand-seite) 2rem;
+}
+
+.kontakt__text h1 {
+  margin-top: 1rem;
+}
+
+.kontakt__form {
+  padding: 1.75rem var(--rand-seite) 3.5rem;
+  background: var(--color-weiss);
+}
+
+.kontakt__wege {
+  margin-top: 1.5rem;
+}
+
+.kontakt__wege > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--color-linie);
+}
+
+.kontakt__wege > div:last-child {
+  border-bottom: 1px solid var(--color-linie);
+}
+
+.kontakt__wege dt {
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+.kontakt__wege dd {
+  font-weight: 600;
+}
+
+/* Sehr schmal oder sehr große Schrift: Stichwort über der Angabe. */
+@media (max-width: 19.99rem) {
+  .kontakt__wege > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* Die ganze Zeile ist die Tippfläche. */
+.kontakt__wege a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Auf dem Handy soll das Formular schnell kommen. Die Zeiten stehen dort klein unter der Nummer. */
+.kontakt__zeit {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .kontakt__text {
+    padding-bottom: 1.5rem;
+  }
+
+  .kontakt__wege > div {
+    padding-block: 0.5625rem;
+  }
+
+  .kontakt__wege > div:nth-child(3) {
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .kontakt__wege > .kontakt__erreichbar {
+    display: none;
+  }
+
+  .kontakt__zeit {
+    display: block;
+    color: var(--color-grau);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+}
+
+/* Ein versehentliches Herunterziehen lädt die Seite nicht neu. Sonst wären die Eingaben weg. */
+html:has(#kontakt-anfrage) {
+  overscroll-behavior-y: contain;
+}
+
+@media (min-width: 64rem) {
+  .kontakt {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .kontakt__text {
+    grid-column: 2;
+    align-self: start;
+    position: sticky;
+    top: var(--kopf);
+    padding: 0 3rem 4rem 0;
+  }
+
+  .kontakt__text h1 {
+    margin-top: 1.375rem;
+  }
+
+  .kontakt__form {
+    grid-column: 3;
+    min-height: 44rem;
+    padding: 1.75rem max(var(--rand-seite), (100vw - 84rem) / 2) 4rem 3rem;
+  }
+
+  .kontakt__form > form {
+    max-width: 46rem;
+  }
+}
+
+/* Ab hier wächst nur noch der Rand. Sonst würde das Formular auf breiten Bildschirmen immer schmaler. */
+@media (min-width: 90rem) {
+  .kontakt {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) 36.25rem minmax(0, 1fr);
+  }
+}

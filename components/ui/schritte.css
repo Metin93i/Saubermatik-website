@@ -1,0 +1,161 @@
+/* Schritte mit einer Linie, die sich aufzieht. Gehört zu Schritte.tsx. */
+.schritte {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.schritte li {
+  position: relative;
+  padding-left: 4.25rem;
+}
+
+.schritte li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto -2.25rem 1.125rem;
+  width: 2px;
+  background: var(--color-tinte);
+  transform-origin: 0 0;
+}
+
+.schritte li:last-child::before {
+  content: none;
+}
+
+.schritte__zahl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  width: 2.375rem;
+  height: 2.375rem;
+  place-items: center;
+  background: var(--color-tinte);
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.schritte h3 {
+  padding-top: 0.3125rem;
+}
+
+.schritte p {
+  margin-top: 0.5rem;
+  max-width: 38rem;
+}
+
+/* Handy, stark vergrößert: Die Zahl steht über dem Text. Daneben wäre zu wenig Platz. */
+@media (max-width: 16.49rem) {
+  .schritte li {
+    padding: 2.75rem 0 0;
+  }
+
+  .schritte li::before {
+    content: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .schritte--breit {
+    grid-template-columns: repeat(var(--spalten, var(--n)), minmax(0, 1fr));
+    gap: 3rem 0;
+  }
+
+  /* Sechs Schritte stehen immer in zwei Reihen, fünf nur auf schmalen Rechnern. Sonst werden die Spalten zu eng. */
+  .schritte--breit[data-n="6"] {
+    --spalten: 3;
+  }
+
+  .schritte--breit li {
+    padding: 4.25rem 2.5rem 0 0;
+  }
+
+  @media (max-width: 79.99rem) {
+    .schritte--breit[data-n="5"] {
+      --spalten: 3;
+    }
+
+    /* Vier Spalten sind hier schmal. „Unterhaltsreinigung“ soll trotzdem in eine Zeile passen. */
+    .schritte--breit li {
+      padding-right: 1.5rem;
+    }
+  }
+
+  .schritte--breit li::before {
+    inset: 1.125rem 0 auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .schritte li::before {
+      animation: schritte-senkrecht linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 46%;
+    }
+
+    /* Eine Nummer füllt sich, wenn die Linie bei ihr ankommt. Lesbar ist sie immer. */
+    .schritte__zahl {
+      animation: schritte-zahl steps(2, jump-none) both;
+      animation-timeline: view();
+      animation-range: cover 34% cover 36%;
+    }
+
+    .schritte li:first-child .schritte__zahl {
+      animation-range: cover 10% cover 12%;
+    }
+
+    @media (min-width: 64rem) {
+      .schritte--breit {
+        view-timeline: --schritte block;
+      }
+
+      /* Nebeneinander: Die Linie läuft von links nach rechts, ein Schritt nach dem anderen. */
+      .schritte--breit li::before {
+        animation-name: schritte-waagerecht;
+        animation-timeline: --schritte;
+        animation-range: cover calc(18% + var(--i) * 32% / (var(--n) - 1)) cover calc(18% + (var(--i) + 1) * 32% / (var(--n) - 1));
+      }
+
+      .schritte--breit li .schritte__zahl,
+      .schritte--breit li:first-child .schritte__zahl {
+        animation-timeline: --schritte;
+        animation-range: cover calc(17% + var(--i) * 32% / (var(--n) - 1)) cover calc(18% + var(--i) * 32% / (var(--n) - 1));
+      }
+    }
+  }
+}
+
+@keyframes schritte-zahl {
+  from {
+    background: var(--color-weiss);
+    box-shadow: inset 0 0 0 2px var(--color-tinte);
+    color: var(--color-tinte);
+  }
+  to {
+    background: var(--color-tinte);
+    color: #fff;
+  }
+}
+
+@keyframes schritte-senkrecht {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes schritte-waagerecht {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

@@ -16,6 +16,7 @@ set -euo pipefail
 APP_DIR="/var/www/saubermatik-web"
 PM2_APP="saubermatik-web"
 HEALTH_URL="http://127.0.0.1:3000/"
+ANFRAGEN_URL="http://127.0.0.1:3000/api/lead/status"
 MAX_HEALTH_ATTEMPTS=10
 HEALTH_SLEEP_SEC=3
 STAND_DATEI=".letzter-guter-stand"
@@ -49,12 +50,13 @@ NEUER_SHA="$(git rev-parse HEAD)"
 # ---------------------------------------------------------------------------
 # 3) Dependencies installieren und Production-Build
 # ---------------------------------------------------------------------------
-# Schlägt der Build fehl, wurde PM2 noch nicht angefasst → Live-Prozess
-# läuft weiter mit dem bisherigen .next-Artefakt (keine Downtime).
+# Schlägt der Build fehl, wurde PM2 noch nicht angefasst. Der Live-Prozess
+# läuft weiter. Achtung: Gebaut wird im Live-Ordner, und `next build` leert
+# .next zuerst. Bis zum nächsten guten Build können Besuchern Dateien fehlen.
 npm ci
 
 if ! npm run build; then
-  echo "BUILD FEHLGESCHLAGEN — Live-Stand unberührt"
+  echo "BUILD FEHLGESCHLAGEN — PM2 wurde nicht neu geladen, dem Live-Stand können aber Dateien fehlen. Bitte zügig beheben."
   exit 1
 fi
 
@@ -80,6 +82,16 @@ health_check() {
 
 if health_check; then
   echo "DEPLOY OK auf ${NEUER_SHA}"
+  # Neue und geänderte Seiten an Suchmaschinen melden. Darf den Deploy nie scheitern lassen.
+  timeout 40 node ops/indexnow.mjs || echo "IndexNow übersprungen — der Deploy ist davon nicht betroffen"
+  # Kommen Anfragen im Büro an? Die Website bleibt in jedem Fall online, es gibt keinen Rollback.
+  # Der Lauf wird aber rot, damit es jemand merkt. Sonst gingen Anfragen still verloren.
+  if ! curl -s --max-time 15 --fail-with-body "${ANFRAGEN_URL}"; then
+    echo
+    echo "WEBSITE IST ONLINE — ABER ANFRAGEN KOMMEN NICHT IM BÜRO AN. Grund steht in der Zeile darüber."
+    exit 1
+  fi
+  echo
   exit 0
 fi
 

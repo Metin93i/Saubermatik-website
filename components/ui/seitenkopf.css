@@ -1,0 +1,273 @@
+/* Kopf der Unterseiten. Gehört zu Seitenkopf.tsx und Seitenpfad.tsx. */
+.seitenpfad ol {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  padding-top: 1.25rem;
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+.seitenpfad li {
+  padding-block: 0.25rem;
+  hyphens: none;
+}
+
+/* Auf dem Handy steht der Titel direkt darunter. Dort reichen die Ebenen darüber. */
+@media (max-width: 39.99rem) {
+  .seitenpfad li:last-child {
+    display: none;
+  }
+}
+
+.seitenpfad li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--color-rand);
+}
+
+.seitenpfad a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.seitenpfad a:hover {
+  color: var(--color-tinte);
+  text-decoration-thickness: 2px;
+}
+
+.skopf__titel {
+  margin-top: 1rem;
+  text-wrap: balance;
+}
+
+.skopf__titel[data-size="lang"] {
+  max-width: 19em;
+  font-size: var(--text-h1-lang);
+}
+
+.skopf__zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  margin-top: 1.25rem;
+}
+
+.skopf__text {
+  max-width: 44rem;
+  padding-inline: var(--rand-seite);
+}
+
+.skopf__bild {
+  position: relative;
+  overflow: clip;
+  height: clamp(15rem, 66vw, 30rem);
+  background: var(--grund, #e4e4de);
+}
+
+.skopf__bild--karte {
+  height: clamp(28rem, 125vw, 44rem);
+  padding: 1rem;
+  background: #e6edec;
+}
+
+.skopf__fakten {
+  display: grid;
+  border-bottom: 1px solid var(--color-linie);
+}
+
+.skopf__fakten > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+}
+
+.skopf__fakten > div + div {
+  border-top: 1px solid var(--color-linie);
+}
+
+/* Sehr schmal oder sehr große Schrift: Stichwort über der Angabe. */
+@media (max-width: 19.99rem) {
+  .skopf__fakten > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.skopf__fakten dt {
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+.skopf__fakten dd {
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+.skopf__fakten[data-neben] {
+  margin-inline: var(--rand-seite);
+  border-bottom: 0;
+}
+
+/* Auf Handy und Tablet stehen die Angaben unter dem Bild. Die Karte ist hoch, dort stehen sie davor. */
+@media (max-width: 63.99rem) {
+  .skopf__fakten[data-neben="bild"] {
+    order: 1;
+    margin-top: -2.25rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .skopf__fakten[data-neben="bild"]::before {
+    display: none;
+  }
+}
+
+.skopf[data-bild="nein"] {
+  padding-bottom: 1rem;
+}
+
+.skopf[data-bild="nein"] .skopf__fakten {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--color-tinte);
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .skopf__fakten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .skopf__fakten > div:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .seitenpfad ol {
+    padding-top: 1.75rem;
+  }
+
+  .skopf__titel {
+    margin-top: 1.375rem;
+  }
+
+  .skopf__zeile {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0;
+    margin-top: 2.25rem;
+  }
+
+  .skopf__text {
+    grid-column: 2;
+    max-width: 38rem;
+    padding: 0 2.5rem 3rem 0;
+  }
+
+  .skopf[data-bild="nein"] .skopf__text {
+    grid-column: 2 / 4;
+    max-width: 46rem;
+    padding-bottom: 1rem;
+  }
+
+  .skopf__bild {
+    grid-column: 3;
+    height: auto;
+    min-height: clamp(24rem, 36vw, 38rem);
+  }
+
+  .skopf__bild--karte {
+    height: min(48rem, 88svh);
+    padding: 1.5rem;
+  }
+
+  .skopf__fakten {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .skopf__fakten > div {
+    display: block;
+    padding-block: 1.5rem 1.75rem;
+  }
+
+  .skopf__fakten > div + div {
+    border-top: 0;
+  }
+
+  .skopf__fakten dd {
+    margin-top: 0.25rem;
+  }
+
+  /* Neben Bild und Karte stehen die Angaben links unter den Knöpfen. */
+  .skopf__fakten[data-neben] {
+    grid-row: 2;
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-self: start;
+    max-width: 38rem;
+    margin: 0 2.5rem 3rem 0;
+  }
+
+  .skopf__fakten[data-neben] > div {
+    display: grid;
+    padding-block: 0.875rem;
+  }
+
+  .skopf__fakten[data-neben] > div + div {
+    border-top: 1px solid var(--color-linie);
+  }
+
+  .skopf__fakten[data-neben] dd {
+    margin-top: 0;
+  }
+
+  .skopf__zeile:has(> .skopf__fakten[data-neben]) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .skopf__fakten[data-neben] + .skopf__bild {
+    grid-row: 1 / 3;
+  }
+}
+
+/* Beschlag weg: Beim Öffnen der Seite wischt der Abzieher das Fenster einmal klar. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .skopf__bild:not(.skopf__bild--karte)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(100deg, transparent 0 calc(50% - 0.5rem), rgb(255 255 255 / 0.95) calc(50% - 0.375rem) 50%, rgb(240 244 244 / 0.86) 50% 100%);
+    background-size: 230% 100%;
+    background-position: 0 0;
+    pointer-events: none;
+    animation: wisch 1.3s 0.15s var(--ease-glide) backwards;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* Die Angaben stehen schon beim Öffnen im Bild. Ihre Linie zieht sich einmal von selbst auf. */
+    .skopf__fakten.linie-oben::before {
+      animation-duration: 0.9s;
+      animation-timeline: auto;
+      animation-range: normal;
+      animation-timing-function: var(--ease-glide);
+    }
+
+    /* Der Blick fährt beim Scrollen an der Stange hoch, von der Person bis zur Bürste. */
+    .skopf__bild[data-fahrt] img {
+      animation: foto-hoch linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 28rem;
+    }
+  }
+}
+
+@keyframes foto-hoch {
+  to {
+    object-position: 50% 8%;
+  }
+}

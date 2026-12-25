@@ -1,0 +1,370 @@
+/* Kopfbereich und Rundgang am Gebäudemodell. Gehört zu ObjektTour.tsx. */
+
+.tour {
+  --grund: var(--color-papier);
+  --buehne: clamp(14rem, 38svh, 26rem);
+  --leiste: 2.25rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tour[data-active="1"] {
+  --grund: #d9e8f1;
+}
+
+.tour[data-active="2"] {
+  --grund: #e4e4de;
+}
+
+.tour[data-active="3"] {
+  --grund: #dfe8d8;
+}
+
+.tour[data-active="4"] {
+  --grund: #cbd8e2;
+}
+
+.tour[data-active="5"] {
+  --grund: #dbe8f3;
+}
+
+.tour__held {
+  padding: clamp(1.75rem, 6vw, 3rem) var(--rand-seite) 1.25rem;
+}
+
+/* Handy: Die Bühne klebt unter dem Kopf, der Text läuft darunter vorbei. */
+.tour__buehne {
+  position: sticky;
+  top: var(--kopf);
+  z-index: 2;
+  grid-row: 2 / 4;
+  align-self: start;
+  display: grid;
+  height: var(--buehne);
+  grid-template-rows: minmax(0, 1fr) minmax(var(--leiste), auto);
+  background-color: var(--color-papier);
+}
+
+/* Das Modell steht in einem Fenster mit eigener Farbe. Im Überblick ist sie wie das Papier. */
+.tour__bild {
+  position: relative;
+  background-color: var(--grund);
+  transition: background-color 0.8s ease;
+}
+
+.tour__kapitel {
+  grid-row: 3;
+  padding-inline: var(--rand-seite);
+}
+
+/* Platz für die Bühne in der eigenen Zeile. */
+.tour::before {
+  content: "";
+  grid-row: 2;
+  height: var(--buehne);
+}
+
+.tour__held,
+.tour__buehne,
+.tour__kapitel,
+.tour::before {
+  grid-column: 1;
+}
+
+.kapitel {
+  padding-block: 2.5rem;
+  scroll-margin-top: calc(var(--kopf) + var(--buehne));
+}
+
+.kapitel > p {
+  margin-top: 1rem;
+  max-width: 36rem;
+}
+
+.tour__leiste {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--rand-seite);
+  border-bottom: 1px solid var(--color-linie);
+}
+
+.tour__legende {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tour__legende::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--color-orange);
+}
+
+/* Am Schild mit dem QR-Code ist nichts orange. */
+.tour[data-active="5"] .tour__legende::before {
+  background: var(--color-ops);
+}
+
+.tour__stationen {
+  display: none;
+}
+
+@media (max-width: 19.99rem) {
+  .tour__legende {
+    white-space: normal;
+  }
+}
+
+/* Erster Wisch: Beim Laden ist das Bild beschlagen. Ein Zug mit dem Abzieher macht es klar. */
+.tour__wisch {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tour__wisch {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 0 calc(50% - 0.75rem),
+      rgb(255 255 255 / 0.9) calc(50% - 0.625rem) calc(50% - 0.25rem),
+      rgb(243 246 246 / 0.84) calc(50% - 0.125rem) 100%
+    );
+    background-size: 230% 100%;
+    animation: erster-wisch 1.5s 0.35s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  }
+}
+
+@keyframes erster-wisch {
+  from {
+    background-position: 100% 0;
+  }
+  99% {
+    visibility: visible;
+  }
+  to {
+    background-position: 0 0;
+    visibility: hidden;
+  }
+}
+
+/* Liste der Leistungen im Rundgang */
+.zeilen {
+  margin-top: 1.5rem;
+}
+
+.zeilen a {
+  display: block;
+  padding-block: 0.9375rem;
+  border-bottom: 1px solid rgb(14 15 16 / 0.18);
+  line-height: 1.35;
+}
+
+.zeilen .link {
+  font-size: 1.1875rem;
+  font-weight: 650;
+}
+
+.zeilen small {
+  display: block;
+  margin-top: 0.1875rem;
+  font-size: 1rem;
+  color: var(--color-grau);
+}
+
+/* Echtes Foto unter der Liste: ein Streifen aus dem ganzen Bild. */
+.kapitel__foto {
+  --hoehe: 13rem;
+  height: var(--hoehe);
+  margin-top: 1.75rem;
+  overflow: clip;
+  view-timeline: --foto;
+}
+
+.kapitel__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  translate: 0 calc(var(--hoehe) - 100%);
+}
+
+.kapitel__foto[data-foto="gruenpflege"] img {
+  translate: 0 calc((var(--hoehe) - 100%) * 0.45);
+}
+
+/* Glasfassade: Beim Scrollen fährt der Blick an der Stange hoch, von der Person bis zur Bürste. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kapitel__foto[data-foto="glasfassade"] img {
+      animation: stange-hoch linear both;
+      animation-timeline: --foto;
+      animation-range: cover 12% cover 52%;
+    }
+
+    @media (min-width: 64rem) {
+      .kapitel__foto[data-foto="glasfassade"] img {
+        animation-range: cover 24% cover 80%;
+      }
+    }
+  }
+}
+
+@keyframes stange-hoch {
+  from {
+    translate: 0 calc(var(--hoehe) - 100%);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .kapitel {
+    padding-block: 4rem;
+  }
+
+  .kapitel__foto {
+    --hoehe: 18rem;
+  }
+}
+
+/* Kleines Handy: weniger Modell, mehr Platz zum Lesen. */
+@media (max-width: 63.99rem) and (max-height: 43rem) {
+  .tour {
+    --buehne: 31svh;
+  }
+}
+
+/* Quer gehaltenes Handy: Die Bühne klebt nicht. Sonst bleibt für den Text kein Platz. */
+@media (max-width: 63.99rem) and (max-height: 34rem) {
+  .tour {
+    --buehne: 14rem;
+  }
+
+  .tour__buehne {
+    position: relative;
+    top: auto;
+  }
+
+  .kapitel {
+    scroll-margin-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .tour {
+    --leiste: 3.75rem;
+    --frei: calc(100svh - var(--kopf));
+    /* Hochkant, zum Beispiel auf einem großen Tablet: nur so hoch, wie das Modell das Fenster füllt. */
+    --buehne: min(var(--frei), calc((100vw - var(--rand-seite)) * 0.686 + var(--leiste)));
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .tour::before {
+    content: none;
+  }
+
+  .tour__held {
+    display: flex;
+    min-height: calc(100svh - var(--kopf));
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 0 5rem;
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .tour__held > * {
+    pointer-events: auto;
+  }
+
+  .tour__buehne {
+    top: calc(var(--kopf) + (var(--frei) - var(--buehne)) / 2);
+    grid-column: 3;
+    grid-row: 1 / 3;
+    background-color: transparent;
+  }
+
+  .tour__kapitel {
+    grid-column: 2;
+    grid-row: 2;
+    padding-inline: 0 1.5rem;
+    z-index: 3;
+  }
+
+  .kapitel {
+    display: flex;
+    min-height: 72svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 3rem;
+    scroll-margin-top: 0;
+  }
+
+  .tour__leiste {
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: clamp(0.75rem, 1.6vw, 1.5rem) clamp(1rem, 3vw, var(--rand-seite));
+    border-bottom: 0;
+  }
+
+  .tour__stationen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.125rem;
+  }
+
+  .tour__stationen button {
+    --luft: clamp(0.3125rem, 0.7vw, 0.625rem);
+    position: relative;
+    min-height: 2.75rem;
+    padding: 0 var(--luft);
+    font-size: 0.9375rem;
+  }
+
+  .tour__stationen button::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--luft) 0.5rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.4s var(--ease-glide);
+  }
+
+  .tour__stationen button:hover::after,
+  .tour__stationen button[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .tour__stationen button[aria-current] {
+    font-weight: 650;
+  }
+}
+
+/* Kleiner Bildschirm am Schreibtisch: Legende zweizeilig, damit alle Stationen Platz haben. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .tour__legende {
+    max-width: 8.25rem;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Die Überschrift darf in den freien Himmel des Modells ragen. */
+  .tour__titel {
+    width: max-content;
+  }
+}

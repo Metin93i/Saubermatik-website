@@ -1,5 +1,7 @@
 # Wettbewerbs- & Gap-Analyse (SEO / Conversion, 2026)
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: strategische Einordnung für die Saubermatik-Webplattform. Keine Live-Crawler-Daten – **qualitative Muster** aus typischen SERPs zu *Fensterreinigung Stuttgart* und *Gebäudereinigung Zollernalb*.
 
 ## Typische Konkurrenz (Stuttgart / Reinigung lokal)
