@@ -75,10 +75,10 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 - Eine Schrift: **Archivo**, selbst gehostet in `app/fonts`. Überschriften sind breit und kräftig, auf dem Handy schmaler.
 - Keine Großbuchstaben als Stilmittel. „Meßstetten“ würde sonst zu „MESSSTETTEN“.
-- Keine kleinen Zeilen über Überschriften, keine Symbole neben Leistungen, keine Pfeile hinter Links, keine gleichförmigen Kartenraster.
+- Keine kleinen Zeilen über Überschriften (Ausnahme laut Auftrag: die Ortszeile auf der Startseite), keine Symbole neben Leistungen, keine Pfeile hinter Links, keine gleichförmigen Kartenraster.
 - Überschrift links, Inhalt rechts. Im Seitenkopf steht der Text links und ein Bildfenster rechts.
 - Lange Wörter dürfen in Überschriften nicht umbrechen. Nach einer Änderung an Größe oder Spalte bei 320, 1024 und 1920 Pixeln prüfen, zum Beispiel mit „Treppenhausreinigung“.
-- Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt überall **„Angebot anfragen“**.
+- Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt **„Angebot anfragen“**. Ausnahmen laut Auftrag vom 27.12.2026: Startseite und die Ortsseiten Rottweil, Balingen, Albstadt beginnen mit „Jetzt anrufen“, die Raffstore-Seite hat „Preis für meine Raffstore anfragen“, Hausverwaltungen „Besichtigung vereinbaren“.
 
 ### 3D und Bewegung
 

@@ -362,9 +362,16 @@
   }
 }
 
-@media (min-width: 64rem) {
-  /* Die Überschrift darf in den freien Himmel des Modells ragen. */
-  .tour__titel {
-    width: max-content;
-  }
+
+/* Lange Überschrift: erst die Leistung, kleiner darunter das Gebiet. */
+.tour__titel {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.tour__titel-ort {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.6em;
+  line-height: 1.2;
 }

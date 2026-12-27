@@ -6,14 +6,15 @@ export const raffstore: ServiceContent = {
   serviceType: "Raffstorereinigung",
   wo: "Wo reinigen wir Raffstores?",
   meta: {
-    title: "Raffstore reinigen: Zollernalbkreis und Rottweil",
+    title: "Raffstore und Außenjalousien reinigen lassen",
     description:
       "Raffstore-Reinigung in Balingen, Albstadt, Rottweil und Umgebung: Außenjalousien mit weichen Bürsten und Reinwasser, ohne Hochdruck.",
   },
+  knopfText: "Preis für meine Raffstore anfragen",
   crumb: "Raffstore- und Lamellenreinigung",
   h1: "Raffstore reinigen lassen",
   lead:
-    "Raffstores und Außenjalousien sind die Spezialität von Saubermatik, im Zollernalbkreis und in Rottweil. Die Lamellen reinigen wir mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck.",
+    "Raffstores sind Außenjalousien aus Metall. Sie sind die Spezialität von Saubermatik im Zollernalbkreis und in Rottweil. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck.",
   bild: { scene: "raffstore", live: true },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },

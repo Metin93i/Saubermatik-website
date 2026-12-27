@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
       source: "/:path*",
       has: [{ type: "host" as const, value: "saubermatik-reinigung.de" }],
       destination: "https://www.saubermatik-reinigung.de/:path*",
-      permanent: true,
+      statusCode: 301,
     };
     return [ohneWww, ...WEITERLEITUNGEN];
   },

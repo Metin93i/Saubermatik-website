@@ -156,7 +156,7 @@ export function SiteHeaderNav({ phone }: Props) {
 
       <div className="kopf__aktion">
         <a href={phone.telHref} className="kopf__telefon">
-          {phone.display}
+          Anrufen: {phone.display}
         </a>
         {/* Auf der Kontaktseite steht das Formular schon da, auf der Dankeseite ist die Anfrage schon angekommen. */}
         {pathname.startsWith("/kontakt") ? null : (

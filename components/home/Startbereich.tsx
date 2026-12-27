@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ObjektTour } from "@/components/home/ObjektTour";
-import { Anrufen } from "@/components/ui/Anrufen";
 import { Bild } from "@/components/ui/Bild";
-import { Button } from "@/components/ui/Button";
-import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
+import { Direktwege } from "@/components/ui/Direkt";
+import { REQUEST_HREF, whatsappSatz } from "@/lib/config/navigation";
 import { PHOTOS, type PhotoId } from "@/lib/config/photos";
 import { getService, type ServiceSlug } from "@/lib/config/services";
+import { SITE_OWNER } from "@/lib/config/site";
 
 function Kapitel({
   id,
@@ -58,19 +58,14 @@ export function Startbereich() {
     <ObjektTour
       hero={
         <>
-          <h1 className="type-gross tour__titel">
-            Gebäudereinigung <br className="max-lg:hidden" />
-            im Zollernalbkreis
+          <p className="type-klein mb-3 font-semibold text-grau">Aus Meßstetten für den Zollernalbkreis und Rottweil</p>
+          <h1 className="tour__titel">
+            Fenster, Raffstore und Büros reinigen lassen. <span className="tour__titel-ort">Im Zollernalbkreis und in Rottweil.</span>
           </h1>
-          <p className="type-lead mt-5 max-w-[34rem] lg:mt-7">
-            Büroreinigung, Treppenhaus, Glas und Raffstore für Firmen, Hausverwaltungen, Praxen und Privathaushalte. Saubermatik kommt aus
-            Meßstetten und arbeitet im Zollernalbkreis, in Rottweil und Umgebung. Ihr Ansprechpartner ist der Inhaber persönlich.
+          <p className="type-lead mt-5 max-w-[34rem]">
+            Für Büros, Praxen, Hausverwaltungen und Privatleute. Inhaber {SITE_OWNER} arbeitet selbst mit. Besichtigung und Angebot sind kostenlos.
           </p>
-          <div data-kopfknoepfe className="mt-6 flex flex-wrap gap-3 lg:mt-8">
-            <Button href={REQUEST_HREF}>{REQUEST_LABEL}</Button>
-            <Anrufen />
-          </div>
-          <p className="type-klein mt-4 text-grau">Kostenlos und unverbindlich. Antwort in der Regel innerhalb eines Werktags.</p>
+          <Direktwege formular={REQUEST_HREF} whatsapp={whatsappSatz()} className="mt-6" />
         </>
       }
     >

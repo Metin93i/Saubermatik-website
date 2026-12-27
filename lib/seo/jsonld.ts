@@ -21,7 +21,9 @@ export function organizationNode(): JsonLdNode {
   return {
     "@type": "LocalBusiness",
     "@id": orgId(),
-    name: SITE_NAME,
+    // Derselbe Name wie im Google-Profil.
+    name: SITE_LEGAL_NAME,
+    alternateName: SITE_NAME,
     legalName: SITE_LEGAL_NAME,
     url: `${origin}/`,
     telephone: getBusinessPhone().e164,
@@ -39,7 +41,7 @@ export function organizationNode(): JsonLdNode {
     },
     areaServed: staedte(CITIES),
     hasMap: SITE_GOOGLE,
-    sameAs: [SITE_INSTAGRAM],
+    sameAs: [SITE_INSTAGRAM, SITE_GOOGLE],
     // Die Zeiten gelten fürs Telefon. Öffnungszeiten eines Ladens gibt es nicht.
     contactPoint: {
       "@type": "ContactPoint",

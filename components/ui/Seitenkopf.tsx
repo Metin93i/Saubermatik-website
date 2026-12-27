@@ -5,6 +5,7 @@ import { SCENES, sceneAusschnitt } from "@/components/three/scenes";
 import { Anrufen } from "@/components/ui/Anrufen";
 import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
+import { Direktwege } from "@/components/ui/Direkt";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
 import { Satz } from "@/components/ui/Satz";
 import { Seitenpfad } from "@/components/ui/Seitenpfad";
@@ -77,11 +78,14 @@ type Props = {
   cta?: string | false;
   /** „lang“ für Fragen und Artikel: kleinere Schrift, mehr Wörter je Zeile. */
   size?: "gross" | "lang";
+  knopfText?: string;
+  /** Statt der zwei Knöpfe: Anrufen, WhatsApp und Bewertungen. Der Text geht in die WhatsApp-Nachricht. */
+  direkt?: string;
   children?: ReactNode;
 };
 
 /** Kopf jeder Unterseite: Pfad, Titel über die ganze Breite, darunter Antwort links und Fenster rechts. */
-export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = REQUEST_HREF, size = "gross", children }: Props) {
+export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = REQUEST_HREF, size = "gross", knopfText = REQUEST_LABEL, direkt, children }: Props) {
   // Am Rechner ist neben Bild und Karte Platz für die Angaben.
   const neben = bild && ("karte" in bild ? "karte" : "bild");
   return (
@@ -96,9 +100,11 @@ export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = RE
         <div className="skopf__zeile">
           <div className="skopf__text">
             {lead ? <p className="type-lead">{typeof lead === "string" ? <Satz>{lead}</Satz> : lead}</p> : null}
-            {cta ? (
+            {cta && direkt ? (
+              <Direktwege formular={cta} whatsapp={direkt} className="mt-7" />
+            ) : cta ? (
               <div data-kopfknoepfe className="mt-7 flex flex-wrap gap-3">
-                <Button href={cta}>{REQUEST_LABEL}</Button>
+                <Button href={cta}>{knopfText}</Button>
                 <Anrufen />
               </div>
             ) : null}

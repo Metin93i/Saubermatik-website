@@ -150,12 +150,11 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
     telefon: telefonAus(fd),
     zeit: auswahl(fd, "zeit", ZEITEN),
   };
-  // Wer nur eine Telefonnummer nennt, wird angerufen. Niemand soll an der vorgewählten E-Mail scheitern.
+  // Telefon oder E-Mail reicht. Niemand soll daran scheitern, dass oben etwas anderes angekreuzt ist.
   if (daten.kanal === "email" && !daten.email && istTelefon(daten.telefon)) daten.kanal = "telefon";
+  else if (daten.kanal !== "email" && !daten.telefon && istEmail(daten.email)) daten.kanal = "email";
   const fehler: Fehler = {};
   if (!daten.leistungen.length) fehler.leistungen = "Bitte wählen Sie mindestens eine Leistung aus.";
-  if (!daten.objektart) fehler.objektart = "Bitte wählen Sie aus, um was für ein Gebäude es geht.";
-  if (daten.ort.length < 2) fehler.ort = "Bitte geben Sie Ort oder Postleitzahl ein, zum Beispiel 72469.";
   if (daten.name.length < 2) fehler.name = NAME;
   if (daten.email ? !istEmail(daten.email) : daten.kanal === "email") fehler.email = daten.email ? EMAIL : EMAIL_ODER_TELEFON;
   // Eine freiwillige Nummer hält niemanden auf.

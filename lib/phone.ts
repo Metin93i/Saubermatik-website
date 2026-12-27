@@ -6,11 +6,11 @@ function digits(raw: string): string {
   return d.startsWith("49") ? d : `49${d.replace(/^0/, "")}`;
 }
 
-/** Einheitliche Schreibweise. Mobilnummern: +49 151 29860059. */
+/** Einheitliche Schreibweise. Mobilnummern: 0151 29860059. */
 export function formatPhone(raw: string): string {
   const d = digits(raw).slice(2);
-  if (/^1[567]\d/.test(d)) return `+49 ${d.slice(0, 3)} ${d.slice(3)}`;
-  return `+49 ${d}`;
+  if (/^1[567]\d/.test(d)) return `0${d.slice(0, 3)}\u00a0${d.slice(3)}`;
+  return `0${d}`;
 }
 
 /** Nummer für Kopf, Fuß, Knöpfe und strukturierte Daten. Überall dieselbe. */

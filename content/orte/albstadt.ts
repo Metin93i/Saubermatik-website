@@ -1,118 +1,77 @@
 import type { CityContent } from "@/content/types";
-import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
 
 export const albstadt: CityContent = {
   slug: "albstadt",
   path: "/standorte/albstadt",
-  line: "Neun Stadtteile, gleich nebenan.",
+  line: "Gleich neben Meßstetten.",
   meta: {
-    title: "Gebäudereinigung Albstadt für Firmen und WEG",
+    title: "Gebäudereinigung Albstadt: Treppenhaus, Fenster, Büro | Saubermatik",
+    absoluteTitle: true,
     description:
-      "Gebäudereinigung in allen neun Stadtteilen von Albstadt: Büro, Praxis, Treppenhaus, Glas und Winterdienst. Der Betrieb sitzt nebenan in Meßstetten.",
+      "Treppenhaus, Fenster, Raffstore und Büro in Albstadt reinigen lassen. Saubermatik kommt aus Meßstetten. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Albstadt",
-  h1: "Gebäudereinigung in Albstadt",
+  h1: "Reinigung in Albstadt: Treppenhaus, Fenster und Büro",
   lead:
-    "Saubermatik reinigt in allen neun Stadtteilen von Albstadt: Büros, Praxen, Treppenhäuser, Fenster und Raffstores. Auf Wunsch kümmern wir uns auch um Mülltonnen, Hecken und Winterdienst.",
-  bild: { karte: "albstadt" },
-  facts: [
-    { term: "Wo", text: "In allen neun Stadtteilen" },
-    { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Außenanlage" },
-    { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Betrieb", text: "Inhabergeführt, nebenan in Meßstetten" },
-  ],
+    "Saubermatik kommt aus Meßstetten. Das liegt direkt neben Albstadt, der Weg ist also kurz. Sie sprechen immer mit dem Inhaber Metin Altinsoy.",
+  bild: { photo: "raffstoreBuero" },
+  direkt: true,
   sections: [
     {
-      id: "leistungen",
-      title: "Was wir in Albstadt übernehmen",
-      blocks: [
-        {
-          kind: "links",
-          items: [
-            { href: "/leistungen/unterhaltsreinigung", title: "Büro, Praxis und Gewerbe", line: "Regelmäßige Reinigung nach einem festen Plan." },
-            { href: "/leistungen/treppenhausreinigung", title: "Treppenhaus", line: "Für Hausverwaltungen, Eigentümergemeinschaften und Vermieter." },
-            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Außenliegender Sonnenschutz, schonend gereinigt." },
-            { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Räumen und Streuen nach schriftlicher Vereinbarung." },
-          ],
-        },
-        {
-          kind: "text",
-          text: "Mehr zu Büro und Praxis steht unter [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen). Dazu kommen [Fensterreinigung](/leistungen/fenster-glasreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Hausmeisterservice](/leistungen/hausmeisterservice), [Gartenpflege](/leistungen/gruenanlagenpflege) und [Entrümpelung](/leistungen/entruempelung).",
-        },
-      ],
-    },
-    {
-      id: "stadtteile",
-      title: "Neun Stadtteile, im\u00a0Tal und auf der Höhe",
+      id: "treppenhaus",
+      title: "Treppenhausreinigung in Albstadt",
       blocks: [
         {
           kind: "text",
           text: [
-            "Zu Albstadt gehören Burgfelden, Ebingen, Laufen, Lautlingen, Margrethausen, Onstmettingen, Pfeffingen, Tailfingen und Truchtelfingen. Burgfelden liegt auf rund 910 Metern und ist der höchste Stadtteil.",
-            "Für die Arbeit macht das einen Unterschied. Oben bleibt der Schnee oft länger liegen. An einer Durchgangsstraße im Tal setzt sich dafür schneller Staub auf Fenster und Raffstores. Deshalb sehen wir uns jedes Gebäude an, bevor wir einen Plan machen.",
+            "Für [Hausverwaltungen](/zielgruppen/hausverwaltungen), Vermieter und Eigentümergemeinschaften. Wir kommen an festen Tagen und reinigen Eingang, Stufen, Geländer und Podeste. Der Umfang steht vorher in einer Liste.",
           ],
         },
       ],
     },
     {
-      id: "winter",
-      title: "Räumen und Streuen in Albstadt: Was gilt?",
-      blocks: [
-        {
-          kind: "angaben",
-          items: regelAngaben("albstadt", [
-            { term: "Tauwetter", text: "Straßenrinnen und Einläufe müssen frei sein, damit das Schmelzwasser abfließt." },
-            { term: "Ausnahmen", text: "Auf manchen Fußwegen, Staffeln und Gehwegen räumt die Stadt selbst. Die Liste legt sie für jeden Winter neu fest." },
-          ]),
-        },
-        { kind: "quellen", stand: REGELN_STAND, items: [RAEUMREGELN.albstadt.quelle], zusatz: REGEL_ZUSATZ },
-        {
-          kind: "hinweis",
-          text: "Die Verkehrssicherungspflicht übernehmen wir nur auf Grundlage einer klaren schriftlichen Vereinbarung. Ihre Kontroll- und Überwachungspflicht als Auftraggeber bleibt bestehen.",
-        },
-      ],
-    },
-    {
-      id: "gehweg",
-      title: "Der Gehweg gehört das ganze Jahr dazu",
+      id: "fenster",
+      title: "Fensterreinigung in Albstadt",
       blocks: [
         {
           kind: "text",
           text: [
-            "In Albstadt müssen Anlieger den Gehweg vor ihrem Grundstück auch ohne Schnee sauber halten. Dazu gehören das Unkraut in der Fuge am Bordstein und das Laub von städtischen Bäumen.",
-            "An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir das. Es passt gut zum [Hausmeisterservice](/leistungen/hausmeisterservice) oder zur [Grünanlagenpflege](/leistungen/gruenanlagenpflege).",
+            "Für Wohnhäuser, Büros und Läden. Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) und auf Wunsch auch die Rahmen. An vielen Gebäuden arbeiten wir vom Boden aus mit einer langen Stange und reinem Wasser.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "raffstore",
+      title: "Raffstore und Außenjalousien",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "Wir reinigen [Raffstore](/leistungen/raffstore-lamellenreinigung) mit weichen Bürsten, ohne Hochdruck. Vorher schauen wir nach sichtbaren Schäden.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "buero",
+      title: "Büro und Praxis",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "Wir reinigen nach einem Plan, der zu Ihren Öffnungszeiten passt. In Praxen gilt Ihr Hygieneplan.",
           ],
         },
       ],
     },
   ],
   faq: [
-    {
-      question: "Was kostet eine Gebäudereinigung in Albstadt?",
-      answer:
-        "Das hängt von Fläche, Zustand und Turnus ab. Wir sehen uns das Gebäude kostenlos an. Danach bekommen Sie ein schriftliches Angebot mit einem klaren Preis.",
-    },
-    {
-      question: "Kommen Sie auch nach Burgfelden, Margrethausen oder Onstmettingen?",
-      answer: "Ja. Wir arbeiten in allen neun Stadtteilen von Albstadt.",
-    },
-    {
-      question: "Ich vermiete in Albstadt. Muss ich selbst räumen und streuen?",
-      answer:
-        "Nicht unbedingt. Sie können die Aufgabe auf die Mieter übertragen oder einen Dienstleister beauftragen. Kontrollieren müssen Sie trotzdem. Räumen Mieter nicht sorgfältig, haftet laut Stadt der Vermieter.",
-    },
-    {
-      question: "Wo gibt es in Albstadt Streusplitt?",
-      answer: "Die Stadt gibt auf ihren Betriebshöfen kostenlos Streusplitt ab. Gedacht ist das für haushaltsübliche Mengen.",
-    },
+    { question: "Wie bekomme ich schnell einen Preis?", answer: "Schicken Sie ein Foto per WhatsApp. Schreiben Sie dazu, wie viele Fenster, Raffstore oder Stockwerke es sind." },
   ],
-  related: {
-    items: [
-      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
-      { href: "/zielgruppen/buero-gewerbe", title: "Für Büro und Gewerbe", line: "Regelmäßige Reinigung in Randzeiten." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
-    ],
+  cta: {
+    title: "Jetzt anfragen",
+    text: "Rufen Sie an oder schicken Sie ein Foto. Besichtigung und Angebot sind kostenlos und unverbindlich.",
   },
-  cta: { title: "Wo in Albstadt steht Ihr Gebäude?", text: "Schreiben Sie uns den Stadtteil und was zu tun ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2026-12-27",
 };

@@ -270,15 +270,15 @@ export function Anfrageformular() {
             gewaehlt={leistungen}
             onWahl={(v, an) => setLeistungen(an ? [...leistungen, v] : leistungen.filter((l) => l !== v))}
           />
-          <Auswahl name="objektart" typ="radio" label="Um was für ein Gebäude geht es?" wahl={OBJEKTARTEN} spalten={3} gewaehlt={[objektart]} onWahl={setObjektart} />
+          <Auswahl name="objektart" typ="radio" freiwillig label="Um was für ein Gebäude geht es?" wahl={OBJEKTARTEN} spalten={3} gewaehlt={[objektart]} onWahl={setObjektart} />
           <Eingabe
             name="ort"
             label="Ort oder Postleitzahl des Gebäudes"
+            freiwillig
             hinweis={mehrereHaeuser ? "Bei mehreren Häusern reicht ein Ort. Die anderen Adressen können Sie danach nennen." : undefined}
             autoComplete="address-level2"
             enterKeyHint="next"
             maxLength={80}
-            required
             className="feld--schmal"
           />
           <div className="formular__knoepfe nur-js">
@@ -394,7 +394,7 @@ export function Anfrageformular() {
             <Sendefehler text={meldung} />
             <div className="formular__knoepfe">
               <button type="submit" className="btn btn--orange" aria-disabled={sendet || undefined}>
-                {sendet ? "Wird gesendet" : "Anfrage senden"}
+                {sendet ? "Wird gesendet" : "Anfrage kostenlos senden"}
               </button>
               <button type="button" className="btn btn--linie nur-js" onClick={zurueck}>
                 Zurück

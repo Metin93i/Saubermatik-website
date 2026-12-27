@@ -80,6 +80,10 @@ export type PageContent = {
   faq?: readonly FaqItem[];
   related?: { title?: string; items: readonly { href: string; title: string; line?: string }[] };
   cta: { title: string; text?: string };
+  /** Kopf mit Anrufen, WhatsApp und Bewertungen. Für die Ortsseiten mit eigenem Text. */
+  direkt?: true;
+  /** Eigene Beschriftung für den Knopf zum Formular. */
+  knopfText?: string;
   /** Tag der letzten inhaltlichen Änderung (JJJJ-MM-TT). Steht sichtbar auf der Seite und in der Sitemap. */
   updatedAt: string;
 };

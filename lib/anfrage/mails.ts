@@ -118,7 +118,7 @@ export function mailAnBuero(e: Eintrag, { ohneAnhang = false } = {}): Mail {
   if (e.art === "anfrage") {
     const d = e.daten;
     subject = `${vorn}Anfrage ${e.nr}: ${[leistungen(d), d.ort, d.objektart === "sonstiges" ? d.gebaeude : gebaeude(d, "")].filter(Boolean).join(", ")}`;
-    titel = `Anfrage aus ${d.ort}`;
+    titel = d.ort ? `Anfrage aus ${d.ort}` : "Neue Anfrage";
     zeilen = umfang(d);
     kontakt = [
       ["Name", d.name],

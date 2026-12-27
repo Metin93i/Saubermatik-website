@@ -17,6 +17,9 @@ export const SITE_EMAIL = "info@saubermatik-reinigung.de";
 export const SITE_GOOGLE = "https://maps.google.com/maps?cid=9918972966359994253";
 export const SITE_INSTAGRAM = "https://www.instagram.com/saubermatik_reinigungsservice";
 
+/** Stand aus dem Google-Profil. Zahl und Datum regelmäßig prüfen. Nichts schätzen. */
+export const BEWERTUNGEN = { anzahl: 30, stand: "2026-12-27" } as const;
+
 export const SITE_CLAIM = "Sauber. Zuverlässig. Vor Ort.";
 
 /** Kanonische Geschäftsnummer. `NEXT_PUBLIC_BUSINESS_PHONE` überschreibt sie, falls gesetzt. */

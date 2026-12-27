@@ -12,7 +12,7 @@ import { Seitenkopf } from "@/components/ui/Seitenkopf";
 import { Verzeichnis } from "@/components/ui/Verzeichnis";
 import { Zeilen } from "@/components/ui/Zeilen";
 import type { Abschnitt, PageContent } from "@/content/types";
-import { REQUEST_HREF, REQUEST_LABEL, anfrageLink } from "@/lib/config/navigation";
+import { REQUEST_HREF, REQUEST_LABEL, anfrageLink, whatsappSatz } from "@/lib/config/navigation";
 import { PHOTOS } from "@/lib/config/photos";
 import { formatDate } from "@/lib/content/plain";
 import { breadcrumbNode, faqNode, type Crumb, type JsonLdNode } from "@/lib/seo/jsonld";
@@ -34,7 +34,7 @@ function auslagenVon(section: Abschnitt): Auslage[] | null {
  * Ein Abschnitt: Überschrift links, Inhalt rechts. Mit `layout: "breit"` steht die Überschrift oben.
  * Der Knopf steht am Schreibtisch unter der Überschrift, am Handy nach dem Text.
  */
-export function InhaltsAbschnitt({ section, weiss = false, anfrage = REQUEST_HREF }: { section: Abschnitt; weiss?: boolean; anfrage?: string }) {
+export function InhaltsAbschnitt({ section, weiss = false, anfrage = REQUEST_HREF, knopfText = REQUEST_LABEL }: { section: Abschnitt; weiss?: boolean; anfrage?: string; knopfText?: string }) {
   const breit = section.layout === "breit";
   const auslagen = auslagenVon(section);
   if (auslagen) {
@@ -57,7 +57,7 @@ export function InhaltsAbschnitt({ section, weiss = false, anfrage = REQUEST_HRE
         </div>
         {section.knopf ? (
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-            <Button href={anfrage}>{REQUEST_LABEL}</Button>
+            <Button href={anfrage}>{knopfText}</Button>
           </div>
         ) : null}
       </div>
@@ -88,7 +88,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
   const verwandtWeiss = faq?.length ? !fragenWeiss : fragenWeiss;
   return (
     <div className="inhaltsseite">
-      <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} />
+      <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} knopfText={content.knopfText} direkt={content.direkt ? whatsappSatz(content.path) : undefined} />
       {verzeichnis ? (
         <nav className="wrap grid gap-x-6 gap-y-4 py-9 lg:grid-cols-12 lg:py-12" aria-labelledby="verzeichnis">
           <h2 id="verzeichnis" className="text-[1.1875rem] lg:col-span-5">
@@ -101,7 +101,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
       ) : null}
       {sections.map((section, i) => (
         <Fragment key={section.id}>
-          <InhaltsAbschnitt section={section} weiss={i % 2 === 0} anfrage={anfrage} />
+          <InhaltsAbschnitt section={section} weiss={i % 2 === 0} anfrage={anfrage} knopfText={content.knopfText} />
           {section.danach ? <Bildband bild={section.danach} /> : null}
         </Fragment>
       ))}

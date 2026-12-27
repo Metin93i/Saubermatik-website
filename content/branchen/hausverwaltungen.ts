@@ -11,6 +11,7 @@ export const hausverwaltungen: AudienceContent = {
     description:
       "Treppenhaus, Hausmeisterservice, Grünpflege und Winterdienst für Hausverwaltungen und WEG. Ein Ansprechpartner, Kosten je Objekt, Protokoll auf Wunsch.",
   },
+  knopfText: "Besichtigung vereinbaren",
   crumb: "Hausverwaltungen und WEG",
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
