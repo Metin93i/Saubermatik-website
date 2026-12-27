@@ -1,5 +1,5 @@
 import { CITIES } from "@/lib/config/cities";
-import { SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
+import { SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE, SITE_GOOGLE, SITE_INSTAGRAM } from "@/lib/config/site";
 import { getBusinessPhone } from "@/lib/phone";
 import { plainText } from "@/lib/content/plain";
 import { getSiteOrigin } from "@/lib/seo/site-origin";
@@ -38,6 +38,8 @@ export function organizationNode(): JsonLdNode {
       addressCountry: "DE",
     },
     areaServed: staedte(CITIES),
+    hasMap: SITE_GOOGLE,
+    sameAs: [SITE_INSTAGRAM],
     // Die Zeiten gelten fürs Telefon. Öffnungszeiten eines Ladens gibt es nicht.
     contactPoint: {
       "@type": "ContactPoint",

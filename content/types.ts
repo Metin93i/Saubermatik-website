@@ -26,6 +26,8 @@ export type Block =
   | { kind: "foto"; photo: PhotoId; caption?: string }
   /** Zwei Fotos nebeneinander, im selben Ausschnitt. */
   | { kind: "fotos"; photos: readonly [PhotoId, PhotoId] }
+  /** Echte Aufnahmen als Raster, auf Wunsch mit dem Video. */
+  | { kind: "galerie"; photos: readonly PhotoId[]; film?: true }
   /** Rechtlicher oder sachlicher Hinweis in ruhiger Form. */
   | { kind: "hinweis"; text: Satz }
   /** Haben alle Zeilen ein `bild`, steht links ein Schaufenster. Es zeigt das Bild der Zeile, auf die jemand zeigt. */

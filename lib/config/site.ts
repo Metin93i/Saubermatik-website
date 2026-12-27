@@ -13,6 +13,10 @@ export const SITE_LEGAL_NAME = "Saubermatik Reinigungsservice";
 /** Nur für Impressum, Datenschutz und die Unterschrift in E-Mails. */
 export const SITE_OWNER = "Metin Altinsoy";
 export const SITE_EMAIL = "info@saubermatik-reinigung.de";
+/** Profile der Firma bei Google und Instagram. Nur Links, die Seite lädt von dort nichts. */
+export const SITE_GOOGLE = "https://maps.google.com/maps?cid=9918972966359994253";
+export const SITE_INSTAGRAM = "https://www.instagram.com/saubermatik_reinigungsservice";
+
 export const SITE_CLAIM = "Sauber. Zuverlässig. Vor Ort.";
 
 /** Kanonische Geschäftsnummer. `NEXT_PUBLIC_BUSINESS_PHONE` überschreibt sie, falls gesetzt. */

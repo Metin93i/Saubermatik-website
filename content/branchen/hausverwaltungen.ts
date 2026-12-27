@@ -123,7 +123,7 @@ export const hausverwaltungen: AudienceContent = {
     },
     {
       question: "Wie ist die Vertretung geregelt?",
-      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+      answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
     {
       question: "Wie lange läuft der Vertrag?",
@@ -142,5 +142,5 @@ export const hausverwaltungen: AudienceContent = {
     ],
   },
   cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

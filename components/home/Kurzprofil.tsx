@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Fakten, type Fakt } from "@/components/ui/Fakten";
-import { SITE_HOURS } from "@/lib/config/site";
+import { SITE_GOOGLE, SITE_HOURS } from "@/lib/config/site";
 
 const FAKTEN: Fakt[] = [
   { term: "Ansprechpartner", text: "Der Inhaber persönlich, vom Angebot bis zum laufenden Betrieb." },
   { term: "Sitz", text: "Meßstetten auf der Schwäbischen Alb." },
   { term: "Erreichbar", text: `${SITE_HOURS.text}, per Telefon und WhatsApp. Das Formular können Sie jederzeit senden.` },
   { term: "Antwort", text: "In der Regel innerhalb eines Werktags." },
-  { term: "Vertretung", text: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich." },
+  { term: "Vertretung", text: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht." },
   { term: "Nachweis", text: "Auf Wunsch ein Protokoll als PDF. Den Umfang legen wir je Objekt fest." },
   { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199." },
   { term: "Handwerkskammer", text: "Mitglied der Handwerkskammer Reutlingen." },
@@ -27,6 +27,11 @@ export function Kurzprofil() {
           </p>
           <p className="mt-4 max-w-[32rem]">Sie sprechen direkt mit dem Inhaber. Was wir vereinbaren, steht schriftlich im Angebot.</p>
           <p className="mt-4">
+            <a href={SITE_GOOGLE} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center font-semibold">
+              Bewertungen bei Google ansehen
+            </a>
+          </p>
+          <p className="mt-1">
             <Link href="/ueber-uns" className="link font-semibold">
               Mehr über Saubermatik
             </Link>

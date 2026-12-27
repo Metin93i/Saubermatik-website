@@ -121,6 +121,7 @@ export function istTelefon(v: string): boolean {
 
 const NAME = "Bitte geben Sie Ihren Namen ein.";
 const TELEFON = "Bitte geben Sie eine Telefonnummer mit Vorwahl ein, zum Beispiel 07431 123456.";
+const EMAIL_ODER_TELEFON = "Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer mit Vorwahl ein.";
 const EMAIL = "Bitte prüfen Sie die E-Mail-Adresse. Beispiel: name@beispiel.de";
 
 export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
@@ -149,12 +150,14 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
     telefon: telefonAus(fd),
     zeit: auswahl(fd, "zeit", ZEITEN),
   };
+  // Wer nur eine Telefonnummer nennt, wird angerufen. Niemand soll an der vorgewählten E-Mail scheitern.
+  if (daten.kanal === "email" && !daten.email && istTelefon(daten.telefon)) daten.kanal = "telefon";
   const fehler: Fehler = {};
   if (!daten.leistungen.length) fehler.leistungen = "Bitte wählen Sie mindestens eine Leistung aus.";
   if (!daten.objektart) fehler.objektart = "Bitte wählen Sie aus, um was für ein Gebäude es geht.";
   if (daten.ort.length < 2) fehler.ort = "Bitte geben Sie Ort oder Postleitzahl ein, zum Beispiel 72469.";
   if (daten.name.length < 2) fehler.name = NAME;
-  if (daten.email ? !istEmail(daten.email) : daten.kanal === "email") fehler.email = EMAIL;
+  if (daten.email ? !istEmail(daten.email) : daten.kanal === "email") fehler.email = daten.email ? EMAIL : EMAIL_ODER_TELEFON;
   // Eine freiwillige Nummer hält niemanden auf.
   if (daten.kanal !== "email" && !istTelefon(daten.telefon)) fehler.telefon = TELEFON;
   return { daten, fehler };

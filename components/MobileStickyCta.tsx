@@ -22,10 +22,10 @@ export function MobileStickyCta() {
   const [away, setAway] = useState(true);
   const hidden = OHNE_LEISTE.some((p) => pathname.startsWith(p));
 
-  // Die Leiste ist weg, solange die Knöpfe im Seitenkopf oder der Fuß zu sehen sind.
+  // Die Leiste ist weg, solange die Knöpfe im Seitenkopf zu sehen sind. Unten bleibt sie, der Fuß hat dafür Platz.
   useEffect(() => {
     if (hidden) return;
-    const targets = document.querySelectorAll("[data-kopfknoepfe], body > footer");
+    const targets = document.querySelectorAll("[data-kopfknoepfe]");
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {

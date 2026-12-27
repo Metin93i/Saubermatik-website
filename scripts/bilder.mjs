@@ -29,6 +29,13 @@ const fotos = [
   { datei: "einsatz-fensterreinigung-hero.jpg", schnitt: { left: 0, top: 140, width: 512, height: 800 } },
   { datei: "einsatz-glasfassade-hoehe.jpg" },
   { datei: "einsatz-gruenanlagenpflege.jpg" },
+  { datei: "einsatz-raffstore-im-einsatz.jpg" },
+  { datei: "einsatz-raffstore-lamellen.jpg" },
+  { datei: "einsatz-raffstore-buero.jpg" },
+  { datei: "einsatz-raffstore-tropfen.jpg" },
+  { datei: "einsatz-raffstore-flechten.jpg" },
+  { datei: "einsatz-glas-stange.jpg" },
+  { datei: "einsatz-rasenpflege.jpg" },
 ].map(({ datei, schnitt }) => ({ src: `/images/${datei}`, schnitt, ...FOTOS }));
 
 await mkdir(OUT, { recursive: true });

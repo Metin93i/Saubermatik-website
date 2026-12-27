@@ -33,7 +33,14 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   async redirects() {
-    return WEITERLEITUNGEN;
+    // Ohne „www“ gibt es die Website nur als Weiterleitung. Sonst stünde jede Seite doppelt bei Google.
+    const ohneWww = {
+      source: "/:path*",
+      has: [{ type: "host" as const, value: "saubermatik-reinigung.de" }],
+      destination: "https://www.saubermatik-reinigung.de/:path*",
+      permanent: true,
+    };
+    return [ohneWww, ...WEITERLEITUNGEN];
   },
   async headers() {
     return [
@@ -52,7 +59,7 @@ const nextConfig: NextConfig = {
       // Der Name enthält eine Prüfsumme, die Datei ändert sich nie.
       { source: "/bild/:datei*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Logo, Vorschaubilder und Originale: einen Tag behalten, danach im Hintergrund erneuern.
-      ...["/logo.svg", "/logo-hell.svg", "/logo.png", "/og/:datei*", "/3d/:datei*", "/images/:datei*"].map((source) => ({
+      ...["/logo.svg", "/logo-hell.svg", "/logo.png", "/og/:datei*", "/video/:datei*", "/3d/:datei*", "/images/:datei*"].map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       })),

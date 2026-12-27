@@ -24,14 +24,14 @@ export function SiteFooter() {
             {SITE_OFFICE.postalCode} {SITE_OFFICE.locality}
           </address>
           <p className="mt-6">
-            <a href={phone.telHref} className="text-xl font-bold tabular-nums text-weiss underline-offset-4 hover:underline">
+            <a href={phone.telHref} className="inline-flex min-h-11 items-center text-xl font-bold tabular-nums text-weiss underline-offset-4 hover:underline">
               {phone.display}
             </a>
             <br />
             {SITE_HOURS.text}
           </p>
           <p className="mt-2">
-            <a href={whatsappHref(whatsappSatz())} target="_blank" rel="noopener noreferrer" className="text-weiss underline decoration-[1.5px] underline-offset-4">
+            <a href={whatsappHref(whatsappSatz())} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-weiss underline decoration-[1.5px] underline-offset-4">
               WhatsApp schreiben
             </a>
           </p>

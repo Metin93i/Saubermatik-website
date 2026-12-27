@@ -21,6 +21,8 @@ const VON_BUERO = "Saubermatik Anfragen <anfragen@mail.saubermatik-reinigung.de>
 const VON_KUNDE = "Saubermatik Gebäudereinigung <anfragen@mail.saubermatik-reinigung.de>";
 
 const MAX_BESTAETIGUNGEN_PRO_TAG = 3;
+/** Deckel für alle Bestätigungen eines Tages. Schützt den guten Ruf der Absender-Adresse. */
+const MAX_BESTAETIGUNGEN_GESAMT = 40;
 const WIEDERHOLEN_MS = 10 * 60_000;
 /** Liegt eine Anfrage länger, stimmt etwas nicht. */
 const ALARM_MS = 30 * 60_000;
@@ -97,14 +99,15 @@ export function bekommtBestaetigung(e: Eintrag): e is Extract<Eintrag, { art: "a
 /** Bestätigung an den Kunden. Nur wenige je Adresse und Tag. */
 async function anKunde(e: Eintrag): Promise<void> {
   if (!bekommtBestaetigung(e)) return;
-  if ((await fruehereHeute(e.nr, e.eingang, e.daten.email)) >= MAX_BESTAETIGUNGEN_PRO_TAG) return;
+  const heute = await fruehereHeute(e.nr, e.eingang, e.daten.email);
+  if (heute.anAdresse >= MAX_BESTAETIGUNGEN_PRO_TAG || heute.alle >= MAX_BESTAETIGUNGEN_GESAMT) return;
   await sende(mailBestaetigung(e), { an: e.daten.email, von: VON_KUNDE, antwortAn: bueroAdresse(), schluessel: `${e.nr}-kunde` });
 }
 
-/** Verschickt ohne Umweg über die Platte. Nur wenn das Speichern scheitert. Wirft, wenn das Büro die Nachricht nicht bekommt. */
+/** Verschickt nur an das Büro, ohne Umweg über die Platte. Nur wenn das Speichern scheitert. Wirft, wenn das Büro die Nachricht nicht bekommt. */
 export async function verschickeDirekt(e: Eintrag, inhalte: readonly Uint8Array[]): Promise<void> {
+  // Keine Bestätigung an den Kunden: Ohne Ablage lässt sich nicht zählen, und das ließe sich missbrauchen.
   await anBuero(e, inhalte);
-  await anKunde(e).catch((fehler) => protokoll(e.nr, `Bestätigung nicht verschickt (${grund(fehler)})`));
 }
 
 /** Verschickt eine gespeicherte Anfrage aus „versand“ und legt sie danach passend ab. */

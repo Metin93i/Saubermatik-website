@@ -114,7 +114,7 @@ export const winter: ServiceContent = {
     },
     {
       question: "Was ist, wenn jemand krank wird?",
-      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+      answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
     {
       question: "Kann ich auch mitten im Winter anfragen?",
@@ -138,5 +138,5 @@ export const winter: ServiceContent = {
     ],
   },
   cta: { title: "Welche Wege müssen frei sein?", text: "Nennen Sie uns Adresse und Flächen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

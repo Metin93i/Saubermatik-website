@@ -155,22 +155,41 @@ export async function ungelesenSeit(ms: number): Promise<string[]> {
 /** Anfragen, deren Datei nicht lesbar ist. */
 export const defekte = () => nummern("defekt");
 
+/** Dasselbe Postfach, auch wenn hinter dem Namen ein „+irgendwas“ steht. Sonst ließe sich die Grenze umgehen. */
+export function postfach(email: string): string {
+  const [name, domain = ""] = email.toLowerCase().split("@");
+  const kurz = name.split("+")[0];
+  return `${domain === "gmail.com" || domain === "googlemail.com" ? kurz.replaceAll(".", "") : kurz}@${domain}`;
+}
+
+/** Platz, den alle Anhänge zusammen auf der Platte belegen. */
+export async function anhaengeBytes(): Promise<number> {
+  let summe = 0;
+  for (const nr of await readdir(pfad("dateien")).catch(() => [])) {
+    for (const datei of await readdir(dateienPfad(nr)).catch(() => [])) summe += (await stat(path.join(dateienPfad(nr), datei)).catch(() => ({ size: 0 }))).size;
+  }
+  return summe;
+}
+
 /**
  * Wie viele Anfragen heute schon vor dieser mit derselben E-Mail-Adresse kamen. Schutz vor Missbrauch.
  * Zählt auch, was gerade noch verschickt wird. Sonst kämen viele gleichzeitige Anfragen am Limit vorbei.
  */
-export async function fruehereHeute(nr: string, eingang: string, email: string): Promise<number> {
+export async function fruehereHeute(nr: string, eingang: string, email: string): Promise<{ anAdresse: number; alle: number }> {
   const tag = nr.slice(0, 9);
   const fruehere = new Set<string>();
+  const alle = new Set<string>();
   for (const ordner of ["versand", "offen", "gesendet"] as const) {
     for (const andere of await nummern(ordner)) {
       if (andere === nr || !andere.startsWith(tag)) continue;
       const e = await lies(ordner, andere);
-      if (e?.art !== "anfrage" || e.hinweise.length || e.daten.email.toLowerCase() !== email.toLowerCase()) continue;
-      if (e.eingang < eingang || (e.eingang === eingang && andere < nr)) fruehere.add(andere);
+      if (e?.art !== "anfrage" || e.hinweise.length || !e.daten.email) continue;
+      if (e.eingang > eingang || (e.eingang === eingang && andere > nr)) continue;
+      alle.add(andere);
+      if (postfach(e.daten.email) === postfach(email)) fruehere.add(andere);
     }
   }
-  return fruehere.size;
+  return { anAdresse: fruehere.size, alle: alle.size };
 }
 
 /** Trägt die Antwort von der Dankeseite nach. `null`, wenn es die Anfrage nicht gibt oder schon eine Antwort da ist. */

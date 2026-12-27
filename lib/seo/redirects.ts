@@ -40,6 +40,7 @@ const BEGRIFFE: Record<string, string> = {
 const fest = (source: string, destination: string): Weiterleitung => ({ source, destination, permanent: true });
 
 export const WEITERLEITUNGEN: Weiterleitung[] = [
+  fest("/icon.png", "/apple-icon.png"),
   fest("/leistungen/glasreinigung", "/leistungen/fenster-glasreinigung"),
   fest("/leistungen/sonstiges", "/leistungen"),
 

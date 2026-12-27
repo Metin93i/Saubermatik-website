@@ -1,7 +1,7 @@
 import type { FaqItem } from "@/lib/seo/jsonld";
 
 /** Tag der letzten inhaltlichen Änderung der Startseite. Steht in der Sitemap. */
-export const STARTSEITE_STAND = "2026-12-23";
+export const STARTSEITE_STAND = "2026-12-27";
 
 /** Fragen auf der Startseite. Sie stehen sichtbar auf der Seite und in den strukturierten Daten. */
 export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
@@ -27,7 +27,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Reinigen Sie auch Raffstores an Privathäusern?",
     answer:
-      "Ja. Wir reinigen jede Lamelle einzeln mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck. Sinnvoll ist das ein- bis zweimal im Jahr.",
+      "Ja. Wir reinigen die Lamellen mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck. Sinnvoll ist das ein- bis zweimal im Jahr.",
   },
   {
     question: "Was ist SecureOps?",

@@ -224,5 +224,82 @@
       768
     ],
     "webp": 768
+  },
+  "/images/einsatz-raffstore-im-einsatz.jpg": {
+    "name": "einsatz-raffstore-im-einsatz-a31a92c6",
+    "width": 1238,
+    "height": 2200,
+    "avif": [
+      480,
+      768,
+      1238
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-raffstore-lamellen.jpg": {
+    "name": "einsatz-raffstore-lamellen-82914882",
+    "width": 1600,
+    "height": 2133,
+    "avif": [
+      480,
+      768,
+      1600
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-raffstore-buero.jpg": {
+    "name": "einsatz-raffstore-buero-b8d5e740",
+    "width": 1600,
+    "height": 2133,
+    "avif": [
+      480,
+      768,
+      1600
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-raffstore-tropfen.jpg": {
+    "name": "einsatz-raffstore-tropfen-d21b7345",
+    "width": 1512,
+    "height": 2016,
+    "avif": [
+      480,
+      768,
+      1512
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-raffstore-flechten.jpg": {
+    "name": "einsatz-raffstore-flechten-1766bcc4",
+    "width": 1600,
+    "height": 2133,
+    "avif": [
+      480,
+      768,
+      1600
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-glas-stange.jpg": {
+    "name": "einsatz-glas-stange-27d77fa3",
+    "width": 1600,
+    "height": 2133,
+    "avif": [
+      480,
+      768,
+      1600
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-rasenpflege.jpg": {
+    "name": "einsatz-rasenpflege-0a808797",
+    "width": 1330,
+    "height": 1940,
+    "avif": [
+      480,
+      768,
+      1330
+    ],
+    "webp": 1024
   }
 }

@@ -74,7 +74,7 @@ export const buero: AudienceContent = {
           kind: "links",
           items: [
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Innen und außen, mit festen Terminen über das Jahr." },
-            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores", line: "Der Sonnenschutz vor dem Fenster, Lamelle für Lamelle." },
+            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores", line: "Der Sonnenschutz vor dem Fenster, schonend gereinigt." },
             { href: "/leistungen/grundreinigung", title: "Grundreinigung", line: "Vor dem Start oder nach einem Umbau." },
             { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Damit Eingang und Parkplatz frei sind." },
           ],
@@ -126,7 +126,7 @@ export const buero: AudienceContent = {
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
-      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+      answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
     {
       question: "Gibt es einen Vertrag mit langer Laufzeit?",
@@ -146,5 +146,5 @@ export const buero: AudienceContent = {
     ],
   },
   cta: { title: "Sollen wir uns Ihr Büro ansehen?" },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

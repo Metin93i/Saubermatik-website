@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Fakten } from "@/components/ui/Fakten";
 import { Foto } from "@/components/ui/Foto";
+import { Galerie } from "@/components/ui/Galerie";
 import { Satz } from "@/components/ui/Satz";
 import { Schritte } from "@/components/ui/Schritte";
 import { Tabelle } from "@/components/ui/Tabelle";
@@ -80,6 +81,8 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
           ))}
         </div>
       );
+    case "galerie":
+      return <Galerie photos={block.photos} film={block.film} eng={!breit} />;
     case "hinweis":
       return (
         <p className="hinweis">

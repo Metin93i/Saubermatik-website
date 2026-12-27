@@ -57,7 +57,7 @@ export const fenster: ServiceContent = {
             "Arbeiten in der Höhe führen wir mit persönlicher Schutzausrüstung gegen Absturz aus. Dafür sind wir geschult nach DGUV 112-198 und DGUV 112-199.",
           ],
         },
-        { kind: "foto", photo: "fensterfront", caption: "Reinigung mit der Teleskopstange an einem Gewerbegebäude." },
+        { kind: "fotos", photos: ["glasStange", "fensterfront"] },
       ],
     },
     {
@@ -159,11 +159,11 @@ export const fenster: ServiceContent = {
   ],
   related: {
     items: [
-      { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstore- und Lamellenreinigung", line: "Der Sonnenschutz vor dem Fenster, Lamelle für Lamelle." },
+      { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstore- und Lamellenreinigung", line: "Der Sonnenschutz vor dem Fenster, schonend gereinigt." },
       { href: "/leistungen/fassadenreinigung", title: "Fassadenreinigung", line: "Für die Flächen zwischen den Fenstern." },
       { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung und Gewerbereinigung", line: "Glas und laufende Reinigung aus einer Hand." },
     ],
   },
   cta: { title: "Sollen wir uns Ihre Fenster ansehen?" },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

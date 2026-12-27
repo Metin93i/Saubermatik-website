@@ -4,11 +4,13 @@ import { dateiart } from "@/lib/anfrage/dateien";
 import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
 import { fehlerSeite, vonEigenerSeite, weiter, willJson } from "@/lib/anfrage/http";
 import { pruefeAnfrage, pruefeBewerbung, pruefeRueckruf, seiteAus, spamHinweise, type Fehler } from "@/lib/anfrage/pruefen";
-import { neueNummer, speichere, type Anhang, type Eintrag } from "@/lib/anfrage/speicher";
+import { anhaengeBytes, neueNummer, speichere, type Anhang, type Eintrag } from "@/lib/anfrage/speicher";
 import { bekommtBestaetigung, verschickeDirekt, verschickeGespeicherte } from "@/lib/anfrage/versand";
 
 export const runtime = "nodejs";
 
+/** So viel Platz dürfen alle Anhänge zusammen belegen. Schützt die Platte des Servers. */
+const MAX_ANHAENGE_GESAMT = 2 * 1024 ** 3;
 const NICHT_GESENDET = "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es noch einmal.";
 
 async function liesDateien(fd: FormData): Promise<{ anhaenge: Anhang[]; inhalte: Uint8Array[]; fehler?: string }> {
@@ -76,10 +78,17 @@ export async function POST(request: Request) {
   if (Object.keys(fehler).length) return ablehnen(422, "Bitte prüfen Sie Ihre Angaben.", fehler);
 
   const { nr, art, anhaenge } = eintrag;
+  if (anhaenge.length && (await anhaengeBytes()) > MAX_ANHAENGE_GESAMT) {
+    return ablehnen(503, "Fotos können wir gerade nicht annehmen. Bitte senden Sie die Anfrage ohne Fotos.", {
+      dateien: "Fotos können wir gerade nicht annehmen. Bitte senden Sie die Anfrage ohne Fotos.",
+    });
+  }
+  let gespeichert = true;
   try {
     await speichere(eintrag, inhalte);
     after(() => verschickeGespeicherte(nr));
   } catch (grund) {
+    gespeichert = false;
     // Speichern ging nicht. Dann zählt nur, ob die E-Mail ankommt.
     console.error(`[anfrage] ${nr}: Speichern fehlgeschlagen (${(grund as NodeJS.ErrnoException).code ?? "unbekannt"})`);
     try {
@@ -92,7 +101,7 @@ export async function POST(request: Request) {
   const ziel = [
     `/kontakt/danke?nr=${nr}`,
     art === "anfrage" ? "" : `&art=${art}`,
-    bekommtBestaetigung(eintrag) ? "&mail=ja" : "",
+    gespeichert && bekommtBestaetigung(eintrag) ? "&mail=ja" : "",
     anhaenge.length ? `&dateien=${anhaenge.length}` : "",
   ].join("");
   return json ? Response.json({ ok: true, nr, ziel }) : weiter(ziel);

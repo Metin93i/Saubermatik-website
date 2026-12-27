@@ -48,7 +48,7 @@ async function bereiteVor(file: File, fuer: number) {
     else if (ablage.dateien.reduce((summe, d) => summe + d.file.size, klein.size) > MAX_BYTES) hinweis = `„${file.name}“ passt nicht mehr dazu. Zusammen sind 9 MB möglich.`;
     else setze({ dateien: [...ablage.dateien, { id: ++nummer, file: klein, vorschau: klein.type === "application/pdf" ? "" : URL.createObjectURL(klein) }] });
   } else {
-    const was = BUERODATEI.test(file.name) ? "Bitte speichern Sie die Liste oder den Text als PDF." : "Bitte wählen Sie ein Foto (JPG, PNG) oder ein PDF.";
+    const was = BUERODATEI.test(file.name) ? "Bitte speichern Sie die Liste oder den Text als PDF." : "Bitte wählen Sie ein Foto (JPG, PNG) oder ein PDF. Die Anfrage geht auch ohne Foto.";
     hinweis = `„${file.name}“ können wir nicht lesen. ${was}`;
   }
   setze({ offen: ablage.offen - 1, hinweis });

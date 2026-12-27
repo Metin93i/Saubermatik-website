@@ -126,7 +126,7 @@ export const raffstoreReinigen: GuideContent = {
           kind: "text",
           text: [
             "Bei zwei Raffstores im Erdgeschoss brauchen Sie keine Firma. Anders ist es bei vielen Raffstores, in oberen Stockwerken oder bei Schmutz aus mehreren Jahren.",
-            "Saubermatik reinigt jede Lamelle einzeln, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Vorher sehen wir uns Lamellen, Bänder und Führungen auf sichtbare Schäden an.",
+            "Saubermatik reinigt die Lamellen mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht. Vorher sehen wir uns Lamellen, Bänder und Führungen auf sichtbare Schäden an.",
           ],
         },
         {
@@ -188,5 +188,5 @@ export const raffstoreReinigen: GuideContent = {
     ],
   },
   cta: { title: "Zu hoch oder zu viele?", text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

@@ -32,7 +32,7 @@ export const privat: AudienceContent = {
           kind: "links",
           items: [
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster putzen", line: "Innen und außen, auf Wunsch mit Rahmen und Fensterbank." },
-            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Jalousien reinigen", line: "Jede Lamelle einzeln, ohne Hochdruck." },
+            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Jalousien reinigen", line: "Mit weichen Bürsten, ohne Hochdruck." },
             { href: "/leistungen/grundreinigung", title: "Grundreinigung beim Umzug", line: "Vor dem Einzug, nach dem Auszug oder nach einem Umbau." },
             { href: "/leistungen/entruempelung", title: "Entrümpelung und Haushaltsauflösung", line: "Wohnung, Haus, Keller oder Garage, besenrein übergeben." },
           ],
@@ -134,5 +134,5 @@ export const privat: AudienceContent = {
     ],
   },
   cta: { title: "Was sollen wir bei Ihnen reinigen?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

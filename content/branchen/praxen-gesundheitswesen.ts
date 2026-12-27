@@ -124,7 +124,7 @@ export const praxen: AudienceContent = {
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
-      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+      answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
@@ -143,5 +143,5 @@ export const praxen: AudienceContent = {
     ],
   },
   cta: { title: "Sollen wir uns Ihre Praxis ansehen?", text: "Gern außerhalb der Sprechzeiten. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

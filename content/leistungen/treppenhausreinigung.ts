@@ -146,7 +146,7 @@ export const treppenhaus: ServiceContent = {
     },
     {
       question: "Wer ist mein Ansprechpartner?",
-      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
   ],
   related: {
@@ -157,5 +157,5 @@ export const treppenhaus: ServiceContent = {
     ],
   },
   cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

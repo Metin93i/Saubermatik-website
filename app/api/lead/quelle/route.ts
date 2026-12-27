@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { zuViele } from "@/lib/anfrage/bremse";
 import { QUELLEN } from "@/lib/anfrage/felder";
 import { vonEigenerSeite, weiter } from "@/lib/anfrage/http";
 import { ergaenzeQuelle, istNummer } from "@/lib/anfrage/speicher";
@@ -8,7 +9,7 @@ export const runtime = "nodejs";
 
 /** Freiwillige Frage auf der Dankeseite: Wie sind Sie auf uns gekommen? */
 export async function POST(request: Request) {
-  if (!vonEigenerSeite(request)) return weiter("/kontakt");
+  if (!vonEigenerSeite(request) || zuViele(request)) return weiter("/kontakt");
   const fd = await request.formData().catch(() => new FormData());
   const nr = String(fd.get("nr") ?? "");
   const quelle = String(fd.get("quelle") ?? "");

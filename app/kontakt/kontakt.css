@@ -69,24 +69,37 @@
     padding-bottom: 1.5rem;
   }
 
-  .kontakt__wege > div {
-    padding-block: 0.5625rem;
+  /* Die direkten Wege als kurze Tasten nebeneinander. So steht das Formular gleich darunter. */
+  .kontakt__wege {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
   }
 
-  .kontakt__wege > div:nth-child(3) {
-    border-bottom: 1px solid var(--color-linie);
+  .kontakt__wege > div,
+  .kontakt__wege > div:last-child {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-rand);
   }
 
-  .kontakt__wege > .kontakt__erreichbar {
+  .kontakt__wege dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .kontakt__wege a {
+    text-decoration: none;
+  }
+
+  .kontakt__wege > div.kontakt__erreichbar {
     display: none;
-  }
-
-  .kontakt__zeit {
-    display: block;
-    color: var(--color-grau);
-    font-size: 0.9375rem;
-    font-weight: 400;
-    line-height: 1.35;
   }
 }
 

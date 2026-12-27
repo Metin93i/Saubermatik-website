@@ -8,12 +8,12 @@ export const raffstore: ServiceContent = {
   meta: {
     title: "Raffstore reinigen lassen im Zollernalbkreis",
     description:
-      "Raffstore und Lamellen reinigen lassen: jede Lamelle einzeln, mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck. Für Firmen und Privathäuser.",
+      "Raffstore und Außenjalousien im Zollernalbkreis reinigen lassen: mit weichen Bürsten und Reinwasser, ohne Hochdruck. Für Firmen und Privathäuser.",
   },
   crumb: "Raffstore- und Lamellenreinigung",
   h1: "Raffstore reinigen lassen",
   lead:
-    "Raffstores sind die Spezialität von Saubermatik. Jede Lamelle reinigen wir einzeln, mit weichen Bürsten und entmineralisiertem Wasser. Hochdruck nutzen wir nicht.",
+    "Raffstores und Außenjalousien sind die Spezialität von Saubermatik im Zollernalbkreis. Die Lamellen reinigen wir mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck.",
   bild: { scene: "raffstore", live: true },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
@@ -31,12 +31,18 @@ export const raffstore: ServiceContent = {
           kind: "schritte",
           items: [
             { title: "Prüfen", text: "Vor dem Start sehen wir uns Lamellen, Bänder und Führungen an. Sichtbare Schäden besprechen wir mit Ihnen." },
-            { title: "Bürsten", text: "Wir reinigen jede Lamelle einzeln. Die Bürsten sind weich, das Wasser läuft mit." },
+            { title: "Bürsten", text: "Weiche Bürsten erfassen mehrere Lamellen auf einmal. Das Wasser läuft dabei mit." },
             { title: "Abspülen", text: "Das entmineralisierte Wasser nimmt den gelösten Schmutz mit. Es trocknet in der Regel ohne Kalkflecken ab." },
             { title: "Nachsehen", text: "Wir prüfen das Ergebnis selbst und arbeiten nach, wo es nötig ist." },
           ],
         },
       ],
+    },
+    {
+      id: "einsatz",
+      title: "Aus unseren Einsätzen",
+      layout: "breit",
+      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz", "raffstoreFlechten", "raffstoreLamellen"] }],
     },
     {
       id: "warum",
@@ -204,5 +210,5 @@ export const raffstore: ServiceContent = {
     title: "Wie viele Raffstores sind es?",
     text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.",
   },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

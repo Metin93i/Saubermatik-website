@@ -46,7 +46,8 @@ export default function KontaktPage() {
               <dt>WhatsApp</dt>
               <dd>
                 <a href={whatsappHref(whatsappSatz())} target="_blank" rel="noopener noreferrer" className="link">
-                  Nachricht schreiben
+                  <span className="max-lg:hidden">Nachricht schreiben</span>
+                  <span className="lg:hidden">WhatsApp</span>
                 </a>
               </dd>
             </div>

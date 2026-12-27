@@ -73,7 +73,7 @@ export const unterhalt: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos. Danach bekommen Sie ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+            "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos. Danach bekommen Sie ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
             "Im Alltag prüfen wir die Arbeit anhand des Plans, in Anlehnung an DIN EN 13549. Auf Wunsch bekommen Sie ein Protokoll als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
@@ -134,7 +134,7 @@ export const unterhalt: ServiceContent = {
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
-      answer: "Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
+      answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
@@ -157,5 +157,5 @@ export const unterhalt: ServiceContent = {
     ],
   },
   cta: { title: "Wie oft sollen wir kommen?", text: "Wir sehen uns die Räume an und schlagen einen Plan vor. Kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ComponentProps, type ReactNode } from "react";
+import { createContext, useContext, type ComponentProps, type ReactNode, type KeyboardEvent } from "react";
 import type { Werte } from "@/components/anfrage/useFormular";
 import type { Wahl } from "@/lib/anfrage/felder";
 import type { Fehler } from "@/lib/anfrage/pruefen";
@@ -51,6 +51,16 @@ const Freiwillig = () => <span className="feld__freiwillig"> (freiwillig)</span>
 
 type Basis = { name: string; label: string; hinweis?: ReactNode; freiwillig?: boolean; className?: string };
 
+/** Die Taste „Weiter“ der Handytastatur springt ins nächste Feld, statt das Formular zu senden. */
+function zumNaechstenFeld(e: KeyboardEvent<HTMLInputElement>) {
+  if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+  const felder = Array.from(e.currentTarget.form?.querySelectorAll<HTMLElement>("input:not([type=hidden], [type=radio], [type=checkbox], [type=file], [tabindex='-1']), textarea, select") ?? []);
+  const naechstes = felder.slice(felder.indexOf(e.currentTarget) + 1).find((f) => f.offsetParent !== null);
+  if (!naechstes) return;
+  e.preventDefault();
+  naechstes.focus();
+}
+
 export function Eingabe({ name, label, hinweis, freiwillig, className = "", ...rest }: Basis & Omit<ComponentProps<"input">, "name" | "id">) {
   const { feldId, text, vorher, beschrieben } = useFeld(name, hinweis);
   return (
@@ -60,7 +70,7 @@ export function Eingabe({ name, label, hinweis, freiwillig, className = "", ...r
         {freiwillig ? <Freiwillig /> : null}
       </label>
       <Hinweis id={feldId}>{hinweis}</Hinweis>
-      <input id={feldId} name={name} defaultValue={vorher?.[0]} className="feld__eingabe" aria-invalid={text ? true : undefined} aria-describedby={beschrieben} {...rest} />
+      <input id={feldId} name={name} defaultValue={vorher?.[0]} className="feld__eingabe" aria-invalid={text ? true : undefined} aria-describedby={beschrieben} {...rest} onKeyDown={rest.enterKeyHint === "next" ? zumNaechstenFeld : undefined} />
       <FehlerText id={feldId} text={text} />
     </div>
   );

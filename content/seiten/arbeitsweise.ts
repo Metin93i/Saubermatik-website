@@ -23,7 +23,7 @@ export const ARBEITSWEISE: PageContent = {
             { title: "Anfrage", text: "Sie beschreiben kurz, worum es geht. Wir antworten in der Regel innerhalb eines Werktags." },
             { title: "Besichtigung", text: "Wir sehen uns das Objekt an, notieren Flächen und hören zu. Das ist kostenlos." },
             { title: "Angebot", text: "Sie bekommen ein schriftliches Angebot. Darin steht, was wir tun, wie oft und was es kostet." },
-            { title: "Start", text: "Schlüssel, Zeiten und Meldewege klären wir vorher. Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich." },
+            { title: "Start", text: "Schlüssel, Zeiten und Meldewege klären wir vorher. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht." },
             { title: "Laufender Betrieb", text: "Wir arbeiten nach Plan, prüfen uns selbst und passen den Plan an, wenn sich Ihr Bedarf ändert." },
           ],
         },
@@ -116,5 +116,5 @@ export const ARBEITSWEISE: PageContent = {
     },
   ],
   cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

@@ -291,6 +291,11 @@ export function Anfrageformular() {
         <div className="schritt" data-aktiv={schritt === 2 || undefined}>
           {kopf(2, "Erzählen Sie uns etwas mehr")}
           <p className="formular__text">Alles in diesem Schritt ist freiwillig. Was Sie nicht wissen, klären wir bei der Besichtigung.</p>
+          <p className="formular__text nur-js">
+            <button type="button" className="link min-h-11 font-semibold" onClick={weiter}>
+              Diesen Schritt überspringen
+            </button>
+          </p>
           {passt(FUER.wunsch) ? <Eingabe name="wunsch" label={alleFragen ? "Etwas anderes: Was brauchen Sie?" : "Was brauchen Sie?"} maxLength={300} /> : null}
           {objektart === "sonstiges" || alleFragen ? (
             <Eingabe

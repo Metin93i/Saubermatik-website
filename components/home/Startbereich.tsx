@@ -63,14 +63,14 @@ export function Startbereich() {
             im Zollernalbkreis
           </h1>
           <p className="type-lead mt-5 max-w-[34rem] lg:mt-7">
-            Innen, außen, Glas und Raffstore. Saubermatik kommt aus Meßstetten und kümmert sich um Ihr ganzes Objekt. Ihr fester
-            Ansprechpartner ist der Inhaber persönlich.
+            Büroreinigung, Treppenhaus, Glas und Raffstore für Firmen, Hausverwaltungen, Praxen und Privathaushalte. Saubermatik kommt aus
+            Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.
           </p>
           <div data-kopfknoepfe className="mt-6 flex flex-wrap gap-3 lg:mt-8">
             <Button href={REQUEST_HREF}>{REQUEST_LABEL}</Button>
             <Anrufen />
           </div>
-          <p className="type-klein mt-4 text-grau">Besichtigung und Angebot sind kostenlos und unverbindlich.</p>
+          <p className="type-klein mt-4 text-grau">Kostenlos und unverbindlich. Antwort in der Regel innerhalb eines Werktags.</p>
         </>
       }
     >

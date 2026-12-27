@@ -29,7 +29,7 @@ export const SERVICES = [
   {
     slug: "raffstore-lamellenreinigung",
     title: "Raffstore- und Lamellenreinigung",
-    line: "Außenliegender Sonnenschutz, Lamelle für Lamelle",
+    line: "Außenliegender Sonnenschutz, schonend gereinigt",
     group: "glas",
     fern: true,
   },

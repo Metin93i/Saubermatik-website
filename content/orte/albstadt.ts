@@ -31,7 +31,7 @@ export const albstadt: CityContent = {
           items: [
             { href: "/leistungen/unterhaltsreinigung", title: "Büro, Praxis und Gewerbe", line: "Regelmäßige Reinigung nach einem festen Plan." },
             { href: "/leistungen/treppenhausreinigung", title: "Treppenhaus", line: "Für Hausverwaltungen, Eigentümergemeinschaften und Vermieter." },
-            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Außenliegender Sonnenschutz, Lamelle für Lamelle." },
+            { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Außenliegender Sonnenschutz, schonend gereinigt." },
             { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Räumen und Streuen nach schriftlicher Vereinbarung." },
           ],
         },
@@ -114,5 +114,5 @@ export const albstadt: CityContent = {
     ],
   },
   cta: { title: "Wo in Albstadt steht Ihr Gebäude?", text: "Schreiben Sie uns den Stadtteil und was zu tun ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

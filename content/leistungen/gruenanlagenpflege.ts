@@ -65,7 +65,7 @@ export const gruen: ServiceContent = {
           kind: "text",
           text: "Wildkraut entfernen wir mechanisch oder thermisch, ohne Herbizide. Auf befestigten Flächen sind Herbizide ohnehin verboten (§ 12 Abs. 2 PflSchG). Das gilt auch für Hof, Weg und Garagenzufahrt.",
         },
-        { kind: "foto", photo: "gruenpflege" },
+        { kind: "fotos", photos: ["gruenpflege", "rasenpflege"] },
       ],
     },
     {
@@ -136,5 +136,5 @@ export const gruen: ServiceContent = {
     ],
   },
   cta: { title: "Sollen wir uns Ihre Anlage ansehen?" },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };
