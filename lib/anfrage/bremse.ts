@@ -12,15 +12,21 @@ const BYTES_PRO_TAG = 40 * 1024 * 1024;
 const TAG_MS = 24 * 60 * 60_000;
 const mengen = new Map<string, { seit: number; bytes: number }>();
 
-export function zuVielHochgeladen(request: Request, bytes: number, jetzt = Date.now()): boolean {
+function vergissAlteMengen(jetzt: number) {
   for (const [ip, menge] of mengen) {
     if (menge.seit <= jetzt - TAG_MS) mengen.delete(ip);
   }
+}
+
+export function zuVielHochgeladen(request: Request, bytes: number, jetzt = Date.now()): boolean {
+  vergissAlteMengen(jetzt);
   const ip = adresse(request);
   if (!ip) return false;
   const menge = mengen.get(ip) ?? { seit: jetzt, bytes: 0 };
   if (menge.bytes + bytes > BYTES_PRO_TAG) return true;
   mengen.set(ip, { seit: menge.seit, bytes: menge.bytes + bytes });
+  // Auch ohne weiteren Upload ist die Adresse nach einem Tag weg.
+  setTimeout(() => vergissAlteMengen(Date.now()), menge.seit + TAG_MS - jetzt + 1000).unref();
   return false;
 }
 

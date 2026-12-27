@@ -64,3 +64,4 @@
 2026-12-27 · raffstore · Seite nennt Balingen, Albstadt und Rottweil in Titel, Beschreibung und Frage
 2026-12-27 · sicherheit · Foto-Menge je Anschluss begrenzt, Bestätigungs-Deckel zählt Mails, Deploy stellt bei Build-Fehler den alten Stand her
 2026-12-27 · auftrag-sichtbarkeit · Startseite und drei Ortsseiten neu getextet, Handy-Leiste immer sichtbar, 301 ohne www, Formular verlangt nur Name, Leistung und Telefon oder E-Mail
+2026-12-27 · pruefung · Rückfall beim Deploy ohne Netz, Upload-Zähler löscht sich selbst, Datenschutz-Stand

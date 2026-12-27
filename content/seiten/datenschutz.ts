@@ -18,7 +18,7 @@ export const DATENSCHUTZ = {
   crumb: "Datenschutz",
   h1: "Datenschutzerklärung",
   lead: "Hier steht, welche Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns schreiben. Kurz gesagt: Wir setzen keine Cookies und nutzen keine Statistik-Dienste. Ihre Angaben verwenden wir, um Ihnen zu antworten.",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 } as const;
 
 export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [

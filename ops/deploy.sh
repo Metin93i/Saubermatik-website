@@ -51,12 +51,25 @@ NEUER_SHA="$(git rev-parse HEAD)"
 # 3) Dependencies installieren und Production-Build
 # ---------------------------------------------------------------------------
 # Gebaut wird im Live-Ordner. `npm ci` leert node_modules und `next build` leert .next.
-# Scheitert einer der beiden Schritte, wird deshalb sofort der letzte gute Stand neu gebaut.
-# Bis das fertig ist, können Besuchern Dateien fehlen.
+# Deshalb liegt vorher eine Kopie beider Ordner daneben. Damit geht der Rückfall auch ohne Netz.
+# Bis er fertig ist, können Besuchern Dateien fehlen.
+SICHER="${APP_DIR}-vorher"
+rm -rf "${SICHER}"
+mkdir -p "${SICHER}"
+# node_modules als harte Verweise: kostet keinen Platz, und `npm ci` löscht nur den eigenen Verweis.
+[ -d node_modules ] && cp -al node_modules "${SICHER}/node_modules"
+[ -d .next ] && cp -a .next "${SICHER}/.next"
+
 zurueck() {
   git reset --hard "${LETZTER_GUTER_STAND}"
-  npm ci
-  npm run build
+  if [ -d "${SICHER}/node_modules" ] && [ -f "${SICHER}/.next/BUILD_ID" ]; then
+    rm -rf node_modules .next
+    mv "${SICHER}/node_modules" node_modules
+    mv "${SICHER}/.next" .next
+  else
+    npm ci
+    npm run build
+  fi
   pm2 reload "${PM2_APP}" --update-env
 }
 
@@ -88,6 +101,7 @@ health_check() {
 }
 
 if health_check; then
+  rm -rf "${SICHER}"
   echo "DEPLOY OK auf ${NEUER_SHA}"
   # Neue und geänderte Seiten an Suchmaschinen melden. Darf den Deploy nie scheitern lassen.
   timeout 40 node ops/indexnow.mjs || echo "IndexNow übersprungen — der Deploy ist davon nicht betroffen"
