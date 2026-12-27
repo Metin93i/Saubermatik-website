@@ -20,7 +20,7 @@ export const privat: AudienceContent = {
   facts: [
     { term: "Für wen", text: "Eigentümer und Mieter" },
     { term: "Termine", text: "Einmalig oder zu festen Zeiten im Jahr" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [

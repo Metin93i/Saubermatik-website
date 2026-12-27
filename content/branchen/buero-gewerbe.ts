@@ -19,7 +19,7 @@ export const buero: AudienceContent = {
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Umfang", text: "Fester Plan, bei Bedarf anpassbar" },
     { term: "Größe", text: "Vom Einzelbüro bis zur Gewerbefläche" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
   sections: [
     {

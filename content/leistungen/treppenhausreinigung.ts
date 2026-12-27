@@ -18,7 +18,7 @@ export const treppenhaus: ServiceContent = {
   facts: [
     { term: "Turnus", text: "Üblich ist jede Woche oder alle zwei Wochen" },
     { term: "Abrechnung", text: "Getrennt nach Objekt" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
   ],
   sections: [

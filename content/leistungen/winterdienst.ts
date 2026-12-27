@@ -19,7 +19,7 @@ export const winter: ServiceContent = {
     { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Firmen" },
     { term: "Grundlage", text: "Schriftliche Vereinbarung mit Plan" },
     { term: "Nachweis", text: "Protokoll als PDF, Umfang je Objekt" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
   sections: [
     {

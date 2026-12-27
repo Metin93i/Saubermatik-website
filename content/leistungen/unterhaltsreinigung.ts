@@ -18,7 +18,7 @@ export const unterhalt: ServiceContent = {
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Grundlage", text: "Ein schriftlicher Plan für Ihre Räume" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
   ],
   sections: [

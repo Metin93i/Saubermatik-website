@@ -17,7 +17,7 @@ export const raffstore: ServiceContent = {
   bild: { scene: "raffstore", live: true },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge bis Stuttgart und Bodensee" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge bis Stuttgart und Bodensee" },
     { term: "Wie oft", text: "Meist ein- bis zweimal im Jahr" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],

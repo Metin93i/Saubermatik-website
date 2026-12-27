@@ -18,7 +18,7 @@ export const hausmeister: ServiceContent = {
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Gewerbe" },
     { term: "Grundlage", text: "Schriftlicher Plan je Objekt" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
   ],
   sections: [
@@ -157,5 +157,5 @@ export const hausmeister: ServiceContent = {
     ],
   },
   cta: { title: "Worum sollen wir uns kümmern?", text: "Wir gehen mit Ihnen durch das Objekt und schlagen einen Plan vor. Kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

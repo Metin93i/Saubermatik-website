@@ -64,7 +64,7 @@ export function Startbereich() {
           </h1>
           <p className="type-lead mt-5 max-w-[34rem] lg:mt-7">
             Büroreinigung, Treppenhaus, Glas und Raffstore für Firmen, Hausverwaltungen, Praxen und Privathaushalte. Saubermatik kommt aus
-            Meßstetten. Ihr Ansprechpartner ist der Inhaber persönlich.
+            Meßstetten und arbeitet im Zollernalbkreis, in Rottweil und Umgebung. Ihr Ansprechpartner ist der Inhaber persönlich.
           </p>
           <div data-kopfknoepfe className="mt-6 flex flex-wrap gap-3 lg:mt-8">
             <Button href={REQUEST_HREF}>{REQUEST_LABEL}</Button>

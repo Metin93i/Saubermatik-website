@@ -19,7 +19,7 @@ export const entruempelung: ServiceContent = {
   facts: [
     { term: "Entsorgung", text: "Getrennt nach Wertstoffen, Sperrmüll und Restmüll" },
     { term: "Ergebnis", text: "Besenreine Übergabe" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
     { term: "Angebot", text: "Nach kostenloser Besichtigung" },
   ],
   sections: [
@@ -137,5 +137,5 @@ export const entruempelung: ServiceContent = {
     ],
   },
   cta: { title: "Was soll weg?", text: "Beschreiben Sie kurz Räume und Termin. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

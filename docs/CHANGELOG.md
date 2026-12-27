@@ -59,3 +59,4 @@
 2026-12-25 · deploy · SSH-Action auf festen Stand gepinnt, Deploy nur noch nach Push im eigenen Repository
 2026-12-27 · anfragen · Echte Fotos und Video eingebaut, Formular nimmt auch nur Telefon, Handy-Ansicht und lokale Suche verbessert
 2026-12-27 · sicherheit · Grenze für Bestätigungsmails und Anhänge, Server hört nur lokal, Raffstore-Text passt zum Video
+2026-12-27 · einsatzgebiet · Rottweil neben dem Zollernalbkreis sichtbar genannt

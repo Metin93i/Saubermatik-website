@@ -20,7 +20,7 @@ export const hausverwaltungen: AudienceContent = {
     { term: "Kosten", text: "Getrennt nach Objekt und Leistung" },
     { term: "Meldungen", text: "QR-Code im Haus, ohne App" },
     { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
   sections: [
     {

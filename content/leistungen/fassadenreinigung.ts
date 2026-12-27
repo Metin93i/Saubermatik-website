@@ -19,7 +19,7 @@ export const fassade: ServiceContent = {
     { term: "Schmutz", text: "Staub, Ruß, Algen und Moos" },
     { term: "Vorgehen", text: "Ansehen, testen, dann reinigen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
   ],
   sections: [
     {
@@ -132,5 +132,5 @@ export const fassade: ServiceContent = {
     ],
   },
   cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

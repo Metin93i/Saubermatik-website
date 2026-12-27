@@ -18,7 +18,7 @@ export const gruen: ServiceContent = {
   bild: { scene: "objekt-gruen" },
   facts: [
     { term: "Für wen", text: "Wohnanlagen, Hausverwaltungen und Firmen" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Wildkraut", text: "Mechanisch oder thermisch, ohne Herbizide" },
     { term: "Im Winter", text: "Räumen und Streuen auf Wunsch" },
   ],

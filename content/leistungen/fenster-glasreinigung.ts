@@ -18,7 +18,7 @@ export const fenster: ServiceContent = {
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
-    { term: "Gebiet", text: "Zollernalbkreis und Nachbarschaft, größere Aufträge auch weiter weg" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
