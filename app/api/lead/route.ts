@@ -70,7 +70,10 @@ export async function POST(request: Request) {
     default: {
       const r = pruefeAnfrage(fd);
       const d = await liesDateien(fd);
-      fehler = d.fehler ? { ...r.fehler, dateien: d.fehler } : r.fehler;
+      // Die Größe nach dem Einlesen noch einmal prüfen. Die Angabe vorab kann fehlen.
+      const zuGross = d.inhalte.reduce((summe, i) => summe + i.length, 0) > MAX_BYTES;
+      const dateiFehler = d.fehler ?? (zuGross ? "Die Dateien sind zusammen zu groß. Bitte senden Sie weniger Fotos." : undefined);
+      fehler = dateiFehler ? { ...r.fehler, dateien: dateiFehler } : r.fehler;
       inhalte = d.inhalte;
       eintrag = { ...kopf, art: "anfrage", daten: r.daten, anhaenge: d.anhaenge };
     }
