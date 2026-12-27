@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { zuViele } from "@/lib/anfrage/bremse";
+import { zuViele, zuVielHochgeladen } from "@/lib/anfrage/bremse";
 import { dateiart } from "@/lib/anfrage/dateien";
 import { MAX_BYTES, MAX_DATEIEN } from "@/lib/anfrage/felder";
 import { fehlerSeite, vonEigenerSeite, weiter, willJson } from "@/lib/anfrage/http";
@@ -81,7 +81,8 @@ export async function POST(request: Request) {
   if (Object.keys(fehler).length) return ablehnen(422, "Bitte prüfen Sie Ihre Angaben.", fehler);
 
   const { nr, art, anhaenge } = eintrag;
-  if (anhaenge.length && (await anhaengeBytes()) > MAX_ANHAENGE_GESAMT) {
+  const bytes = inhalte.reduce((summe, i) => summe + i.length, 0);
+  if (anhaenge.length && (zuVielHochgeladen(request, bytes) || (await anhaengeBytes()) > MAX_ANHAENGE_GESAMT)) {
     return ablehnen(503, "Fotos können wir gerade nicht annehmen. Bitte senden Sie die Anfrage ohne Fotos.", {
       dateien: "Fotos können wir gerade nicht annehmen. Bitte senden Sie die Anfrage ohne Fotos.",
     });

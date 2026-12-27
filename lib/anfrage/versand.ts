@@ -99,7 +99,7 @@ export function bekommtBestaetigung(e: Eintrag): e is Extract<Eintrag, { art: "a
 /** Bestätigung an den Kunden. Nur wenige je Adresse und Tag. */
 async function anKunde(e: Eintrag): Promise<void> {
   if (!bekommtBestaetigung(e)) return;
-  const heute = await fruehereHeute(e.nr, e.eingang, e.daten.email);
+  const heute = await fruehereHeute(e.nr, e.eingang, e.daten.email, MAX_BESTAETIGUNGEN_PRO_TAG);
   if (heute.anAdresse >= MAX_BESTAETIGUNGEN_PRO_TAG || heute.alle >= MAX_BESTAETIGUNGEN_GESAMT) return;
   await sende(mailBestaetigung(e), { an: e.daten.email, von: VON_KUNDE, antwortAn: bueroAdresse(), schluessel: `${e.nr}-kunde` });
 }

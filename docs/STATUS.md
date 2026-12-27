@@ -28,8 +28,9 @@ Stand: **2026-12-25** · Branch `claude/sweet-dirac-cgtxav`
 1. Pull Request ansehen und die Seite am Handy und am Rechner prüfen.
 2. Jeden Quellenlink auf den Ratgebern und Ortsseiten einmal im Browser öffnen und mit dem Text vergleichen. Das ging in der Cloud-Sitzung nicht, dort waren fremde Seiten gesperrt.
 3. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
-4. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
-5. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen. Kommt eine Meldung zur Größe, fehlt auf dem Server `client_max_body_size 10M` in der nginx-Datei.
+4. Vor dem Annehmen auf dem Server im Block der Website `client_max_body_size 10M;` setzen, dann `nginx -t && systemctl reload nginx`. Am 27.12. lehnte nginx Anfragen ab 1 MB mit 413 ab. Anfragen mit Fotos würden scheitern.
+5. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
+6. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen.
 
 ## Nach dem Livegang
 

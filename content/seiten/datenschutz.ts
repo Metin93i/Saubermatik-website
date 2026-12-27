@@ -122,7 +122,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         kind: "text",
         text: [
           "Im Formular gibt es ein Feld, das nur automatische Programme sehen. Wir messen auch, wie lange das Ausfüllen dauert, und zählen Links im Text. Auffällige Nachrichten markieren wir. Danach sieht sie sich ein Mensch an.",
-          "Der Server zählt außerdem für kurze Zeit, wie oft eine IP-Adresse das Formular absendet. Diese Zählung steht nur im Arbeitsspeicher und gilt nur zehn Minuten. Wir zählen auch, wie oft am Tag eine Anfrage mit derselben E-Mail-Adresse kommt. Ein fremder Dienst ist nicht beteiligt.",
+          "Der Server zählt außerdem für kurze Zeit, wie oft eine IP-Adresse das Formular absendet. Diese Zählung steht nur im Arbeitsspeicher und gilt nur zehn Minuten. Hängen Sie Fotos an, merkt er sich die IP-Adresse und die Größe der Dateien bis zu 24 Stunden, ebenfalls nur im Arbeitsspeicher. Wir zählen auch, wie oft am Tag eine Anfrage mit derselben E-Mail-Adresse kommt. Ein fremder Dienst ist nicht beteiligt.",
           "Rechtsgrundlage ist unser berechtigtes Interesse am Schutz vor Werbung und Angriffen (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
       },

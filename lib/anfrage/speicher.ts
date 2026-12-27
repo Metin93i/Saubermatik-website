@@ -173,23 +173,25 @@ export async function anhaengeBytes(): Promise<number> {
 
 /**
  * Wie viele Anfragen heute schon vor dieser mit derselben E-Mail-Adresse kamen. Schutz vor Missbrauch.
+ * `alle` zählt Bestätigungen über alle Adressen. Je Adresse höchstens `jeAdresse`, mehr wird nicht verschickt.
  * Zählt auch, was gerade noch verschickt wird. Sonst kämen viele gleichzeitige Anfragen am Limit vorbei.
  */
-export async function fruehereHeute(nr: string, eingang: string, email: string): Promise<{ anAdresse: number; alle: number }> {
+export async function fruehereHeute(nr: string, eingang: string, email: string, jeAdresse: number): Promise<{ anAdresse: number; alle: number }> {
   const tag = nr.slice(0, 9);
-  const fruehere = new Set<string>();
-  const alle = new Set<string>();
+  const gesehen = new Map<string, string>(); // Nummer → Postfach. Eine Anfrage zählt nur einmal, auch wenn sie gerade den Ordner wechselt.
   for (const ordner of ["versand", "offen", "gesendet"] as const) {
     for (const andere of await nummern(ordner)) {
       if (andere === nr || !andere.startsWith(tag)) continue;
       const e = await lies(ordner, andere);
       if (e?.art !== "anfrage" || e.hinweise.length || !e.daten.email) continue;
       if (e.eingang > eingang || (e.eingang === eingang && andere > nr)) continue;
-      alle.add(andere);
-      if (postfach(e.daten.email) === postfach(email)) fruehere.add(andere);
+      gesehen.set(andere, postfach(e.daten.email));
     }
   }
-  return { anAdresse: fruehere.size, alle: alle.size };
+  const jePostfach = new Map<string, number>();
+  for (const fach of gesehen.values()) jePostfach.set(fach, (jePostfach.get(fach) ?? 0) + 1);
+  const alle = [...jePostfach.values()].reduce((summe, n) => summe + Math.min(n, jeAdresse), 0);
+  return { anAdresse: jePostfach.get(postfach(email)) ?? 0, alle };
 }
 
 /** Trägt die Antwort von der Dankeseite nach. `null`, wenn es die Anfrage nicht gibt oder schon eine Antwort da ist. */

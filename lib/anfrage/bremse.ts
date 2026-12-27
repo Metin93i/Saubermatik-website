@@ -7,6 +7,23 @@ const HOECHSTENS = 8;
 
 const versuche = new Map<string, number[]>();
 
+/** So viel darf ein Anschluss an einem Tag hochladen. So kann einer allein den Speicher für Fotos nicht füllen. */
+const BYTES_PRO_TAG = 40 * 1024 * 1024;
+const TAG_MS = 24 * 60 * 60_000;
+const mengen = new Map<string, { seit: number; bytes: number }>();
+
+export function zuVielHochgeladen(request: Request, bytes: number, jetzt = Date.now()): boolean {
+  for (const [ip, menge] of mengen) {
+    if (menge.seit <= jetzt - TAG_MS) mengen.delete(ip);
+  }
+  const ip = adresse(request);
+  if (!ip) return false;
+  const menge = mengen.get(ip) ?? { seit: jetzt, bytes: 0 };
+  if (menge.bytes + bytes > BYTES_PRO_TAG) return true;
+  mengen.set(ip, { seit: menge.seit, bytes: menge.bytes + bytes });
+  return false;
+}
+
 /**
  * Ein Anschluss hat bei IPv6 Milliarden Adressen, aber immer dieselben ersten vier Blöcke. Nur die zählen.
  * So lässt sich die Bremse nicht durch ständig neue Adressen umgehen.

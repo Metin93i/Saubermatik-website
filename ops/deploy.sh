@@ -50,13 +50,20 @@ NEUER_SHA="$(git rev-parse HEAD)"
 # ---------------------------------------------------------------------------
 # 3) Dependencies installieren und Production-Build
 # ---------------------------------------------------------------------------
-# Schlägt der Build fehl, wurde PM2 noch nicht angefasst. Der Live-Prozess
-# läuft weiter. Achtung: Gebaut wird im Live-Ordner, und `next build` leert
-# .next zuerst. Bis zum nächsten guten Build können Besuchern Dateien fehlen.
-npm ci
+# Gebaut wird im Live-Ordner. `npm ci` leert node_modules und `next build` leert .next.
+# Scheitert einer der beiden Schritte, wird deshalb sofort der letzte gute Stand neu gebaut.
+# Bis das fertig ist, können Besuchern Dateien fehlen.
+zurueck() {
+  git reset --hard "${LETZTER_GUTER_STAND}"
+  npm ci
+  npm run build
+  pm2 reload "${PM2_APP}" --update-env
+}
 
-if ! npm run build; then
-  echo "BUILD FEHLGESCHLAGEN — PM2 wurde nicht neu geladen, dem Live-Stand können aber Dateien fehlen. Bitte zügig beheben."
+if ! npm ci || ! npm run build; then
+  echo "BUILD FEHLGESCHLAGEN — stelle ${LETZTER_GUTER_STAND} wieder her …"
+  zurueck
+  echo "ROLLBACK auf ${LETZTER_GUTER_STAND} — Deploy fehlgeschlagen (Build)"
   exit 1
 fi
 
@@ -100,10 +107,7 @@ fi
 # ---------------------------------------------------------------------------
 echo "Health-Check fehlgeschlagen — starte Rollback auf ${LETZTER_GUTER_STAND} …"
 
-git reset --hard "${LETZTER_GUTER_STAND}"
-npm ci
-npm run build
-pm2 reload "${PM2_APP}" --update-env
+zurueck
 
 # Erneuter Health-Check nach Rollback (Bestätigung, dass Live wieder antwortet)
 if ! health_check; then

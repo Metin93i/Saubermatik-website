@@ -62,3 +62,4 @@
 2026-12-27 · einsatzgebiet · Rottweil neben dem Zollernalbkreis sichtbar genannt
 2026-12-27 · secureops · Portal-Texte auf Meldungen mit Status begrenzt, keine Dokumente mehr versprochen
 2026-12-27 · raffstore · Seite nennt Balingen, Albstadt und Rottweil in Titel, Beschreibung und Frage
+2026-12-27 · sicherheit · Foto-Menge je Anschluss begrenzt, Bestätigungs-Deckel zählt Mails, Deploy stellt bei Build-Fehler den alten Stand her
