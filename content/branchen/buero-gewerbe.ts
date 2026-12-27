@@ -135,7 +135,7 @@ export const buero: AudienceContent = {
     {
       question: "Bekommen wir einen Nachweis über die Reinigung?",
       answer:
-        "Auf Wunsch ja. Wir dokumentieren Einsätze als Protokoll (PDF). Meldungen, Status und Dokumente finden Sie in unserem [Kundenportal SecureOps](/secureops). Den Umfang vereinbaren wir je Objekt.",
+        "Auf Wunsch ja. Wir dokumentieren Einsätze als Protokoll (PDF). Meldungen und ihren Status sehen Sie in unserem [Kundenportal SecureOps](/secureops). Den Umfang vereinbaren wir je Objekt.",
     },
   ],
   related: {

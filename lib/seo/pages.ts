@@ -58,7 +58,7 @@ export const SEITEN = {
   unternehmen: [
     { path: UEBER_UNS.path, name: "Über uns", line: "Wer wir sind und wie wir mit Kunden umgehen.", updatedAt: UEBER_UNS.updatedAt },
     { path: ARBEITSWEISE.path, name: "So arbeiten wir", line: "Vom ersten Gespräch bis zur Kontrolle.", updatedAt: ARBEITSWEISE.updatedAt },
-    { path: SECUREOPS.path, name: "Kundenportal SecureOps", line: "Melden per QR-Code, Anfragen mit Status und Dokumente.", updatedAt: SECUREOPS.updatedAt },
+    { path: SECUREOPS.path, name: "Kundenportal SecureOps", line: "Melden per QR-Code und Meldungen mit Status.", updatedAt: SECUREOPS.updatedAt },
     { path: KONTAKT.path, name: "Kontakt", line: "Angebot anfragen, anrufen oder per WhatsApp schreiben.", updatedAt: KONTAKT.updatedAt },
     { path: KARRIERE.path, name: "Karriere", line: "Bewerbung ohne Lebenslauf.", updatedAt: KARRIERE.updatedAt },
   ],

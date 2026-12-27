@@ -243,23 +243,6 @@
   background-size: calc(clamp(0, var(--stufe) - 2, 1) * 100%) 100%;
 }
 
-.dokumente li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1rem;
-  padding-block: 0.625rem;
-}
-
-.dokumente li + li {
-  border-top: 1px solid #dbe5ee;
-}
-
-.dokumente span {
-  color: var(--color-grau);
-  overflow-wrap: normal;
-}
-
 /* Ab hier stehen Handy und Portal nebeneinander, das Handy bekommt einen Rahmen. */
 @container probe (min-width: 36rem) {
   .probe__teile {

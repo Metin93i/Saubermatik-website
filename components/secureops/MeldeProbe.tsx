@@ -115,20 +115,11 @@ export function MeldeProbe() {
               <span>Musterhaus</span>
             </div>
             <div className="portal__inhalt">
-              <h3>Anfragen</h3>
+              <h3>Meldungen</h3>
               <ul className="anfragen">
                 {stufe !== null ? <Anfrage key="neu" text={meldung.text} ort={meldung.ort} stufe={stufe} neu /> : null}
                 <Anfrage text="Fenster im Treppenhaus reinigen" ort="Alle Stockwerke" stufe={1} />
                 <Anfrage text="Fahrradraum fegen" ort="Untergeschoss" stufe={2} />
-              </ul>
-              <h3>Dokumente</h3>
-              <ul className="dokumente">
-                <li>
-                  Protokoll November <span>PDF</span>
-                </li>
-                <li>
-                  Protokoll Oktober <span>PDF</span>
-                </li>
               </ul>
             </div>
           </div>

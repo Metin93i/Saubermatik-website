@@ -60,3 +60,4 @@
 2026-12-27 · anfragen · Echte Fotos und Video eingebaut, Formular nimmt auch nur Telefon, Handy-Ansicht und lokale Suche verbessert
 2026-12-27 · sicherheit · Grenze für Bestätigungsmails und Anhänge, Server hört nur lokal, Raffstore-Text passt zum Video
 2026-12-27 · einsatzgebiet · Rottweil neben dem Zollernalbkreis sichtbar genannt
+2026-12-27 · secureops · Portal-Texte auf Meldungen mit Status begrenzt, keine Dokumente mehr versprochen

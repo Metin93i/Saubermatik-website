@@ -138,7 +138,7 @@ export const hausverwaltungen: AudienceContent = {
     items: [
       { href: "/wissen/kosten-treppenhausreinigung", title: "Ratgeber: Was kostet Treppenhausreinigung?", line: "Diese Punkte entscheiden über den Preis." },
       { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
-      { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen, Status und Dokumente an einem Ort." },
+      { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen und ihr Status an einem Ort." },
     ],
   },
   cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Besichtigung und Angebot sind kostenlos und unverbindlich." },

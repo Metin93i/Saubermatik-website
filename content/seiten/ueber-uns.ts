@@ -106,10 +106,10 @@ export const UEBER_UNS: PageContent = {
     title: "Mehr über uns",
     items: [
       { href: "/qualitaetsmanagement", title: "So arbeiten wir", line: "Vom ersten Gespräch bis zur Kontrolle." },
-      { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen, Status und Dokumente an einem Ort." },
+      { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen und ihr Status an einem Ort." },
       { href: "/karriere", title: "Karriere", line: "Bei uns arbeiten." },
     ],
   },
   cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Sie sprechen direkt mit dem Inhaber." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

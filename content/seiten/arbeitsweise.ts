@@ -112,7 +112,7 @@ export const ARBEITSWEISE: PageContent = {
     },
     {
       question: "Wie bekomme ich Nachweise?",
-      answer: "Auf Wunsch als Protokoll (PDF). Sie finden die Dokumente im [Kundenportal SecureOps](/secureops) oder bekommen sie auf Anfrage.",
+      answer: "Auf Wunsch als Protokoll (PDF). Sie bekommen es auf Anfrage.",
     },
   ],
   cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },

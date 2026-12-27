@@ -100,7 +100,7 @@ export const praxen: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Praxen müssen zeigen können, dass Abläufe eingehalten werden. Auf Wunsch dokumentieren wir unsere Einsätze als Protokoll (PDF), zum Beispiel für Ihr Qualitätsmanagement oder eine Begehung. Den Umfang vereinbaren wir je Objekt. Sie finden die Dokumente auch im [Kundenportal SecureOps](/secureops). Wie wir unsere Arbeit prüfen, steht unter [So arbeiten wir](/qualitaetsmanagement).",
+          text: "Praxen müssen zeigen können, dass Abläufe eingehalten werden. Auf Wunsch dokumentieren wir unsere Einsätze als Protokoll (PDF), zum Beispiel für Ihr Qualitätsmanagement oder eine Begehung. Den Umfang vereinbaren wir je Objekt. Wie wir unsere Arbeit prüfen, steht unter [So arbeiten wir](/qualitaetsmanagement).",
         },
       ],
     },

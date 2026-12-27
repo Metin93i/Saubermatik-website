@@ -5,27 +5,26 @@ export const SECUREOPS: PageContent = {
   meta: {
     title: "SecureOps: Kundenportal zur Gebäudereinigung",
     description:
-      "SecureOps ist das Kundenportal von Saubermatik: Melde-QR ohne App, Anfragen mit Status und Dokumente als PDF. Es gehört zur Reinigung und kostet nicht extra.",
+      "SecureOps ist das Kundenportal von Saubermatik: Melde-QR ohne App und jede Meldung mit Status. Es gehört zur Reinigung und kostet nicht extra.",
   },
   crumb: "SecureOps",
   h1: "SecureOps, unser Kundenportal",
   lead:
-    "SecureOps ist das Kundenportal von Saubermatik. Wer im Haus etwas bemerkt, scannt einen QR-Code und schreibt uns direkt. Sie sehen Ihre Anfragen mit Status und finden Ihre Dokumente an einem Ort. Das gehört zu unserer Leistung und kostet nicht extra.",
+    "SecureOps ist das Kundenportal von Saubermatik. Wer im Haus etwas bemerkt, scannt einen QR-Code und schreibt uns direkt. Sie sehen Ihre Meldungen mit Status an einem Ort. Das gehört zu unserer Leistung und kostet nicht extra.",
   sections: [
     {
       id: "funktionen",
-      title: "Drei Funktionen, mehr nicht",
+      title: "Zwei Funktionen, mehr nicht",
       blocks: [
         {
           kind: "text",
-          text: "Ein Portal hilft nur, wenn man es nicht erklären muss. Deshalb hat SecureOps genau drei Funktionen:",
+          text: "Ein Portal hilft nur, wenn man es nicht erklären muss. Deshalb hat SecureOps genau zwei Funktionen:",
         },
         {
           kind: "angaben",
           items: [
             { term: "Melde-QR", text: "Der Code hängt im Objekt. Scannen, kurz beschreiben, absenden. Ohne App und ohne Anmeldung." },
-            { term: "Anfragen mit Status", text: "Sie sehen, was eingegangen ist, woran wir arbeiten und was erledigt ist. Ohne anzurufen." },
-            { term: "Dokumente", text: "Protokolle und Unterlagen als PDF. Den Umfang vereinbaren wir je Objekt." },
+            { term: "Meldungen mit Status", text: "Sie sehen, was eingegangen ist, woran wir arbeiten und was erledigt ist. Ohne anzurufen." },
           ],
         },
       ],
@@ -52,9 +51,9 @@ export const SECUREOPS: PageContent = {
           caption: "Nutzen von SecureOps nach Kundengruppe",
           head: ["Für", "Das wird einfacher"],
           rows: [
-            ["[Hausverwaltungen und WEG](/zielgruppen/hausverwaltungen)", "Meldungen zur Reinigung kommen direkt zu uns. Für die Eigentümerversammlung gibt es bei Bedarf Unterlagen als PDF."],
+            ["[Hausverwaltungen und WEG](/zielgruppen/hausverwaltungen)", "Meldungen zur Reinigung kommen direkt zu uns. Sie müssen nichts weiterleiten."],
             ["[Büro und Gewerbe](/zielgruppen/buero-gewerbe)", "Eine Bitte an die Reinigung braucht keinen Zettel und keinen Anruf mehr."],
-            ["[Praxen](/zielgruppen/praxen-gesundheitswesen)", "Auf Wunsch liegen Protokolle für das Qualitätsmanagement an einem Ort."],
+            ["[Praxen](/zielgruppen/praxen-gesundheitswesen)", "Das Team meldet Anliegen mit einem Scan, ohne dass jemand anrufen muss."],
           ],
         },
       ],
@@ -71,7 +70,7 @@ export const SECUREOPS: PageContent = {
           kind: "umfang",
           ja: {
             title: "Das gibt es",
-            items: ["Meldungen mit Status", "Protokolle als PDF, Umfang je Objekt", "Einen persönlichen Zugang nur für Ihre Objekte"],
+            items: ["Meldungen mit Status", "Einen persönlichen Zugang nur für Ihre Objekte"],
           },
           nein: {
             title: "Das gibt es nicht",
@@ -88,7 +87,7 @@ export const SECUREOPS: PageContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Objekt ansehen", text: "Wir sehen uns das Objekt an und klären, was dokumentiert werden soll." },
+            { title: "Objekt ansehen", text: "Wir sehen uns das Objekt an und klären, wo der Melde-QR hängen soll." },
             { title: "Angebot", text: "Sie bekommen ein Angebot für die Reinigung. SecureOps ist darin enthalten." },
             { title: "Zugang", text: "Zum Start der Zusammenarbeit richten wir Ihren Zugang ein und bringen bei Bedarf den Melde-QR im Objekt an." },
           ],
@@ -99,7 +98,7 @@ export const SECUREOPS: PageContent = {
   faq: [
     {
       question: "Kostet SecureOps extra?",
-      answer: "Nein. SecureOps ist Teil unserer Dienstleistung, keine separate Software, die Sie kaufen. Was wir dokumentieren, stimmen wir je Objekt mit Ihnen ab.",
+      answer: "Nein. SecureOps ist Teil unserer Dienstleistung, keine separate Software, die Sie kaufen. Den Umfang stimmen wir je Objekt mit Ihnen ab.",
     },
     {
       question: "Was sehe ich in meinem Zugang?",
@@ -115,8 +114,8 @@ export const SECUREOPS: PageContent = {
       answer: "Sie kommt direkt bei uns an. Wir kümmern uns darum. Die Meldung bleibt mit ihrem Status nachvollziehbar erfasst.",
     },
     {
-      question: "Bekomme ich auch ohne Portal Nachweise?",
-      answer: "Ja. Wenn Sie das Portal nicht nutzen möchten, stellen wir Ihnen die Nachweise auf Anfrage zur Verfügung.",
+      question: "Muss ich das Portal nutzen?",
+      answer: "Nein. Sie können uns auch anrufen oder per WhatsApp schreiben.",
     },
     {
       question: "Haben Sie SecureOps wirklich selbst entwickelt?",
@@ -124,5 +123,5 @@ export const SECUREOPS: PageContent = {
     },
   ],
   cta: { title: "SecureOps an Ihrem Objekt ansehen?", text: "Am besten zeigen wir es Ihnen vor Ort. Schreiben Sie uns kurz, um welches Objekt es geht." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };

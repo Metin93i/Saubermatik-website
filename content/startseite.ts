@@ -32,6 +32,6 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Was ist SecureOps?",
     answer:
-      "SecureOps ist unser Kundenportal. Es hat drei Funktionen: Melden per QR-Code, Anfragen mit Status und Dokumente wie Protokolle als PDF. Sie kaufen keine Software. SecureOps gehört zu unserer Leistung, den Umfang vereinbaren wir je Objekt.",
+      "SecureOps ist unser Kundenportal. Es hat zwei Funktionen: Melden per QR-Code und jede Meldung mit Status sehen. Sie kaufen keine Software. SecureOps gehört zu unserer Leistung, den Umfang vereinbaren wir je Objekt.",
   },
 ];
