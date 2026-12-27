@@ -61,3 +61,4 @@
 2026-12-27 · sicherheit · Grenze für Bestätigungsmails und Anhänge, Server hört nur lokal, Raffstore-Text passt zum Video
 2026-12-27 · einsatzgebiet · Rottweil neben dem Zollernalbkreis sichtbar genannt
 2026-12-27 · secureops · Portal-Texte auf Meldungen mit Status begrenzt, keine Dokumente mehr versprochen
+2026-12-27 · raffstore · Seite nennt Balingen, Albstadt und Rottweil in Titel, Beschreibung und Frage

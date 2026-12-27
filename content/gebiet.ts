@@ -25,7 +25,7 @@ export function ortsliste(title: string, fern: boolean): Abschnitt {
       {
         kind: "angaben",
         items: [
-          { term: "Zollernalbkreis und Nachbarschaft", text: `${orte(REGULAR_CITIES)}. Auch in den Orten dazwischen.` },
+          { term: "Zollernalbkreis, Rottweil und Umgebung", text: `${orte(REGULAR_CITIES)}. Auch in den Orten dazwischen.` },
           ...(fern ? [{ term: "Weiter weg, für größere Aufträge", text: `${orte(PROJECT_CITIES)}.` }] : []),
         ],
       },
