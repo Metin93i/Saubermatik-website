@@ -135,7 +135,7 @@ export const SCENES = {
     progress: 0,
     poster: "/3d/raffstore.webp",
     ...PIECE,
-    alt: "Modell: Fenster mit Raffstore. Eine Person reinigt die Lamellen einzeln mit einer weichen Bürste an der Stange.",
+    alt: "Modell: Fenster mit Raffstore. Eine Person reinigt die Lamellen mit einer weichen Bürste an der Stange.",
   },
 } as const;
 

@@ -199,7 +199,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
     blocks: [
       {
         kind: "text",
-        text: "Schriften, Bilder und Modelle kommen von unserem eigenen Server. Die Karte haben wir selbst gezeichnet. Beim Besuch der Website baut Ihr Browser dafür keine Verbindung zu Google oder anderen Anbietern auf. Es gibt Links zu Google Maps und zu unseren Bewertungen bei Google. Erst wenn Sie einen öffnen, gehen Daten an Google.",
+        text: "Schriften, Bilder und Modelle kommen von unserem eigenen Server. Die Karte haben wir selbst gezeichnet. Beim Besuch der Website baut Ihr Browser dafür keine Verbindung zu Google oder anderen Anbietern auf. Es gibt Links zu Google Maps, zu unseren Bewertungen bei Google und zu Instagram. Erst wenn Sie einen öffnen, gehen Daten an Google.",
       },
     ],
   },

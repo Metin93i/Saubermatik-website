@@ -3,7 +3,7 @@ import { SaubermatikLogo } from "@/components/SaubermatikLogo";
 import { CITY_PAGES } from "@/lib/config/cities";
 import { LEGAL_NAV, MAIN_NAV, SECOND_NAV, whatsappSatz } from "@/lib/config/navigation";
 import { SERVICES } from "@/lib/config/services";
-import { SITE_CLAIM, SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
+import { SITE_CLAIM, SITE_HOURS, SITE_INSTAGRAM, SITE_LEGAL_NAME, SITE_NAME, SITE_OFFICE } from "@/lib/config/site";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
 const LINK = "inline-block py-1 underline-offset-4 decoration-[1.5px] hover:underline";
@@ -33,6 +33,10 @@ export function SiteFooter() {
           <p className="mt-2">
             <a href={whatsappHref(whatsappSatz())} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-weiss underline decoration-[1.5px] underline-offset-4">
               WhatsApp schreiben
+            </a>
+            <br />
+            <a href={SITE_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-weiss underline decoration-[1.5px] underline-offset-4">
+              Instagram
             </a>
           </p>
         </div>

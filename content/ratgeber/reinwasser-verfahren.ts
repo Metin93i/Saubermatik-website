@@ -132,7 +132,7 @@ export const reinwasser: GuideContent = {
     {
       question: "Kann man auch Raffstores mit Reinwasser reinigen?",
       answer:
-        "Ja, so arbeiten wir. Wir reinigen die Lamellen einzeln mit weichen Bürsten und spülen mit entmineralisiertem Wasser. WAREMA rät allgemein zu kalkarmem Wasser. Von Reinwasser spricht der Hersteller nicht. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
+        "Ja, so arbeiten wir. Wir reinigen die Lamellen mit weichen Bürsten und spülen mit entmineralisiertem Wasser. WAREMA rät allgemein zu kalkarmem Wasser. Von Reinwasser spricht der Hersteller nicht. Mehr dazu steht im [Ratgeber zur Raffstore-Reinigung](/wissen/raffstore-reinigen).",
     },
     {
       question: "Geht das auch im Winter?",
@@ -148,5 +148,5 @@ export const reinwasser: GuideContent = {
     ],
   },
   cta: { title: "Wie hoch sind Ihre Fenster?", text: "Wir sehen uns an, welches Verfahren passt. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-27",
 };
