@@ -6,11 +6,8 @@ export function Einblicke() {
     <section className="abschnitt" aria-labelledby="einblicke">
       <div className="wrap">
         <h2 id="einblicke">So sieht unsere Arbeit aus</h2>
-        <p className="mt-4 mb-9 max-w-[34rem] lg:mb-12">Raffstores, Glas und Grünpflege. Alle Aufnahmen stammen von unseren Einsätzen.</p>
-        <Galerie
-          film
-          photos={["raffstoreEinsatz", "raffstoreLamellen", "glasStange", "raffstoreBuero", "fensterfront", "rasenpflege", "raffstoreTropfen"]}
-        />
+        <p className="mt-4 mb-9 max-w-[34rem] lg:mb-12">Alle Aufnahmen stammen von unseren Einsätzen.</p>
+        <Galerie photos={["glasStange", "fensterfront", "raffstoreEinsatz", "rasenpflege"]} />
       </div>
     </section>
   );

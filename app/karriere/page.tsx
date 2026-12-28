@@ -25,7 +25,7 @@ export default function KarrierePage() {
         <div className="wrap grid gap-x-6 gap-y-7 lg:grid-cols-12">
           <div className="lg:col-span-5 lg:pr-10">
             <h2 id="bewerbung">Schreiben Sie uns</h2>
-            <p className="mt-4 max-w-[30rem]">Ihre Nachricht liest der Inhaber persönlich.</p>
+            <p className="mt-4 max-w-[30rem]">Wir lesen Ihre Nachricht selbst.</p>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <Bewerbung />

@@ -20,7 +20,7 @@ export const hechingen: CityContent = {
     { term: "Wo", text: "Kernstadt und acht Stadtteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Außenanlage" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
+    { term: "Betrieb", text: "Aus der Region, Sitz in Meßstetten" },
   ],
   sections: [
     {

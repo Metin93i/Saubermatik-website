@@ -301,5 +301,49 @@
       1330
     ],
     "webp": 1024
+  },
+  "/images/portal-qr-meldung-handy.png": {
+    "name": "portal-qr-meldung-handy-3ca26938",
+    "width": 780,
+    "height": 1688,
+    "avif": [
+      480,
+      768,
+      780
+    ],
+    "webp": 780
+  },
+  "/images/portal-meldungsliste-handy.png": {
+    "name": "portal-meldungsliste-handy-4a190db2",
+    "width": 780,
+    "height": 1688,
+    "avif": [
+      480,
+      768,
+      780
+    ],
+    "webp": 780
+  },
+  "/images/portal-meldung-detail-handy.png": {
+    "name": "portal-meldung-detail-handy-80b5d7f1",
+    "width": 780,
+    "height": 1688,
+    "avif": [
+      480,
+      768,
+      780
+    ],
+    "webp": 780
+  },
+  "/images/portal-meldungsliste-rechner.png": {
+    "name": "portal-meldungsliste-rechner-a575616b",
+    "width": 2560,
+    "height": 1600,
+    "avif": [
+      480,
+      768,
+      1600
+    ],
+    "webp": 1024
   }
 }

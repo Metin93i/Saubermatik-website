@@ -19,7 +19,7 @@ export const hausmeister: ServiceContent = {
     { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Gewerbe" },
     { term: "Grundlage", text: "Schriftlicher Plan je Objekt" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+    { term: "Ansprechpartner", text: "Eine feste Person" },
   ],
   sections: [
     {

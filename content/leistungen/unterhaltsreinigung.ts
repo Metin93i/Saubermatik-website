@@ -19,7 +19,7 @@ export const unterhalt: ServiceContent = {
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Grundlage", text: "Ein schriftlicher Plan für Ihre Räume" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+    { term: "Ansprechpartner", text: "Eine feste Person" },
   ],
   sections: [
     {
@@ -130,7 +130,7 @@ export const unterhalt: ServiceContent = {
     {
       question: "Wie melde ich, wenn etwas nicht passt?",
       answer:
-        "Direkt beim Inhaber, per Telefon oder WhatsApp. Auf Wunsch hängt im Objekt ein QR-Code. Wer ihn scannt, schickt uns eine Meldung, ohne App und ohne Anmeldung. Das gehört zu unserem [Kundenportal SecureOps](/secureops).",
+        "Direkt bei uns, per Telefon oder WhatsApp. Auf Wunsch hängt im Objekt ein QR-Code. Wer ihn scannt, schickt uns eine Meldung, ohne App und ohne Anmeldung. Das gehört zu unserem [Kundenportal SecureOps](/secureops).",
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",

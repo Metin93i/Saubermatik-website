@@ -123,14 +123,14 @@ export const privat: AudienceContent = {
     },
     {
       question: "Mit wem spreche ich?",
-      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Sie landen nicht in einem Callcenter.",
+      answer: "Sie haben einen festen Ansprechpartner. Sie landen nicht in einem Callcenter.",
     },
   ],
   related: {
     items: [
       { href: "/wissen/raffstore-reinigen", title: "Ratgeber: Raffstore reinigen", line: "Was Sie selbst tun können und was die Hersteller sagen." },
       { href: "/wissen/reinwasser-verfahren", title: "Ratgeber: Reinwasser-Verfahren", line: "Wie es wirkt, was es kann und wo es nicht passt." },
-      { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten, geführt vom Inhaber." },
+      { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten." },
     ],
   },
   cta: { title: "Was sollen wir bei Ihnen reinigen?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },

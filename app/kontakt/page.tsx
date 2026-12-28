@@ -83,7 +83,7 @@ export default function KontaktPage() {
         <div className="wrap grid gap-x-6 gap-y-7 lg:grid-cols-12">
           <div className="lg:col-span-5 lg:pr-10">
             <h2 id="rueckruf">Lieber sprechen? Wir rufen zurück</h2>
-            <p className="mt-4 max-w-[30rem]">In der Regel innerhalb eines Werktags. Sie sprechen direkt mit dem Inhaber. Erreichbar sind wir {SITE_HOURS.text}.</p>
+            <p className="mt-4 max-w-[30rem]">In der Regel innerhalb eines Werktags. Erreichbar sind wir {SITE_HOURS.text}.</p>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <Rueckruf />

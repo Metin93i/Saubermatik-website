@@ -17,6 +17,7 @@ import {
 export type AnfrageDaten = {
   leistungen: string[];
   objektart: string;
+  strasse: string;
   ort: string;
   wunsch: string;
   gebaeude: string;
@@ -45,17 +46,6 @@ export type BewerbungDaten = { name: string; telefon: string; email: string; tex
 
 export type Fehler = Record<string, string>;
 type Ergebnis<T> = { daten: T; fehler: Fehler };
-
-/** Welches Feld in welchem Schritt des Formulars steht. */
-export const SCHRITT_VON: Record<string, 1 | 2 | 3> = {
-  leistungen: 1,
-  objektart: 1,
-  ort: 1,
-  dateien: 2,
-  name: 3,
-  email: 3,
-  telefon: 3,
-};
 
 function text(fd: FormData, feld: string, max: number): string {
   const v = fd.get(feld);
@@ -128,6 +118,7 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
   const daten: AnfrageDaten = {
     leistungen: LEISTUNGEN.map((l) => l.value as string).filter((v) => fd.getAll("leistungen").includes(v)),
     objektart: auswahl(fd, "objektart", OBJEKTARTEN),
+    strasse: zeile(fd, "strasse", 120),
     ort: zeile(fd, "ort", 80),
     wunsch: zeile(fd, "wunsch", 300),
     gebaeude: zeile(fd, "gebaeude", 120),
@@ -150,15 +141,14 @@ export function pruefeAnfrage(fd: FormData): Ergebnis<AnfrageDaten> {
     telefon: telefonAus(fd),
     zeit: auswahl(fd, "zeit", ZEITEN),
   };
-  // Telefon oder E-Mail reicht. Niemand soll daran scheitern, dass oben etwas anderes angekreuzt ist.
-  if (daten.kanal === "email" && !daten.email && istTelefon(daten.telefon)) daten.kanal = "telefon";
-  else if (daten.kanal !== "email" && !daten.telefon && istEmail(daten.email)) daten.kanal = "email";
+  // Telefon oder E-Mail reicht. Mit Nummer rufen wir an, sonst schreiben wir.
+  if (!fd.get("kanal")) daten.kanal = istTelefon(daten.telefon) ? "telefon" : "email";
   const fehler: Fehler = {};
   if (!daten.leistungen.length) fehler.leistungen = "Bitte wählen Sie mindestens eine Leistung aus.";
   if (daten.name.length < 2) fehler.name = NAME;
-  if (daten.email ? !istEmail(daten.email) : daten.kanal === "email") fehler.email = daten.email ? EMAIL : EMAIL_ODER_TELEFON;
-  // Eine freiwillige Nummer hält niemanden auf.
-  if (daten.kanal !== "email" && !istTelefon(daten.telefon)) fehler.telefon = TELEFON;
+  if (daten.email && !istEmail(daten.email)) fehler.email = EMAIL;
+  else if (!daten.email && !istTelefon(daten.telefon)) fehler.telefon = daten.telefon ? TELEFON : EMAIL_ODER_TELEFON;
+  if (daten.kanal === "email" && !daten.email && istTelefon(daten.telefon)) daten.kanal = "telefon";
   return { daten, fehler };
 }
 
@@ -200,7 +190,7 @@ export function spamHinweise(fd: FormData): string[] {
   // Ein Link in der Nachricht kann stimmen. In Name, Ort oder Anzahl hat er nichts zu suchen.
   if (
     links("nachricht", "thema", "text", "firma", "wunsch") > 1 ||
-    links("name", "ort", "gebaeude", "haeuser", "etagen", "wohnungen", "anzahl", "aussen", "raeumen", "termin", "telefon")
+    links("name", "strasse", "ort", "gebaeude", "haeuser", "etagen", "wohnungen", "anzahl", "aussen", "raeumen", "termin", "telefon")
   ) {
     hinweise.push("Links im Text");
   }

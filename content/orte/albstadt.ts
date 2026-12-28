@@ -13,7 +13,7 @@ export const albstadt: CityContent = {
   crumb: "Albstadt",
   h1: "Reinigung in Albstadt: Treppenhaus, Fenster und Büro",
   lead:
-    "Saubermatik kommt aus Meßstetten. Das liegt direkt neben Albstadt, der Weg ist also kurz. Sie sprechen immer mit dem Inhaber Metin Altinsoy.",
+    "Saubermatik kommt aus Meßstetten. Das liegt direkt neben Albstadt, der Weg ist also kurz. Sie haben immer einen festen Ansprechpartner.",
   bild: { photo: "raffstoreBuero" },
   direkt: true,
   sections: [

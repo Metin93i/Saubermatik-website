@@ -4,7 +4,7 @@ import { Schritte } from "@/components/ui/Schritte";
 import { NACH_DER_ANFRAGE } from "@/content/seiten/kontakt";
 import { MAX_DATEIEN, QUELLEN } from "@/lib/anfrage/felder";
 import { istNummer } from "@/lib/anfrage/speicher";
-import { SITE_HOURS, SITE_OWNER } from "@/lib/config/site";
+import { SITE_HOURS } from "@/lib/config/site";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const TEXTE = {
-  anfrage: { h1: "Danke, Ihre Nachricht ist da", text: `${SITE_OWNER} meldet sich, meist innerhalb eines Werktags.` },
+  anfrage: { h1: "Danke, Ihre Nachricht ist da", text: "Wir melden uns, meist innerhalb eines Werktags." },
   rueckruf: { h1: "Danke, wir rufen Sie zurück", text: "In der Regel innerhalb eines Werktags und möglichst dann, wenn es Ihnen passt." },
   bewerbung: { h1: "Danke für Ihre Bewerbung", text: "Wir lesen sie in Ruhe und melden uns dann bei Ihnen." },
 } as const;

@@ -32,6 +32,11 @@
 
 ## Inhalts-Regeln
 
+- Firmenname ist **„Saubermatik Reinigungsservice“**, nie „Gebäudereinigung“ als Name.
+- In Werbetexten kein Name des Inhabers und kein „Inhaber“. Impressum, Datenschutz und Mail-Signatur behalten den Namen.
+- Alle Leistungen gleichwertig. Unterhaltsreinigung steht zuerst. Raffstore ist keine Spezialität. Bei Fassade keine große Erfahrung behaupten.
+- Portal-Bilder nur mit erfundenen Daten.
+
 - Keine erfundenen Bewertungen, Sterne, Zahlen oder Testimonials.
 - JSON-LD nur für sichtbar Vorhandenes und Wahres (keine Fake-`aggregateRating`).
 - Firmenspezifische Angaben (Preise, interne Daten) als **`[INTERN]`**-Platzhalter lassen.
@@ -86,7 +91,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 - Das Modell ist weiß und grau. Orange ist nur die Stelle, an der gearbeitet wird. In jedem Bild ist höchstens eine Person zu sehen.
 - Ohne WebGL, bei wenig Leistung und bei „weniger Bewegung“ bleibt das Standbild stehen.
 - Bewegung läuft über CSS, ohne Animationsbibliothek. Alles ist auch ohne Animation sichtbar und nur innerhalb von `prefers-reduced-motion: no-preference` bewegt.
-- Titel und Hauptknopf erscheinen sofort. Die Seite übernimmt nie das Scrollen. Was länger als fünf Sekunden läuft, lässt sich anhalten.
+- Titel und Hauptknopf erscheinen sofort. Die Seite übernimmt nie das Scrollen. Kein Modell bleibt beim Scrollen stehen (Wunsch des Inhabers, 28.12.2026). Was länger als fünf Sekunden läuft, lässt sich anhalten.
 
 ### Bilder
 

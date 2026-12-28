@@ -1,0 +1,4 @@
+/* Handybilder: am Handy zum Wischen, ab Tablet nebeneinander. */
+.portal__reihe { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-block: 2rem; padding-bottom: 0.5rem; }
+.portal__reihe > li { flex: 0 0 min(70vw, 17rem); scroll-snap-align: start; }
+.portal__bild { display: block; width: 100%; height: auto; border: 1px solid var(--color-rand); border-radius: 0.75rem; background: var(--color-weiss); }

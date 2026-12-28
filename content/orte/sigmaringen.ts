@@ -19,7 +19,7 @@ export const sigmaringen: CityContent = {
     { term: "Wo", text: "Kernstadt und fünf Ortsteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Hausmeister" },
     { term: "Einzeln", text: "Glas, Raffstore, Fassade und Grundreinigung" },
-    { term: "Betrieb", text: "Inhabergeführt, Sitz in Meßstetten" },
+    { term: "Betrieb", text: "Aus der Region, Sitz in Meßstetten" },
   ],
   sections: [
     {

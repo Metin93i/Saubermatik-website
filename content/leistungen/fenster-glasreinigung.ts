@@ -154,7 +154,7 @@ export const fenster: ServiceContent = {
     {
       question: "Reinigen Sie auch Raffstores und Jalousien?",
       answer:
-        "Ja, das ist unsere Spezialität. Außenliegende Lamellen reinigen wir einzeln mit weichen Bürsten. Mehr dazu steht auf der Seite [Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung).",
+        "Ja. Außenliegende Lamellen reinigen wir einzeln mit weichen Bürsten. Mehr dazu steht auf der Seite [Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung).",
     },
   ],
   related: {

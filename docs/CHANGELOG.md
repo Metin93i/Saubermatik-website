@@ -66,3 +66,4 @@
 2026-12-27 · auftrag-sichtbarkeit · Startseite und drei Ortsseiten neu getextet, Handy-Leiste immer sichtbar, 301 ohne www, Formular verlangt nur Name, Leistung und Telefon oder E-Mail
 2026-12-27 · pruefung · Rückfall beim Deploy ohne Netz, Upload-Zähler löscht sich selbst, Datenschutz-Stand
 2026-12-28 · privatkunden · Abschnitt „Auch für Ihr Zuhause“ auf der Startseite, Privatleute zuerst genannt, Menü „Für wen“
+2026-12-28 · inhaber-wunsch · Name aus den Werbetexten, Leistungen gleichwertig, Firmenname Reinigungsservice, Modell scrollt nicht mehr mit, Formular auf einer Seite

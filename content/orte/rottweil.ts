@@ -3,44 +3,20 @@ import type { CityContent } from "@/content/types";
 export const rottweil: CityContent = {
   slug: "rottweil",
   path: "/standorte/rottweil",
-  line: "Raffstore, Fenster, Büros und Praxen.",
+  line: "Büros, Treppenhäuser und Fenster.",
   meta: {
-    title: "Gebäudereinigung Rottweil: Büro, Fenster, Raffstore | Saubermatik",
+    title: "Gebäudereinigung Rottweil: Büro, Treppenhaus, Fenster | Saubermatik",
     absoluteTitle: true,
     description:
-      "Fenster, Raffstore, Büros und Praxen in Rottweil reinigen lassen. Der Inhaber kommt selbst. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Büros, Praxen, Treppenhäuser und Fenster in Rottweil reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Rottweil",
-  h1: "Reinigung in Rottweil: Fenster, Raffstore und Büros",
+  h1: "Reinigung in Rottweil: Büro, Treppenhaus und Fenster",
   lead:
-    "Sie suchen jemanden, der in Rottweil gründlich reinigt? Saubermatik kommt aus Meßstetten zu Ihnen. Sie sprechen direkt mit dem Inhaber Metin Altinsoy. Er schaut sich alles an und arbeitet selbst mit.",
-  bild: { photo: "raffstoreEinsatz" },
+    "Sie suchen jemanden, der in Rottweil gründlich reinigt? Saubermatik kommt aus Meßstetten zu Ihnen.",
+  bild: { photo: "glasfassade" },
   direkt: true,
   sections: [
-    {
-      id: "raffstore",
-      title: "Raffstore reinigen in Rottweil",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "[Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall vor Ihren Fenstern. Sie sind unsere Spezialität. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser. Wir arbeiten ohne Hochdruck. Vorher prüfen wir, ob Schäden zu sehen sind.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "fenster",
-      title: "Fenster",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne.",
-          ],
-        },
-      ],
-    },
     {
       id: "buero",
       title: "Büros und Praxen",
@@ -61,6 +37,30 @@ export const rottweil: CityContent = {
           kind: "text",
           text: [
             "[Hausverwaltungen](/zielgruppen/hausverwaltungen) bekommen feste Termine und einen Ansprechpartner. Auf Wunsch schreiben wir auf, was wann erledigt wurde.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "fenster",
+      title: "Fenster",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "raffstore",
+      title: "Raffstore",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "[Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall vor Ihren Fenstern. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser. Wir arbeiten ohne Hochdruck. Vorher prüfen wir, ob Schäden zu sehen sind.",
           ],
         },
       ],
@@ -96,7 +96,6 @@ export const rottweil: CityContent = {
   ],
   faq: [
     { question: "Was kostet die Reinigung?", answer: "Das hängt von Größe, Anzahl und Höhe ab. Sie kennen den Preis, bevor wir anfangen." },
-    { question: "Wer kommt zu mir?", answer: "Metin Altinsoy arbeitet selbst mit. Fällt er länger aus, gilt die Lösung, die wir vorher mit Ihnen vereinbart haben." },
     { question: "Wie schnell bekomme ich Antwort?", answer: "Meist innerhalb eines Werktags. Sie erreichen uns Montag bis Samstag von 8 bis 22 Uhr." },
   ],
   cta: {

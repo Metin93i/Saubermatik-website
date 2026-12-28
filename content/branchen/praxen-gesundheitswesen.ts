@@ -89,7 +89,7 @@ export const praxen: AudienceContent = {
           items: [
             "Unterlagen und Bildschirme fassen wir nicht an.",
             "Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest.",
-            "Ihr fester Ansprechpartner ist der Inhaber persönlich.",
+            "Sie haben einen festen Ansprechpartner.",
           ],
         },
       ],
@@ -132,7 +132,7 @@ export const praxen: AudienceContent = {
     },
     {
       question: "Wer ist unser Ansprechpartner?",
-      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich, vom Angebot bis zum laufenden Betrieb. Sie landen nicht in einem Callcenter.",
+      answer: "Sie haben einen festen Ansprechpartner, vom Angebot bis zum laufenden Betrieb. Sie landen nicht in einem Callcenter.",
     },
   ],
   related: {

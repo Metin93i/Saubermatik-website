@@ -33,7 +33,7 @@ export default function LetzteFehlerseite() {
       </head>
       <body style={{ margin: 0, padding: "48px 20px", background: "#f3f5f4", color: "#0e0f10", font: "18px/1.5 Archivo, Arial, Helvetica, sans-serif" }}>
         <main style={{ maxWidth: 640, margin: "0 auto" }}>
-          <p style={{ margin: 0, fontWeight: 700 }}>Saubermatik Gebäudereinigung</p>
+          <p style={{ margin: 0, fontWeight: 700 }}>Saubermatik Reinigungsservice</p>
           <h1 style={{ margin: "24px 0 16px", fontSize: 34, lineHeight: 1.15 }}>Diese Seite hat nicht richtig geladen</h1>
           <p style={{ margin: "0 0 28px" }}>Bitte laden Sie die Seite neu. Hilft das nicht, rufen Sie uns bitte an.</p>
           <button type="button" style={{ ...knopf, background: "#0e0f10", color: "#ffffff" }} onClick={() => window.location.reload()}>

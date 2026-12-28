@@ -147,7 +147,5 @@ export function sceneShot(id: SceneId): ObjektShot | undefined {
   const s = SCENES[id];
   return "shot" in s ? s.shot : undefined;
 }
-/** Standbilder der Stationen in der Reihenfolge der Kamerafahrt. */
-export const OBJEKT_STATIONS = ["objekt", "objekt-glas", "objekt-innen", "objekt-gruen", "objekt-winter", "objekt-melden"] as const satisfies readonly SceneId[];
 export type SceneModuleId = (typeof SCENES)[SceneId]["module"];
 export const SCENE_IDS = Object.keys(SCENES) as SceneId[];

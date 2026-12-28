@@ -68,7 +68,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
       {
         kind: "text",
         text: [
-          "Im Formular können Sie ein Angebot anfragen oder um einen Rückruf bitten. Wir verarbeiten die Angaben, die Sie dort eintragen. Dazu gehören Leistung, Art des Gebäudes, Ort, Name, Kontaktdaten und Ihre Nachricht. Mit der Anfrage speichern wir auch, von welcher Seite unserer Website aus Sie das Formular geöffnet haben.",
+          "Im Formular können Sie ein Angebot anfragen oder um einen Rückruf bitten. Wir verarbeiten die Angaben, die Sie dort eintragen. Dazu gehören Leistung, Art des Gebäudes, Straße, Ort, Name, Kontaktdaten und Ihre Nachricht. Mit der Anfrage speichern wir auch, von welcher Seite unserer Website aus Sie das Formular geöffnet haben.",
           "Freiwillige Felder sind so gekennzeichnet. Alle anderen Angaben brauchen wir, um zu antworten.",
           "Ihre Anfrage bekommt eine Nummer. Wir speichern sie auf unserem Server und schicken sie per E-Mail an unser Büro. Haben Sie eine E-Mail-Adresse angegeben, bekommen Sie in der Regel eine Bestätigung.",
           `Auf dem Server löschen wir Ihre Anfrage nach ${AUFBEWAHRUNG_TAGE} Tagen automatisch. Die E-Mail löschen wir, wenn Ihr Anliegen erledigt ist. Wird daraus ein Auftrag, gelten die gesetzlichen Fristen. Sie stehen im Abschnitt [Wie lange speichern wir?](#speicherdauer)`,

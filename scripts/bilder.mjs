@@ -37,6 +37,12 @@ const fotos = [
   { datei: "einsatz-glas-stange.jpg" },
   { datei: "einsatz-rasenpflege.jpg" },
 ].map(({ datei, schnitt }) => ({ src: `/images/${datei}`, schnitt, ...FOTOS }));
+/** Bildschirmfotos aus dem Portal, nur mit erfundenen Daten. Höhere Qualität, damit die Schrift scharf bleibt. */
+const portal = ["portal-qr-meldung-handy", "portal-meldungsliste-handy", "portal-meldung-detail-handy", "portal-meldungsliste-rechner"].map((n) => ({
+  src: `/images/${n}.png`,
+  ...FOTOS,
+  qualitaet: 70,
+}));
 
 await mkdir(OUT, { recursive: true });
 const vorhanden = new Set(await readdir(OUT));
@@ -49,7 +55,7 @@ async function sichern(datei, bild) {
 }
 
 const liste = {};
-for (const { src, schnitt, avif, webp, qualitaet } of [...modelle, ...fotos]) {
+for (const { src, schnitt, avif, webp, qualitaet } of [...modelle, ...fotos, ...portal]) {
   const original = await readFile(path.join(ROOT, "public", src));
   const quelle = schnitt ? await sharp(original).extract(schnitt).png().toBuffer() : original;
   const { width, height } = await sharp(quelle).metadata();

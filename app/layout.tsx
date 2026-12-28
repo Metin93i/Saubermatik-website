@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Saubermatik",
   },
   description:
-    "Gebäudereinigung aus Meßstetten für den Zollernalbkreis, Rottweil und Umgebung: innen, außen, Glas und Raffstore. Besichtigung und Angebot kostenlos.",
+    "Reinigungsservice aus Meßstetten für den Zollernalbkreis, Rottweil und Umgebung: Büro, Treppenhaus, Fenster, Außenanlagen und Winterdienst. Angebot kostenlos.",
   robots: { index: true, follow: true },
 };
 

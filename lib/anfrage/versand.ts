@@ -18,7 +18,7 @@ import {
 
 /** Absender: bei Resend bestätigte Domain. */
 const VON_BUERO = "Saubermatik Anfragen <anfragen@mail.saubermatik-reinigung.de>";
-const VON_KUNDE = "Saubermatik Gebäudereinigung <anfragen@mail.saubermatik-reinigung.de>";
+const VON_KUNDE = "Saubermatik Reinigungsservice <anfragen@mail.saubermatik-reinigung.de>";
 
 const MAX_BESTAETIGUNGEN_PRO_TAG = 3;
 /** Deckel für alle Bestätigungen eines Tages. Schützt den guten Ruf der Absender-Adresse. */

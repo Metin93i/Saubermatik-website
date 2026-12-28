@@ -17,7 +17,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   },
   {
     question: "Wer ist mein Ansprechpartner?",
-    answer: "Der Inhaber persönlich, vom Angebot bis zum laufenden Betrieb. Sie landen nicht in einem Callcenter.",
+    answer: "Sie haben eine feste Person, vom Angebot bis zum laufenden Betrieb. Sie landen nicht in einem Callcenter.",
   },
   {
     question: "Wo sind Sie im Einsatz?",
@@ -25,9 +25,9 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
       "Regelmäßige Reinigung übernehmen wir im Zollernalbkreis und in der Nachbarschaft, zum Beispiel in Sigmaringen, Rottweil, Hechingen und Tübingen. Größere Aufträge wie Glas, Fassade oder Raffstore übernehmen wir auch weiter weg, zum Beispiel in Stuttgart oder am Bodensee.",
   },
   {
-    question: "Reinigen Sie auch Raffstores an Privathäusern?",
+    question: "Reinigen Sie auch bei Privatleuten?",
     answer:
-      "Ja. Wir reinigen die Lamellen mit weichen Bürsten und entmineralisiertem Wasser, ohne Hochdruck. Sinnvoll ist das ein- bis zweimal im Jahr.",
+      "Ja. Wir putzen Fenster, reinigen Raffstores, machen die Grundreinigung beim Umzug und entrümpeln. Besichtigung und Angebot sind kostenlos.",
   },
   {
     question: "Was ist SecureOps?",

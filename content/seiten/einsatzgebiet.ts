@@ -98,7 +98,7 @@ export const EINSATZGEBIET: PageContent = {
     items: [
       { href: "/leistungen", title: "Alle Leistungen", line: "Zehn Leistungen für innen, außen und das ganze Jahr." },
       { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
-      { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten, geführt vom Inhaber." },
+      { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten." },
     ],
   },
   cta: { title: "Wo steht Ihr Gebäude?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },

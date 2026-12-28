@@ -8,12 +8,12 @@ export const balingen: CityContent = {
     title: "Gebäudereinigung Balingen: Büro, Treppenhaus, Fenster | Saubermatik",
     absoluteTitle: true,
     description:
-      "Büro, Praxis, Treppenhaus, Fenster und Raffstore in Balingen reinigen lassen. Der Inhaber kommt selbst. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Büro, Praxis, Treppenhaus, Fenster und Raffstore in Balingen reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Balingen",
   h1: "Gebäudereinigung in Balingen für Büro, Praxis und Treppenhaus",
   lead:
-    "Saubermatik reinigt in Balingen Büros, Praxen und Treppenhäuser nach festem Plan. Dazu kommen Fenster und Raffstore. Ihr Ansprechpartner ist der Inhaber Metin Altinsoy. Er schaut sich das Gebäude an, macht das Angebot und arbeitet selbst mit.",
+    "Saubermatik reinigt in Balingen Büros, Praxen und Treppenhäuser nach festem Plan. Dazu kommen Fenster und Raffstore. Wir schauen uns das Gebäude an und machen Ihnen ein Angebot.",
   bild: { photo: "glasStange" },
   direkt: true,
   sections: [

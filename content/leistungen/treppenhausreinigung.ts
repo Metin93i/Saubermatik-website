@@ -19,7 +19,7 @@ export const treppenhaus: ServiceContent = {
     { term: "Turnus", text: "Üblich ist jede Woche oder alle zwei Wochen" },
     { term: "Abrechnung", text: "Getrennt nach Objekt" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Ansprechpartner", text: "Der Inhaber persönlich" },
+    { term: "Ansprechpartner", text: "Eine feste Person" },
   ],
   sections: [
     {
@@ -146,7 +146,7 @@ export const treppenhaus: ServiceContent = {
     },
     {
       question: "Wer ist mein Ansprechpartner?",
-      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
+      answer: "Sie haben einen festen Ansprechpartner. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
   ],
   related: {

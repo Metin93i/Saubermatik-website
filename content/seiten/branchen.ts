@@ -33,7 +33,7 @@ export const BRANCHEN: PageContent = {
         {
           kind: "angaben",
           items: [
-            { term: "Ein Ansprechpartner", text: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Vom ersten Gespräch bis zum laufenden Betrieb." },
+            { term: "Ein Ansprechpartner", text: "Sie haben einen festen Ansprechpartner. Vom ersten Gespräch bis zum laufenden Betrieb." },
             { term: "Ein schriftlicher Plan", text: "Darin steht, was wir tun und wie oft. So wissen beide Seiten, was vereinbart ist." },
             { term: "Klare Meldewege", text: "Telefon, WhatsApp oder QR-Code im Objekt. Meldungen kommen direkt bei uns an." },
             { term: "Ehrliche Auskunft", text: "Passt ein Auftrag nicht zu uns, sagen wir es." },

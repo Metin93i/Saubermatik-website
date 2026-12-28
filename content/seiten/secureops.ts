@@ -123,5 +123,5 @@ export const SECUREOPS: PageContent = {
     },
   ],
   cta: { title: "SecureOps an Ihrem Objekt ansehen?", text: "Am besten zeigen wir es Ihnen vor Ort. Schreiben Sie uns kurz, um welches Objekt es geht." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2026-12-28",
 };

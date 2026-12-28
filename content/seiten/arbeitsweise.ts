@@ -108,7 +108,7 @@ export const ARBEITSWEISE: PageContent = {
     },
     {
       question: "Wer ist mein Ansprechpartner?",
-      answer: "Ihr fester Ansprechpartner ist der Inhaber persönlich. Sie landen nicht in einem Callcenter.",
+      answer: "Sie haben einen festen Ansprechpartner. Sie landen nicht in einem Callcenter.",
     },
     {
       question: "Wie bekomme ich Nachweise?",

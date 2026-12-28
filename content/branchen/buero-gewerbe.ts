@@ -8,7 +8,7 @@ export const buero: AudienceContent = {
   meta: {
     title: "Büroreinigung im Zollernalbkreis",
     description:
-      "Büroreinigung und Gewerbereinigung in Randzeiten: fester Plan, direkte Absprache mit dem Inhaber, Umfang anpassbar. Besichtigung und Angebot kostenlos.",
+      "Büroreinigung und Gewerbereinigung in Randzeiten: fester Plan, direkte Absprache, Umfang anpassbar. Besichtigung und Angebot kostenlos.",
   },
   crumb: "Büro und Gewerbe",
   h1: "Büroreinigung und Gewerbereinigung",
@@ -122,7 +122,7 @@ export const buero: AudienceContent = {
     {
       question: "Wer bekommt einen Schlüssel zu unserem Büro?",
       answer:
-        "Das klären wir vor dem Start mit Ihnen. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest. Ihr fester Ansprechpartner ist der Inhaber persönlich.",
+        "Das klären wir vor dem Start mit Ihnen. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest. Sie haben einen festen Ansprechpartner.",
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",

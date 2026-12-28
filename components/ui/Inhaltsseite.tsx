@@ -74,12 +74,14 @@ type Props = {
   size?: "gross" | "lang";
   /** Eigener Inhalt im Seitenkopf statt eines Bildes. */
   fenster?: ReactNode;
+  /** Eigener Abschnitt direkt unter dem Seitenkopf. */
+  nachKopf?: ReactNode;
   /** Links zu allen Abschnitten unter dem Seitenkopf. Für lange Ratgeber. */
   verzeichnis?: boolean;
 };
 
 /** Gemeinsamer Aufbau von Leistungen, Branchen, Orten und Ratgeber. */
-export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster, verzeichnis = false }: Props) {
+export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster, nachKopf, verzeichnis = false }: Props) {
   const crumbs: Crumb[] = [{ name: "Startseite", path: "/" }, ...parents, { name: content.crumb, path: content.path }];
   const { sections, faq, related } = content;
   const anfrage = anfrageLink(content.path);
@@ -89,6 +91,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
   return (
     <div className="inhaltsseite">
       <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} knopfText={content.knopfText} direkt={content.direkt ? whatsappSatz(content.path) : undefined} />
+      {nachKopf}
       {verzeichnis ? (
         <nav className="wrap grid gap-x-6 gap-y-4 py-9 lg:grid-cols-12 lg:py-12" aria-labelledby="verzeichnis">
           <h2 id="verzeichnis" className="text-[1.1875rem] lg:col-span-5">

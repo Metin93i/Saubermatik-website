@@ -20,7 +20,7 @@ export const LEISTUNGEN: PageContent = {
   meta: {
     title: "Gebäudereinigung: Alle Leistungen im Überblick",
     description:
-      "Glas, Raffstore, Fassade, Büro, Treppenhaus, Außenanlagen und Winterdienst: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
+      "Büro, Treppenhaus, Glas, Raffstore, Fassade, Außenanlagen und Winterdienst: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
   },
   crumb: "Leistungen",
   h1: "Reinigung innen, außen und im Winter",

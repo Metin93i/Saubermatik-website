@@ -35,8 +35,8 @@ export const SERVICES = [
   },
   {
     slug: "grundreinigung",
-    title: "Grundreinigung",
-    line: "Einmal gründlich, zum Beispiel nach Umbau oder Auszug",
+    title: "Grund- und Bauendreinigung",
+    line: "Einmal gründlich, zum Beispiel nach Bau, Umbau oder Auszug",
     group: "innen",
     fern: true,
   },

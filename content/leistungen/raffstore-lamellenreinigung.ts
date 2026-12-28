@@ -14,7 +14,7 @@ export const raffstore: ServiceContent = {
   crumb: "Raffstore- und Lamellenreinigung",
   h1: "Raffstore reinigen lassen",
   lead:
-    "Raffstores sind Außenjalousien aus Metall. Sie sind die Spezialität von Saubermatik im Zollernalbkreis und in Rottweil. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck.",
+    "Raffstores sind Außenjalousien aus Metall. Saubermatik reinigt sie im Zollernalbkreis und in Rottweil. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck.",
   bild: { scene: "raffstore", live: true },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },

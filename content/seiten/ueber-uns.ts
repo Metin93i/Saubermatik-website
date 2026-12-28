@@ -12,16 +12,16 @@ export const UEBER_UNS: PageContent = {
   meta: {
     title: "Über uns: ein Betrieb, ein Ansprechpartner",
     description:
-      "Saubermatik ist eine inhabergeführte Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wer wir sind, was wir anbieten und was nicht.",
+      "Saubermatik ist eine Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wer wir sind, was wir anbieten und was nicht.",
   },
   crumb: "Über uns",
   h1: "Über Saubermatik",
   lead:
-    "Saubermatik ist eine inhabergeführte Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wir reinigen Glas, Raffstores, Fassaden und Innenräume und betreuen Gebäude über das ganze Jahr. Wer anfragt, spricht mit dem Inhaber persönlich.",
+    "Saubermatik ist eine Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wir reinigen Büros, Treppenhäuser, Fenster, Raffstores und Fassaden und betreuen Gebäude über das ganze Jahr. Wer anfragt, hat einen festen Ansprechpartner.",
   bild: { photo: "gruenpflege", position: "50% 52%" },
   facts: [
     { term: "Sitz", text: "Meßstetten im Zollernalbkreis" },
-    { term: "Führung", text: "Inhabergeführt" },
+    { term: "Ansprechpartner", text: "Eine feste Person" },
     { term: "Mitgliedschaft", text: "Handwerkskammer Reutlingen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
   ],
@@ -62,10 +62,10 @@ export const UEBER_UNS: PageContent = {
         {
           kind: "angaben",
           items: [
-            { term: "Name", text: "Saubermatik Gebäudereinigung" },
+            { term: "Name", text: "Saubermatik Reinigungsservice" },
             { term: "Standort", text: "Schelmenwasenstraße 11, 72469 Meßstetten" },
             { term: "Leistungen", text: `${SERVICES.map((s) => s.title).join(", ")}` },
-            { term: "Spezialität", text: "[Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung)" },
+            { term: "Schwerpunkt", text: "[Unterhaltsreinigung](/leistungen/unterhaltsreinigung)" },
             { term: "Regelmäßige Reinigung", text: names(REGULAR_CITIES) },
             { term: "Größere Aufträge", text: `${names(PROJECT_CITIES)} und Bodensee` },
             { term: "Erreichbar", text: `Montag bis Samstag, 8 bis 22 Uhr. Telefon und WhatsApp: [${phone.display}](${phone.telHref})` },
@@ -110,6 +110,6 @@ export const UEBER_UNS: PageContent = {
       { href: "/karriere", title: "Karriere", line: "Bei uns arbeiten." },
     ],
   },
-  cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Sie sprechen direkt mit dem Inhaber." },
+  cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Sie sprechen direkt mit uns." },
   updatedAt: "2026-12-27",
 };

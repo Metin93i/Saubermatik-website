@@ -38,6 +38,7 @@ function umfang(d: AnfrageDaten, nurListen = false): Zeile[] {
     ["Leistung", leistungen(d)],
     ["Wunsch", frei(d.wunsch)],
     ["Gebäude", gebaeude(d, frei(d.gebaeude))],
+    ["Straße", frei(d.strasse ?? "")],
     ["Ort", frei(d.ort)],
     ["Fläche", labelOf(FLAECHEN, d.flaeche)],
     ["Häuser", frei(d.haeuser)],
