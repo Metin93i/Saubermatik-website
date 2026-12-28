@@ -12,6 +12,13 @@ type Audience = {
 /** Für wen wir arbeiten. Eine Quelle für Startseite, Branchenseite, Formular und Links. */
 export const AUDIENCES = [
   {
+    slug: "privathaushalte",
+    href: "/zielgruppen/privathaushalte",
+    title: "Privathaushalte",
+    line: "Fenster, Raffstores, Grundreinigung und Entrümpelung für Haus und Wohnung.",
+    objekt: "privat",
+  },
+  {
     slug: "hausverwaltungen",
     href: "/zielgruppen/hausverwaltungen",
     title: "Hausverwaltungen und WEG",
@@ -31,12 +38,5 @@ export const AUDIENCES = [
     title: "Praxen und Gesundheitswesen",
     line: "Reinigung nach Ihrem Hygieneplan, in der Regel außerhalb der Sprechzeiten.",
     objekt: "praxis",
-  },
-  {
-    slug: "privathaushalte",
-    href: "/zielgruppen/privathaushalte",
-    title: "Privathaushalte",
-    line: "Fenster, Raffstores, Grundreinigung und Entrümpelung für Haus und Wohnung.",
-    objekt: "privat",
   },
 ] as const satisfies readonly Audience[];

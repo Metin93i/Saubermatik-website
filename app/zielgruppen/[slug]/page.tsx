@@ -32,7 +32,7 @@ export default async function BranchePage({ params }: Props) {
   return (
     <Inhaltsseite
       content={{ ...content, sections: [...content.sections, ortsliste(content.wo, false)] }}
-      parents={[{ name: "Branchen", path: "/zielgruppen" }]}
+      parents={[{ name: "Für wen", path: "/zielgruppen" }]}
       nodes={[
         serviceNode({
           name: content.h1,

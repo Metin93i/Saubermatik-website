@@ -63,7 +63,7 @@ export function Startbereich() {
             Fenster, Raffstore und Büros reinigen lassen. <span className="tour__titel-ort">Im Zollernalbkreis und in Rottweil.</span>
           </h1>
           <p className="type-lead mt-5 max-w-[34rem]">
-            Für Büros, Praxen, Hausverwaltungen und Privatleute. Inhaber {SITE_OWNER} arbeitet selbst mit. Besichtigung und Angebot sind kostenlos.
+            Für Privatleute, Büros, Praxen und Hausverwaltungen. Inhaber {SITE_OWNER} arbeitet selbst mit. Besichtigung und Angebot sind kostenlos.
           </p>
           <Direktwege formular={REQUEST_HREF} whatsapp={whatsappSatz()} className="mt-6" />
         </>

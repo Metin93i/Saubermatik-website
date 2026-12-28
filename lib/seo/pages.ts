@@ -39,7 +39,7 @@ export const SEITEN = {
     })),
   ],
   branchen: [
-    { path: BRANCHEN.path, name: "Branchen", line: "Für wen wir arbeiten.", updatedAt: BRANCHEN.updatedAt },
+    { path: BRANCHEN.path, name: "Für wen", line: "Für wen wir arbeiten.", updatedAt: BRANCHEN.updatedAt },
     ...AUDIENCE_CONTENT.map((a) => ({ path: a.path, name: a.crumb, line: audienceLine(a.path), updatedAt: a.updatedAt })),
   ],
   einsatzgebiet: [

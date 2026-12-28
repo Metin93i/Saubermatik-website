@@ -16,10 +16,10 @@ export const BRANCHEN: PageContent = {
     description:
       "Für wen Saubermatik arbeitet: Hausverwaltungen und WEG, Büros und Gewerbe, Arztpraxen und Privathaushalte im Zollernalbkreis und in der Nachbarschaft.",
   },
-  crumb: "Branchen",
+  crumb: "Für wen",
   h1: "Für wen wir arbeiten",
   lead:
-    "Saubermatik arbeitet für Hausverwaltungen, Firmen, Praxen und Privathaushalte. Im Wohnhaus zählen klare Kosten, in der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken.",
+    "Saubermatik arbeitet für Privathaushalte, Hausverwaltungen, Firmen und Praxen. Im Wohnhaus zählen klare Kosten, in der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken.",
   sections: [
     {
       id: "gruppen",

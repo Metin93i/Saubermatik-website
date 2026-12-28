@@ -5,7 +5,7 @@ import { getService, isServiceSlug, type ServiceSlug } from "@/lib/config/servic
 
 /** Menüpunkte. SecureOps steht bewusst nicht im Hauptmenü, sondern in der zweiten Reihe. */
 export const MAIN_NAV = [
-  { href: "/zielgruppen", label: "Branchen" },
+  { href: "/zielgruppen", label: "Für wen" },
   { href: "/standorte", label: "Einsatzgebiet" },
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/kontakt", label: "Kontakt" },

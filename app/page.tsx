@@ -4,6 +4,7 @@ import { Einblicke } from "@/components/home/Einblicke";
 import { Kurzprofil } from "@/components/home/Kurzprofil";
 import { Startbereich } from "@/components/home/Startbereich";
 import { Zielgruppen } from "@/components/home/Zielgruppen";
+import { Zuhause } from "@/components/home/Zuhause";
 import { JsonLd } from "@/components/JsonLd";
 import { Abschluss } from "@/components/ui/Abschluss";
 import { Einsatzgebiet } from "@/components/ui/Einsatzgebiet";
@@ -15,7 +16,7 @@ import { pageMeta } from "@/lib/seo/meta";
 export const metadata: Metadata = pageMeta({
   title: "Gebäudereinigung Meßstetten & Zollernalbkreis | Saubermatik",
   description:
-    "Gebäudereinigung aus Meßstetten für den Zollernalbkreis, Rottweil und Umgebung: innen, außen, Glas und Raffstore. Besichtigung und Angebot kostenlos.",
+    "Reinigung für Privathaushalte und Firmen im Zollernalbkreis, in Rottweil und Umgebung: Fenster, Raffstore, Büro, Treppenhaus. Angebot kostenlos.",
   path: "/",
   absoluteTitle: true,
 });
@@ -25,6 +26,7 @@ export default function HomePage() {
     <>
       <Startbereich />
       <Einblicke />
+      <Zuhause />
       <Ablauf />
       <Zielgruppen />
       <Kurzprofil />
