@@ -67,3 +67,4 @@
 2026-12-27 · pruefung · Rückfall beim Deploy ohne Netz, Upload-Zähler löscht sich selbst, Datenschutz-Stand
 2026-12-28 · privatkunden · Abschnitt „Auch für Ihr Zuhause“ auf der Startseite, Privatleute zuerst genannt, Menü „Für wen“
 2026-12-28 · inhaber-wunsch · Name aus den Werbetexten, Leistungen gleichwertig, Firmenname Reinigungsservice, Modell scrollt nicht mehr mit, Formular auf einer Seite
+2026-12-30 · ortsseiten · eigene Seite Meßstetten, Büro und Fenster auf den Ortsseiten zuerst, dort alle Leistungen genannt

@@ -18,9 +18,9 @@ type Weiterleitung = {
 const oder = (slugs: readonly string[]) => slugs.join("|");
 
 const MIT_SEITE = oder(CITIES.filter((c) => c.page).map((c) => c.slug));
-/** Orte, die nur in der Übersicht stehen. Meßstetten und Stuttgart haben ein eigenes Ziel. */
+/** Orte, die nur in der Übersicht stehen. Meßstetten hat eine eigene Seite, Stuttgart ein eigenes Ziel. */
 const NUR_UEBERSICHT = oder(
-  CITIES.filter((c) => !c.page && c.slug !== "messstetten" && c.slug !== "stuttgart").map((c) => c.slug),
+  CITIES.filter((c) => !c.page && c.slug !== "stuttgart").map((c) => c.slug),
 );
 const ALLE_ORTE = oder(CITIES.map((c) => c.slug));
 const LEISTUNGEN = oder(SERVICES.map((s) => s.slug));
@@ -49,7 +49,6 @@ export const WEITERLEITUNGEN: Weiterleitung[] = [
   fest(`/standorte/:ort(${MIT_SEITE})/:leistung(${LEISTUNGEN})`, "/standorte/:ort"),
   fest(`/standorte/:ort(${ALLE_ORTE})/:leistung(${LEISTUNGEN})`, "/leistungen/:leistung"),
 
-  fest("/standorte/messstetten", "/"),
   fest("/standorte/stuttgart", "/standorte#projekte"),
   fest(`/standorte/:ort(${NUR_UEBERSICHT})`, "/standorte"),
 

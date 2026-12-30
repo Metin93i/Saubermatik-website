@@ -51,7 +51,7 @@ export const EINSATZGEBIET: PageContent = {
       blocks: [
         {
           kind: "text",
-          text: "Jede Stadt hat eigene Regeln, zum Beispiel beim Räumen und Streuen. Auf diesen Seiten steht, was bei Ihnen gilt und was wir übernehmen.",
+          text: "Auf diesen Seiten steht, was wir bei Ihnen übernehmen. Für manche Städte nennen wir auch die Regeln zum Räumen und Streuen.",
         },
         {
           kind: "links",

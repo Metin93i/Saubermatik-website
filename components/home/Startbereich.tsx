@@ -9,7 +9,7 @@ export function Startbereich() {
       <div className="start__text">
         <p className="type-klein mb-3 font-semibold text-grau">Aus Meßstetten für den Zollernalbkreis und Rottweil</p>
         <h1 id="start-titel" className="start__titel">
-          Büro, Treppenhaus und Fenster reinigen lassen. <span className="start__ort">Im Zollernalbkreis und in Rottweil.</span>
+          Büro, Fenster und Treppenhaus reinigen lassen. <span className="start__ort">Im Zollernalbkreis und in Rottweil.</span>
         </h1>
         <p className="type-lead mt-5 max-w-[34rem]">
           Für Firmen, Hausverwaltungen, Praxen und Privatleute. Regelmäßig oder einmalig. Besichtigung und Angebot sind kostenlos.

@@ -1,17 +1,18 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 
 export const balingen: CityContent = {
   slug: "balingen",
   path: "/standorte/balingen",
-  line: "Büro, Praxis, Treppenhaus und Fenster.",
+  line: "Büro, Fenster, Praxis und Treppenhaus.",
   meta: {
-    title: "Gebäudereinigung Balingen: Büro, Treppenhaus, Fenster | Saubermatik",
+    title: "Reinigung Balingen: Büro, Fenster, Treppenhaus | Saubermatik",
     absoluteTitle: true,
     description:
-      "Büro, Praxis, Treppenhaus, Fenster und Raffstore in Balingen reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Büro, Praxis, Fenster, Treppenhaus und Raffstore in Balingen reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Balingen",
-  h1: "Gebäudereinigung in Balingen für Büro, Praxis und Treppenhaus",
+  h1: "Reinigung in Balingen: Büro, Fenster und Treppenhaus",
   lead:
     "Saubermatik reinigt in Balingen Büros, Praxen und Treppenhäuser nach festem Plan. Dazu kommen Fenster und Raffstore. Wir schauen uns das Gebäude an und machen Ihnen ein Angebot.",
   bild: { photo: "glasStange" },
@@ -30,18 +31,6 @@ export const balingen: CityContent = {
       ],
     },
     {
-      id: "treppenhaus",
-      title: "Treppenhaus für Hausverwaltungen und Eigentümer",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "Wir reinigen Eingänge, Stufen und Geländer an festen Tagen. Auf Wunsch halten wir fest, was wann erledigt wurde. Mehr dazu steht auf der Seite für [Hausverwaltungen](/zielgruppen/hausverwaltungen).",
-          ],
-        },
-      ],
-    },
-    {
       id: "fenster",
       title: "Fenster und Raffstore",
       blocks: [
@@ -53,6 +42,19 @@ export const balingen: CityContent = {
         },
       ],
     },
+    {
+      id: "treppenhaus",
+      title: "Treppenhaus für Hausverwaltungen und Eigentümer",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "Wir reinigen Eingänge, Stufen und Geländer an festen Tagen. Auf Wunsch halten wir fest, was wann erledigt wurde. Mehr dazu steht auf der Seite für [Hausverwaltungen](/zielgruppen/hausverwaltungen).",
+          ],
+        },
+      ],
+    },
+    leistungenIn("Balingen"),
   ],
   faq: [
     { question: "Was kostet Treppenhausreinigung in Balingen?", answer: "Das hängt von Stockwerken, Fläche und Häufigkeit ab. Sie kennen den Preis, bevor wir anfangen." },

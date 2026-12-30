@@ -19,7 +19,7 @@ export type City = {
 };
 
 export const CITIES = [
-  { slug: "messstetten", name: "Meßstetten", tier: "regelmaessig", lat: 48.181, lon: 8.963, page: false },
+  { slug: "messstetten", name: "Meßstetten", tier: "regelmaessig", lat: 48.181, lon: 8.963, page: true },
   { slug: "albstadt", name: "Albstadt", tier: "regelmaessig", lat: 48.212, lon: 9.024, page: true },
   { slug: "balingen", name: "Balingen", tier: "regelmaessig", lat: 48.275, lon: 8.854, page: true },
   { slug: "hechingen", name: "Hechingen", tier: "regelmaessig", lat: 48.352, lon: 8.963, page: true },

@@ -1,17 +1,18 @@
+import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
 
 export const rottweil: CityContent = {
   slug: "rottweil",
   path: "/standorte/rottweil",
-  line: "Büros, Treppenhäuser und Fenster.",
+  line: "Büros, Fenster und Treppenhäuser.",
   meta: {
-    title: "Gebäudereinigung Rottweil: Büro, Treppenhaus, Fenster | Saubermatik",
+    title: "Reinigung Rottweil: Büro, Fenster, Treppenhaus | Saubermatik",
     absoluteTitle: true,
     description:
-      "Büros, Praxen, Treppenhäuser und Fenster in Rottweil reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Büros, Praxen, Fenster und Treppenhäuser in Rottweil reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Rottweil",
-  h1: "Reinigung in Rottweil: Büro, Treppenhaus und Fenster",
+  h1: "Reinigung in Rottweil: Büro, Fenster und Treppenhaus",
   lead:
     "Sie suchen jemanden, der in Rottweil gründlich reinigt? Saubermatik kommt aus Meßstetten zu Ihnen.",
   bild: { photo: "glasfassade" },
@@ -30,18 +31,6 @@ export const rottweil: CityContent = {
       ],
     },
     {
-      id: "treppenhaus",
-      title: "Treppenhäuser",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "[Hausverwaltungen](/zielgruppen/hausverwaltungen) bekommen feste Termine und einen Ansprechpartner. Auf Wunsch schreiben wir auf, was wann erledigt wurde.",
-          ],
-        },
-      ],
-    },
-    {
       id: "fenster",
       title: "Fenster",
       blocks: [
@@ -49,6 +38,18 @@ export const rottweil: CityContent = {
           kind: "text",
           text: [
             "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "treppenhaus",
+      title: "Treppenhäuser",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "[Hausverwaltungen](/zielgruppen/hausverwaltungen) bekommen feste Termine und einen Ansprechpartner. Auf Wunsch schreiben wir auf, was wann erledigt wurde.",
           ],
         },
       ],
@@ -77,6 +78,7 @@ export const rottweil: CityContent = {
         },
       ],
     },
+    leistungenIn("Rottweil"),
     {
       id: "ablauf",
       title: "So läuft es ab",
