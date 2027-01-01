@@ -358,17 +358,5 @@
       1600
     ],
     "webp": 1024
-  },
-  "/images/ki-fahrt.jpg": {
-    "name": "ki-fahrt-e561ff88",
-    "width": 1920,
-    "height": 1084,
-    "avif": [
-      640,
-      960,
-      1280,
-      1920
-    ],
-    "webp": 1280
   }
 }

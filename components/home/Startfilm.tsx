@@ -1,41 +1,182 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Bild } from "@/components/ui/Bild";
 
-/** Länge des Films in Sekunden und ab wann welches Kapitel läuft. */
-const DAUER = 15;
-const KAPITEL: readonly { titel: string; ab: number }[] = [
-  { titel: "Außenflächen", ab: 0 },
-  { titel: "Glas", ab: 3.8 },
-  { titel: "Innenreinigung", ab: 7.2 },
-  { titel: "Grünpflege", ab: 11.5 },
-];
+/**
+ * Der Film als Bildfolge. Quer für Rechner, hoch fürs Handy. Der Ordner trägt eine Nummer, weil der Browser die Bilder
+ * ein Jahr lang behält: Bei neuen Bildern wird aus v1 der Ordner v2.
+ */
+const ORDNER = "/film/v1";
+const BILDER = 301;
+const QUER = { ordner: `${ORDNER}/quer`, breite: 1600, hoehe: 900 };
+const HOCH = { ordner: `${ORDNER}/hoch`, breite: 720, hoehe: 1536 };
+/** So viele entpackte Bilder liegen vor und hinter der aktuellen Stelle bereit. Mehr kostet am Handy zu viel Speicher. */
+const FENSTER = 9;
 
-/** Am Handy ist nur ein Ausschnitt zu sehen. Er folgt dem Geschehen: [Sekunde, waagrechte Position in Prozent]. */
-const BLICK: readonly (readonly [number, number])[] = [
-  [0, 74],
-  [0.75, 92],
-  [1.5, 50],
-  [3.6, 55],
-  [4.5, 82],
-  [5.5, 80],
-  [6.1, 42],
-  [7, 62],
-  [7.9, 17],
-  [9.5, 22],
-  [10.8, 50],
-  [11.8, 55],
-  [12.8, 80],
-  [15, 80],
-];
+/** Vier Kapitel, alle gleich lang. */
+const KAPITEL = ["Außenflächen", "Glas", "Innenreinigung", "Grünpflege"] as const;
+/** Am Ende des Films werden die Kapitel zu Sprungzielen auf der Seite. */
+const ZIELE = [
+  { href: "#leistungen", text: "Alle Leistungen" },
+  { href: "#einblicke", text: "Unsere Arbeit" },
+  { href: "#ablauf", text: "Ablauf" },
+] as const;
 
-function blick(t: number) {
-  const i = BLICK.findIndex(([s]) => s >= t);
-  if (i <= 0) return (i === 0 ? BLICK[0] : BLICK[BLICK.length - 1])[1];
-  const [a, x] = BLICK[i - 1];
-  const [b, y] = BLICK[i];
-  return x + ((y - x) * (t - a)) / (b - a);
+const datei = (ordner: string, i: number) => `${ordner}/${String(i).padStart(3, "0")}.webp`;
+const grenze = (x: number) => Math.min(1, Math.max(0, x));
+
+type Stand = { zeichne: () => void; ende: () => void };
+
+/** Lädt die Bilder und malt das passende auf die Leinwand. Zwischen zwei Bildern wird überblendet, das läuft weicher. */
+function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasElement, hoch: boolean, melde: (p: number) => void): Stand {
+  const satz = hoch ? HOCH : QUER;
+  leinwand.width = satz.breite;
+  leinwand.height = satz.hoehe;
+  const stift = leinwand.getContext("2d", { alpha: false });
+  const roh: (Blob | undefined)[] = [];
+  const fertig = new Map<number, ImageBitmap>();
+  const inArbeit = new Set<number>();
+  const geholt = new Set<number>();
+  // Erst grob über den ganzen Film, dann immer feiner. So stimmt das Bild auch, wenn jemand sofort schnell scrollt.
+  const reihe = [...new Set([12, 6, 3, 1].flatMap((s) => Array.from({ length: Math.ceil(BILDER / s) }, (_, k) => k * s)).concat(BILDER - 1))];
+  const grob = Math.ceil(BILDER / 12);
+  let naechstes = 0;
+  let stelle = -1;
+  let gemalt = "";
+  let zuletzt = 0;
+  let lauf = 0;
+  let aus = false;
+
+  const anteil = () => {
+    const weg = film.offsetHeight - buehne.offsetHeight;
+    return weg > 0 ? grenze(-film.getBoundingClientRect().top / weg) : 0;
+  };
+
+  function waehle() {
+    if (naechstes >= grob) {
+      const mitte = Math.round(Math.max(0, stelle));
+      for (let d = 0; d <= FENSTER * 2; d++) {
+        for (const i of [mitte + d, mitte - d]) if (i >= 0 && i < BILDER && !geholt.has(i)) return i;
+      }
+    }
+    while (naechstes < reihe.length) {
+      const i = reihe[naechstes++];
+      if (!geholt.has(i)) return i;
+    }
+    return -1;
+  }
+
+  async function hole() {
+    for (let i = waehle(); !aus && i >= 0; i = waehle()) {
+      geholt.add(i);
+      try {
+        const antwort = await fetch(datei(satz.ordner, i));
+        if (antwort.ok) roh[i] = await antwort.blob();
+        zeichne();
+      } catch {
+        // Fehlt ein Bild, springt das Nachbarbild ein.
+      }
+    }
+  }
+
+  function entpacke(i: number) {
+    const b = roh[i];
+    if (!b || fertig.has(i) || inArbeit.has(i) || inArbeit.size >= 4) return;
+    inArbeit.add(i);
+    createImageBitmap(b)
+      .then((bild) => {
+        if (aus) return bild.close();
+        fertig.set(i, bild);
+        zeichne();
+      })
+      .catch(() => {
+        roh[i] = undefined;
+      })
+      .finally(() => inArbeit.delete(i));
+  }
+
+  function male() {
+    const unten = Math.floor(stelle);
+    const a = fertig.get(unten);
+    const b = fertig.get(unten + 1);
+    const rest = stelle - unten;
+    if (a && (b || rest < 0.02)) {
+      const misch = Math.round(rest * 16) / 16;
+      const name = `${unten}:${misch}`;
+      if (name === gemalt) return;
+      gemalt = name;
+      stift!.globalAlpha = 1;
+      stift!.drawImage(a, 0, 0);
+      if (b && misch > 0) {
+        stift!.globalAlpha = misch;
+        stift!.drawImage(b, 0, 0);
+      }
+    } else {
+      // Noch nicht alles geladen: das nächste vorhandene Bild zeigen.
+      let nah = -1;
+      for (const i of fertig.keys()) if (nah < 0 || Math.abs(i - stelle) < Math.abs(nah - stelle)) nah = i;
+      const name = `${nah}:0`;
+      if (nah < 0 || name === gemalt) return;
+      gemalt = name;
+      stift!.globalAlpha = 1;
+      stift!.drawImage(fertig.get(nah)!, 0, 0);
+    }
+    buehne.dataset.laeuft = "";
+  }
+
+  function takt(jetzt: number) {
+    lauf = 0;
+    const p = anteil();
+    const ziel = p * (BILDER - 1);
+    if (stelle < 0) stelle = ziel;
+    // Zeitbasiert nachziehen: gleich schnell bei 30, 60 und 120 Bildern in der Sekunde.
+    const dt = zuletzt ? Math.min(jetzt - zuletzt, 100) : 16;
+    zuletzt = jetzt;
+    stelle += (ziel - stelle) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(ziel - stelle) < 0.03) stelle = ziel;
+    male();
+    melde(stelle / (BILDER - 1));
+    const mitte = Math.round(stelle);
+    for (const [i, bild] of fertig) {
+      if (Math.abs(i - mitte) > FENSTER + 2) {
+        bild.close();
+        fertig.delete(i);
+      }
+    }
+    for (let d = 0; d <= FENSTER; d++) {
+      const vor = ziel >= stelle ? 1 : -1;
+      entpacke(mitte + d * vor);
+      entpacke(mitte - d * vor);
+    }
+    // Ist in der Nähe noch nichts da, hilft das nächste geladene Bild.
+    if (!fertig.size && !inArbeit.size) {
+      let nah = -1;
+      roh.forEach((b, i) => {
+        if (b && (nah < 0 || Math.abs(i - mitte) < Math.abs(nah - mitte))) nah = i;
+      });
+      if (nah >= 0) entpacke(nah);
+    }
+    if (stelle !== ziel) zeichne();
+    else zuletzt = 0;
+  }
+
+  function zeichne() {
+    if (!lauf && !aus) lauf = requestAnimationFrame(takt);
+  }
+
+  for (let k = 0; k < 6; k++) void hole();
+  zeichne();
+  return {
+    zeichne,
+    ende() {
+      aus = true;
+      cancelAnimationFrame(lauf);
+      fertig.forEach((b) => b.close());
+      fertig.clear();
+      delete buehne.dataset.laeuft;
+    },
+  };
 }
 
 /**
@@ -45,17 +186,29 @@ function blick(t: number) {
  */
 export function Startfilm({ children }: { children: ReactNode }) {
   const [lauf, setLauf] = useState(false);
+  const [hoch, setHoch] = useState(false);
   const [kapitel, setKapitel] = useState(0);
+  const [fertig, setFertig] = useState(false);
   const abschnitt = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
+  const buehne = useRef<HTMLDivElement>(null);
+  const leinwand = useRef<HTMLCanvasElement>(null);
   const balken = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
-    const frage = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const lesen = () => setLauf(!frage.matches);
+    const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hochkant = window.matchMedia("(orientation: portrait)");
+    const sparen = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const lesen = () => {
+      setLauf(!ruhig.matches && !sparen && typeof createImageBitmap === "function");
+      setHoch(hochkant.matches);
+    };
     lesen();
-    frage.addEventListener("change", lesen);
-    return () => frage.removeEventListener("change", lesen);
+    ruhig.addEventListener("change", lesen);
+    hochkant.addEventListener("change", lesen);
+    return () => {
+      ruhig.removeEventListener("change", lesen);
+      hochkant.removeEventListener("change", lesen);
+    };
   }, []);
 
   // Solange der Film zu sehen ist, schwebt der Kopf darüber und die Handy-Leiste ist weg.
@@ -74,96 +227,94 @@ export function Startfilm({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const el = abschnitt.current;
-    const v = video.current;
-    if (!el || !v || !lauf) return;
-    let ziel = 0;
-    let stand = 0;
-    let bild = 0;
-
-    const zeichnen = () => {
-      stand += (ziel - stand) * 0.22;
-      if (Math.abs(ziel - stand) < 0.02) stand = ziel;
-      const ende = v.duration || DAUER;
-      if (v.readyState > 0 && !v.seeking && Math.abs(v.currentTime - stand) > 0.02) v.currentTime = Math.min(stand, ende - 0.05);
-      el.style.setProperty("--blick", `${blick(stand)}%`);
-      KAPITEL.forEach((k, i) => {
-        const bis = KAPITEL[i + 1]?.ab ?? DAUER;
-        const anteil = Math.min(1, Math.max(0, (stand - k.ab) / (bis - k.ab)));
-        balken.current[i]?.style.setProperty("scale", `${anteil} 1`);
-      });
-      setKapitel(KAPITEL.reduce((n, k, i) => (stand >= k.ab ? i : n), 0));
-      bild = stand !== ziel || Math.abs(v.currentTime - stand) > 0.06 ? requestAnimationFrame(zeichnen) : 0;
-    };
-    const lesen = () => {
-      const r = el.getBoundingClientRect();
-      const weg = r.height - window.innerHeight;
-      ziel = weg > 0 ? Math.min(1, Math.max(0, -r.top / weg)) * DAUER : 0;
-      if (!bild) bild = requestAnimationFrame(zeichnen);
-    };
-    // Safari am iPhone zeigt gesuchte Bilder erst, wenn das Video einmal angespielt wurde.
-    const wecken = () => {
-      v.muted = true;
-      v.play()
-        .then(() => v.pause())
-        .catch(() => undefined)
-        .finally(lesen);
-    };
-    if (v.readyState > 0) wecken();
-    else v.addEventListener("loadedmetadata", wecken, { once: true });
-    lesen();
-    window.addEventListener("scroll", lesen, { passive: true });
-    window.addEventListener("resize", lesen);
+    if (!el || !buehne.current || !leinwand.current || !lauf) return;
+    const s = abspieler(el, buehne.current, leinwand.current, hoch, (p) => {
+      const t = p * KAPITEL.length;
+      KAPITEL.forEach((_, i) => balken.current[i]?.style.setProperty("scale", `${grenze(t - i)} 1`));
+      setKapitel(Math.min(KAPITEL.length - 1, Math.floor(t)));
+      setFertig(p > 0.992);
+    });
+    window.addEventListener("scroll", s.zeichne, { passive: true });
+    window.addEventListener("resize", s.zeichne);
     return () => {
-      cancelAnimationFrame(bild);
-      v.removeEventListener("loadedmetadata", wecken);
-      window.removeEventListener("scroll", lesen);
-      window.removeEventListener("resize", lesen);
+      window.removeEventListener("scroll", s.zeichne);
+      window.removeEventListener("resize", s.zeichne);
+      s.ende();
     };
-  }, [lauf]);
+  }, [lauf, hoch]);
 
   function springe(i: number) {
     const el = abschnitt.current;
-    if (!el) return;
-    const weg = el.offsetHeight - window.innerHeight;
+    if (!el || !buehne.current) return;
+    const weg = el.offsetHeight - buehne.current.offsetHeight;
     // Ein Stück ins Kapitel hinein, damit man sieht, worum es geht.
-    const t = Math.min(DAUER, KAPITEL[i].ab + (i === 0 ? 0 : 1));
-    window.scrollTo({ top: el.offsetTop + (t / DAUER) * weg, behavior: "smooth" });
+    const t = i === 0 ? 0 : i + 0.4;
+    window.scrollTo({ top: el.offsetTop + (t / KAPITEL.length) * weg, behavior: "smooth" });
   }
 
   return (
-    <section ref={abschnitt} className="fahrt" data-lauf={lauf || undefined} data-kapitel={kapitel} aria-labelledby="start-titel">
-      <div className="fahrt__buehne">
+    <section
+      ref={abschnitt}
+      className="fahrt"
+      data-lauf={lauf || undefined}
+      data-fertig={(lauf && fertig) || undefined}
+      aria-labelledby="start-titel"
+    >
+      <div ref={buehne} className="fahrt__buehne">
         <div className="fahrt__bild">
-          <Bild
-            src="/images/ki-fahrt.jpg"
-            alt="Ein Bürohaus aus hellem Backstein. Davor reinigt eine Person den Hof mit dem Hochdruckreiniger."
-            sizes="(orientation: portrait) 180vh, 100vw"
-            vorrang
-          />
-          {lauf ? <video ref={video} src="/video/fahrt.mp4" muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} /> : null}
+          <picture>
+            <source media="(orientation: portrait)" srcSet={datei(HOCH.ordner, 0)} width={HOCH.breite} height={HOCH.hoehe} />
+            <img
+              src={datei(QUER.ordner, 0)}
+              width={QUER.breite}
+              height={QUER.hoehe}
+              alt="Ein Bürohaus aus hellem Backstein. Davor reinigt eine Person den Hof mit dem Hochdruckreiniger."
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <canvas ref={leinwand} aria-hidden="true" />
         </div>
-        <p className="fahrt__hinweis">{lauf ? "Film mit KI erstellt" : "Bild mit KI erstellt"}</p>
-        <div className="fahrt__unten">
-          <div className="fahrt__text">{children}</div>
-          {lauf ? (
-            <ol className="fahrt__kapitel" aria-label="Kapitel im Film">
-              {KAPITEL.map((k, i) => (
-                <li key={k.titel}>
-                  <button type="button" onClick={() => springe(i)} aria-current={i === kapitel ? "step" : undefined}>
-                    <span className="fahrt__balken" aria-hidden="true">
-                      <span
-                        ref={(s) => {
-                          balken.current[i] = s;
-                        }}
-                        style={{ scale: "0 1" } as CSSProperties}
-                      />
-                    </span>
-                    <span className="fahrt__titel">{k.titel}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          ) : null}
+        <div className="fahrt__rahmen">
+          <div className="fahrt__oben">
+            {lauf ? (
+              <Link href="#nach-film" className="fahrt__weiter">
+                <span>Film überspringen</span>
+              </Link>
+            ) : null}
+            <p className="fahrt__hinweis">{lauf ? "Film mit KI erstellt" : "Bild mit KI erstellt"}</p>
+          </div>
+          <div className="fahrt__unten">
+            <div className="fahrt__text">{children}</div>
+            {lauf ? (
+              <div className="fahrt__leiste">
+                <ol className="fahrt__kapitel" aria-label="Kapitel im Film" inert={fertig}>
+                  {KAPITEL.map((titel, i) => (
+                    <li key={titel}>
+                      <button type="button" onClick={() => springe(i)} aria-current={i === kapitel ? "step" : undefined}>
+                        <span className="fahrt__balken" aria-hidden="true">
+                          <span
+                            ref={(s) => {
+                              balken.current[i] = s;
+                            }}
+                            style={{ scale: "0 1" } as CSSProperties}
+                          />
+                        </span>
+                        <span className="fahrt__titel">{titel}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <ul className="fahrt__ziele" inert={!fertig}>
+                  {ZIELE.map((z) => (
+                    <li key={z.href}>
+                      <Link href={z.href}>{z.text}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

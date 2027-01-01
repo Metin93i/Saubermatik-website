@@ -15,22 +15,35 @@
   overflow: clip;
 }
 
-/* Mit Bewegung: Die Bühne bleibt stehen, während man durch den Film scrollt. */
+/*
+ * Mit Bewegung: Die Bühne bleibt stehen, während man durch den Film scrollt.
+ * lvh ist die Höhe ohne Adressleiste. So entsteht am Handy nie eine Lücke, und nichts springt, wenn die Leiste verschwindet.
+ */
 .fahrt[data-lauf] {
-  height: 560vh;
-  height: 560svh;
+  height: 640vh;
+  height: 640lvh;
 }
 
 .fahrt[data-lauf] .fahrt__buehne {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100dvh;
+  height: 100lvh;
+}
+
+/* Schrift und Knöpfe bleiben im Teil, der auch mit Adressleiste zu sehen ist. */
+.fahrt__rahmen {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+  min-height: 30rem;
 }
 
 .fahrt__bild,
 .fahrt__bild img,
-.fahrt__bild video {
+.fahrt__bild canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -38,36 +51,72 @@
 }
 
 .fahrt__bild img,
-.fahrt__bild video {
+.fahrt__bild canvas {
   object-fit: cover;
-  object-position: var(--blick, 74%) 50%;
+  object-position: 50% 50%;
 }
 
-/* Dunkler Verlauf unten, damit die Schrift immer lesbar ist. */
+.fahrt__bild canvas {
+  visibility: hidden;
+}
+
+.fahrt__buehne[data-laeuft] canvas {
+  visibility: visible;
+}
+
+/* Dunkler Verlauf unten, damit die Schrift über jedem Bild lesbar ist. */
 .fahrt__bild::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(rgb(22 22 21 / 0.35), transparent 18%),
-    linear-gradient(transparent 58%, rgb(22 22 21 / 0.55) 78%, rgb(22 22 21 / 0.88));
+    linear-gradient(rgb(22 22 21 / 0.3), transparent 16%),
+    linear-gradient(transparent 46%, rgb(22 22 21 / 0.5) 62%, rgb(22 22 21 / 0.78) 78%, rgb(22 22 21 / 0.94));
 }
 
-.fahrt__hinweis {
+.fahrt__oben {
   position: absolute;
-  z-index: 2;
-  top: calc(var(--kopf) + 0.75rem);
-  right: var(--rand-seite);
+  top: calc(var(--kopf) + 0.25rem);
+  inset-inline: var(--rand-seite);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.fahrt__hinweis,
+.fahrt__weiter > span {
   padding: 0.25rem 0.625rem;
   font-size: 0.8125rem;
   background: var(--color-kohle);
 }
 
+.fahrt__weiter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.fahrt__weiter > span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.fahrt[data-fertig] .fahrt__weiter {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .fahrt__unten {
   position: absolute;
-  z-index: 2;
   inset: auto 0 0;
+  max-width: calc(84rem + 2 * var(--rand-seite));
+  margin-inline: auto;
   padding: 0 var(--rand-seite) max(1rem, env(safe-area-inset-bottom));
 }
 
@@ -83,15 +132,17 @@
   font-weight: 600;
 }
 
-.fahrt__ort,
-.fahrt__h1 {
-  text-shadow: 0 1px 12px rgb(22 22 21 / 0.7);
-}
-
 .fahrt__h1 {
   max-width: 17em;
-  font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.25rem);
+  font-size: clamp(1.75rem, 1.05rem + 2.5vw, 3.25rem);
   line-height: 1.04;
+}
+
+.fahrt__satz {
+  max-width: 30rem;
+  margin-bottom: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .fahrt__knoepfe {
@@ -102,15 +153,61 @@
 
 /* Am Handy nebeneinander und schmaler, damit möglichst viel Film zu sehen ist. */
 @media (max-width: 39.99rem) {
+  .fahrt__oben {
+    justify-content: space-between;
+  }
+
+  .fahrt__bild::after {
+    background: linear-gradient(rgb(22 22 21 / 0.3), transparent 16%);
+  }
+
+  /* Der Verlauf hängt am Text, damit er auch auf kleinen Handys hoch genug reicht. */
+  .fahrt__unten {
+    padding-top: 6rem;
+    background: linear-gradient(transparent, rgb(22 22 21 / 0.62) 6rem, rgb(22 22 21 / 0.9) 70%, rgb(22 22 21 / 0.95));
+  }
+
+  .fahrt__text {
+    gap: 0.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .fahrt__ort {
+    margin-bottom: 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  .fahrt__h1 {
+    font-size: clamp(1.375rem, 6.15vw, 1.75rem);
+  }
+
+  .fahrt__satz {
+    display: none;
+  }
+
   .fahrt__knoepfe {
     gap: 0.5rem;
   }
 
   .fahrt__knoepfe .btn {
-    flex: 1 1 8rem;
-    padding-inline: 0.75rem;
+    flex: 1 1 auto;
+    padding-inline: 0.625rem;
     font-size: 0.9375rem;
   }
+}
+
+.fahrt__leiste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Kapitel und Sprungziele liegen übereinander und blenden am Ende des Films um. */
+.fahrt__kapitel,
+.fahrt__ziele {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
 }
 
 .fahrt__kapitel {
@@ -119,13 +216,47 @@
   gap: 0.5rem;
 }
 
+.fahrt[data-fertig] .fahrt__kapitel,
+.fahrt:not([data-fertig]) .fahrt__ziele {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.fahrt__ziele {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.fahrt__ziele a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: 1.5px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+}
+
+.fahrt__ziele a:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
 .fahrt__kapitel button {
-  display: block;
+  display: grid;
+  align-content: start;
   width: 100%;
-  min-height: 3rem;
+  min-height: 2.75rem;
   text-align: left;
   font-size: 0.875rem;
   font-weight: 600;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.fahrt__kapitel [aria-current] {
+  color: var(--color-weiss);
 }
 
 .fahrt__balken {
@@ -147,13 +278,12 @@
 @media (max-width: 39.99rem) {
   .fahrt__kapitel {
     position: relative;
-    padding-bottom: 0.25rem;
   }
 
   .fahrt__kapitel .fahrt__titel {
     position: absolute;
     left: 0;
-    bottom: 0.5rem;
+    top: 0.75rem;
     white-space: nowrap;
     opacity: 0;
   }
@@ -162,10 +292,13 @@
     opacity: 1;
   }
 
-  /* Ab dem zweiten Kapitel macht der Titel dem Film Platz. Die Knöpfe bleiben. */
-  .fahrt:not([data-kapitel="0"]) .fahrt__text > :first-child {
-    opacity: 0;
-    visibility: hidden;
+  .fahrt__ziele {
+    gap: 0.375rem;
+  }
+
+  .fahrt__ziele a {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
   }
 }
 

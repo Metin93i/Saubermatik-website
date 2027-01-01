@@ -103,7 +103,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 ### Bilder
 
-- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er ist eine Kamerafahrt aus KI-Videos (mit dem ersten Bild davor) und trägt sichtbar den Hinweis dazu.
+- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er ist eine Kamerafahrt durch ein Haus aus KI-Bildern und trägt sichtbar den Hinweis dazu. Er läuft als Bildfolge (`public/film`), nicht als Video, weil Videos beim Scrollen am iPhone ruckeln.
 - Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.
 
 ### Nach jeder Änderung an der Oberfläche
