@@ -30,6 +30,7 @@
 2026-12-23 · inhalte · Alle Texte neu: zehn Leistungen, drei Branchen, sieben Orte, sechs Ratgeber, SecureOps, Über uns, Karriere; 160 fast gleiche Seiten „Leistung in Stadt“ entfallen
 2026-12-23 · 3d · Weißes Architekturmodell mit Rundgang auf der Startseite, Raffstore-Modell auf der Raffstore-Seite, sonst Standbilder
 2026-12-23 · design · Neue Gestaltung: Archivo, helle Flächen, Orange zeigt Arbeit und Handlung, keine Emojis, SecureOps im Hintergrund
+2027-01-01 · datenschutz · Absatz zur Kontaktaufnahme per WhatsApp in Abschnitt 5 ergänzt
 2026-11-26 · inhalte · Texte zum Kundenportal aktualisiert: Zusatz „im Aufbau“ und „künftig“ entfallen, Umfang unverändert (Melde-QR, Anfragen mit Status, Dokumente); Zugang wird zum Start der Zusammenarbeit eingerichtet
 2026-11-25 · mobil · Fester Knopf „Anfrage stellen“ gleitet weg, sobald die Fußzeile sichtbar ist; Fußzeile hat mobil unten Abstand in Knopfhöhe, Impressum/Datenschutz wieder antippbar
 2026-10-28 · inhalte · Versprechen wahrheitsgemäß: keine Teams/Vertretungsteam/Key Account, kein „haftungssicher“, Portal „im Aufbau“ ohne App-/Foto-/Zeitstempel-Nachweise, DIN EN 13549 nur Reinigung, Grünpflege/Winterdienst rechtssicher, keine unbelegten Referenzen
