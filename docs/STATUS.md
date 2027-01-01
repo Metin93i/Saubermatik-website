@@ -17,10 +17,9 @@ Stand: **2027-01-01** · Branch `claude/sweet-dirac-cgtxav`
 
 ## Geprüft am 2027-01-01
 
-- Alle 46 Seiten in Chromium und in WebKitGTK (die Technik hinter Safari), schmal und breit: keine Fehler, nichts läuft über den Rand.
+- Alle 46 Seiten in Chromium, in Firefox 162 und in WebKitGTK (die Technik hinter Safari), schmal und breit: keine Fehler, nichts läuft über den Rand.
 - 177 frühere Adressen leiten mit genau einem Schritt weiter. Keine kaputten Links innerhalb der Website.
 - Anfrageformular in Chromium mit Fehlermeldungen bis zur Danke-Seite, ohne echten Mailversand.
-- Firefox wurde zuletzt am 25.12.2026 geprüft, also vor dem neuen Aufbau der Startseite.
 - Noch offen: echtes iPhone und Safari auf dem Mac, echter Versand über Resend, das bewegte 3D-Modell auf einem Gerät mit Grafikkarte in Firefox und Safari, die Quellenlinks.
 
 ## Vor dem Livegang
