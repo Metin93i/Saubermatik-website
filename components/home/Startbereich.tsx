@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { Startfilm } from "@/components/home/Startfilm";
 import { Button } from "@/components/ui/Button";
-import { Direktwege } from "@/components/ui/Direkt";
+import { Bewertungszeile } from "@/components/ui/Direkt";
 import { REQUEST_HREF, whatsappSatz } from "@/lib/config/navigation";
 import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
@@ -26,12 +27,15 @@ export function Startbereich() {
           </div>
         </div>
       </Startfilm>
+      {/* Anrufen und WhatsApp stehen schon im Film. Hier folgen nur der dritte Weg und die Bewertungen. */}
       <div id="nach-film" className="wrap start__text">
-        <p className="type-lead max-w-[34rem]">
-          Reinigung im Zollernalbkreis und in Rottweil. Für Firmen, Hausverwaltungen, Praxen und Privatleute. Regelmäßig oder einmalig.
-          Besichtigung und Angebot sind kostenlos.
-        </p>
-        <Direktwege formular={REQUEST_HREF} whatsapp={whatsappSatz()} />
+        <p className="type-lead max-w-[34rem]">Wir reinigen regelmäßig nach festem Plan oder einmalig, wenn es gebraucht wird.</p>
+        <div>
+          <Link href={REQUEST_HREF} className="link inline-flex min-h-11 items-center font-semibold">
+            Lieber kurz schreiben
+          </Link>
+          <Bewertungszeile />
+        </div>
       </div>
     </>
   );

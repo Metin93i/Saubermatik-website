@@ -81,3 +81,4 @@
 2027-01-01 · inhaber-wunsch · Keine Aussagen mehr zu Ansprechpartnern, Winterdienst nicht mehr beworben und durch Grünpflege ersetzt
 2027-01-01 · endpruefung · Felder im Anfrageformular wieder richtig dargestellt, eigene Vorschaubilder für Links, Menü beginnt mit den Innenräumen, Person in jedem Modellbild ganz zu sehen, passendes Foto im Abschluss je Seite
 2027-01-01 · endpruefung · Zahlen des Mieterbunds mit richtiger Einheit, Datenschutz und Impressum berichtigt, Fragen von Privatkunden in Hechingen, Sigmaringen und Tuttlingen, Seitenliste im Audit auf 46 Seiten nachgeführt
+2027-01-01 · startseite · unter dem Film stehen Satz und Knöpfe nicht mehr doppelt, nur noch der Weg zum Formular und die Bewertungen
