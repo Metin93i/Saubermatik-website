@@ -4,76 +4,61 @@ import type { CityContent } from "@/content/types";
 export const rottweil: CityContent = {
   slug: "rottweil",
   path: "/standorte/rottweil",
-  line: "Büros, Fenster und Treppenhäuser.",
+  line: "Kernstadt und sechs Ortschaften.",
   meta: {
-    title: "Reinigung Rottweil: Büro, Fenster, Treppenhaus | Saubermatik",
+    title: "Gebäudereinigung Rottweil: Büro, Praxis, Treppenhaus",
     absoluteTitle: true,
     description:
-      "Büros, Praxen, Fenster und Treppenhäuser in Rottweil reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Gebäudereinigung in Rottweil: Büros, Praxen, Treppenhäuser, Fenster und Raffstore reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Rottweil",
-  h1: "Reinigung in Rottweil: Büro, Fenster und Treppenhaus",
+  h1: "Gebäudereinigung in Rottweil",
   lead:
-    "Sie suchen jemanden, der in Rottweil gründlich reinigt? Saubermatik kommt aus Meßstetten zu Ihnen.",
+    "Saubermatik Reinigungsservice ist eine Reinigungsfirma aus Meßstetten. In Rottweil übernehmen wir die Gebäudereinigung für Büros, Praxen und Hausverwaltungen. Fenster und Raffstore reinigen wir auch für Privatleute.",
   bild: { photo: "glasfassade" },
   direkt: true,
   sections: [
     {
-      id: "buero",
-      title: "Büros und Praxen",
+      id: "was",
+      title: "Was wir in Rottweil reinigen",
+      layout: "breit",
       blocks: [
         {
-          kind: "text",
-          text: [
-            "Wir kommen nach einem festen Plan. Tage und Uhrzeiten sprechen wir mit Ihnen ab. In Praxen richten wir uns nach Ihrem Hygieneplan.",
+          kind: "bereiche",
+          photo: "glasStange",
+          position: "50% 40%",
+          items: [
+            { title: "Büros und Praxen", text: "Büros und Praxen in Rottweil reinigen wir nach einem festen Plan. Tage und Uhrzeiten sprechen wir mit Ihnen ab. In Praxen richten wir uns nach Ihrem Hygieneplan. Mehr dazu: [Büroreinigung](/zielgruppen/buero-gewerbe) und [Kosten einer Büroreinigung](/wissen/kosten-bueroreinigung)." },
+            { title: "Treppenhäuser", text: "[Hausverwaltungen](/zielgruppen/hausverwaltungen) und Vermieter bekommen feste Termine und eine schriftliche Liste der Arbeiten. Auf Wunsch schreiben wir auf, was wann erledigt wurde." },
+            { title: "Fenster", text: "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne." },
+            { title: "Raffstore", text: "[Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall vor Ihren Fenstern. Wir reinigen sie mit weichen Bürsten und reinem Wasser, ohne Hochdruck." },
+            { title: "Kernstadt und Ortschaften", text: "Wir kommen in die Kernstadt und nach Feckenhausen, Göllsdorf, Hausen, Neufra, Neukirch und Zepfenhan. Zwischen Meßstetten und Rottweil liegt Schömberg. Auch dort reinigen wir." },
           ],
         },
       ],
     },
     {
-      id: "fenster",
-      title: "Fenster",
+      id: "altstadt",
+      title: "Alte Häuser brauchen die richtigen Mittel",
       blocks: [
         {
           kind: "text",
-          text: [
-            "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne.",
+          text: "Rottweil ist die älteste Stadt in Baden-Württemberg. In der Innenstadt stehen viele alte Häuser. Dort achten wir auf das Material:",
+        },
+        {
+          kind: "angaben",
+          items: [
+            { term: "Holztreppen", text: "Nur nebelfeucht wischen. Zu viel Wasser schadet dem Holz." },
+            { term: "Stufen aus Kalkstein", text: "Keine sauren Reiniger. Säure greift den Stein an." },
+            { term: "Fenster mit Sprossen", text: "Von Hand reinigen. Das dauert länger als eine große Scheibe." },
+            { term: "Enge Gassen", text: "Wo wir halten können, klären wir bei der Besichtigung." },
           ],
         },
-      ],
-    },
-    {
-      id: "treppenhaus",
-      title: "Treppenhäuser",
-      blocks: [
         {
-          kind: "text",
-          text: [
-            "[Hausverwaltungen](/zielgruppen/hausverwaltungen) bekommen feste Termine und einen Ansprechpartner. Auf Wunsch schreiben wir auf, was wann erledigt wurde.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "raffstore",
-      title: "Raffstore",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "[Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall vor Ihren Fenstern. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser. Wir arbeiten ohne Hochdruck. Vorher prüfen wir, ob Schäden zu sehen sind.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "fuer-wen",
-      title: "Für wen wir arbeiten",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "Wir arbeiten für Büros, Praxen und Hausverwaltungen. Auch Privatleute sind willkommen, zum Beispiel für Fenster und Raffstore am Wohnhaus.",
+          kind: "quellen",
+          stand: "Januar 2027",
+          items: [
+            { href: "https://www.rottweil.de/de/Stadt%20B%C3%BCrger/Unsere-Stadt/Ortschaften/Geschichte", title: "Stadt Rottweil: Die älteste Stadt Baden-Württembergs" },
           ],
         },
       ],
@@ -97,12 +82,13 @@ export const rottweil: CityContent = {
     },
   ],
   faq: [
-    { question: "Was kostet die Reinigung?", answer: "Das hängt von Größe, Anzahl und Höhe ab. Sie kennen den Preis, bevor wir anfangen." },
+    { question: "Was kostet die Reinigung in Rottweil?", answer: "Das hängt von Größe, Häufigkeit und Höhe ab. Sie kennen den Preis, bevor wir anfangen." },
     { question: "Wie schnell bekomme ich Antwort?", answer: "Meist innerhalb eines Werktags. Sie erreichen uns Montag bis Samstag von 8 bis 22 Uhr." },
+    { question: "Haben Sie ein Büro in Rottweil?", answer: "Nein. Unser Sitz ist in Meßstetten. Zur Besichtigung und zur Arbeit kommen wir zu Ihnen." },
   ],
   cta: {
     title: "Fragen Sie jetzt an",
-    text: "Schreiben Sie uns kurz: Was soll sauber werden? Wie viele Fenster oder Raffstore sind es? Wo in Rottweil? Ein Foto hilft uns sehr.",
+    text: "Schreiben Sie uns kurz: Was soll sauber werden? Wie groß ist es? Wo in Rottweil? Ein Foto hilft uns sehr.",
   },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

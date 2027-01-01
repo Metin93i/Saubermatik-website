@@ -10,18 +10,19 @@ const names = (list: readonly { name: string }[]) => list.map((c) => c.name).joi
 export const UEBER_UNS: PageContent = {
   path: "/ueber-uns",
   meta: {
-    title: "Über uns: ein Betrieb, ein Ansprechpartner",
+    title: "Über uns: Reinigungsfirma aus Meßstetten",
     description:
       "Saubermatik ist eine Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wer wir sind, was wir anbieten und was nicht.",
   },
   crumb: "Über uns",
   h1: "Über Saubermatik",
   lead:
-    "Saubermatik ist eine Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wir reinigen Büros, Treppenhäuser, Fenster, Raffstores und Fassaden und betreuen Gebäude über das ganze Jahr. Wer anfragt, hat einen festen Ansprechpartner.",
+    "Saubermatik Reinigungsservice ist eine Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wir reinigen Büros, Praxen, Treppenhäuser und Fenster und betreuen Gebäude über das ganze Jahr. Sie beauftragen uns direkt, ohne Vermittlungsportal.",
   bild: { photo: "gruenpflege", position: "50% 52%" },
+  bewertung: true,
   facts: [
     { term: "Sitz", text: "Meßstetten im Zollernalbkreis" },
-    { term: "Ansprechpartner", text: "Eine feste Person" },
+    { term: "Auftrag", text: "Direkt bei uns, ohne Vermittlungsportal" },
     { term: "Mitgliedschaft", text: "Handwerkskammer Reutlingen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
   ],
@@ -34,7 +35,7 @@ export const UEBER_UNS: PageContent = {
           kind: "text",
           text: [
             "Saubermatik entstand aus einer einfachen Überzeugung: In der Reinigung zählt Verlässlichkeit mehr als Werbung. Ein sauberes Treppenhaus fällt niemandem auf. Ein schmutziges fällt allen auf.",
-            "Deshalb vereinbaren wir schriftlich, was wir tun. Wir prüfen unsere Arbeit selbst. Und wenn etwas nicht passt, sagen Sie es dem, der es entscheiden kann.",
+            "Deshalb vereinbaren wir schriftlich, was wir tun. Wir prüfen unsere Arbeit selbst. Und wenn etwas nicht passt, bessern wir nach.",
           ],
         },
         {
@@ -51,7 +52,7 @@ export const UEBER_UNS: PageContent = {
       id: "arbeit",
       title: "Bei der Arbeit",
       blocks: [
-        { kind: "text", text: "Alle Fotos auf dieser Website stammen von unseren Einsätzen. Symbolbilder mit fremden Menschen verwenden wir nicht." },
+        { kind: "text", text: "Die Fotos auf dieser Website stammen von unseren Einsätzen. Nur der große Film oben auf der Startseite ist mit KI erstellt. Dort steht das auch im Bild." },
         { kind: "fotos", photos: ["glasfassade", "fensterfront"] },
       ],
     },
@@ -77,7 +78,7 @@ export const UEBER_UNS: PageContent = {
         {
           kind: "text",
           lang: "en",
-          text: "In English: Saubermatik is an owner-run building cleaning company in Meßstetten, southern Germany. We clean windows, external venetian blinds, facades, offices and stairwells.",
+          text: "In English: Saubermatik Reinigungsservice is a cleaning company in Meßstetten, southern Germany. We clean offices, medical practices, stairwells, windows and external venetian blinds.",
         },
       ],
     },
@@ -110,6 +111,6 @@ export const UEBER_UNS: PageContent = {
       { href: "/karriere", title: "Karriere", line: "Bei uns arbeiten." },
     ],
   },
-  cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Sie sprechen direkt mit uns." },
-  updatedAt: "2026-12-27",
+  cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-01",
 };

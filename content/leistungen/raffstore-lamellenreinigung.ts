@@ -14,7 +14,7 @@ export const raffstore: ServiceContent = {
   crumb: "Raffstore- und Lamellenreinigung",
   h1: "Raffstore reinigen lassen",
   lead:
-    "Raffstores sind Außenjalousien aus Metall. Saubermatik reinigt sie im Zollernalbkreis und in Rottweil. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck.",
+    "Raffstores sind Außenjalousien aus Metall. Saubermatik Reinigungsservice reinigt sie im Zollernalbkreis, in Rottweil und Umgebung. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck.",
   bild: { scene: "raffstore", live: true },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
@@ -149,7 +149,7 @@ export const raffstore: ServiceContent = {
           kind: "angaben",
           items: [
             { term: "Firmen", text: "Wir arbeiten die Fassade Seite für Seite ab. Die Termine legen wir so, dass Ihr Betrieb weiterlaufen kann." },
-            { term: "Hausverwaltungen", text: "Wir legen die Wohnungen eines Hauses auf Sammeltermine. Sie haben dafür einen Ansprechpartner." },
+            { term: "Hausverwaltungen", text: "Wir legen die Wohnungen eines Hauses auf Sammeltermine. Dann fahren wir nur einmal an." },
             { term: "Privathäuser", text: "Einmalig oder zu festen Terminen im Jahr. Auf Wunsch reinigen wir die Fenster gleich mit." },
           ],
         },
@@ -197,7 +197,7 @@ export const raffstore: ServiceContent = {
     {
       question: "Kommen Sie auch für ein einzelnes Haus?",
       answer:
-        "Ja, im Zollernalbkreis und in der Nachbarschaft. In Stuttgart oder am Bodensee übernehmen wir nur größere Aufträge. Fragen Sie einfach an.",
+        "Ja, im Zollernalbkreis, in Rottweil und Umgebung. In Stuttgart oder am Bodensee übernehmen wir nur größere Aufträge. Fragen Sie einfach an.",
     },
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",
@@ -215,6 +215,7 @@ export const raffstore: ServiceContent = {
   cta: {
     title: "Wie viele Raffstores sind es?",
     text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    photo: "raffstoreEinsatz",
   },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

@@ -27,6 +27,8 @@
   --font-display: var(--font-archivo), "Archivo Ersatz breit", Arial, sans-serif;
 
   --radius-ctl: 0.4375rem;
+  /* Felder und Bilder der Startseite. */
+  --radius-feld: 0.875rem;
 
   --ease-glide: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ease-ruhig: cubic-bezier(0.2, 0, 0, 1);
@@ -67,7 +69,8 @@
 }
 
 :root {
-  color-scheme: light;
+  /* „only“: Safari ab 27.3 darf die Farben im Dunkelmodus nicht selbst umrechnen (Orange, Karte, Tuchfarben). */
+  color-scheme: only light;
 
   /* Schriftbreite folgt dem Platz: schmal auf dem Handy, breit am Schreibtisch.
      So passen lange deutsche Wörter ohne Trennung in die Zeile. */
@@ -80,10 +83,12 @@
   --text-h1-lang: min(8vw, clamp(1.6rem, 7.4vw, 2.5rem));
   --text-h2: min(8.6vw, clamp(1.6rem, 0.67rem + 4.7vw, 2.25rem));
   --text-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
-  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
+  /* Kapitel: zwei- bis dreimal je Seite, steht immer allein über der vollen Breite. */
+  --text-kapitel: min(9.6vw, 2.75rem);
 
   --rand-seite: 1.25rem;
-  --abstand: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --abstand: clamp(3.75rem, 2.5rem + 4.5vw, 7rem);
   --kopf: 4rem;
 }
 
@@ -95,6 +100,7 @@
     --text-gross: clamp(3rem, 1rem + 5vw, 4rem);
     --text-h1: clamp(2.75rem, 1.2rem + 3.4vw, 3.75rem);
     --text-h1-lang: clamp(2.5rem, 1.2rem + 2.6vw, 3rem);
+    --text-kapitel: clamp(2.75rem, 0.6rem + 4.2vw, 5rem);
   }
 }
 
@@ -135,7 +141,7 @@
     background: var(--color-papier);
     color: var(--color-tinte);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -283,6 +289,14 @@
   letter-spacing: -0.025em;
 }
 
+@utility type-kapitel {
+  font-size: var(--text-kapitel);
+  font-stretch: var(--breite-gross);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
 @utility type-lead {
   font-size: var(--text-lead);
   line-height: 1.5;
@@ -293,7 +307,7 @@
 }
 
 @utility type-klein {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 

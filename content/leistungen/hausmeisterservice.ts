@@ -8,18 +8,18 @@ export const hausmeister: ServiceContent = {
   meta: {
     title: "Hausmeisterservice im Zollernalbkreis",
     description:
-      "Hausmeisterservice für Wohnanlagen und Gewerbe: Kontrollgänge, Mülltonnen, kleine Arbeiten und Meldung von Schäden. Fester Plan und ein Ansprechpartner.",
+      "Hausmeisterservice für Wohnanlagen und Gewerbe: Kontrollgänge, Mülltonnen, kleine Arbeiten und Meldung von Schäden. Mit festem Plan. Angebot kostenlos.",
   },
   crumb: "Hausmeisterservice",
   h1: "Hausmeisterservice",
   lead:
-    "Saubermatik kümmert sich um Häuser, die keinen eigenen Hausmeister haben. Wir machen Kontrollgänge, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden. Was dazugehört, steht in einem schriftlichen Plan.",
+    "Saubermatik Reinigungsservice übernimmt den Hausmeisterservice im Zollernalbkreis, in Rottweil und Umgebung. Wir machen Kontrollgänge, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden.",
   bild: { scene: "objekt-hausmeister" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Gewerbe" },
     { term: "Grundlage", text: "Schriftlicher Plan je Objekt" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Ansprechpartner", text: "Eine feste Person" },
+    { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
     {
@@ -109,7 +109,7 @@ export const hausmeister: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt davon ab, was wir übernehmen und wie oft wir kommen.",
+          text: "Der Preis für den Hausmeisterservice hängt davon ab, was wir übernehmen und wie oft wir kommen. Zum Vergleich: Mieter in Deutschland zahlten 2024 für den Hauswart im Schnitt 0,21 Euro je Quadratmeter im Monat. Das ist ein Durchschnitt und nicht unser Preis.",
         },
         {
           kind: "tabelle",
@@ -125,6 +125,11 @@ export const hausmeister: ServiceContent = {
         {
           kind: "hinweis",
           text: "Ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV.",
+        },
+        {
+          kind: "quellen",
+          stand: "Januar 2027",
+          items: [{ href: "https://mieterbund.de/app/uploads/2025/12/20251218-3.pdf", title: "Deutscher Mieterbund: Betriebskostenspiegel für 2024 (PDF)" }],
         },
       ],
     },
@@ -157,5 +162,5 @@ export const hausmeister: ServiceContent = {
     ],
   },
   cta: { title: "Worum sollen wir uns kümmern?", text: "Wir gehen mit Ihnen durch das Objekt und schlagen einen Plan vor. Kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

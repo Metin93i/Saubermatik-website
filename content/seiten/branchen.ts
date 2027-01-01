@@ -14,7 +14,7 @@ export const BRANCHEN: PageContent = {
     title: "Reinigung für Hausverwaltung, Büro, Praxis und Zuhause",
     absoluteTitle: true,
     description:
-      "Für wen Saubermatik arbeitet: Hausverwaltungen und WEG, Büros und Gewerbe, Arztpraxen und Privathaushalte im Zollernalbkreis und in der Nachbarschaft.",
+      "Für wen Saubermatik arbeitet: Hausverwaltungen und WEG, Büros und Gewerbe, Arztpraxen und Privathaushalte im Zollernalbkreis, in Rottweil und Umgebung.",
   },
   crumb: "Für wen",
   h1: "Für wen wir arbeiten",
@@ -33,7 +33,7 @@ export const BRANCHEN: PageContent = {
         {
           kind: "angaben",
           items: [
-            { term: "Ein Ansprechpartner", text: "Sie haben einen festen Ansprechpartner. Vom ersten Gespräch bis zum laufenden Betrieb." },
+            { term: "Ein direkter Auftrag", text: "Sie beauftragen uns direkt. Wir sind kein Vermittlungsportal." },
             { term: "Ein schriftlicher Plan", text: "Darin steht, was wir tun und wie oft. So wissen beide Seiten, was vereinbart ist." },
             { term: "Klare Meldewege", text: "Telefon, WhatsApp oder QR-Code im Objekt. Meldungen kommen direkt bei uns an." },
             { term: "Ehrliche Auskunft", text: "Passt ein Auftrag nicht zu uns, sagen wir es." },
@@ -43,5 +43,5 @@ export const BRANCHEN: PageContent = {
     },
   ],
   cta: { title: "Worum geht es bei Ihnen?" },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

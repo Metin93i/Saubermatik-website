@@ -15,8 +15,9 @@ export const privat: AudienceContent = {
   crumb: "Privathaushalte",
   h1: "Reinigung für Haus und Wohnung",
   lead:
-    "Saubermatik reinigt auch bei Privatkunden: Fenster, Raffstores und ganze Wohnungen vor dem Einzug oder nach dem Auszug. Wir entrümpeln auch Keller und lösen Haushalte auf. Das Angebot ist kostenlos.",
+    "Saubermatik Reinigungsservice kommt im Zollernalbkreis, in Rottweil und Umgebung auch zu Privatkunden. Wir putzen Fenster, reinigen Raffstores und ganze Wohnungen beim Umzug. Wir entrümpeln auch Keller und lösen Haushalte auf.",
   bild: { scene: "raffstore" },
+  bewertung: true,
   facts: [
     { term: "Für wen", text: "Eigentümer und Mieter" },
     { term: "Termine", text: "Einmalig oder zu festen Zeiten im Jahr" },
@@ -94,7 +95,7 @@ export const privat: AudienceContent = {
         },
         {
           kind: "quellen",
-          stand: "Dezember 2026",
+          stand: "Januar 2027",
           items: [{ href: "https://www.gesetze-im-internet.de/estg/__35a.html", title: "§ 35a Einkommensteuergesetz" }],
           zusatz: "Das ist eine Übersicht und keine Steuerberatung.",
         },
@@ -104,7 +105,7 @@ export const privat: AudienceContent = {
   faq: [
     {
       question: "Kommen Sie auch für ein einzelnes Haus?",
-      answer: "Ja, im Zollernalbkreis und in der Nachbarschaft. Am besten verbinden Sie mehrere Arbeiten, zum Beispiel Fenster und Raffstores.",
+      answer: "Ja, im Zollernalbkreis, in Rottweil und Umgebung. Am besten verbinden Sie mehrere Arbeiten, zum Beispiel Fenster und Raffstores.",
     },
     {
       question: "Muss jemand zu Hause sein?",
@@ -122,8 +123,8 @@ export const privat: AudienceContent = {
         "Ja, nach dem Auszug oder vor dem Einzug. Müssen die Räume erst leer werden, übernehmen wir auch die [Entrümpelung](/leistungen/entruempelung).",
     },
     {
-      question: "Mit wem spreche ich?",
-      answer: "Sie haben einen festen Ansprechpartner. Sie landen nicht in einem Callcenter.",
+      question: "Muss ich beim Auszug die Fenster putzen?",
+      answer: "In der Regel nicht, wenn nur „besenrein“ vereinbart ist. Steht im Mietvertrag mehr, kommt es auf den Wortlaut an. Auf Wunsch übernehmen wir die Reinigung vor der Übergabe.",
     },
   ],
   related: {
@@ -134,5 +135,5 @@ export const privat: AudienceContent = {
     ],
   },
   cta: { title: "Was sollen wir bei Ihnen reinigen?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

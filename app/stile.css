@@ -14,9 +14,13 @@
 @import "../components/ui/rechtstext.css";
 @import "../components/ui/gebietskarte.css";
 @import "../components/ui/einsatzgebiet.css";
+@import "../components/ui/abschluss.css";
+@import "../components/ui/bereiche.css";
 
 @import "../components/three/scene-frame.css";
 @import "../components/home/start.css";
+@import "../components/home/angebot.css";
+@import "../components/home/abschnitte.css";
 @import "../components/secureops/melde-probe.css";
 @import "../components/anfrage/formular.css";
 

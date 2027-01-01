@@ -1,0 +1,145 @@
+/* Abschnitte der Startseite unter dem Film: zwei Wege, Fotoreihe und Kurzprofil. */
+
+/* ─── Zuhause oder Betrieb ─── */
+.wege {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.weg {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radius-feld);
+  background: var(--color-papier);
+}
+
+.weg h3 {
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
+  font-stretch: var(--breite-titel);
+  font-weight: 740;
+  line-height: 1.1;
+}
+
+.weg > p {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+}
+
+.weg ul {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-linie);
+}
+
+.weg li a {
+  display: block;
+  padding-block: 0.8125rem;
+  border-bottom: 1px solid var(--color-linie);
+  line-height: 1.35;
+}
+
+.weg li .link {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.weg small {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--color-grau);
+  font-size: 1rem;
+}
+
+.weg__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 64rem) {
+  .wege {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .weg {
+    padding: 2.5rem;
+  }
+}
+
+/* ─── Fotoreihe ─── Jedes Foto behält sein Format, alle sind gleich hoch. Die Reihe läuft rechts aus dem Bild. */
+.reihe {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-inline: max(var(--rand-seite), (100% - 84rem) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(var(--rand-seite), (100% - 84rem) / 2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-tinte) transparent;
+  padding-bottom: 1rem;
+}
+
+.reihe > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.reihe figure {
+  width: min-content;
+}
+
+.reihe img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: clamp(20rem, 38vw, 34rem);
+  border-radius: var(--radius-feld);
+  object-fit: cover;
+}
+
+@media (min-width: 64rem) {
+  .reihe {
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+}
+
+/* ─── Kurzprofil ─── */
+.profil dl {
+  display: grid;
+  gap: 1.75rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.profil dt {
+  color: var(--color-weiss);
+  font-weight: 700;
+}
+
+.profil dd {
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 40rem) {
+  .profil dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .profil dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+  }
+}

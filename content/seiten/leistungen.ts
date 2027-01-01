@@ -20,16 +20,16 @@ export const LEISTUNGEN: PageContent = {
   meta: {
     title: "Gebäudereinigung: Alle Leistungen im Überblick",
     description:
-      "Büro, Treppenhaus, Glas, Raffstore, Fassade, Außenanlagen und Winterdienst: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
+      "Büro, Praxis, Treppenhaus, Fenster, Fassade, Garten und Hausmeister: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
   },
   crumb: "Leistungen",
-  h1: "Reinigung innen, außen und im Winter",
+  h1: "Reinigung innen, außen und rund ums Haus",
   lead:
-    "Saubermatik reinigt und betreut Gebäude im Zollernalbkreis und in der Nachbarschaft. Sie können eine einzelne Leistung wählen oder mehrere verbinden. Ihr Ansprechpartner ist der Inhaber persönlich.",
+    "Saubermatik Reinigungsservice reinigt und betreut Gebäude im Zollernalbkreis, in Rottweil und Umgebung. Sie können eine einzelne Leistung wählen oder mehrere verbinden. Besichtigung und Angebot sind kostenlos.",
   bild: { scene: "objekt" },
   sections: [
-    { id: "glas", title: "Glas und Fassade", blocks: [group("glas")] },
     { id: "innen", title: "Innenräume", blocks: [group("innen")] },
+    { id: "glas", title: "Glas und Fassade", blocks: [group("glas")] },
     { id: "objekt", title: "Rund ums Objekt", blocks: [group("objekt")] },
     {
       id: "gebaeude",
@@ -42,7 +42,7 @@ export const LEISTUNGEN: PageContent = {
           rows: [
             ["[Büro und Kanzlei](/zielgruppen/buero-gewerbe)", "Unterhaltsreinigung, Fenster, Raffstore"],
             ["[Arztpraxis](/zielgruppen/praxen-gesundheitswesen)", "Reinigung nach Hygieneplan, Fenster, Grundreinigung"],
-            ["[Mehrfamilienhaus](/zielgruppen/hausverwaltungen)", "Treppenhaus, Hausmeisterservice, Grünpflege, Winterdienst"],
+            ["[Mehrfamilienhaus](/zielgruppen/hausverwaltungen)", "Treppenhaus, Hausmeisterservice, Grünpflege"],
             ["Laden und Ausstellung", "Schaufenster, Böden, Eingang"],
             ["Halle und Werkstatt", "Fassade, Fenster, Grundreinigung"],
             ["[Privathaus](/zielgruppen/privathaushalte)", "Fenster, Raffstore, Grundreinigung, Entrümpelung"],
@@ -70,5 +70,5 @@ export const LEISTUNGEN: PageContent = {
     },
   ],
   cta: { title: "Was sollen wir für Sie reinigen?" },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

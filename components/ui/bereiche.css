@@ -1,0 +1,82 @@
+/* Mehrere kurze Bereiche in einem Abschnitt. Gehört zu Bloecke.tsx. */
+.bereiche {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.bereiche__foto {
+  overflow: clip;
+  border-radius: var(--radius-feld);
+}
+
+.bereiche__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bereiche__liste > li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-linie);
+}
+
+.bereiche__liste h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  font-stretch: var(--breite-titel);
+}
+
+/* Am Handy steht direkt darüber schon das Foto im Seitenkopf. Ein zweites würde nur Platz kosten. Es wird dann auch nicht geladen. */
+@media (max-width: 63.99rem) {
+  .bereiche__foto {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bereiche[data-foto="ja"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 4rem;
+  }
+
+  .bereiche__foto {
+    position: relative;
+    min-height: 100%;
+  }
+
+  .bereiche__foto img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Die vier Tücher als großes Farbfeld, wenn der Abschnitt breit ist. */
+@media (min-width: 64rem) {
+  .bloecke[data-breit] .tuecher {
+    gap: 1.5rem;
+  }
+
+  .bloecke[data-breit] .tuecher__tuch {
+    height: 14rem;
+  }
+}
+
+/* Kontakt links neben den Fragen. Gehört zu Direktfrage in Direkt.tsx. */
+.direktfrage {
+  margin-top: 1.5rem;
+  color: var(--color-tinte);
+}
+
+.direktfrage__nummer {
+  display: inline-block;
+  margin-block: 0.25rem;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-stretch: var(--breite-titel);
+  font-weight: 740;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}

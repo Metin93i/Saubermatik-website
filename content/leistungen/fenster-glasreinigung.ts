@@ -13,7 +13,7 @@ export const fenster: ServiceContent = {
   crumb: "Fenster- und Glasreinigung",
   h1: "Fenster- und Glasreinigung",
   lead:
-    "Saubermatik reinigt Fenster, Schaufenster und Glasfassaden an Firmengebäuden, Praxen und Privathäusern. Außen arbeiten wir mit Teleskopstange und entmineralisiertem Wasser, oft vom Boden aus. Innen reinigen wir von Hand.",
+    "Saubermatik Reinigungsservice reinigt Fenster, Schaufenster und Glasfassaden im Zollernalbkreis, in Rottweil und Umgebung, für Firmen und Privathäuser. Außen arbeiten wir oft vom Boden aus mit Teleskopstange und reinem Wasser.",
   bild: { scene: "objekt-fenster" },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
@@ -82,7 +82,7 @@ export const fenster: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt von der Lage und der Nutzung ab. Diese Werte sind eine Orientierung für den Start:",
+          text: "Fenster sollten meist zwei- bis viermal im Jahr gereinigt werden, Schaufenster öfter. Es hängt von der Lage und der Nutzung ab. Diese Werte sind eine Orientierung für den Start:",
         },
         {
           kind: "tabelle",
@@ -106,7 +106,7 @@ export const fenster: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Einen Preis je Fenster nennen wir erst, wenn wir das Gebäude kennen. Diese Punkte bestimmen Ihr Angebot:",
+          text: "Der Preis der Fensterreinigung hängt von Glasfläche, Höhe und Zugang ab. Einen Preis je Fenster nennen wir erst, wenn wir das Gebäude kennen. Diese Punkte bestimmen Ihr Angebot:",
         },
         {
           kind: "tabelle",
@@ -144,7 +144,7 @@ export const fenster: ServiceContent = {
     {
       question: "Kommt der Fensterputzer auch zu einem einzelnen Haus?",
       answer:
-        "Ja, im Zollernalbkreis und in der Nachbarschaft. Haben Sie Raffstores oder Jalousien, reinigen wir sie am besten am selben Termin.",
+        "Ja, im Zollernalbkreis, in Rottweil und Umgebung. Haben Sie Raffstores oder Jalousien, reinigen wir sie am besten am selben Termin.",
     },
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",
@@ -154,7 +154,7 @@ export const fenster: ServiceContent = {
     {
       question: "Reinigen Sie auch Raffstores und Jalousien?",
       answer:
-        "Ja. Außenliegende Lamellen reinigen wir einzeln mit weichen Bürsten. Mehr dazu steht auf der Seite [Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung).",
+        "Ja. Außenliegende Lamellen reinigen wir mit weichen Bürsten. Mehr dazu steht auf der Seite [Raffstore- und Lamellenreinigung](/leistungen/raffstore-lamellenreinigung).",
     },
   ],
   related: {
@@ -164,6 +164,6 @@ export const fenster: ServiceContent = {
       { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung und Gewerbereinigung", line: "Glas und laufende Reinigung aus einer Hand." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fenster ansehen?" },
-  updatedAt: "2026-12-27",
+  cta: { title: "Sollen wir uns Ihre Fenster ansehen?", photo: "glasStange" },
+  updatedAt: "2027-01-01",
 };

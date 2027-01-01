@@ -90,7 +90,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
   const verwandtWeiss = faq?.length ? !fragenWeiss : fragenWeiss;
   return (
     <div className="inhaltsseite">
-      <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} knopfText={content.knopfText} direkt={content.direkt ? whatsappSatz(content.path) : undefined} />
+      <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} knopfText={content.knopfText} direkt={content.direkt ? whatsappSatz(content.path) : undefined} bewertung={content.bewertung} />
       {nachKopf}
       {verzeichnis ? (
         <nav className="wrap grid gap-x-6 gap-y-4 py-9 lg:grid-cols-12 lg:py-12" aria-labelledby="verzeichnis">
@@ -120,7 +120,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
       <p className={`wrap type-klein pb-10 text-grau ${related && !verwandtWeiss ? "" : "pt-10"}`}>
         Stand: <time dateTime={content.updatedAt}>{formatDate(content.updatedAt)}</time>
       </p>
-      <Abschluss title={content.cta.title} text={content.cta.text} href={anfrage} />
+      <Abschluss title={content.cta.title} text={content.cta.text} photo={content.cta.photo} href={anfrage} />
       <JsonLd nodes={[breadcrumbNode(crumbs), ...nodes, ...(faq?.length ? [faqNode(faq)] : [])]} />
     </div>
   );

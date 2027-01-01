@@ -14,13 +14,13 @@ export const gruen: ServiceContent = {
   crumb: "Grünanlagenpflege",
   h1: "Gartenpflege und Grünanlagenpflege",
   lead:
-    "Saubermatik pflegt die Außenanlagen von Wohnanlagen und Firmen: Rasen, Hecken, Beete, Wege und Laub. Grundlage ist ein Jahresplan, den wir mit Ihnen abstimmen. So wissen Sie, was wann gemacht wird.",
+    "Saubermatik Reinigungsservice pflegt Außenanlagen im Zollernalbkreis, in Rottweil und Umgebung, zum Beispiel für Wohnanlagen und Firmen. Dazu gehören Rasen, Hecken, Beete, Wege und Laub, nach einem festen Jahresplan.",
   bild: { scene: "objekt-gruen" },
   facts: [
     { term: "Für wen", text: "Wohnanlagen, Hausverwaltungen und Firmen" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Wildkraut", text: "Mechanisch oder thermisch, ohne Herbizide" },
-    { term: "Im Winter", text: "Räumen und Streuen auf Wunsch" },
+    { term: "Zeitraum", text: "Nach Jahresplan oder einmalig, zum Beispiel für den Heckenschnitt" },
   ],
   sections: [
     {
@@ -35,7 +35,7 @@ export const gruen: ServiceContent = {
             ["Frühjahr", "Winterlaub und Äste aufnehmen, Rasen vertikutieren, erster Schnitt, Beete und Kanten in Ordnung bringen"],
             ["Sommer", "Rasen regelmäßig mähen, Kanten schneiden, Hecken in Form halten, Wildkraut in Beeten und Fugen entfernen"],
             ["Herbst", "Laub auf Wegen und Rasen aufnehmen, letzte Schnitte, Sträucher ab Oktober zurückschneiden"],
-            ["Winter", "Rückschnitt bis Ende Februar, dazu auf Wunsch [Winterdienst](/leistungen/winterdienst)"],
+            ["Winter", "Starker Rückschnitt von Hecken und Sträuchern bis Ende Februar"],
           ],
         },
         {
@@ -88,7 +88,7 @@ export const gruen: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt von der Anlage ab und davon, wie gepflegt sie aussehen soll.",
+          text: "Der Preis der Grünanlagenpflege hängt von der Größe der Anlage ab und davon, wie gepflegt sie aussehen soll. Zum Vergleich: Mieter in Deutschland zahlten 2024 für die Gartenpflege im Schnitt 0,15 Euro je Quadratmeter im Monat. Das ist ein Durchschnitt und nicht unser Preis.",
         },
         {
           kind: "tabelle",
@@ -106,15 +106,15 @@ export const gruen: ServiceContent = {
           kind: "hinweis",
           text: "Ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV.",
         },
+        {
+          kind: "quellen",
+          stand: "Januar 2027",
+          items: [{ href: "https://mieterbund.de/app/uploads/2025/12/20251218-3.pdf", title: "Deutscher Mieterbund: Betriebskostenspiegel für 2024 (PDF)" }],
+        },
       ],
     },
   ],
   faq: [
-    {
-      question: "Kann ich Grünpflege und Winterdienst zusammen vergeben?",
-      answer:
-        "Ja. Beides lässt sich in einer Vereinbarung bündeln. So kommen sich Laubarbeiten und Schneeräumen nicht in die Quere. Die Übernahme der Räum- und Streupflicht regeln wir schriftlich.",
-    },
     {
       question: "Was passiert mit Rasenschnitt und Laub?",
       answer: "Ob wir das Schnittgut mitnehmen oder auf dem Grundstück lassen, legen wir im Angebot fest.",
@@ -130,11 +130,11 @@ export const gruen: ServiceContent = {
   ],
   related: {
     items: [
-      { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Dieselben Wege, nur mit Schnee." },
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge, Mülltonnen und kleine Arbeiten." },
+      { href: "/leistungen/treppenhausreinigung", title: "Treppenhausreinigung", line: "Drinnen sauber, draußen gepflegt." },
       { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Alles rund um das Haus von einem Betrieb." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Anlage ansehen?" },
-  updatedAt: "2026-12-27",
+  cta: { title: "Sollen wir uns Ihre Anlage ansehen?", photo: false },
+  updatedAt: "2027-01-01",
 };

@@ -7,12 +7,12 @@ export const kostenTreppenhaus: GuideContent = {
   meta: {
     title: "Was kostet eine Treppenhausreinigung?",
     description:
-      "Wovon der Preis der Treppenhausreinigung abhängt, wie Sie die Zeit nachrechnen, was Mieter zahlen und welche Kosten Sie von der Steuer absetzen können.",
+      "Was eine Treppenhausreinigung kostet: Durchschnitt des Mieterbunds, Rechenbeispiel für 4, 8 und 12 Wohnungen, Zeit je Reinigung, Umlage und Steuer.",
   },
   crumb: "Kosten der Treppenhausreinigung",
   h1: "Was kostet eine Treppenhausreinigung?",
   lead:
-    "Der Preis hängt von der Zeit ab. Nach Richtwerten der RAL-Gütegemeinschaft dauert eine Reinigung bei 60 Quadratmetern Treppenhaus etwa 18 bis 28 Minuten, bei 100 Quadratmetern etwa 30 bis 46 Minuten. Dazu kommen Anfahrt, Fenster und Keller. Einen festen Preis nennt Saubermatik nach einer kostenlosen Besichtigung.",
+    "Der Preis einer Treppenhausreinigung hängt von der Zeit ab. Nach Richtwerten der RAL-Gütegemeinschaft dauert eine Reinigung bei 60 Quadratmetern Treppenhaus etwa 18 bis 28 Minuten, bei 100 Quadratmetern etwa 30 bis 46 Minuten. Dazu kommen Anfahrt, Fenster und Keller. Mieter zahlten 2024 für Gebäudereinigung im Schnitt 0,21 Euro je Quadratmeter im Monat.",
   bild: { scene: "objekt-treppenhaus" },
   sections: [
     {
@@ -67,6 +67,30 @@ export const kostenTreppenhaus: GuideContent = {
       ],
     },
     {
+      id: "durchschnitt",
+      title: "Was zahlen Mieter im Durchschnitt?",
+      blocks: [
+        {
+          kind: "text",
+          text: "Mieter in Deutschland zahlten 2024 für die Gebäudereinigung im Schnitt 0,21 Euro je Quadratmeter im Monat. Das steht im Betriebskostenspiegel des Deutschen Mieterbunds. Mit der Wohnfläche gerechnet ergibt das für ein ganzes Haus:",
+        },
+        {
+          kind: "tabelle",
+          caption: "Rechenbeispiel mit dem Durchschnitt des Mieterbunds: 0,21 Euro je Quadratmeter im Monat",
+          head: ["Haus", "Wohnfläche", "Gebäudereinigung im Monat"],
+          rows: [
+            ["4 Wohnungen mit je 70 Quadratmetern", "280 Quadratmeter", "Rund 59 Euro"],
+            ["8 Wohnungen mit je 70 Quadratmetern", "560 Quadratmeter", "Rund 118 Euro"],
+            ["12 Wohnungen mit je 70 Quadratmetern", "840 Quadratmeter", "Rund 176 Euro"],
+          ],
+        },
+        {
+          kind: "hinweis",
+          text: "Das ist ein Durchschnitt aus vielen Häusern und kein Preis von Saubermatik Reinigungsservice. In kleinen Häusern ist der Betrag je Wohnung oft höher, weil sich Anfahrt und Vorbereitung auf weniger Wohnungen verteilen.",
+        },
+      ],
+    },
+    {
       id: "umlage",
       title: "Dürfen Vermieter die Kosten umlegen?",
       blocks: [
@@ -84,6 +108,10 @@ export const kostenTreppenhaus: GuideContent = {
             title: "Gehört in der Regel nicht dazu",
             items: ["Reinigung nach Bauarbeiten", "Reinigung wegen eines Umzugs", "Reinigung der Fassade"],
           },
+        },
+        {
+          kind: "text",
+          text: "Haben die Mieter bisher selbst geputzt? Dann kann der Vermieter die Kosten einer Firma nicht einfach umlegen. In der Regel müssen die Mieter zustimmen. Mehr dazu steht im Ratgeber [Kehrwoche](/wissen/kehrwoche#firma).",
         },
         {
           kind: "hinweis",
@@ -131,7 +159,7 @@ export const kostenTreppenhaus: GuideContent = {
         },
         {
           kind: "text",
-          text: "Auf dieser Seite steht kein Preis, weil jedes Haus anders ist. Saubermatik sieht es sich an und macht dann ein schriftliches Angebot. Beides ist kostenlos und unverbindlich.",
+          text: "Unser eigener Preis steht hier nicht, weil jedes Haus anders ist. Saubermatik Reinigungsservice sieht es sich an und macht dann ein schriftliches Angebot. Beides ist kostenlos und unverbindlich.",
         },
         {
           kind: "links",
@@ -145,8 +173,9 @@ export const kostenTreppenhaus: GuideContent = {
       blocks: [
         {
           kind: "quellen",
-          stand: "Dezember 2026",
+          stand: "Januar 2027",
           items: [
+            { href: "https://mieterbund.de/app/uploads/2025/12/20251218-3.pdf", title: "Deutscher Mieterbund: Betriebskostenspiegel für 2024 (PDF)" },
             { href: "https://www.gesetze-im-internet.de/betrkv/__2.html", title: "§ 2 Betriebskostenverordnung" },
             { href: "https://www.gesetze-im-internet.de/bgb/__556.html", title: "§ 556 Bürgerliches Gesetzbuch" },
             { href: "https://www.gesetze-im-internet.de/estg/__35a.html", title: "§ 35a Einkommensteuergesetz" },
@@ -164,7 +193,7 @@ export const kostenTreppenhaus: GuideContent = {
             },
             {
               href: "https://www.gggr.de/dateien/pdfs/merkblaetter/RAL_Merkblaetter_Leistungszahlen_2020.pdf",
-              title: "RAL-Gütegemeinschaft Gebäudereinigung: Leistungszahlen, 2020 (PDF)",
+              title: "RAL-Gütegemeinschaft Gebäudereinigung: Merkblatt Leistungszahlen, Ausgabe Mai 2011, Copyright 2020 (PDF)",
             },
           ],
           zusatz: "Das ist eine Übersicht und keine Rechts- oder Steuerberatung.",
@@ -192,10 +221,10 @@ export const kostenTreppenhaus: GuideContent = {
     title: "Weiterlesen",
     items: [
       { href: "/wissen/reinigungsangebote-vergleichen", title: "Ratgeber: Angebote vergleichen", line: "Worauf Sie außer dem Preis achten sollten." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
-      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
+      { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernimmt." },
+      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
     ],
   },
   cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

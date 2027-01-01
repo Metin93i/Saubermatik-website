@@ -5,7 +5,7 @@ import { SCENES, sceneAusschnitt } from "@/components/three/scenes";
 import { Anrufen } from "@/components/ui/Anrufen";
 import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
-import { Direktwege } from "@/components/ui/Direkt";
+import { Bewertungszeile, Direktwege } from "@/components/ui/Direkt";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
 import { Satz } from "@/components/ui/Satz";
 import { Seitenpfad } from "@/components/ui/Seitenpfad";
@@ -81,11 +81,13 @@ type Props = {
   knopfText?: string;
   /** Statt der zwei Knöpfe: Anrufen, WhatsApp und Bewertungen. Der Text geht in die WhatsApp-Nachricht. */
   direkt?: string;
+  /** Zeile mit den Google-Bewertungen unter den Knöpfen. Bei `direkt` steht sie schon dort. */
+  bewertung?: boolean;
   children?: ReactNode;
 };
 
 /** Kopf jeder Unterseite: Pfad, Titel über die ganze Breite, darunter Antwort links und Fenster rechts. */
-export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = REQUEST_HREF, size = "gross", knopfText = REQUEST_LABEL, direkt, children }: Props) {
+export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = REQUEST_HREF, size = "gross", knopfText = REQUEST_LABEL, direkt, bewertung = false, children }: Props) {
   // Am Rechner ist neben Bild und Karte Platz für die Angaben.
   const neben = bild && ("karte" in bild ? "karte" : "bild");
   return (
@@ -108,6 +110,7 @@ export function Seitenkopf({ crumbs, title, lead, bild, fenster, facts, cta = RE
                 <Anrufen />
               </div>
             ) : null}
+            {bewertung && !direkt ? <Bewertungszeile className="mt-5" /> : null}
             {children}
           </div>
           {facts?.length && neben ? <Fakten facts={facts} neben={neben} /> : null}

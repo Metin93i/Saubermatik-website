@@ -26,12 +26,13 @@ export const metadata: Metadata = {
     template: "%s | Saubermatik",
   },
   description:
-    "Reinigungsservice aus Meßstetten für den Zollernalbkreis, Rottweil und Umgebung: Büro, Treppenhaus, Fenster, Außenanlagen und Winterdienst. Angebot kostenlos.",
+    "Reinigungsservice aus Meßstetten für den Zollernalbkreis, Rottweil und Umgebung: Büro, Treppenhaus, Fenster und Grünpflege. Besichtigung und Angebot kostenlos.",
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   themeColor: "#f3f5f4",
+  colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

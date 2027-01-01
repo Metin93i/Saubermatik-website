@@ -1,4 +1,4 @@
-import type { Angabe, Quelle } from "@/content/types";
+import type { Quelle } from "@/content/types";
 import type { CitySlug } from "@/lib/config/cities";
 
 /**
@@ -71,6 +71,15 @@ export const RAEUMREGELN = {
     streumittel: "Sand, Splitt, Asche oder Granulat. Salz ist nur bei Eisglätte erlaubt und nur, wenn dort keine Bäume oder Sträucher stehen.",
     quelle: { href: "https://www.rottweil.de/ceasy/modules/core/resources/main.php5?id=1225", title: "Stadt Rottweil: Streupflichtsatzung" },
   },
+  spaichingen: {
+    ort: "Spaichingen",
+    werktags: "bis 7 Uhr",
+    sonntags: "bis 8 Uhr",
+    ende: "22 Uhr",
+    breite: "In der Regel mindestens 1,50 Meter. Gibt es auf keiner Straßenseite einen Gehweg, gilt die Pflicht für einen 1,50 Meter breiten Streifen am Fahrbahnrand.",
+    streumittel: "Sand, Splitt oder Asche. Auftauende Mittel wie Salz sind verboten.",
+    quelle: { href: "https://www.spaichingen.de/ceasy/resource/?id=9297", title: "Stadt Spaichingen: Streupflicht-Satzung (PDF)" },
+  },
   tuttlingen: {
     ort: "Tuttlingen",
     werktags: "bis 7 Uhr",
@@ -105,17 +114,5 @@ export const RAEUMREGELN = {
 } as const satisfies Partial<Record<CitySlug, Raeumregel>>;
 
 export type RegelOrt = keyof typeof RAEUMREGELN;
-
-/** Die Zeiten eines Ortes als Liste. Breite und Streumittel stehen im Ratgeber. `mehr` ergänzt, was es nur dort gibt. */
-export function regelAngaben(ort: RegelOrt, mehr: readonly Angabe[] = []): Angabe[] {
-  const r: Raeumregel = RAEUMREGELN[ort];
-  return [
-    { term: "Werktags", text: `Der Gehweg muss ${r.werktags} geräumt und gestreut sein.` },
-    { term: "Sonn- und Feiertage", text: `An diesen Tagen haben Sie ${r.sonntags} Zeit.` },
-    { term: "Danach", text: `Schneit es weiter oder wird es glatt, müssen Sie nachräumen. Die Pflicht endet um ${r.ende}.` },
-    ...mehr,
-    { term: "Breite und Streumittel", text: "Beides steht für jede Stadt im [Ratgeber zur Räum- und Streupflicht](/wissen/raeum-und-streupflicht)." },
-  ];
-}
 
 export const REGEL_ZUSATZ = "Das ist eine Übersicht und keine Rechtsberatung. Maßgeblich ist die Satzung der Stadt.";

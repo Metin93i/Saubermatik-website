@@ -1,6 +1,6 @@
 import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
-import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
+import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ } from "./raeumregeln";
 
 export const tuttlingen: CityContent = {
   slug: "tuttlingen",
@@ -9,13 +9,14 @@ export const tuttlingen: CityContent = {
   meta: {
     title: "Gebäudereinigung Tuttlingen: Büro und Praxis",
     description:
-      "Gebäudereinigung in Tuttlingen, Möhringen, Nendingen und Eßlingen: Büro, Praxis, Treppenhaus, Glas und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
+      "Gebäudereinigung in Tuttlingen, Möhringen, Nendingen und Eßlingen: Büro, Praxis, Treppenhaus, Fenster und Grünpflege. Aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Tuttlingen",
   h1: "Gebäudereinigung in Tuttlingen",
   lead:
-    "Saubermatik reinigt in Tuttlingen, Möhringen, Nendingen und Eßlingen: Büros, Praxen und Treppenhäuser nach festem Plan. Dazu kommen Fenster, Raffstores, Hausmeisterservice und Winterdienst.",
+    "Saubermatik Reinigungsservice reinigt Büros, Praxen und Treppenhäuser in Tuttlingen, Möhringen, Nendingen und Eßlingen nach festem Plan. Dazu kommen Fenster, Raffstores, Hausmeisterservice und Grünpflege.",
   bild: { karte: "tuttlingen" },
+  bewertung: true,
   facts: [
     { term: "Wo", text: "Kernstadt, Möhringen, Nendingen, Eßlingen" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Hausmeister" },
@@ -56,20 +57,14 @@ export const tuttlingen: CityContent = {
     },
     leistungenIn("Tuttlingen"),
     {
-      id: "winter",
-      title: "Räumen und Streuen in Tuttlingen: Was gilt?",
+      id: "wohnanlagen",
+      title: "Treppenhaus für Vermieter und Verwaltungen",
       blocks: [
         {
-          kind: "angaben",
-          items: regelAngaben("tuttlingen", [
-            { term: "Nur ein Gehweg", text: "Gibt es nur auf einer Straßenseite einen Gehweg, sind die Anlieger auf dieser Seite zuständig." },
-          ]),
+          kind: "text",
+          text: "In Tuttlinger Wohnhäusern reinigen wir Treppen, Podeste und Eingänge jede Woche oder alle zwei Wochen. Der Gehweg vor dem Haus gehört auch dazu, wenn Sie das möchten. Anlieger müssen ihn in Tuttlingen das ganze Jahr sauber halten.",
         },
         { kind: "quellen", stand: REGELN_STAND, items: [RAEUMREGELN.tuttlingen.quelle], zusatz: REGEL_ZUSATZ },
-        {
-          kind: "hinweis",
-          text: "Die Verkehrssicherungspflicht übernehmen wir nur auf Grundlage einer klaren schriftlichen Vereinbarung. Ihre Kontroll- und Überwachungspflicht als Auftraggeber bleibt bestehen.",
-        },
       ],
     },
     {
@@ -78,7 +73,7 @@ export const tuttlingen: CityContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Marktplatz liegt auf 645 Metern. Bei Eßlingen geht es bis auf rund 927 Meter hinauf. Das Wetter kann am selben Morgen also ganz verschieden sein. Im [Winterdienstplan](/leistungen/winterdienst) halten wir deshalb für jede Adresse eigene Kriterien fest.",
+          text: "Der Marktplatz liegt auf 645 Metern. Bei Eßlingen geht es bis auf rund 927 Meter hinauf. Rasen und Hecken wachsen dort anders als im Tal. Im Jahresplan für die [Grünpflege](/leistungen/gruenanlagenpflege) bekommt deshalb jede Adresse eigene Termine.",
         },
         {
           kind: "quellen",
@@ -133,11 +128,11 @@ export const tuttlingen: CityContent = {
   ],
   related: {
     items: [
-      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
+      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
       { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Ablauf und Kosten der regelmäßigen Reinigung." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
+      { href: "/standorte/spaichingen", title: "Gebäudereinigung in Spaichingen", line: "Die Nachbarstadt Richtung Rottweil." },
     ],
   },
   cta: { title: "Welche Räume in Tuttlingen sind es?", text: "Büro, Praxis oder Wohnhaus: Schreiben Sie uns kurz, worum es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

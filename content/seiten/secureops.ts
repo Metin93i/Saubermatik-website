@@ -64,7 +64,7 @@ export const SECUREOPS: PageContent = {
       blocks: [
         {
           kind: "text",
-          text: "SecureOps ist kein Überwachungssystem und soll keines sein. Es ersetzt auch nicht das Gespräch. Sie haben bei uns einen festen Ansprechpartner und kein Callcenter.",
+          text: "SecureOps ist kein Überwachungssystem und soll keines sein. Es ersetzt auch nicht das Gespräch. Sie können uns weiterhin anrufen oder schreiben.",
         },
         {
           kind: "umfang",
@@ -123,5 +123,5 @@ export const SECUREOPS: PageContent = {
     },
   ],
   cta: { title: "SecureOps an Ihrem Objekt ansehen?", text: "Am besten zeigen wir es Ihnen vor Ort. Schreiben Sie uns kurz, um welches Objekt es geht." },
-  updatedAt: "2026-12-28",
+  updatedAt: "2027-01-01",
 };

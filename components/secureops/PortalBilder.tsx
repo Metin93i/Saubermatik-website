@@ -27,11 +27,13 @@ const HANDY: readonly { src: BildSrc; titel: string; text: string; alt: string }
 export function PortalBilder({ kurz = false }: { kurz?: boolean }) {
   return (
     <section className="abschnitt bg-ops-papier" aria-labelledby="portal">
-      <div className="wrap">
-        <h2 id="portal">So sieht SecureOps aus</h2>
-        <p className="mt-4 max-w-[36rem]">
-          SecureOps ist unser Kundenportal und kostet nicht extra. Etwas fällt auf? Code scannen, kurz melden, Stand verfolgen. Die Bilder zeigen erfundene Beispieldaten.
-        </p>
+      <div className={`wrap ${kurz ? "portal--kurz" : ""}`}>
+        <div>
+          <h2 id="portal">So sieht SecureOps aus</h2>
+          <p className="mt-4 max-w-[36rem]">
+            SecureOps ist unser Kundenportal und kostet nicht extra. Etwas fällt auf? Code scannen, kurz melden, Stand verfolgen. Die Bilder zeigen erfundene Beispieldaten.
+          </p>
+        </div>
         <ol className="portal__reihe" tabIndex={0} aria-label="Bilder aus dem Portal">
           {HANDY.map((b) => (
             <li key={b.src}>
@@ -42,9 +44,11 @@ export function PortalBilder({ kurz = false }: { kurz?: boolean }) {
           ))}
         </ol>
         {kurz ? (
-          <Button href="/secureops" variant="linie">
-            Mehr über SecureOps
-          </Button>
+          <div>
+            <Button href="/secureops" variant="linie">
+              Mehr über SecureOps
+            </Button>
+          </div>
         ) : (
           <figure className="mt-10">
             <Bild

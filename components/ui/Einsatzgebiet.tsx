@@ -21,7 +21,7 @@ function Orte({ cities, here }: { cities: readonly City[]; here?: CitySlug }) {
 }
 
 /** Text und Ortslisten links, die Karte rechts im Fenster. Gleicher Aufbau wie der Rundgang am Modell. */
-export function Einsatzgebiet({ highlight, title = "Zollernalbkreis und Nachbarschaft" }: { highlight?: CitySlug; title?: string }) {
+export function Einsatzgebiet({ highlight, title = "Zollernalbkreis, Rottweil und Umgebung" }: { highlight?: CitySlug; title?: string }) {
   return (
     <section className="gebiet" aria-labelledby="gebiet">
       <div className="gebiet__text">

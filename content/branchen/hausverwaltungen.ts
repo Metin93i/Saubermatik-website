@@ -9,18 +9,19 @@ export const hausverwaltungen: AudienceContent = {
     title: "Reinigung für Hausverwaltungen im Zollernalbkreis",
     absoluteTitle: true,
     description:
-      "Treppenhaus, Hausmeisterservice, Grünpflege und Winterdienst für Hausverwaltungen und WEG. Ein Ansprechpartner, Kosten je Objekt, Protokoll auf Wunsch.",
+      "Treppenhaus, Hausmeisterservice, Fenster und Grünpflege für Hausverwaltungen und WEG. Alles von einem Betrieb, Kosten je Objekt, Protokoll auf Wunsch.",
   },
   knopfText: "Besichtigung vereinbaren",
   crumb: "Hausverwaltungen und WEG",
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
-    "Treppenhaus, Mülltonnen, Hecken, Schnee: Saubermatik übernimmt das für Hausverwaltungen, Vermieter und Eigentümergemeinschaften (WEG). Sie haben einen Ansprechpartner für alles. Für jedes Haus gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus.",
+    "Saubermatik Reinigungsservice übernimmt Treppenhaus, Mülltonnen und Grünpflege für Hausverwaltungen, Vermieter und Eigentümergemeinschaften (WEG). Für jedes Haus gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus.",
   bild: { scene: "objekt-hausmeister" },
+  bewertung: true,
   facts: [
     { term: "Kosten", text: "Getrennt nach Objekt und Leistung" },
     { term: "Meldungen", text: "QR-Code im Haus, ohne App" },
-    { term: "Ansprechpartner", text: "Eine feste Person" },
+    { term: "Angebot", text: "Kostenlos und unverbindlich" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
   sections: [
@@ -34,9 +35,9 @@ export const hausverwaltungen: AudienceContent = {
             { href: "/leistungen/treppenhausreinigung", title: "Treppenhaus", line: "Stufen, Eingang, Handläufe und Briefkästen nach festem Plan." },
             { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge, Mülltonnen und kleine Arbeiten." },
             { href: "/leistungen/gruenanlagenpflege", title: "Außenanlagen", line: "Rasen, Hecken, Beete und Laub." },
-            { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Räumen und Streuen nach schriftlicher Vereinbarung." },
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch im Treppenhaus und an Eingängen." },
             { href: "/leistungen/entruempelung", title: "Nach dem Auszug", line: "Räumen und besenrein übergeben, auf Wunsch danach gründlich reinigen." },
+            { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Räumen und Streuen nach schriftlicher Vereinbarung." },
           ],
         },
       ],
@@ -84,7 +85,7 @@ export const hausverwaltungen: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Wir weisen die Kosten je Objekt und Leistung aus. Vor dem Start legen wir fest, was getrennt auf der Rechnung stehen soll, zum Beispiel Treppenhaus, Außenanlagen und Winterdienst. Das hilft bei der Nebenkostenabrechnung.",
+          text: "Wir weisen die Kosten je Objekt und Leistung aus. Vor dem Start legen wir fest, was getrennt auf der Rechnung stehen soll, zum Beispiel Treppenhaus, Außenanlagen und Hausmeister. Das hilft bei der Nebenkostenabrechnung.",
         },
         {
           kind: "hinweis",
@@ -127,6 +128,11 @@ export const hausverwaltungen: AudienceContent = {
       answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
     {
+      question: "Wie lösen wir eine andere Reinigungsfirma ab?",
+      answer:
+        "Nennen Sie uns das Ende des jetzigen Vertrags. Wir planen den Start passend dazu. Alle Schritte stehen im Ratgeber [Reinigungsfirma wechseln](/wissen/reinigungsfirma-wechseln).",
+    },
+    {
       question: "Wie lange läuft der Vertrag?",
       answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },
@@ -138,10 +144,10 @@ export const hausverwaltungen: AudienceContent = {
   related: {
     items: [
       { href: "/wissen/kosten-treppenhausreinigung", title: "Ratgeber: Was kostet Treppenhausreinigung?", line: "Diese Punkte entscheiden über den Preis." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
+      { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernehmen darf." },
       { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen und ihr Status an einem Ort." },
     ],
   },
   cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

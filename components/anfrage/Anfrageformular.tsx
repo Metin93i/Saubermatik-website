@@ -106,7 +106,7 @@ export function Anfrageformular() {
           name="leistungen"
           typ="checkbox"
           label="Welche Leistung brauchen Sie?"
-          hinweis="Mehrere sind möglich."
+          hinweis="Bitte mindestens eine wählen. Mehrere sind möglich."
           wahl={LEISTUNGEN}
           spalten={3}
           gewaehlt={leistungen}
@@ -117,10 +117,9 @@ export function Anfrageformular() {
           <Eingabe name="name" label="Ihr Name" autoComplete="name" autoCapitalize="words" maxLength={120} required />
           <Eingabe name="firma" label="Firma oder Verwaltung" freiwillig autoComplete="organization" maxLength={160} />
         </div>
-        <p className="formular__text">Telefon oder E-Mail: Eines von beiden reicht.</p>
         <div className="formular__paar">
-          <Eingabe name="telefon" label="Telefonnummer" type="tel" autoComplete="tel" maxLength={60} />
-          <Eingabe name="email" label="E-Mail-Adresse" type="email" autoComplete="email" maxLength={254} />
+          <Eingabe name="telefon" label="Telefonnummer" hinweis="Telefon oder E-Mail: Eines reicht." type="tel" autoComplete="tel" maxLength={60} />
+          <Eingabe name="email" label="E-Mail-Adresse" hinweis="E-Mail oder Telefon: Eines reicht." type="email" autoComplete="email" maxLength={254} />
         </div>
         <div className="formular__paar">
           <Eingabe name="strasse" label="Straße und Hausnummer" freiwillig autoComplete="street-address" maxLength={120} />

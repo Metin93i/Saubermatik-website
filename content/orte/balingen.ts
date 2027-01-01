@@ -1,56 +1,77 @@
 import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
+import { REGEL_ZUSATZ } from "./raeumregeln";
 
 export const balingen: CityContent = {
   slug: "balingen",
   path: "/standorte/balingen",
-  line: "Büro, Fenster, Praxis und Treppenhaus.",
+  line: "Kernstadt und zwölf Stadtteile.",
   meta: {
-    title: "Reinigung Balingen: Büro, Fenster, Treppenhaus | Saubermatik",
+    title: "Gebäudereinigung Balingen: Büro, Praxis, Treppenhaus",
     absoluteTitle: true,
     description:
-      "Büro, Praxis, Fenster, Treppenhaus und Raffstore in Balingen reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Gebäudereinigung in Balingen und zwölf Stadtteilen: Büro, Praxis, Treppenhaus, Fenster und Raffstore. Kostenlose Besichtigung. Telefon 0151 29860059.",
   },
   crumb: "Balingen",
-  h1: "Reinigung in Balingen: Büro, Fenster und Treppenhaus",
+  h1: "Gebäudereinigung in Balingen",
   lead:
-    "Saubermatik reinigt in Balingen Büros, Praxen und Treppenhäuser nach festem Plan. Dazu kommen Fenster und Raffstore. Wir schauen uns das Gebäude an und machen Ihnen ein Angebot.",
+    "Saubermatik Reinigungsservice ist Ihre Reinigungsfirma für Balingen. Wir übernehmen die Gebäudereinigung in Büros, Praxen und Treppenhäusern nach festem Plan und reinigen Fenster und Raffstore.",
   bild: { photo: "glasStange" },
   direkt: true,
   sections: [
     {
-      id: "buero",
-      title: "Büro und Praxis",
+      id: "was",
+      title: "Was wir in Balingen reinigen",
+      layout: "breit",
       blocks: [
         {
-          kind: "text",
-          text: [
-            "Wir legen mit Ihnen fest, welche Räume wie oft gereinigt werden. Das steht in einer schriftlichen Liste. So wissen beide Seiten, was zur Arbeit gehört. In Praxen richten wir uns nach Ihrem Hygieneplan.",
+          kind: "bereiche",
+          photo: "glasfassade",
+          position: "50% 30%",
+          items: [
+            { title: "Büro und Praxis", text: "Für Ihr Büro oder Ihre Praxis in Balingen legen wir gemeinsam fest, welche Räume wie oft gereinigt werden. Das steht in einer schriftlichen Liste. So wissen beide Seiten, was zur [Unterhaltsreinigung](/leistungen/unterhaltsreinigung) gehört. In Praxen richten wir uns nach Ihrem Hygieneplan." },
+            { title: "Treppenhaus", text: "Wir reinigen Eingänge, Stufen und Geländer in Balinger Wohnhäusern an festen Tagen. Auf Wunsch halten wir fest, was wann erledigt wurde. Mehr dazu steht auf der Seite für [Hausverwaltungen](/zielgruppen/hausverwaltungen)." },
+            { title: "Fenster und Raffstore", text: "[Fenster](/leistungen/fenster-glasreinigung) reinigen wir innen und außen. [Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser. Beides machen wir auch für Privatleute." },
           ],
         },
       ],
     },
     {
-      id: "fenster",
-      title: "Fenster und Raffstore",
+      id: "gehweg",
+      title: "Auch der Gehweg will sauber sein",
       blocks: [
         {
           kind: "text",
-          text: [
-            "[Fenster](/leistungen/fenster-glasreinigung) reinigen wir innen und außen. [Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck. Beides machen wir auch für Privatleute.",
+          text: "In Balingen müssen Anlieger den Gehweg vor ihrem Grundstück reinigen. Laut Satzung der Stadt geht es vor allem um Schmutz, Unrat, Unkraut und Laub. Wir können ihn am selben Termin reinigen wie das [Treppenhaus](/leistungen/treppenhausreinigung).",
+        },
+        {
+          kind: "quellen",
+          stand: "Januar 2027",
+          items: [
+            {
+              href: "https://www.balingen.de/site/Balingen-2020/get/documents_E1719002241/balingen/Balingen_Objekte/Stadtrecht/Internet-1-2-Streupflichtsatzung.pdf",
+              title: "Stadt Balingen: Streupflicht-Satzung (PDF)",
+            },
           ],
+          zusatz: REGEL_ZUSATZ,
         },
       ],
     },
     {
-      id: "treppenhaus",
-      title: "Treppenhaus für Hausverwaltungen und Eigentümer",
+      id: "stadtteile",
+      title: "Von Ostdorf bis Zillhausen",
       blocks: [
         {
           kind: "text",
           text: [
-            "Wir reinigen Eingänge, Stufen und Geländer an festen Tagen. Auf Wunsch halten wir fest, was wann erledigt wurde. Mehr dazu steht auf der Seite für [Hausverwaltungen](/zielgruppen/hausverwaltungen).",
+            "Wir kommen in die Kernstadt und in alle zwölf Stadtteile: Dürrwangen, Endingen, Engstlatt, Erzingen, Frommern, Heselwangen, Ostdorf, Roßwangen, Stockenhausen, Streichen, Weilstetten und Zillhausen.",
+            "Zwischen dem tiefsten Punkt bei Ostdorf und dem Hörnle liegen rund 490 Höhenmeter. Oben beginnt das Frühjahr später als unten. Bei der [Gartenpflege](/leistungen/gruenanlagenpflege) planen wir Rasen und Hecken deshalb für jede Adresse einzeln.",
           ],
+        },
+        {
+          kind: "quellen",
+          stand: "Januar 2027",
+          items: [{ href: "https://www.balingen.de/unsere-stadt/Stadtportrait/Zahlen+und+Fakten", title: "Stadt Balingen: Zahlen, Fakten und Wetter" }],
         },
       ],
     },
@@ -58,12 +79,12 @@ export const balingen: CityContent = {
   ],
   faq: [
     { question: "Was kostet Treppenhausreinigung in Balingen?", answer: "Das hängt von Stockwerken, Fläche und Häufigkeit ab. Sie kennen den Preis, bevor wir anfangen." },
-    { question: "Können Sie einen anderen Reinigungsdienst ablösen?", answer: "Ja. Nennen Sie uns das Ende Ihres jetzigen Vertrags. Wir planen den Start passend dazu." },
+    { question: "Können Sie einen anderen Reinigungsdienst ablösen?", answer: "Ja. Nennen Sie uns das Ende Ihres jetzigen Vertrags. Wir planen den Start passend dazu. Alle Schritte stehen im Ratgeber [Reinigungsfirma wechseln](/wissen/reinigungsfirma-wechseln)." },
     { question: "Was passiert bei Urlaub oder Krankheit?", answer: "Das regeln wir vor dem Start schriftlich mit Ihnen." },
   ],
   cta: {
     title: "Besichtigung in Balingen vereinbaren",
     text: "Rufen Sie an oder schreiben Sie kurz, um welches Gebäude es geht. Besichtigung und Angebot sind kostenlos und unverbindlich.",
   },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

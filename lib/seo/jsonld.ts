@@ -30,7 +30,7 @@ export function organizationNode(): JsonLdNode {
     logo: `${origin}/logo.png`,
     image: [`${origin}/images/einsatz-glasfassade-hoehe.jpg`, `${origin}/images/einsatz-gruenanlagenpflege.jpg`],
     description:
-      "Reinigungsfirma für Privathaushalte und Firmen aus Meßstetten auf der Schwäbischen Alb: Unterhaltsreinigung, Treppenhaus, Grund- und Bauendreinigung, Fenster, Raffstore, Fassade, Treppenhaus, Hausmeisterservice, Grünpflege und Winterdienst.",
+      "Reinigungsfirma für Privathaushalte und Firmen aus Meßstetten auf der Schwäbischen Alb: Unterhaltsreinigung, Büroreinigung, Treppenhausreinigung, Fensterreinigung, Grund- und Bauendreinigung, Raffstore- und Fassadenreinigung, Hausmeisterservice, Grünpflege und Entrümpelung.",
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE_OFFICE.streetAddress,

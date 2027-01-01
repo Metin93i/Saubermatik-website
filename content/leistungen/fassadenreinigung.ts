@@ -13,7 +13,7 @@ export const fassade: ServiceContent = {
   crumb: "Fassadenreinigung",
   h1: "Fassadenreinigung",
   lead:
-    "Saubermatik reinigt Fassaden aus Glas, Metall, Klinker und Putz an Firmengebäuden und Wohnanlagen. Das Material bestimmt das Verfahren. Bevor wir anfangen, testen wir an einer kleinen Stelle.",
+    "Saubermatik Reinigungsservice reinigt Fassaden aus Glas, Metall, Klinker und Putz im Zollernalbkreis, in Rottweil und Umgebung. Das Material bestimmt das Verfahren. Bevor wir anfangen, testen wir an einer kleinen Stelle.",
   bild: { photo: "glasfassade", position: "50% 92%", fahrt: true },
   facts: [
     { term: "Schmutz", text: "Staub, Ruß, Algen und Moos" },
@@ -88,7 +88,7 @@ export const fassade: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Einen Preis nennen wir nach der Besichtigung. Er hängt vor allem vom Material und vom Zugang ab.",
+          text: "Der Preis einer Fassadenreinigung hängt vor allem vom Material und vom Zugang ab. Wir nennen ihn nach der Besichtigung.",
         },
         {
           kind: "tabelle",
@@ -116,12 +116,17 @@ export const fassade: ServiceContent = {
         "Ja. [Fenster](/leistungen/fenster-glasreinigung) und [Raffstores](/leistungen/raffstore-lamellenreinigung) lassen sich gut im selben Zug reinigen.",
     },
     {
+      question: "Wie bekommt man Algen vom Putz, ohne ihn zu beschädigen?",
+      answer:
+        "Mit wenig Druck und einem Mittel, das zum Putz passt. Hochdruck kann den Putz beschädigen. Wir testen deshalb zuerst an einer kleinen Stelle.",
+    },
+    {
       question: "Muss der Betrieb dafür schließen?",
       answer: "In der Regel nicht. Wir teilen die Fassade in Abschnitte und stimmen Eingänge und Parkplätze vorher mit Ihnen ab.",
     },
     {
       question: "Kommen Sie auch nach Stuttgart oder an den Bodensee?",
-      answer: "Ja, für größere Aufträge. Unser festes Gebiet ist der Zollernalbkreis mit der Nachbarschaft.",
+      answer: "Ja, für größere Aufträge, zum Beispiel in Überlingen, Reutlingen oder Stuttgart. Unser festes Gebiet ist der Zollernalbkreis mit Rottweil und Umgebung.",
     },
   ],
   related: {
@@ -131,6 +136,6 @@ export const fassade: ServiceContent = {
       { href: "/leistungen/gruenanlagenpflege", title: "Grünanlagenpflege", line: "Damit auch der Bereich davor gepflegt ist." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasStange" },
+  updatedAt: "2027-01-01",
 };

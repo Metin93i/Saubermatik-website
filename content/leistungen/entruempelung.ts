@@ -14,7 +14,7 @@ export const entruempelung: ServiceContent = {
   crumb: "Entrümpelung",
   h1: "Entrümpelung und Haushaltsauflösung",
   lead:
-    "Saubermatik räumt Wohnungen, Häuser, Keller und Gewerberäume und übergibt sie besenrein. Vor einer Wohnungsauflösung gehen wir mit Ihnen durch die Räume und klären, was bleibt. Auf Wunsch reinigen wir danach gründlich.",
+    "Saubermatik Reinigungsservice räumt Wohnungen, Häuser, Keller und Gewerberäume im Zollernalbkreis, in Rottweil und Umgebung. Vorher klären wir mit Ihnen, was bleibt. Die Räume übergeben wir besenrein, auf Wunsch gründlich gereinigt.",
   bild: { scene: "objekt-raeumen" },
   facts: [
     { term: "Entsorgung", text: "Getrennt nach Wertstoffen, Sperrmüll und Restmüll" },
@@ -92,7 +92,7 @@ export const entruempelung: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das sehen wir erst vor Ort. Ein Foto reicht selten, weil viel in Schränken steckt.",
+          text: "Der Preis einer Entrümpelung hängt von der Menge, den Stoffen und dem Weg nach draußen ab. Das sehen wir erst vor Ort. Ein Foto reicht selten, weil viel in Schränken steckt.",
         },
         {
           kind: "tabelle",
@@ -137,5 +137,5 @@ export const entruempelung: ServiceContent = {
     ],
   },
   cta: { title: "Was soll weg?", text: "Beschreiben Sie kurz Räume und Termin. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

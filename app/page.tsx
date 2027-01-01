@@ -4,7 +4,6 @@ import { Angebot } from "@/components/home/Angebot";
 import { Einblicke } from "@/components/home/Einblicke";
 import { Kurzprofil } from "@/components/home/Kurzprofil";
 import { Startbereich } from "@/components/home/Startbereich";
-import { Zielgruppen } from "@/components/home/Zielgruppen";
 import { Zuhause } from "@/components/home/Zuhause";
 import { PortalBilder } from "@/components/secureops/PortalBilder";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,7 +17,7 @@ import { pageMeta } from "@/lib/seo/meta";
 export const metadata: Metadata = pageMeta({
   title: "Gebäudereinigung Meßstetten & Zollernalbkreis | Saubermatik",
   description:
-    "Büro, Treppenhaus, Fenster, Außenanlagen und Winterdienst für Firmen und Privatleute im Zollernalbkreis und in Rottweil. Angebot kostenlos.",
+    "Büro, Treppenhaus, Fenster und Grünpflege für Firmen und Privatleute im Zollernalbkreis und in Rottweil. Besichtigung und Angebot kostenlos.",
   path: "/",
   absoluteTitle: true,
 });
@@ -28,12 +27,11 @@ export default function HomePage() {
     <>
       <Startbereich />
       <Angebot />
-      <Einblicke />
-      <PortalBilder kurz />
       <Zuhause />
+      <Einblicke />
       <Ablauf />
-      <Zielgruppen />
       <Kurzprofil />
+      <PortalBilder kurz />
       <Einsatzgebiet />
       <Fragen items={STARTSEITE_FRAGEN} />
       <Abschluss />

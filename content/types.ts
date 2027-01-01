@@ -21,6 +21,8 @@ export type Block =
   | { kind: "umfang"; ja: { title: string; items: readonly Satz[] }; nein: { title: string; items: readonly Satz[] } }
   | { kind: "tabelle"; caption: string; head: readonly string[]; rows: readonly (readonly Satz[])[] }
   | { kind: "angaben"; items: readonly Angabe[] }
+  /** Mehrere kurze Bereiche in einem Abschnitt statt je einer eigenen Fläche. Auf Wunsch mit Foto daneben. */
+  | { kind: "bereiche"; items: readonly { title: string; text: Satz }[]; photo?: PhotoId; position?: string }
   /** Vier Tuchfarben für vier Bereiche. */
   | { kind: "tuecher"; items: readonly { farbe: "rot" | "gelb" | "blau" | "gruen"; title: string; text: Satz }[] }
   | { kind: "foto"; photo: PhotoId; caption?: string }
@@ -79,9 +81,12 @@ export type PageContent = {
   sections: readonly Abschnitt[];
   faq?: readonly FaqItem[];
   related?: { title?: string; items: readonly { href: string; title: string; line?: string }[] };
-  cta: { title: string; text?: string };
+  /** `photo`: Foto im orangen Abschluss. Ohne Angabe steht dort das Foto von der Grünpflege. `false`: kein Foto, wenn es oben schon zu sehen ist. */
+  cta: { title: string; text?: string; photo?: PhotoId | false };
   /** Kopf mit Anrufen, WhatsApp und Bewertungen. Für die Ortsseiten mit eigenem Text. */
   direkt?: true;
+  /** Zeile mit den Google-Bewertungen unter den Knöpfen. Mit `direkt` steht sie immer dort. */
+  bewertung?: true;
   /** Eigene Beschriftung für den Knopf zum Formular. */
   knopfText?: string;
   /** Tag der letzten inhaltlichen Änderung (JJJJ-MM-TT). Steht sichtbar auf der Seite und in der Sitemap. */

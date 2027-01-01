@@ -13,13 +13,13 @@ export const treppenhaus: ServiceContent = {
   crumb: "Treppenhausreinigung",
   h1: "Treppenhausreinigung",
   lead:
-    "Saubermatik reinigt Treppenhäuser in Mehrfamilienhäusern und Gewerbeobjekten nach einem festen Plan. Dazu gehören Stufen, Podeste, Handläufe, Eingang und Briefkästen. Auf Wunsch nehmen wir Fenster, Keller und Waschraum dazu.",
+    "Saubermatik Reinigungsservice reinigt Treppenhäuser im Zollernalbkreis, in Rottweil und Umgebung nach einem festen Plan. Dazu gehören Stufen, Podeste, Handläufe, Eingang und Briefkästen. Auf Wunsch nehmen wir Fenster und Keller dazu.",
   bild: { scene: "objekt-treppenhaus" },
   facts: [
     { term: "Turnus", text: "Üblich ist jede Woche oder alle zwei Wochen" },
     { term: "Abrechnung", text: "Getrennt nach Objekt" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Ansprechpartner", text: "Eine feste Person" },
+    { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
     {
@@ -61,9 +61,13 @@ export const treppenhaus: ServiceContent = {
           items: [
             { title: "Regeln prüfen", text: "Sehen Sie nach, was in Hausordnung und Mietverträgen zur Reinigung steht." },
             { title: "Umfang festlegen", text: "Wir sehen uns das Haus an und machen ein Angebot mit Plan und Turnus." },
-            { title: "Entscheiden", text: "In einer Eigentümergemeinschaft entscheiden die Eigentümer. Im Mietshaus entscheidet der Vermieter im Rahmen der Verträge." },
+            { title: "Entscheiden", text: "In einer Eigentümergemeinschaft entscheiden die Eigentümer. Im Mietshaus kommt es auf die Mietverträge an. Steht dort die Kehrwoche, brauchen Vermieter für die Umlage der Kosten in der Regel die Zustimmung der Mieter." },
             { title: "Bewohner informieren", text: "Oft reicht ein Aushang: wer reinigt, an welchem Tag und wohin man sich wendet. Auf Wunsch bringen wir ihn mit." },
           ],
+        },
+        {
+          kind: "text",
+          text: "Wer putzen muss und wer die Firma bezahlt, erklärt der [Ratgeber zur Kehrwoche](/wissen/kehrwoche).",
         },
         {
           kind: "hinweis",
@@ -101,7 +105,7 @@ export const treppenhaus: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt vom Haus ab. Für ein Angebot reichen am Anfang die Zahl der Etagen, die Zahl der Wohnungen und der gewünschte Turnus.",
+          text: "Der Preis der Treppenhausreinigung hängt vor allem von den Etagen, dem Turnus und dem Boden ab. Für ein Angebot reichen am Anfang die Zahl der Etagen, die Zahl der Wohnungen und der gewünschte Turnus.",
         },
         {
           kind: "tabelle",
@@ -132,9 +136,14 @@ export const treppenhaus: ServiceContent = {
       answer: "Ja. Streusplitt und Nässe machen im Winter mehr Arbeit. Wir können den Turnus für diese Monate anpassen.",
     },
     {
-      question: "Übernehmen Sie auch Mülltonnen, Garten und Winterdienst?",
+      question: "Übernehmen Sie auch Mülltonnen und Garten?",
       answer:
-        "Ja. [Hausmeisterservice](/leistungen/hausmeisterservice), [Grünanlagenpflege](/leistungen/gruenanlagenpflege) und [Winterdienst](/leistungen/winterdienst) lassen sich verbinden. Sie haben dann einen Ansprechpartner für das ganze Haus.",
+        "Ja. Mit dem [Hausmeisterservice](/leistungen/hausmeisterservice) und der [Grünanlagenpflege](/leistungen/gruenanlagenpflege) bekommen Sie alles rund ums Haus von einem Betrieb.",
+    },
+    {
+      question: "Wie lange dauert eine Treppenhausreinigung?",
+      answer:
+        "Nach Richtwerten der RAL-Gütegemeinschaft dauern 60 Quadratmeter Treppenhaus etwa 18 bis 28 Minuten. Fenster, Keller und Anfahrt kommen dazu. Wie Sie nachrechnen, steht im [Ratgeber zu den Kosten](/wissen/kosten-treppenhausreinigung).",
     },
     {
       question: "Gehört der Gehweg vor dem Haus dazu?",
@@ -145,17 +154,17 @@ export const treppenhaus: ServiceContent = {
       answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },
     {
-      question: "Wer ist mein Ansprechpartner?",
-      answer: "Sie haben einen festen Ansprechpartner. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
+      question: "Wer putzt bei Urlaub oder Krankheit?",
+      answer: "Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
     },
   ],
   related: {
     items: [
-      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
+      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Mülltonnen, Kontrollgänge und kleine Arbeiten." },
-      { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Wege und Eingänge räumen und streuen." },
+      { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernehmen darf." },
     ],
   },
   cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

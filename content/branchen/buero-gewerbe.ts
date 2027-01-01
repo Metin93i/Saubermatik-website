@@ -13,8 +13,9 @@ export const buero: AudienceContent = {
   crumb: "Büro und Gewerbe",
   h1: "Büroreinigung und Gewerbereinigung",
   lead:
-    "Saubermatik reinigt Büros, Kanzleien, Läden und Gewerbeflächen, in der Regel früh morgens oder nach Feierabend. Was gereinigt wird, steht in einem Plan. Wünsche und Änderungen klären Sie direkt mit dem Inhaber.",
+    "Saubermatik Reinigungsservice reinigt Büros, Kanzleien, Läden und Gewerbeflächen im Zollernalbkreis, in Rottweil und Umgebung. Wir kommen in der Regel früh morgens oder nach Feierabend und arbeiten nach einem festen Plan.",
   bild: { scene: "objekt-innen" },
+  bewertung: true,
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Umfang", text: "Fester Plan, bei Bedarf anpassbar" },
@@ -47,7 +48,7 @@ export const buero: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt davon ab, wie viele Menschen die Räume nutzen. Diese Werte sind eine Orientierung für den Start:",
+          text: "Ein Büro sollte je nach Nutzung ein- bis fünfmal pro Woche gereinigt werden. Es kommt darauf an, wie viele Menschen die Räume nutzen. Diese Werte sind eine Orientierung für den Start:",
         },
         {
           kind: "tabelle",
@@ -62,7 +63,10 @@ export const buero: AudienceContent = {
         },
         {
           kind: "text",
-          text: "Merken Sie nach ein paar Wochen, dass weniger reicht oder mehr nötig ist, passen wir den Plan an.",
+          text: [
+            "Für Toiletten gilt mehr: Werden sie täglich genutzt, müssen sie auch täglich gereinigt werden. So erklärt der Fachverlag Haufe die Arbeitsstättenregel A4.1. Kommen wir nicht jeden Tag, halten wir fest, wer die übrigen Tage übernimmt. Die Quelle steht im [Ratgeber zu den Kosten](/wissen/kosten-bueroreinigung#toiletten).",
+            "Merken Sie nach ein paar Wochen, dass weniger reicht oder mehr nötig ist, passen wir den Plan an.",
+          ],
         },
       ],
     },
@@ -76,7 +80,7 @@ export const buero: AudienceContent = {
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Innen und außen, mit festen Terminen über das Jahr." },
             { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores", line: "Der Sonnenschutz vor dem Fenster, schonend gereinigt." },
             { href: "/leistungen/grundreinigung", title: "Grundreinigung", line: "Vor dem Start oder nach einem Umbau." },
-            { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Damit Eingang und Parkplatz frei sind." },
+            { href: "/leistungen/gruenanlagenpflege", title: "Grünpflege", line: "Rasen, Hecken und Wege vor dem Gebäude." },
           ],
         },
       ],
@@ -113,7 +117,7 @@ export const buero: AudienceContent = {
     {
       question: "Was kostet die Büroreinigung?",
       answer:
-        "Das hängt von Fläche, Ausstattung und Turnus ab. Nach einer kurzen Besichtigung bekommen Sie ein klares, unverbindliches Angebot. Welche Punkte zählen, steht auf der Seite [Unterhaltsreinigung](/leistungen/unterhaltsreinigung#kosten).",
+        "Der Preis hängt von Fläche, Sanitärräumen und Turnus ab. Ein Rechenbeispiel mit Marktwerten steht im [Ratgeber](/wissen/kosten-bueroreinigung). Unseren Preis nennen wir nach einer kostenlosen Besichtigung.",
     },
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
@@ -122,7 +126,7 @@ export const buero: AudienceContent = {
     {
       question: "Wer bekommt einen Schlüssel zu unserem Büro?",
       answer:
-        "Das klären wir vor dem Start mit Ihnen. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest. Sie haben einen festen Ansprechpartner.",
+        "Das klären wir vor dem Start mit Ihnen. Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest.",
     },
     {
       question: "Was ist, wenn jemand krank wird oder Urlaub hat?",
@@ -141,10 +145,10 @@ export const buero: AudienceContent = {
   related: {
     items: [
       { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Tuchfarben, Ablauf und Kosten im Detail." },
-      { href: "/wissen/reinigungsangebote-vergleichen", title: "Ratgeber: Angebote vergleichen", line: "Woran Sie ein gutes Angebot erkennen." },
+      { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Ein Rechenbeispiel mit Marktwerten und Quellen." },
       { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxisreinigung", line: "Wenn ein Hygieneplan dazukommt." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihr Büro ansehen?" },
-  updatedAt: "2026-12-27",
+  cta: { title: "Sollen wir uns Ihr Büro ansehen?", photo: "glasfassade" },
+  updatedAt: "2027-01-01",
 };

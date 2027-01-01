@@ -48,7 +48,7 @@ export const angeboteVergleichen: GuideContent = {
             { term: "Häufigkeit", text: "Wie oft in der Woche, im Monat oder im Jahr?" },
             { term: "Extras", text: "Fenster, Grundreinigung und Arbeiten auf Bestellung stehen getrennt." },
             { term: "Verbrauch", text: "Seife, Papier und Handtücher werden am besten nach Verbrauch berechnet." },
-            { term: "Ansprechpartner", text: "An wen wenden Sie sich, wenn etwas nicht passt?" },
+            { term: "Meldeweg", text: "Wie melden Sie, wenn etwas nicht passt?" },
             { term: "Vertrag", text: "Beginn, Laufzeit, Kündigung und Regelung für die Vertretung." },
           ],
         },
@@ -93,7 +93,7 @@ export const angeboteVergleichen: GuideContent = {
         },
         {
           kind: "tabelle",
-          caption: "Richtwerte der RAL-Gütegemeinschaft aus dem Jahr 2020",
+          caption: "Richtwerte der RAL-Gütegemeinschaft, Ausgabe Mai 2011",
           head: ["Raum", "Fläche in einer Stunde"],
           rows: [
             ["Büro", "160 bis 230 Quadratmeter"],
@@ -150,7 +150,7 @@ export const angeboteVergleichen: GuideContent = {
           kind: "links",
           items: [
             { href: "/qualitaetsmanagement", title: "So arbeiten wir", line: "Plan, Kontrolle und klare Meldewege." },
-            { href: "/leistungen", title: "Alle Leistungen", line: "Innen, außen und im Winter." },
+            { href: "/leistungen", title: "Alle Leistungen", line: "Innen, außen und rund ums Haus." },
           ],
         },
       ],
@@ -165,7 +165,7 @@ export const angeboteVergleichen: GuideContent = {
           items: [
             {
               href: "https://www.gggr.de/dateien/pdfs/merkblaetter/RAL_Merkblaetter_Leistungszahlen_2020.pdf",
-              title: "RAL-Gütegemeinschaft Gebäudereinigung: Leistungszahlen, 2020 (PDF)",
+              title: "RAL-Gütegemeinschaft Gebäudereinigung: Merkblatt Leistungszahlen, Ausgabe Mai 2011, Copyright 2020 (PDF)",
             },
             {
               href: "https://www.gggr.de/dateien/pdfs/vergabehandbuch/03_verwaltungs_und_buerogebaeudereinigung.pdf",
@@ -217,5 +217,5 @@ export const angeboteVergleichen: GuideContent = {
     ],
   },
   cta: { title: "Dürfen wir Ihnen ein Angebot machen?", text: "Wir sehen uns die Räume an und schreiben genau auf, was enthalten ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

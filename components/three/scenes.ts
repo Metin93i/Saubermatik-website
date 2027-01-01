@@ -13,7 +13,7 @@ export const OBJEKT_BEATS = ["ueberblick", "glas", "innen", "gruen", "winter", "
 export type ObjektBeat = (typeof OBJEKT_BEATS)[number];
 
 /** Nahansichten am selben Modell für die Leistungsseiten. Es gibt sie nur als Standbild. */
-export const OBJEKT_SHOTS = ["fenster", "lamellen", "treppenhaus", "unterhalt", "praxis", "grund", "hausmeister", "raeumen"] as const;
+export const OBJEKT_SHOTS = ["fenster", "lamellen", "fassade", "treppenhaus", "unterhalt", "praxis", "grund", "hausmeister", "raeumen"] as const;
 export type ObjektShot = (typeof OBJEKT_SHOTS)[number];
 
 /** Große Bühne mit Kamerafahrt. */
@@ -81,6 +81,14 @@ export const SCENES = {
     poster: "/3d/objekt-lamellen.webp",
     ...STAGE,
     alt: "Modell: Eine Person reinigt vom Gehweg aus einen Raffstore im ersten Stock mit einer Bürste an der Stange. Alle Raffstores des Gebäudes sind orange markiert.",
+  },
+  "objekt-fassade": {
+    module: "objekt-still",
+    progress: 1,
+    shot: "fassade",
+    poster: "/3d/objekt-fassade.webp",
+    ...STAGE,
+    alt: "Modell: Eine Person reinigt vom Gehweg aus die Wand zwischen den Fenstern mit einer Bürste an der Stange. Die Fassade ist orange markiert.",
   },
   "objekt-treppenhaus": {
     module: "objekt-still",

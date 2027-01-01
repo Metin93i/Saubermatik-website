@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Direktfrage } from "@/components/ui/Direkt";
 import { Satz, fest } from "@/components/ui/Satz";
 import type { FaqItem } from "@/lib/seo/jsonld";
 
@@ -9,7 +10,7 @@ import type { FaqItem } from "@/lib/seo/jsonld";
 export function Fragen({
   title = "Häufige Fragen",
   items,
-  intro,
+  intro = <Direktfrage />,
   weiss = false,
 }: {
   title?: string;
@@ -20,7 +21,7 @@ export function Fragen({
   return (
     <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby="fragen">
       <div className="wrap grid gap-x-6 gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-5 lg:pr-10">
+        <div className="lg:sticky lg:top-[calc(var(--kopf)+2rem)] lg:col-span-5 lg:self-start lg:pr-10">
           <h2 id="fragen">{title}</h2>
           {intro ? <div className="mt-4 text-grau">{intro}</div> : null}
         </div>

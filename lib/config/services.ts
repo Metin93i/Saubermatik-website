@@ -62,13 +62,6 @@ export const SERVICES = [
     fern: false,
   },
   {
-    slug: "winterdienst",
-    title: "Winterdienst",
-    line: "Räumen und Streuen nach schriftlicher Vereinbarung",
-    group: "objekt",
-    fern: false,
-  },
-  {
     slug: "fassadenreinigung",
     title: "Fassadenreinigung",
     line: "Schonende Reinigung von Fassadenflächen",
@@ -81,6 +74,13 @@ export const SERVICES = [
     line: "Räumen und besenrein übergeben",
     group: "objekt",
     fern: true,
+  },
+  {
+    slug: "winterdienst",
+    title: "Winterdienst",
+    line: "Räumen und Streuen nach schriftlicher Vereinbarung",
+    group: "objekt",
+    fern: false,
   },
 ] as const satisfies readonly { slug: string; title: string; line: string; group: ServiceGroup; fern: boolean }[];
 

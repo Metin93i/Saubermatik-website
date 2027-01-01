@@ -1,5 +1,5 @@
 import type { CityContent } from "@/content/types";
-import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
+import { REGELN_STAND } from "./raeumregeln";
 
 export const sigmaringen: CityContent = {
   slug: "sigmaringen",
@@ -8,13 +8,14 @@ export const sigmaringen: CityContent = {
   meta: {
     title: "Gebäudereinigung Sigmaringen: Büro, WEG, Glas",
     description:
-      "Gebäudereinigung in Sigmaringen und fünf Ortsteilen: Büro, Praxis, Treppenhaus, Fenster und Winterdienst. Betrieb aus Meßstetten, Angebot kostenlos.",
+      "Gebäudereinigung in Sigmaringen und fünf Ortsteilen: Büro, Praxis, Treppenhaus, Fenster und Grünpflege. Betrieb aus Meßstetten, Angebot kostenlos.",
   },
   crumb: "Sigmaringen",
   h1: "Gebäudereinigung in Sigmaringen",
   lead:
-    "In Sigmaringen und den fünf Ortsteilen reinigt Saubermatik Büros, Praxen und Treppenhäuser regelmäßig. Auch Fenster, Raffstores, Hausmeisterservice, Gartenpflege und Winterdienst übernehmen wir.",
+    "Saubermatik Reinigungsservice reinigt Büros, Praxen und Treppenhäuser in Sigmaringen und den fünf Ortsteilen. Auch Fenster, Raffstores, Hausmeisterservice und Gartenpflege übernehmen wir.",
   bild: { karte: "sigmaringen" },
+  bewertung: true,
   facts: [
     { term: "Wo", text: "Kernstadt und fünf Ortsteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Treppenhaus und Hausmeister" },
@@ -29,7 +30,7 @@ export const sigmaringen: CityContent = {
         {
           kind: "links",
           items: [
-            { href: "/leistungen/unterhaltsreinigung", title: "Regelmäßige Reinigung", line: "Büro, Praxis und Gewerbe nach festem Plan." },
+            { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung", line: "Büro, Kanzlei und Gewerbe nach festem Plan." },
             { href: "/leistungen/treppenhausreinigung", title: "Treppenhaus", line: "Jede Woche oder alle zwei Wochen." },
             { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge, Mülltonnen und kleine Arbeiten." },
             { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch in der Höhe, auf Wunsch mit Rahmen." },
@@ -37,7 +38,7 @@ export const sigmaringen: CityContent = {
         },
         {
           kind: "text",
-          text: "Mehr zu Büro und Praxis steht unter [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen). Dazu kommen [Raffstore-Reinigung](/leistungen/raffstore-lamellenreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Gartenpflege](/leistungen/gruenanlagenpflege), [Winterdienst](/leistungen/winterdienst) und [Entrümpelung](/leistungen/entruempelung).",
+          text: "Die regelmäßige Reinigung heißt auch [Unterhaltsreinigung](/leistungen/unterhaltsreinigung). Für Praxen gibt es eine eigene Seite zur [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen). Dazu kommen [Raffstore-Reinigung](/leistungen/raffstore-lamellenreinigung), [Fassadenreinigung](/leistungen/fassadenreinigung), [Grundreinigung](/leistungen/grundreinigung), [Gartenpflege](/leistungen/gruenanlagenpflege) und [Entrümpelung](/leistungen/entruempelung).",
         },
       ],
     },
@@ -70,23 +71,6 @@ export const sigmaringen: CityContent = {
       ],
     },
     {
-      id: "winter",
-      title: "Räumen und Streuen in Sigmaringen: Was gilt?",
-      blocks: [
-        {
-          kind: "angaben",
-          items: regelAngaben("sigmaringen", [
-            { term: "Wer räumt", text: "Eigentümer, Mieter und Pächter von Grundstücken an einer Straße." },
-          ]),
-        },
-        { kind: "quellen", stand: REGELN_STAND, items: [RAEUMREGELN.sigmaringen.quelle], zusatz: REGEL_ZUSATZ },
-        {
-          kind: "hinweis",
-          text: "Die Verkehrssicherungspflicht übernehmen wir nur auf Grundlage einer klaren schriftlichen Vereinbarung. Ihre Kontroll- und Überwachungspflicht als Auftraggeber bleibt bestehen.",
-        },
-      ],
-    },
-    {
       id: "tonnen",
       title: "Mülltonnen: um 6 Uhr müssen sie draußen stehen",
       blocks: [
@@ -115,18 +99,18 @@ export const sigmaringen: CityContent = {
       answer: "Im Treppenhaus oft ja. Büros und Praxen reinigen wir meist öfter. Nach der kostenlosen Besichtigung schlagen wir einen Abstand vor.",
     },
     {
-      question: "Gehört das Laub auf dem Gehweg auch zu meinen Aufgaben?",
+      question: "Kümmern Sie sich auch um Laub und Hecken?",
       answer:
-        "Ja. Anlieger müssen den Gehweg in Sigmaringen von Schmutz, Unrat, Unkraut und Laub frei halten. Auch Sträucher und Hecken sind zurückzuschneiden. An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir beides.",
+        "Ja. An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir Laub, Rasen, Hecken und die Wege am Haus. Was der Umfang ist, steht vorher im Angebot.",
     },
   ],
   related: {
     items: [
-      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
-      { href: "/leistungen/winterdienst", title: "Winterdienst", line: "Plan, Kriterien und Einsatzfenster." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
+      { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
+      { href: "/leistungen/gruenanlagenpflege", title: "Gartenpflege und Grünanlagenpflege", line: "Rasen, Hecken, Beete und Wege, mit festem Jahresplan." },
+      { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Rechenbeispiel mit Marktwerten und Quellen." },
     ],
   },
   cta: { title: "Um welches Haus in Sigmaringen geht es?", text: "Schreiben Sie uns kurz, was zu tun ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

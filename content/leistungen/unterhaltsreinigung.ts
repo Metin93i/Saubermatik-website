@@ -8,18 +8,19 @@ export const unterhalt: ServiceContent = {
   meta: {
     title: "Unterhaltsreinigung im Zollernalbkreis",
     description:
-      "Unterhaltsreinigung für Büro, Praxis und Gewerbe: fester Plan, vier Tuchfarben für vier Bereiche und ein Ansprechpartner. Besichtigung und Angebot kostenlos.",
+      "Unterhaltsreinigung für Büro, Praxis und Gewerbe: fester Plan, feste Zeiten und vier Tuchfarben für vier Bereiche. Besichtigung und Angebot kostenlos.",
   },
   crumb: "Unterhaltsreinigung",
   h1: "Unterhaltsreinigung",
   lead:
-    "Unterhaltsreinigung heißt: Saubermatik reinigt Ihre Räume regelmäßig nach einem festen Plan. Darin steht, was wir reinigen und wie oft. Wir kommen in Randzeiten, damit Ihr Betrieb ungestört läuft.",
+    "Saubermatik Reinigungsservice übernimmt die Unterhaltsreinigung von Büros, Praxen und Gewerberäumen im Zollernalbkreis, in Rottweil und Umgebung. Wir reinigen regelmäßig nach einem festen Plan, in der Regel früh morgens oder nach Feierabend.",
   bild: { scene: "objekt-unterhalt" },
+  bewertung: true,
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
     { term: "Grundlage", text: "Ein schriftlicher Plan für Ihre Räume" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Ansprechpartner", text: "Eine feste Person" },
+    { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
     {
@@ -28,7 +29,7 @@ export const unterhalt: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das bestimmen Sie mit. Ein typischer Plan für ein Büro sieht so aus:",
+          text: "Zur Unterhaltsreinigung im Büro gehören Böden, Sanitärräume, Teeküche, Papierkörbe und freie Flächen. Was bei Ihnen dazukommt, bestimmen Sie mit. Ein typischer Plan sieht so aus:",
         },
         {
           kind: "tabelle",
@@ -50,6 +51,7 @@ export const unterhalt: ServiceContent = {
     {
       id: "farben",
       title: "Vier Farben, damit nichts verschleppt wird",
+      layout: "breit",
       blocks: [
         {
           kind: "text",
@@ -100,7 +102,7 @@ export const unterhalt: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das hängt von Ihren Räumen ab. Zwei Büros mit gleicher Fläche können sehr unterschiedlich viel Arbeit machen.",
+          text: "Der Preis der Unterhaltsreinigung hängt vor allem davon ab, wie oft wir kommen, wie groß die Fläche ist und wie viele Sanitärräume es gibt. Zwei Büros mit gleicher Fläche können sehr unterschiedlich viel Arbeit machen. Ein Rechenbeispiel mit Marktwerten steht im Ratgeber [Was kostet eine Büroreinigung?](/wissen/kosten-bueroreinigung)",
         },
         {
           kind: "tabelle",
@@ -141,6 +143,11 @@ export const unterhalt: ServiceContent = {
       answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
+      question: "Wie wechseln wir die Reinigungsfirma ohne Lücke?",
+      answer:
+        "Sehen Sie zuerst in Ihrem Vertrag nach, bis wann Sie kündigen können. Wir sehen uns die Räume schon vorher an. Schlüssel, Zeiten und Meldewege klären wir vor dem Start. Alle Schritte stehen im Ratgeber [Reinigungsfirma wechseln](/wissen/reinigungsfirma-wechseln).",
+    },
+    {
       question: "Wie lange läuft der Vertrag?",
       answer: "Laufzeit und Kündigung stehen im Angebot. Sie sehen beides, bevor Sie sich entscheiden.",
     },
@@ -157,5 +164,5 @@ export const unterhalt: ServiceContent = {
     ],
   },
   cta: { title: "Wie oft sollen wir kommen?", text: "Wir sehen uns die Räume an und schlagen einen Plan vor. Kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

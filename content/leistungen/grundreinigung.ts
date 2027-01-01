@@ -13,7 +13,7 @@ export const grund: ServiceContent = {
   crumb: "Grundreinigung",
   h1: "Grundreinigung und Baureinigung",
   lead:
-    "Saubermatik holt heraus, was die normale Reinigung nicht mehr schafft: Baustaub, alte Pflegefilme und festsitzenden Schmutz. Das lohnt sich nach einem Umbau, vor dem Einzug oder nach dem Auszug. Verfahren und Mittel stimmen wir auf Ihren Boden ab.",
+    "Saubermatik Reinigungsservice übernimmt Grundreinigung und Bauendreinigung im Zollernalbkreis, in Rottweil und Umgebung. Wir entfernen Baustaub, alte Pflegefilme und festsitzenden Schmutz, nach dem Umbau, vor dem Einzug oder nach dem Auszug.",
   bild: { scene: "objekt-grund" },
   facts: [
     { term: "Wann", text: "Nach Umbau, vor Einzug, nach Auszug" },
@@ -101,7 +101,7 @@ export const grund: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Das entscheidet der Zustand der Räume. Deshalb sehen wir sie uns vorher an.",
+          text: "Der Preis einer Grundreinigung hängt vor allem vom Zustand der Räume, vom Boden und von der Fläche ab. Deshalb sehen wir uns die Räume vorher an.",
         },
         {
           kind: "tabelle",
@@ -125,6 +125,16 @@ export const grund: ServiceContent = {
         "Bei der Grobreinigung werden Schutt, Verpackungen und grober Schmutz entfernt. Bei der Feinreinigung werden Glas, Böden, Sanitärräume und Oberflächen so gereinigt, dass die Räume genutzt werden können.",
     },
     {
+      question: "Wer zahlt die Bauendreinigung?",
+      answer:
+        "Das regelt der Bauvertrag. Klären Sie vor der Übergabe, ob die Feinreinigung enthalten ist. Sonst beauftragen Sie sie getrennt. Mehr dazu steht im Ratgeber [Bauendreinigung](/wissen/bauendreinigung).",
+    },
+    {
+      question: "Muss ich beim Auszug die Fenster putzen?",
+      answer:
+        "In der Regel nicht, wenn nur „besenrein“ vereinbart ist. Dann geht es um groben Schmutz und zum Beispiel Spinnweben. Steht im Mietvertrag mehr, kommt es auf den Wortlaut an. Auf Wunsch reinigen wir die Wohnung vor der Übergabe, auch mit Fenstern.",
+    },
+    {
       question: "Wie lange dauert eine Grundreinigung?",
       answer: "Das hängt von Fläche, Boden und Zustand ab. Den Zeitbedarf nennen wir im Angebot, mit der Zeit zum Trocknen.",
     },
@@ -145,5 +155,5 @@ export const grund: ServiceContent = {
     ],
   },
   cta: { title: "Bis wann müssen die Räume fertig sein?", text: "Nennen Sie uns den Termin. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

@@ -5,6 +5,7 @@ const GRUND: Partial<Record<SceneId, string>> = {
   "objekt-glas": "#d9e8f1",
   "objekt-fenster": "#d9e8f1",
   "objekt-lamellen": "#d9e8f1",
+  "objekt-fassade": "#d9e8f1",
   raffstore: "#d9e8f1",
   "objekt-gruen": "#dfe8d8",
   "objekt-winter": "#cbd8e2",

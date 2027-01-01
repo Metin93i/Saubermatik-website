@@ -24,7 +24,7 @@ export const KARRIERE_ABSCHNITTE: readonly Abschnitt[] = [
           { term: "Innen", text: "Treppenhäuser, Büros und Praxen reinigen. Mal regelmäßig, mal gründlich nach Umbau oder Auszug." },
           { term: "Glas und Fassade", text: "Fenster, Raffstores und Fassaden reinigen, oft mit der Teleskopstange und viel Geduld." },
           { term: "Außen", text: "Rasen, Hecken und Wege pflegen. Im Winter räumen und streuen." },
-          { term: "Wo", text: "Rund um Meßstetten, im Zollernalbkreis und in den Städten in der Nachbarschaft." },
+          { term: "Wo", text: "Rund um Meßstetten, im Zollernalbkreis und in den Städten der Umgebung." },
         ],
       },
     ],

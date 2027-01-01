@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Bild } from "@/components/ui/Bild";
 import { Fakten } from "@/components/ui/Fakten";
 import { Foto } from "@/components/ui/Foto";
 import { Galerie } from "@/components/ui/Galerie";
@@ -7,6 +8,7 @@ import { Schritte } from "@/components/ui/Schritte";
 import { Tabelle } from "@/components/ui/Tabelle";
 import { Zeilen } from "@/components/ui/Zeilen";
 import type { Block } from "@/content/types";
+import { PHOTOS } from "@/lib/config/photos";
 
 /** Farben der Tücher. Nur hier, sie gehören nicht zur Gestaltung der Seite. */
 const TUCH = { rot: "#c63b32", gelb: "#f2c230", blau: "#3d78b8", gruen: "#4f9358" } as const;
@@ -57,6 +59,26 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
       return <Tabelle caption={block.caption} head={block.head} rows={block.rows} />;
     case "angaben":
       return <Fakten items={block.items.map((a) => ({ term: a.term, text: <Satz>{a.text}</Satz> }))} />;
+    case "bereiche":
+      return (
+        <div className="bereiche" data-foto={block.photo ? "ja" : "nein"}>
+          {block.photo ? (
+            <div className="bereiche__foto">
+              <Bild src={PHOTOS[block.photo].src} alt={PHOTOS[block.photo].alt} sizes="(min-width: 64rem) 34rem, 100vw" style={{ objectPosition: block.position }} />
+            </div>
+          ) : null}
+          <ul className="bereiche__liste linie-oben">
+            {block.items.map((b) => (
+              <li key={b.title}>
+                <h3>{b.title}</h3>
+                <p>
+                  <Satz>{b.text}</Satz>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
     case "tuecher":
       return (
         <ul className="tuecher">
@@ -112,7 +134,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
 
 export function Bloecke({ blocks, breit = false }: { blocks: readonly Block[]; breit?: boolean }) {
   return (
-    <div className="bloecke">
+    <div className="bloecke" data-breit={breit || undefined}>
       {blocks.map((block, i) => (
         <Baustein key={i} block={block} breit={breit} />
       ))}

@@ -1,79 +1,72 @@
 import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
+import { RAEUMREGELN, REGELN_STAND } from "./raeumregeln";
 
 export const albstadt: CityContent = {
   slug: "albstadt",
   path: "/standorte/albstadt",
-  line: "Gleich neben Meßstetten.",
+  line: "Alle neun Stadtteile, gleich neben Meßstetten.",
   meta: {
-    title: "Reinigung Albstadt: Büro, Fenster, Treppenhaus | Saubermatik",
+    title: "Gebäudereinigung Albstadt: Büro, Praxis, Treppenhaus",
     absoluteTitle: true,
     description:
-      "Büro, Fenster, Treppenhaus und Raffstore in Albstadt reinigen lassen. Saubermatik kommt aus Meßstetten. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Gebäudereinigung in Albstadt: Büro, Praxis, Treppenhaus, Fenster und Raffstore. Betrieb aus dem Nachbarort Meßstetten. Telefon 0151 29860059.",
   },
   crumb: "Albstadt",
-  h1: "Reinigung in Albstadt: Büro, Fenster und Treppenhaus",
+  h1: "Gebäudereinigung in Albstadt",
   lead:
-    "Saubermatik kommt aus Meßstetten. Das liegt direkt neben Albstadt, der Weg ist also kurz. Sie haben immer einen festen Ansprechpartner.",
+    "Saubermatik Reinigungsservice übernimmt in Albstadt die Gebäudereinigung: Büros, Praxen, Treppenhäuser und Fenster. Unser Sitz ist im Nachbarort Meßstetten, der Weg ist also kurz. Besichtigung und Angebot sind kostenlos.",
   bild: { photo: "raffstoreBuero" },
   direkt: true,
   sections: [
     {
-      id: "buero",
-      title: "Büro und Praxis",
+      id: "was",
+      title: "Was wir in Albstadt reinigen",
+      layout: "breit",
       blocks: [
         {
-          kind: "text",
-          text: [
-            "Wir reinigen nach einem Plan, der zu Ihren Öffnungszeiten passt. In Praxen gilt Ihr Hygieneplan.",
+          kind: "bereiche",
+          photo: "glasStange",
+          position: "50% 40%",
+          items: [
+            { title: "Büro, Laden und Praxis", text: "In Albstadt reinigen wir [Büros und Läden](/zielgruppen/buero-gewerbe) regelmäßig nach einem festen Plan, meist früh morgens oder nach Feierabend. In [Praxen](/zielgruppen/praxen-gesundheitswesen) gilt Ihr Hygieneplan. Was wir übernehmen und was bei Ihrem Team bleibt, schreiben wir vorher auf." },
+            { title: "Treppenhausreinigung in Albstadt", text: "Für [Hausverwaltungen](/zielgruppen/hausverwaltungen), Vermieter und Eigentümergemeinschaften reinigen wir an festen Tagen Eingang, Stufen, Geländer und Podeste. Soll die Firma die Kehrwoche ablösen? Was dabei gilt, steht im [Ratgeber zur Kehrwoche](/wissen/kehrwoche)." },
+            { title: "Fenster", text: "Wir putzen [Fenster](/leistungen/fenster-glasreinigung) an Wohnhäusern, Büros und Läden, auf Wunsch mit Rahmen. An vielen Gebäuden arbeiten wir vom Boden aus mit einer langen Stange und reinem Wasser." },
+            { title: "Raffstore", text: "[Raffstore](/leistungen/raffstore-lamellenreinigung) und andere Außenjalousien reinigen wir mit weichen Bürsten, ohne Hochdruck. Vorher schauen wir nach sichtbaren Schäden." },
+            { title: "Alle neun Stadtteile", text: "Wir kommen nach Burgfelden, Ebingen, Laufen, Lautlingen, Margrethausen, Onstmettingen, Pfeffingen, Tailfingen und Truchtelfingen. Lautlingen, Laufen und Ebingen liegen direkt neben Meßstetten." },
           ],
         },
       ],
     },
     {
-      id: "fenster",
-      title: "Fensterreinigung in Albstadt",
+      id: "splitt",
+      title: "Im Winter kommt der Splitt ins Haus",
       blocks: [
         {
           kind: "text",
-          text: [
-            "Für Wohnhäuser, Büros und Läden. Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) und auf Wunsch auch die Rahmen. An vielen Gebäuden arbeiten wir vom Boden aus mit einer langen Stange und reinem Wasser.",
-          ],
+          text: "Auf Gehwegen in Albstadt wird mit Splitt, Sand oder Granulat gestreut. Salz ist laut Stadt nur ausnahmsweise erlaubt. Der Splitt kommt an den Schuhen ins Treppenhaus und ins Büro und zerkratzt dort den Boden. So beugen Sie vor:",
         },
-      ],
-    },
-    {
-      id: "treppenhaus",
-      title: "Treppenhausreinigung in Albstadt",
-      blocks: [
         {
-          kind: "text",
-          text: [
-            "Für [Hausverwaltungen](/zielgruppen/hausverwaltungen), Vermieter und Eigentümergemeinschaften. Wir kommen an festen Tagen und reinigen Eingang, Stufen, Geländer und Podeste. Der Umfang steht vorher in einer Liste.",
+          kind: "liste",
+          items: [
+            "Eine große Matte im Eingang, die wir bei jedem Termin saugen",
+            "In den Wintermonaten öfter kehren und wischen",
+            "Im Frühjahr einmal gründlich reinigen, auch Kellertreppe und Ecken",
           ],
         },
-      ],
-    },
-    {
-      id: "raffstore",
-      title: "Raffstore und Außenjalousien",
-      blocks: [
-        {
-          kind: "text",
-          text: [
-            "Wir reinigen [Raffstore](/leistungen/raffstore-lamellenreinigung) mit weichen Bürsten, ohne Hochdruck. Vorher schauen wir nach sichtbaren Schäden.",
-          ],
-        },
+        { kind: "quellen", stand: REGELN_STAND, items: [RAEUMREGELN.albstadt.quelle] },
       ],
     },
     leistungenIn("Albstadt"),
   ],
   faq: [
     { question: "Wie bekomme ich schnell einen Preis?", answer: "Schicken Sie ein Foto per WhatsApp. Schreiben Sie dazu, wie viele Fenster, Raffstore oder Stockwerke es sind." },
+    { question: "Übernehmen Sie in Albstadt auch Hausmeister und Garten?", answer: "Ja. Mülltonnen, Kontrollgänge, Rasen und Hecken lassen sich mit der Reinigung verbinden. Sie bekommen dafür ein gemeinsames Angebot." },
+    { question: "Kommen Sie auch zu Privatleuten?", answer: "Ja, zum Beispiel für Fenster, Raffstore oder eine Grundreinigung beim Umzug. Alles dazu steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte)." },
   ],
   cta: {
-    title: "Jetzt anfragen",
+    title: "Was sollen wir in Albstadt reinigen?",
     text: "Rufen Sie an oder schicken Sie ein Foto. Besichtigung und Angebot sind kostenlos und unverbindlich.",
   },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

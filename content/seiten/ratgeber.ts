@@ -17,21 +17,22 @@ export const RATGEBER: PageContent = {
   meta: {
     title: "Ratgeber zur Gebäudereinigung",
     description:
-      "Antworten rund um Reinigung: Raffstore pflegen, Reinwasser, Kosten im Treppenhaus, Angebote vergleichen und Räumzeiten in der Region. Mit Quellen.",
+      "Was kostet eine Büroreinigung? Wer putzt in der Kehrwoche? Zehn Ratgeber zu Kosten, Angeboten, Mietshaus, Neubau und Fenstern. Mit Rechenbeispielen und Quellen.",
   },
   crumb: "Ratgeber",
   h1: "Ratgeber",
   lead:
-    "Hier beantworten wir Fragen, die vor einem Auftrag wichtig sind. Kurz, verständlich und mit Quellen. Sie erfahren auch, was Sie selbst machen können und wann eine Firma sinnvoll ist.",
+    "Saubermatik Reinigungsservice beantwortet hier Fragen, die vor einem Auftrag wichtig sind. Kurz, verständlich und mit Quellen. Sie erfahren auch, was Sie selbst machen können und wann eine Firma sinnvoll ist.",
   sections: [
-    { id: "aussen", title: "Glas und Sonnenschutz", blocks: [liste(["raffstore-reinigen", "reinwasser-verfahren"])] },
     {
       id: "kosten",
       title: "Kosten und Angebote",
-      blocks: [liste(["kosten-treppenhausreinigung", "reinigungsangebote-vergleichen", "unterhaltsreinigung-oder-grundreinigung"])],
+      blocks: [liste(["kosten-bueroreinigung", "kosten-treppenhausreinigung", "reinigungsangebote-vergleichen", "reinigungsfirma-wechseln"])],
     },
-    { id: "winter", title: "Rechte und Pflichten", blocks: [liste(["raeum-und-streupflicht"])] },
+    { id: "haus", title: "Rechte und Pflichten im Haus", blocks: [liste(["kehrwoche", "raeum-und-streupflicht"])] },
+    { id: "bauen", title: "Neubau, Umbau und Grundreinigung", blocks: [liste(["bauendreinigung", "unterhaltsreinigung-oder-grundreinigung"])] },
+    { id: "aussen", title: "Glas und Sonnenschutz", blocks: [liste(["reinwasser-verfahren", "raffstore-reinigen"])] },
   ],
   cta: { title: "Ihre Frage war nicht dabei?", text: "Rufen Sie an oder schreiben Sie uns. Wir antworten in der Regel innerhalb eines Werktags." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

@@ -107,8 +107,8 @@ export const ARBEITSWEISE: PageContent = {
       answer: "Nein. Wir orientieren uns an dieser Norm, wenn wir Ergebnisse prüfen. Ein Zertifikat ist damit nicht verbunden.",
     },
     {
-      question: "Wer ist mein Ansprechpartner?",
-      answer: "Sie haben einen festen Ansprechpartner. Sie landen nicht in einem Callcenter.",
+      question: "Was passiert, wenn etwas nicht passt?",
+      answer: "Melden Sie es per Telefon, WhatsApp oder QR-Code im Objekt. Wir sehen es uns an und bessern nach.",
     },
     {
       question: "Wie bekomme ich Nachweise?",
@@ -116,5 +116,5 @@ export const ARBEITSWEISE: PageContent = {
     },
   ],
   cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

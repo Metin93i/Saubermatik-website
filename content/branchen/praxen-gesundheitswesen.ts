@@ -14,13 +14,13 @@ export const praxen: AudienceContent = {
   crumb: "Praxen und Gesundheitswesen",
   h1: "Praxisreinigung",
   lead:
-    "Saubermatik reinigt Praxen nach einem Plan, der zu Ihrem Hygieneplan passt. In der Regel kommen wir außerhalb der Sprechzeiten. Welche Flächen desinfiziert werden und womit, legen wir vorher gemeinsam fest.",
+    "Saubermatik Reinigungsservice reinigt Arztpraxen und andere Praxen im Zollernalbkreis, in Rottweil und in Tübingen. Grundlage ist Ihr Hygieneplan. In der Regel kommen wir außerhalb der Sprechzeiten.",
   bild: { scene: "objekt-praxis" },
   facts: [
     { term: "Grundlage", text: "Ihr Hygieneplan" },
     { term: "Zeiten", text: "In der Regel außerhalb der Sprechzeiten" },
     { term: "Nachweis", text: "Auf Wunsch Protokoll als PDF" },
-    { term: "Gebiet", text: "Zollernalbkreis, Tübingen und Nachbarschaft" },
+    { term: "Gebiet", text: "Zollernalbkreis, Rottweil, Tübingen und Umgebung" },
   ],
   sections: [
     {
@@ -89,7 +89,7 @@ export const praxen: AudienceContent = {
           items: [
             "Unterlagen und Bildschirme fassen wir nicht an.",
             "Wer Schlüssel hat und wer wann Zugang bekommt, halten wir schriftlich fest.",
-            "Sie haben einen festen Ansprechpartner.",
+            "Wir kommen zu den Zeiten, die wir mit Ihnen vereinbart haben.",
           ],
         },
       ],
@@ -115,6 +115,11 @@ export const praxen: AudienceContent = {
       answer: "Grundlage ist Ihr Hygieneplan. Welche Flächen desinfizierend gereinigt werden und mit welchen Mitteln, legen wir vorab gemeinsam mit Ihnen fest.",
     },
     {
+      question: "Müssen Toiletten in der Praxis desinfiziert werden?",
+      answer:
+        "Im Normalfall nicht. Die Kassenärztliche Vereinigung Baden-Württemberg nennt die tägliche Nassreinigung mit einem üblichen Reiniger als Standard. Nach einer nachgewiesenen ansteckenden Erkrankung gilt etwas anderes. Maßgeblich ist Ihr Hygieneplan.",
+    },
+    {
       question: "Was kostet die Praxisreinigung?",
       answer: "Das hängt von Fläche, Zahl der Räume, Turnus und Ihrem Hygieneplan ab. Nach einer kostenlosen Besichtigung bekommen Sie ein schriftliches Angebot.",
     },
@@ -130,10 +135,6 @@ export const praxen: AudienceContent = {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
       answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
-    {
-      question: "Wer ist unser Ansprechpartner?",
-      answer: "Sie haben einen festen Ansprechpartner, vom Angebot bis zum laufenden Betrieb. Sie landen nicht in einem Callcenter.",
-    },
   ],
   related: {
     items: [
@@ -143,5 +144,5 @@ export const praxen: AudienceContent = {
     ],
   },
   cta: { title: "Sollen wir uns Ihre Praxis ansehen?", text: "Gern außerhalb der Sprechzeiten. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

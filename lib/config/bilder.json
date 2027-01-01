@@ -1,4 +1,17 @@
 {
+  "/3d/objekt-fassade.webp": {
+    "name": "objekt-fassade-155fc18b",
+    "width": 2240,
+    "height": 1400,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
   "/3d/objekt-fenster.webp": {
     "name": "objekt-fenster-2fe8c2fe",
     "width": 2240,

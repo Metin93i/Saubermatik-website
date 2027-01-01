@@ -159,3 +159,78 @@
     transform: none;
   }
 }
+
+/* Große Ziffern statt kleiner Kästchen. Nur für höchstens vier Schritte. */
+.schritte--gross .schritte__zahl {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: clamp(4.5rem, 2.5rem + 7vw, 9rem);
+  font-stretch: var(--breite-gross);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--color-tinte);
+  animation: none;
+}
+
+.schritte--gross li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 1.5rem 0 0;
+}
+
+.schritte--gross li::before {
+  inset: 0 0 auto;
+  width: auto;
+  height: 2px;
+}
+
+.schritte--gross li:last-child::before {
+  content: "";
+}
+
+.schritte--gross li > :not(.schritte__zahl) {
+  grid-column: 2;
+}
+
+.schritte--gross .schritte__zahl {
+  grid-row: 1 / 3;
+}
+
+.schritte--gross h3 {
+  padding-top: 0;
+  font-size: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .schritte--gross {
+    column-gap: 2rem;
+  }
+
+  .schritte--gross li {
+    display: block;
+    padding: 2rem 0 0;
+  }
+
+  .schritte--gross h3 {
+    margin-top: 2.25rem;
+    font-size: 1.75rem;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .schritte--gross li::before {
+      animation-name: schritte-waagerecht;
+    }
+
+    .schritte--gross li .schritte__zahl,
+    .schritte--gross li:first-child .schritte__zahl {
+      animation: none;
+    }
+  }
+}

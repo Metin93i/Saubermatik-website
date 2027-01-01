@@ -22,7 +22,7 @@ export const AUDIENCES = [
     slug: "hausverwaltungen",
     href: "/zielgruppen/hausverwaltungen",
     title: "Hausverwaltungen und WEG",
-    line: "Treppenhaus, Hausmeisterservice, Außenanlagen und Winterdienst von einem Betrieb.",
+    line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb.",
     objekt: "wohnanlage",
   },
   {

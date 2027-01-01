@@ -1,62 +1,79 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { grundfarbe } from "@/components/three/grund";
+import { SCENES, type SceneId } from "@/components/three/scenes";
 import { Bild } from "@/components/ui/Bild";
-import { PHOTOS, type PhotoId } from "@/lib/config/photos";
+import { Satz } from "@/components/ui/Satz";
 import { getService, type ServiceSlug } from "@/lib/config/services";
 
-/** Alle Leistungen gleich groß. Die regelmäßige Reinigung steht vorne. */
-const GRUPPEN: { title: string; text: string; services: ServiceSlug[]; foto?: PhotoId }[] = [
+/**
+ * Alle Leistungen am selben Gebäude. Orange ist die Stelle, an der wir arbeiten.
+ * Die regelmäßige Reinigung hat das große Feld, die übrigen Felder sind gleich groß.
+ * `blick` sagt, wo im Bild gearbeitet wird. So bleibt die Person auch im kleinen Ausschnitt am Handy zu sehen.
+ * `mehr` verlinkt die Seiten, die zu diesem Feld gehören.
+ */
+const FELDER: { slug: ServiceSlug; scene: SceneId; blick: string; mehr?: string }[] = [
   {
-    title: "Büro, Praxis und Treppenhaus",
-    text: "Wir reinigen regelmäßig nach einem festen Plan. Dazu Grundreinigung und Bauendreinigung.",
-    services: ["unterhaltsreinigung", "treppenhausreinigung", "grundreinigung"],
+    slug: "unterhaltsreinigung",
+    scene: "objekt-unterhalt",
+    blick: "60%",
+    mehr: "Zum Beispiel [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen).",
   },
-  {
-    title: "Fenster, Raffstore und Fassade",
-    text: "Viele Flächen erreichen wir mit der Teleskopstange vom Boden aus.",
-    services: ["fenster-glasreinigung", "raffstore-lamellenreinigung", "fassadenreinigung"],
-    foto: "glasfassade",
-  },
-  {
-    title: "Außenanlagen, Haus und Winter",
-    text: "Wir pflegen Grünflächen, sehen nach dem Haus, räumen und streuen.",
-    services: ["gruenanlagenpflege", "hausmeisterservice", "winterdienst", "entruempelung"],
-    foto: "gruenpflege",
-  },
+  { slug: "treppenhausreinigung", scene: "objekt-treppenhaus", blick: "46%" },
+  { slug: "fenster-glasreinigung", scene: "objekt-fenster", blick: "38%" },
+  { slug: "grundreinigung", scene: "objekt-grund", blick: "46%" },
+  { slug: "gruenanlagenpflege", scene: "objekt-gruen", blick: "56%" },
+  { slug: "hausmeisterservice", scene: "objekt-hausmeister", blick: "40%" },
+  { slug: "raffstore-lamellenreinigung", scene: "objekt-lamellen", blick: "36%" },
+  { slug: "fassadenreinigung", scene: "objekt-fassade", blick: "47%" },
+  { slug: "entruempelung", scene: "objekt-raeumen", blick: "34%" },
 ];
 
 export function Angebot() {
   return (
     <section className="abschnitt" aria-labelledby="leistungen">
       <div className="wrap">
-        <h2 id="leistungen" className="mb-9 lg:mb-12">
-          Unsere Leistungen
-        </h2>
-        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-3">
-          {GRUPPEN.map((g) => (
-            <div key={g.title} className="flex flex-col">
-              <h3>{g.title}</h3>
-              <p className="mt-2">{g.text}</p>
-              <ul className="zeilen linie-oben">
-                {g.services.map((slug) => {
-                  const s = getService(slug);
-                  return (
-                    <li key={slug}>
-                      <Link href={`/leistungen/${slug}`}>
-                        <span className="link">{s.title}</span>
-                        <small>{s.line}</small>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-              {g.foto ? (
-                <div className="angebot__foto">
-                  <Bild src={PHOTOS[g.foto].src} alt={PHOTOS[g.foto].alt} sizes="(min-width: 64rem) 24rem, 100vw" />
-                </div>
-              ) : null}
-            </div>
-          ))}
+        <div className="mb-8 grid gap-x-6 gap-y-4 lg:mb-12 lg:grid-cols-12 lg:items-end">
+          <h2 id="leistungen" className="type-gross lg:col-span-7">
+            Unsere Leistungen
+          </h2>
+          <p className="max-w-[30rem] lg:col-span-5 lg:col-start-8">Wählen Sie eine Leistung oder verbinden Sie mehrere. Orange zeigt, wo wir arbeiten.</p>
         </div>
+        <ul className="felder">
+          {FELDER.map(({ slug, scene, blick, mehr }) => {
+            const s = getService(slug);
+            return (
+              <li key={slug} className="feld" style={{ "--grund": grundfarbe(scene) } as CSSProperties}>
+                <div className="feld__bild">
+                  <Bild
+                    src={SCENES[scene].poster}
+                    alt=""
+                    sizes={mehr ? "(min-width: 64rem) 42rem, 100vw" : "(min-width: 64rem) 21rem, (min-width: 40rem) 50vw, 8rem"}
+                    style={{ objectPosition: `${blick} 50%` }}
+                  />
+                </div>
+                <div className="feld__text">
+                  <h3>
+                    <Link href={`/leistungen/${slug}`} className="feld__link">
+                      {s.title}
+                    </Link>
+                  </h3>
+                  <p>{s.line}.</p>
+                  {mehr ? (
+                    <p className="feld__mehr">
+                      <Satz>{mehr}</Satz>
+                    </p>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-8">
+          <Link href="/leistungen" className="link font-semibold">
+            Alle Leistungen im Überblick
+          </Link>
+        </p>
       </div>
     </section>
   );

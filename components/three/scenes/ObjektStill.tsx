@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { buildModel, type ModelBuilder } from "../kit/builder";
+import { buildModel, wallGeometry, type ModelBuilder } from "../kit/builder";
 import { drawFigure } from "../kit/figure";
 import { kitMaterials, type KitMaterials } from "../kit/materials";
 import type { SceneProps, V3 } from "../scene-types";
 import type { ObjektShot } from "../scenes";
 import ObjektScene, { config, type StillSetup } from "./ObjektScene";
-import { FLOORS, SIDEWALK } from "./objekt/layout";
+import { BODY, FLOORS, FRONT_OPENINGS, ROOF_Y, SIDEWALK } from "./objekt/layout";
 import { drawPracticeFurniture } from "./objekt/office";
 
 export { config };
@@ -86,6 +86,21 @@ function setup(shot: ObjektShot): StillSetup {
         view: { target: [1.2, 3.3, 5.2], yaw: 34, pitch: 6, distance: 34 },
         plainTower: true,
         worker: { kind: "pole", position: [-0.35, 0.1, 7.75], rotation: Math.PI + 0.2, tip: [-0.95, 5.55, 4.68] },
+      };
+    case "fassade":
+      return {
+        beat: "glas",
+        view: { target: [1.2, 4.4, 5.2], yaw: 30, pitch: 8, distance: 36 },
+        plainTower: true,
+        plainSlats: true,
+        worker: { kind: "pole", position: [1.9, 0.1, 7.75], rotation: Math.PI + 0.2, tip: [2.5, 6.75, 4.62] },
+        // Die Wandfläche über den Ladenfenstern ist orange, Fenster und Raffstores bleiben, wie sie sind.
+        extra: buildModel((b) => {
+          const unten = FLOORS[0] + 3.1;
+          const wand = wallGeometry(BODY.width, ROOF_Y - unten, 0.02, FRONT_OPENINGS.filter((o) => o.y > 3).map((o) => ({ ...o, y: o.y - unten })));
+          b.at([BODY.cx, unten, BODY.z1 + 0.025], 0, () => b.add(wand, M.orange));
+          wand.dispose();
+        }),
       };
     case "treppenhaus":
       return {

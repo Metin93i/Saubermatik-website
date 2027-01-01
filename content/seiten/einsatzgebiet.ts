@@ -18,7 +18,7 @@ export const EINSATZGEBIET: PageContent = {
   crumb: "Einsatzgebiet",
   h1: "Wo wir reinigen",
   lead:
-    "Saubermatik sitzt in Meßstetten auf der Schwäbischen Alb. Regelmäßig reinigen wir von Rottweil und Tuttlingen bis Tübingen und Sigmaringen. Für größere Aufträge kommen wir auch nach Stuttgart und an den Bodensee.",
+    "Saubermatik Reinigungsservice sitzt in Meßstetten und reinigt im Zollernalbkreis, in Rottweil und Umgebung. Regelmäßig kommen wir bis Tuttlingen, Tübingen und Sigmaringen. Für größere Aufträge fahren wir auch weiter.",
   bild: { karte: "messstetten" },
   sections: [
     {
@@ -33,7 +33,7 @@ export const EINSATZGEBIET: PageContent = {
           rows: [
             [
               "Regelmäßige Reinigung",
-              "Unterhaltsreinigung, Treppenhaus, Hausmeisterservice, Grünanlagenpflege und Winterdienst",
+              "Unterhaltsreinigung, Büro, Praxis, Treppenhaus, Hausmeisterservice und Grünanlagenpflege",
               `${namen(REGULAR_CITIES)}. Auch die Orte dazwischen.`,
             ],
             [
@@ -51,7 +51,7 @@ export const EINSATZGEBIET: PageContent = {
       blocks: [
         {
           kind: "text",
-          text: "Auf diesen Seiten steht, was wir bei Ihnen übernehmen. Für manche Städte nennen wir auch die Regeln zum Räumen und Streuen.",
+          text: "Auf diesen Seiten steht, was wir bei Ihnen übernehmen und was vor Ort gilt, zum Beispiel beim Gehweg.",
         },
         {
           kind: "links",
@@ -60,6 +60,25 @@ export const EINSATZGEBIET: PageContent = {
             title: c.name,
             line: CITY_CONTENT[c.slug].line,
           })),
+        },
+      ],
+    },
+    {
+      id: "nachbarorte",
+      title: "Auch in den Orten dazwischen",
+      blocks: [
+        {
+          kind: "text",
+          text: "Sie müssen nicht in einer Stadt wohnen. Wir kommen auch in die kleineren Orte:",
+        },
+        {
+          kind: "angaben",
+          items: [
+            { term: "Rund um Meßstetten", text: "Nusplingen, Obernheim, Straßberg, Winterlingen, Bitz und Stetten am kalten Markt" },
+            { term: "Rund um Balingen und Hechingen", text: "Geislingen, Dotternhausen, Rosenfeld, Haigerloch und Bisingen" },
+            { term: "Schömberg bei Balingen", text: "Der Ort liegt zwischen Meßstetten und Rottweil. Auch dort übernehmen wir Büros, Treppenhäuser und Fenster." },
+            { term: "Mössingen und Rottenburg", text: "Beide Städte liegen im Landkreis Tübingen. Auch dort übernehmen wir die regelmäßige Reinigung." },
+          ],
         },
       ],
     },
@@ -97,10 +116,10 @@ export const EINSATZGEBIET: PageContent = {
   related: {
     items: [
       { href: "/leistungen", title: "Alle Leistungen", line: "Zehn Leistungen für innen, außen und das ganze Jahr." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
+      { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernimmt." },
       { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten." },
     ],
   },
   cta: { title: "Wo steht Ihr Gebäude?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

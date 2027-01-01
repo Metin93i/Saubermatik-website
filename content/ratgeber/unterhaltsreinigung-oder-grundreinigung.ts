@@ -76,7 +76,7 @@ export const unterhaltOderGrund: GuideContent = {
         {
           kind: "text",
           text: [
-            "Für dieselbe Arbeit gibt es oft mehrere Namen. Die Reinigung nach dem Bauen heißt zum Beispiel Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Die RAL-Gütegemeinschaft meint mit allen drei Wörtern dasselbe. Nicht jede Firma hält sich daran.",
+            "Für dieselbe Arbeit gibt es oft mehrere Namen. Die Reinigung nach dem Bauen heißt zum Beispiel Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Nicht jede Firma meint damit dasselbe. Mehr dazu steht im Ratgeber [Bauendreinigung](/wissen/bauendreinigung).",
             "Achten Sie deshalb nicht auf den Namen. Lassen Sie sich aufschreiben, welche Arbeiten enthalten sind. Mehr dazu steht im Ratgeber [Reinigungsangebote vergleichen](/wissen/reinigungsangebote-vergleichen).",
           ],
         },

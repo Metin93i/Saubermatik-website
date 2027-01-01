@@ -1,6 +1,6 @@
 import { leistungenIn } from "@/content/gebiet";
 import type { CityContent } from "@/content/types";
-import { RAEUMREGELN, REGELN_STAND, REGEL_ZUSATZ, regelAngaben } from "./raeumregeln";
+import { REGELN_STAND } from "./raeumregeln";
 
 export const tuebingen: CityContent = {
   slug: "tuebingen",
@@ -14,8 +14,9 @@ export const tuebingen: CityContent = {
   crumb: "Tübingen",
   h1: "Gebäudereinigung in Tübingen",
   lead:
-    "Saubermatik reinigt in Tübingen Büros, Praxen, Kanzleien und Treppenhäuser, auch jede Woche. Dazu kommen Fenster, Raffstores und Grundreinigung, in der Kernstadt und in allen acht Stadtteilen.",
+    "Saubermatik Reinigungsservice reinigt in Tübingen Büros, Praxen, Kanzleien und Treppenhäuser, auch jede Woche. Dazu kommen Fenster, Fassaden und Grundreinigung, in der Kernstadt und in allen acht Stadtteilen.",
   bild: { karte: "tuebingen" },
+  bewertung: true,
   facts: [
     { term: "Wo", text: "Kernstadt und acht Stadtteile" },
     { term: "Regelmäßig", text: "Büro, Praxis, Kanzlei und Treppenhaus" },
@@ -57,7 +58,7 @@ export const tuebingen: CityContent = {
           kind: "links",
           items: [
             { href: "/leistungen/treppenhausreinigung", title: "Treppenhausreinigung", line: "Auch als Ersatz für die Kehrwoche." },
-            { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
+            { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
           ],
         },
         {
@@ -68,14 +69,12 @@ export const tuebingen: CityContent = {
       ],
     },
     {
-      id: "winter",
-      title: "Räumen und Streuen in Tübingen: Was gilt?",
+      id: "fassade",
+      title: "Fassade und Glas in Tübingen",
       blocks: [
-        { kind: "angaben", items: regelAngaben("tuebingen") },
-        { kind: "quellen", stand: REGELN_STAND, items: [RAEUMREGELN.tuebingen.quelle], zusatz: REGEL_ZUSATZ },
         {
-          kind: "hinweis",
-          text: "Die Verkehrssicherungspflicht übernehmen wir nur auf Grundlage einer klaren schriftlichen Vereinbarung. Ihre Kontroll- und Überwachungspflicht als Auftraggeber bleibt bestehen.",
+          kind: "text",
+          text: "In Tübingen reinigen wir Glasflächen und kleinere Fassaden. Auf Putz wachsen an schattigen Seiten gern Algen. Wir sehen uns die Wand an und testen zuerst an einer kleinen Stelle. Erst danach machen wir ein Angebot. Mehr dazu steht unter [Fassadenreinigung](/leistungen/fassadenreinigung).",
         },
       ],
     },
@@ -111,16 +110,16 @@ export const tuebingen: CityContent = {
     },
     {
       question: "Gelten samstags andere Räumzeiten als unter der Woche?",
-      answer: "Ja. In Tübingen muss der Gehweg montags bis freitags bis 7 Uhr frei sein, samstags bis 8 Uhr und an Sonn- und Feiertagen bis 9 Uhr.",
+      answer: "Ja. In Tübingen muss der Gehweg montags bis freitags bis 7 Uhr frei sein, samstags bis 8 Uhr und an Sonn- und Feiertagen bis 9 Uhr. Andere Städte stehen im [Ratgeber](/wissen/raeum-und-streupflicht).",
     },
   ],
   related: {
     items: [
       { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Ablauf und Kosten der regelmäßigen Reinigung." },
-      { href: "/wissen/raeum-und-streupflicht", title: "Ratgeber: Räum- und Streupflicht", line: "Zeiten und Regeln in den Städten der Region." },
+      { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Rechenbeispiel mit Marktwerten und Quellen." },
       { href: "/standorte/hechingen", title: "Gebäudereinigung in Hechingen", line: "Zwischen Tübingen und unserem Standort." },
     ],
   },
   cta: { title: "Was sollen wir uns in Tübingen ansehen?", text: "Schreiben Sie uns, um welche Räume es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

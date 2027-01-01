@@ -22,17 +22,17 @@ const RECHT: readonly Quelle[] = [
 export const raeumpflicht: GuideContent = {
   slug: "raeum-und-streupflicht",
   path: "/wissen/raeum-und-streupflicht",
-  line: "Zeiten, Breiten und Streumittel in acht Städten.",
+  line: "Zeiten, Breiten und Streumittel in neun Städten.",
   meta: {
     title: "Räumpflicht: Zeiten in Albstadt, Balingen und Hechingen",
     absoluteTitle: true,
     description:
-      "Bis wann muss der Gehweg frei sein, wie breit und womit? Für Albstadt, Balingen, Hechingen, Meßstetten, Rottweil, Sigmaringen, Tübingen und Tuttlingen.",
+      "Bis wann muss der Gehweg frei sein? Für Albstadt, Balingen, Hechingen, Meßstetten, Rottweil, Sigmaringen, Spaichingen, Tübingen und Tuttlingen.",
   },
   crumb: "Räum- und Streupflicht",
   h1: "Räum- und Streupflicht: Wer, bis wann und womit?",
   lead:
-    "Bei Schnee und Eis müssen meist die Anlieger den Gehweg vor dem Haus frei machen. In den acht Städten auf dieser Seite muss er montags bis freitags bis 7 Uhr geräumt und gestreut sein. An Sonn- und Feiertagen haben Sie etwas länger Zeit. Salz ist meist nur in Ausnahmen erlaubt.",
+    "Bei Schnee und Eis müssen meist die Anlieger den Gehweg vor dem Haus frei machen. In den neun Städten auf dieser Seite muss er montags bis freitags bis 7 Uhr geräumt und gestreut sein. An Sonn- und Feiertagen haben Sie etwas länger Zeit. Salz ist meist nur in Ausnahmen erlaubt.",
   bild: { scene: "objekt-winter" },
   sections: [
     {
@@ -78,7 +78,7 @@ export const raeumpflicht: GuideContent = {
           items: [
             { term: "Eigentümer", text: "Liegt Ihr Grundstück an der Straße, sind Sie Anlieger." },
             { term: "Mieter und Pächter", text: "Die Satzung kann auch sie verpflichten." },
-            { term: "Ein Gehweg", text: "Gibt es nur auf einer Straßenseite einen Gehweg, darf die Stadt die Pflicht auf diese Seite beschränken. In Albstadt, Hechingen, Meßstetten, Tübingen und Tuttlingen ist das so. In anderen Städten hilft ein Blick in die Satzung." },
+            { term: "Ein Gehweg", text: "Gibt es nur auf einer Straßenseite einen Gehweg, darf die Stadt die Pflicht auf diese Seite beschränken. In Albstadt, Hechingen, Meßstetten, Spaichingen, Tübingen und Tuttlingen ist das so. In anderen Städten hilft ein Blick in die Satzung." },
             { term: "Kein Gehweg", text: "Dann ist oft ein Streifen am Rand der Fahrbahn zu räumen. In Albstadt und Rottweil ist er 1 Meter breit, in Hechingen 2 Meter." },
             { term: "Streifen dazwischen", text: "Auch wenn ein unbebauter Streifen der Stadt dazwischenliegt, können Sie Anlieger sein. Das gilt in der Regel bis 10 Meter Abstand." },
           ],
@@ -210,5 +210,5 @@ export const raeumpflicht: GuideContent = {
     ],
   },
   cta: { title: "Welche Wege sollen wir frei halten?", text: "Nennen Sie uns Adresse und Flächen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };
