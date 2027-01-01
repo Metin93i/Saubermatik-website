@@ -15,7 +15,6 @@ import { SECUREOPS } from "@/content/seiten/secureops";
 import { UEBER_UNS } from "@/content/seiten/ueber-uns";
 import { STARTSEITE_STAND } from "@/content/startseite";
 import { AUDIENCES } from "@/lib/config/audiences";
-import { RAEUMREGELN } from "@/content/orte/raeumregeln";
 import { CITY_PAGES } from "@/lib/config/cities";
 import { SERVICES } from "@/lib/config/services";
 
@@ -48,7 +47,7 @@ export const SEITEN = {
     ...CITY_PAGES.map((c) => ({
       path: CITY_CONTENT[c.slug].path,
       name: CITY_CONTENT[c.slug].h1,
-      line: c.slug in RAEUMREGELN ? `Unsere Leistungen in ${c.name} und Regeln der Stadt, zum Beispiel zum Räumen und Streuen.` : `Unsere Leistungen in ${c.name}.`,
+      line: CITY_CONTENT[c.slug].meta.description,
       updatedAt: CITY_CONTENT[c.slug].updatedAt,
     })),
   ],

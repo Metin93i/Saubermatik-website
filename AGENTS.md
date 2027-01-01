@@ -34,10 +34,14 @@
 
 - Firmenname ist **„Saubermatik Reinigungsservice“**, nie „Gebäudereinigung“ als Name.
 - In Werbetexten kein Name des Inhabers und kein „Inhaber“. Impressum, Datenschutz und Mail-Signatur behalten den Namen.
+- Keine Aussagen über Ansprechpartner, feste Personen oder „kein Callcenter“ (Stand 01.01.2027).
+- Winterdienst nicht bewerben (Wunsch des Inhabers, 01.01.2027). Er hat eine eigene Seite und steht in den Listen am Ende. In Bildern und Beispielen steht stattdessen Grünpflege.
 - Alle Leistungen gleichwertig. Unterhaltsreinigung steht zuerst. Raffstore ist keine Spezialität. Bei Fassade keine große Erfahrung behaupten.
 - Portal-Bilder nur mit erfundenen Daten.
 
 - Keine erfundenen Bewertungen, Sterne, Zahlen oder Testimonials.
+- Marktpreise nur mit Quelle und mit dem Satz, dass es kein Preis von Saubermatik ist.
+- Jede Seite beantwortet im ersten Satz, worum es geht. Dort steht der volle Firmenname oder die Antwort auf die Frage im Titel. Der Einstieg hat höchstens etwa 220 Zeichen, bei Ratgebern 350.
 - JSON-LD nur für sichtbar Vorhandenes und Wahres (keine Fake-`aggregateRating`).
 - Firmenspezifische Angaben (Preise, interne Daten) als **`[INTERN]`**-Platzhalter lassen.
 
@@ -78,10 +82,14 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 ### Schrift und Aufbau
 
-- Eine Schrift: **Archivo**, selbst gehostet in `app/fonts`. Überschriften sind breit und kräftig, auf dem Handy schmaler.
+- Eine Schrift: **Archivo**, selbst gehostet in `app/fonts`. Überschriften sind breit und kräftig, auf dem Handy schmaler. `type-kapitel` ist die größte Stufe unter dem H1, höchstens zweimal je Seite.
+- Felder und Fotos im Text haben runde Ecken (`--radius-feld`). Bilder, die bis an den Rand laufen, haben keine.
+- Die Seite bleibt immer hell (`color-scheme: only light`).
 - Keine Großbuchstaben als Stilmittel. „Meßstetten“ würde sonst zu „MESSSTETTEN“.
 - Keine kleinen Zeilen über Überschriften (Ausnahme laut Auftrag: die Ortszeile auf der Startseite), keine Symbole neben Leistungen, keine Pfeile hinter Links, keine gleichförmigen Kartenraster.
 - Überschrift links, Inhalt rechts. Im Seitenkopf steht der Text links und ein Bildfenster rechts.
+- Startseite unter dem Film: Leistungen als Felder in verschiedenen Größen mit Bildern des Modells, danach „Privat oder Betrieb“, echte Fotos, drei Schritte mit großen Ziffern, ein dunkles Kurzprofil, SecureOps, Karte, Fragen. Große Ziffern gibt es nur dort.
+- Jede Seite endet mit dem orangen Abschluss (`Abschluss.tsx`): links die Frage, rechts ein echtes Foto mit schräger Kante wie beim Abzieher. Die schräge Kante gibt es sonst nirgends. Steht dasselbe Foto schon oben, bekommt der Abschluss ein anderes oder keines.
 - Lange Wörter dürfen in Überschriften nicht umbrechen. Nach einer Änderung an Größe oder Spalte bei 320, 1024 und 1920 Pixeln prüfen, zum Beispiel mit „Treppenhausreinigung“.
 - Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt **„Angebot anfragen“**. Ausnahmen laut Auftrag vom 27.12.2026: Startseite und die Ortsseiten Rottweil, Balingen, Albstadt beginnen mit „Jetzt anrufen“, die Raffstore-Seite hat „Preis für meine Raffstore anfragen“, Hausverwaltungen „Besichtigung vereinbaren“.
 

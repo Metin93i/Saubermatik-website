@@ -1,6 +1,6 @@
 # Architektur der Website
 
-Stand: 2026-12-23. Beschreibt die Technik hinter der neuen Gestaltung. Was auf den Seiten steht, zeigt `docs/AUDIT-WEBSEITE.md`. Regeln für Farben, Schrift, 3D und Bewegung stehen in `AGENTS.md` unter „Gestaltung“.
+Stand: 2027-01-01. Beschreibt die Technik hinter der neuen Gestaltung. Was auf den Seiten steht, zeigt `docs/AUDIT-WEBSEITE.md`. Regeln für Farben, Schrift, 3D und Bewegung stehen in `AGENTS.md` unter „Gestaltung“.
 
 ## Kurz gesagt
 
@@ -15,8 +15,8 @@ Stand: 2026-12-23. Beschreibt die Technik hinter der neuen Gestaltung. Was auf d
 |--------|--------|
 | `app/` | Adressen der Website. Eine Seitendatei holt nur den passenden Inhalt und gibt ihn an einen Baustein. Dazu Stile und Schrift. |
 | `content/` | Alle Texte: `leistungen/`, `branchen/`, `orte/`, `ratgeber/`, `seiten/` und die Startseite. `gebiet.ts` baut die Listen der Orte und Leistungen. |
-| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Bildband, Schaufenster, Tabelle, Schritte, Fragen, Karte. |
-| `components/home/` | Startseite mit dem Rundgang am Gebäude. |
+| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Bildband, Schaufenster, Bereiche, Tabelle, Schritte, Fragen, Karte, Abschluss. |
+| `components/home/` | Startseite: Film, Leistungen, Privat oder Betrieb, Fotos, Ablauf, Kurzprofil. |
 | `components/three/` | 3D-Modelle, Bühne und das Verzeichnis aller Ansichten (`scenes.ts`). |
 | `components/anfrage/` | Formulare: Angebot, Rückruf, Bewerbung. |
 | `components/secureops/` | Beispielansicht des Kundenportals zum Ausprobieren. |
@@ -36,6 +36,9 @@ Besonderheiten:
 - Hat eine Linkliste zu jedem Eintrag ein Bild, zeigt sie automatisch das Schaufenster (`Schaufenster.tsx`).
 - `layout: "breit"` stellt die Überschrift über den Inhalt. `knopf: true` setzt „Angebot anfragen“ unter die Überschrift. Das gibt es nur dort, wo es um Preis oder Angebot geht.
 - `danach` zeigt nach einem Abschnitt ein Bild über die volle Breite (`Bildband.tsx`). Höchstens eines je Seite.
+- Der Block `bereiche` stellt Leistungen als Liste neben ein Foto. Die Ortsseiten nutzen ihn.
+- `bewertung: true` zeigt im Seitenkopf die Zeile zu den Bewertungen bei Google. Zahl und Tag stehen an einer Stelle in `lib/config/site.ts`.
+- `cta.photo` wählt das Foto im orangen Abschluss. Ohne Angabe ist es die Grünpflege, `false` lässt es weg.
 - Seiten zu Leistungen und Branchen bekommen am Ende von selbst die Liste der Orte. Sie passt zu `areaServed` in den strukturierten Daten.
 - Ratgeber haben oben ein Verzeichnis ihrer Abschnitte (`Verzeichnis.tsx`).
 - Weiße und graue Abschnitte wechseln sich von selbst ab, auch bei den Fragen und bei „Passt dazu“.

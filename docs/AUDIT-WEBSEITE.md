@@ -1,6 +1,6 @@
 # IST-Stand der Website
 
-**Stand:** 2026-12-23, Branch `claude/sweet-dirac-cgtxav` (neue Gestaltung, noch nicht live)
+**Stand:** 2027-01-01, neue Gestaltung, noch nicht live (PR 28)
 **Zweck:** Zeigt, was die Website heute enthält, ohne dass man den Code lesen muss. Bei jeder Änderung an Seiten, Titeln oder Abläufen nachführen.
 **Früherer Stand:** Die Fassung vor dem Umbau steht in der Git-Historie dieser Datei.
 
@@ -10,7 +10,7 @@
 |-------|-------|
 | Technik | Next.js 16.5.3, React 19.2.4, TypeScript 5, Tailwind CSS 4, npm |
 | Schrift | Archivo, selbst gehostet (`app/fonts`) |
-| 3D | three 0.188.0 und @react-three/fiber 9.8.2, nur auf `/` und `/leistungen/raffstore-lamellenreinigung` |
+| 3D | three 0.188.0 und @react-three/fiber 9.8.2, nur auf `/leistungen/raffstore-lamellenreinigung`. Auf `/` läuft oben der Film. |
 | E-Mail | Resend 6 |
 | Seiten in der Sitemap | 39 |
 | Fertig gebaut | alle Seiten bis auf `/kontakt/danke` |
@@ -77,7 +77,7 @@ Dazu kommen Seiten außerhalb der Sitemap:
 ### Weggefallen und weitergeleitet
 
 - 160 Seiten „Leistung in Stadt“ (`/standorte/<stadt>/<leistung>`). Die Texte waren fast gleich. Sie leiten auf die passende Leistung oder den Ort weiter.
-- Seiten für Orte ohne eigene Angaben, zum Beispiel Burladingen oder Stuttgart. Diese Orte stehen jetzt in der Übersicht `/standorte`.
+- Seiten für Orte ohne eigene Angaben: Mössingen, Rottenburg und Schömberg leiten auf `/standorte#nachbarorte`, die Orte weiter weg (zum Beispiel Stuttgart) auf `/standorte#projekte`. Burladingen und Spaichingen haben seit dem 01.01.2027 wieder eine eigene Seite, weil sie bei Google schon gesehen werden und es eigene Angaben gibt.
 - `/expertise` und die früheren Lexikon-Seiten. Sie leiten auf passende Seiten weiter.
 - Alle Regeln stehen in `lib/seo/redirects.ts`.
 
@@ -100,15 +100,16 @@ Jede Leistungs- und Branchenseite nennt am Ende die Orte, in denen es die Leistu
 
 ## D · Kernaussagen
 
-- Inhabergeführt, aus Meßstetten. Ansprechpartner ist der Inhaber persönlich.
+- Reinigungsfirma aus Meßstetten. Aussagen zu Ansprechpartnern gibt es nicht mehr (01.01.2027).
 - Besichtigung und Angebot sind kostenlos und unverbindlich.
 - Antwort in der Regel innerhalb eines Werktags. Erreichbar Montag bis Samstag, 08:00 bis 22:00 Uhr.
 - Vertretung und Kapazität werden vor Beginn schriftlich geregelt.
-- Raffstore: jede Lamelle einzeln, weiche Bürsten, entmineralisiertes Wasser, kein Hochdruck.
+- Raffstore: weiche Bürsten, entmineralisiertes Wasser, kein Hochdruck. Die Bürste erfasst mehrere Lamellen auf einmal.
 - Höhenarbeit geschult nach DGUV 112-198/199. Mitglied der Handwerkskammer Reutlingen.
-- SecureOps ist das Kundenportal mit drei Funktionen: Melde-QR, Anfragen mit Status, Dokumente. Es gehört zur Reinigung und ist keine Software zum Kauf.
+- SecureOps ist das Kundenportal mit zwei Funktionen: Melde-QR und Meldungen mit Status. Es gehört zur Reinigung und ist keine Software zum Kauf.
 - Privathaushalte: Fenster, Raffstores, Grundreinigung und Entrümpelung. Garten, Winterdienst und eine Haushaltshilfe stehen dort nicht (siehe G, Punkt 8).
-- Keine Preise, keine Bewertungen, keine Referenzen, keine Kundenzahlen.
+- Keine eigenen Preise, keine Referenzen, keine Kundenzahlen. Marktwerte stehen nur mit Quelle da (RAL-Richtwerte, Betriebskostenspiegel des Mieterbunds, CleanCalc) und mit dem Hinweis, dass es keine Preise von Saubermatik sind.
+- Bewertungen: nur die Zeile „30 Bewertungen bei Google, alle mit 5 Sternen“ mit Tag und Link. Zahl und Tag stehen in `lib/config/site.ts` und müssen von Hand nachgeführt werden. In den strukturierten Daten stehen sie nicht.
 
 Orte: 13 Orte mit regelmäßiger Reinigung und vier Orte nur für größere Aufträge (Reutlingen, Villingen-Schwenningen, Überlingen, Stuttgart). Quelle: `lib/config/cities.ts`.
 
@@ -136,7 +137,7 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 ### Angaben zum Betrieb
 
 1. **Zeiten:** Stimmt Montag bis Samstag, 08:00 bis 22:00 Uhr?
-2. **Wer kommt?** Reinigt der Inhaber selbst oder kommen auch andere Personen? Sind es immer dieselben? Kunden fragen das. Bisher steht dazu nichts auf der Seite.
+2. **Wer kommt?** Erledigt am 01.01.2027: Dazu steht nichts auf der Seite.
 3. **Versicherung:** Darf „Betriebshaftpflicht bis 10 Mio. Euro, Nachweis auf Anfrage“ wieder auf die Seite? Der Satz fehlt, bis ein Nachweis vorliegt.
 4. **Reichweite:** Stimmen größere Aufträge bis Stuttgart und an den Bodensee? Der Absatz dazu auf `/standorte` ist unverändert übernommen. Er ließe sich einfacher schreiben.
 5. **Winterdienst:** Gibt es ihn in allen 13 Orten, auch in Tübingen? Und auch an Sonn- und Feiertagen?
@@ -150,7 +151,7 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 ### Vertrauen
 
 12. **Fotos:** Vier bis sechs eigene Fotos helfen am meisten. Gut sind: der Inhaber von vorn an einem Objekt, ein Raffstore vorher und nachher, ein Treppenhaus, die Ausrüstung. Wer zu sehen ist, muss zustimmen.
-13. **Bewertungen:** Gibt es ein Google-Unternehmensprofil mit echten Bewertungen?
+13. **Bewertungen:** Die Zeile nennt 30 Bewertungen, Stand 27.12.2026. Vor dem Start und danach etwa jeden Monat prüfen.
 14. **E-Mail-Adresse:** Sie steht nur im Impressum und im Datenschutz. Soll sie auch auf die Kontaktseite? Dann muss jemand das Postfach täglich lesen.
 
 ### Technik und Recht
@@ -160,7 +161,17 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 17. **Kundenportal:** Die Anmeldung ist nicht verlinkt. Welche Adresse soll dort stehen?
 18. **Klicks zählen:** „Anrufen“ und „WhatsApp“ werden nicht gezählt. Die Seite verspricht „keine Statistik“.
 
+### Vor dem Start
+
+19. **Büro-Kosten:** Das Rechenbeispiel in `/wissen/kosten-bueroreinigung` einmal mit eigenen Angeboten vergleichen. Liegen sie weit daneben, das Beispiel ändern.
+20. **Burladingen und Spaichingen:** Stimmen die Leistungen auf beiden Seiten? Die Satzung von Spaichingen ist von 1990. Ein Anruf bei der Stadt klärt, ob sie noch gilt.
+21. **Google Search Console:** Beim Start die Sitemap einreichen. Danach prüfen, ob die Website dort für die KI-Funktionen der Suche eingeschlossen ist.
+22. **Fotos:** Es fehlen eigene Fotos von Büro, Treppenhaus, Praxis und einer Hecke vorher und nachher. Sie helfen mehr als jeder weitere Text.
+
 ### Regelmäßig prüfen
+
+- **Bei einer Tarifeinigung im Gebäudereiniger-Handwerk:** 15,00 und 25,50 Euro in `content/ratgeber/kosten-bueroreinigung.ts`. Bis Dezember 2026 gab es für 2027 keinen neuen Tarif.
+- **Jeden Herbst:** neuer Betriebskostenspiegel des Mieterbunds (0,21 und 0,15 Euro) in den Ratgebern und bei Hausmeisterservice, Treppenhaus und Grünanlagen.
 
 - **Vor jedem Winter:** Winterregeln und Satzungen in `content/orte/raeumregeln.ts`.
 - **Im Januar 2027:** Steuerbonus nach § 35a EStG (`content/ratgeber/kosten-treppenhausreinigung.ts`, `content/branchen/privathaushalte.ts`) und die Angaben zur Abfallentsorgung in Tübingen und Tuttlingen (`content/orte/`). Dort gelten ab Januar neue Regeln.

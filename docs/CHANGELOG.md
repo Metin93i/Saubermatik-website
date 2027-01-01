@@ -1,3 +1,8 @@
+2027-01-01 · ki-suche · Jede Seite beginnt mit der Antwort und dem Firmennamen; Leistungs- und Branchenseiten sagen klarer, was dazugehört, was den Preis bestimmt und wo wir arbeiten; Marktwerte nur mit Quelle
+2027-01-01 · ortsseiten · Zehn Ortsseiten mit eigenen Angaben überarbeitet, neu sind Burladingen und Spaichingen; kleinere Orte stehen auf /standorte, alte Adressen leiten dorthin
+2027-01-01 · ratgeber · Vier neue Ratgeber: Kosten der Büroreinigung, Kehrwoche, Bauendreinigung, Reinigungsfirma wechseln; Kosten im Treppenhaus mit Durchschnitt des Mieterbunds
+2027-01-01 · design · Startseite unter dem Film neu (Leistungen als Felder, Privat oder Betrieb, dunkles Kurzprofil, große Ziffern), größere Schrift, Abschluss mit echtem Foto auf jeder Seite
+2027-01-01 · inhaber-wunsch · Keine Aussagen mehr zu Ansprechpartnern, Winterdienst nicht mehr beworben und durch Grünpflege ersetzt
 2026-12-24 · bedienung · Das aufgeklappte Menü „Leistungen“ bleibt zu, wenn jemand mit der Zurück-Taste auf die Seite davor kommt
 2026-12-24 · anfrage · Kein Klick bricht mehr den Weg zur Dankeseite ab; eine Fehlermeldung, die das offene Menü verdeckt hat, kommt beim Weitergehen noch einmal ins Bild
 2026-12-23 · bedienung · Die Zurück-Taste stimmt auch nach einem Sprung auf derselben Seite, zum Beispiel aus dem Verzeichnis eines Ratgebers; die Fehlerseite steht immer oben im Bild und führt zu einer angefangenen Anfrage zurück
