@@ -43,6 +43,13 @@ const portal = ["portal-qr-meldung-handy", "portal-meldungsliste-handy", "portal
   ...FOTOS,
   qualitaet: 70,
 }));
+/** Mit KI erstellte Bilder für den Film oben auf der Startseite. Im Film steht der Hinweis dazu. */
+const ki = ["ki-buero", "ki-fenster", "ki-garten", "ki-winter"].map((n) => ({
+  src: `/images/${n}.jpg`,
+  avif: [640, 960, 1280],
+  webp: 1280,
+  qualitaet: 58,
+}));
 
 await mkdir(OUT, { recursive: true });
 const vorhanden = new Set(await readdir(OUT));
@@ -55,7 +62,7 @@ async function sichern(datei, bild) {
 }
 
 const liste = {};
-for (const { src, schnitt, avif, webp, qualitaet } of [...modelle, ...fotos, ...portal]) {
+for (const { src, schnitt, avif, webp, qualitaet } of [...modelle, ...fotos, ...portal, ...ki]) {
   const original = await readFile(path.join(ROOT, "public", src));
   const quelle = schnitt ? await sharp(original).extract(schnitt).png().toBuffer() : original;
   const { width, height } = await sharp(quelle).metadata();

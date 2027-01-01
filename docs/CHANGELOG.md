@@ -68,3 +68,4 @@
 2026-12-28 · privatkunden · Abschnitt „Auch für Ihr Zuhause“ auf der Startseite, Privatleute zuerst genannt, Menü „Für wen“
 2026-12-28 · inhaber-wunsch · Name aus den Werbetexten, Leistungen gleichwertig, Firmenname Reinigungsservice, Modell scrollt nicht mehr mit, Formular auf einer Seite
 2026-12-30 · ortsseiten · eigene Seite Meßstetten, Büro und Fenster auf den Ortsseiten zuerst, dort alle Leistungen genannt
+2027-01-01 · startfilm · großer Film oben mit vier Kapiteln, vorerst KI-Standbilder mit sichtbarem Hinweis, ersetzt das Gebäudemodell auf der Startseite

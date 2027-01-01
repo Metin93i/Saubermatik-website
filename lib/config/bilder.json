@@ -345,5 +345,49 @@
       1600
     ],
     "webp": 1024
+  },
+  "/images/ki-buero.jpg": {
+    "name": "ki-buero-d64f7cf0",
+    "width": 1280,
+    "height": 720,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
+  },
+  "/images/ki-fenster.jpg": {
+    "name": "ki-fenster-df3ffb52",
+    "width": 1280,
+    "height": 720,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
+  },
+  "/images/ki-garten.jpg": {
+    "name": "ki-garten-fb7df9fb",
+    "width": 1280,
+    "height": 720,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
+  },
+  "/images/ki-winter.jpg": {
+    "name": "ki-winter-eb154403",
+    "width": 1280,
+    "height": 720,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
   }
 }

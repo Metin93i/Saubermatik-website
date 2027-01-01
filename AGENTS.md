@@ -87,7 +87,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 ### 3D und Bewegung
 
-- **Genau zwei bewegte Modelle:** das Gebäude auf der Startseite und der Raffstore auf der Raffstore-Seite. Alle anderen Seiten zeigen Standbilder desselben Gebäudes, ein echtes Foto oder die Karte. Formulare bekommen kein 3D.
+- **Bewegt:** der Film oben auf der Startseite und das Raffstore-Modell auf der Raffstore-Seite. Alle anderen Seiten zeigen Standbilder desselben Gebäudes, ein echtes Foto oder die Karte. Formulare bekommen kein 3D.
 - Das Modell ist weiß und grau. Orange ist nur die Stelle, an der gearbeitet wird. In jedem Bild ist höchstens eine Person zu sehen.
 - Ohne WebGL, bei wenig Leistung und bei „weniger Bewegung“ bleibt das Standbild stehen.
 - Bewegung läuft über CSS, ohne Animationsbibliothek. Alles ist auch ohne Animation sichtbar und nur innerhalb von `prefers-reduced-motion: no-preference` bewegt.
@@ -95,7 +95,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 ### Bilder
 
-- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos.
+- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er ist mit KI erstellt und trägt sichtbar den Hinweis dazu.
 - Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.
 
 ### Nach jeder Änderung an der Oberfläche
