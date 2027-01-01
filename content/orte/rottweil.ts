@@ -28,9 +28,9 @@ export const rottweil: CityContent = {
           photo: "glasStange",
           position: "50% 40%",
           items: [
-            { title: "Büros und Praxen", text: "Büros und Praxen in Rottweil reinigen wir nach einem festen Plan. Tage und Uhrzeiten sprechen wir mit Ihnen ab. In Praxen richten wir uns nach Ihrem Hygieneplan. Mehr dazu: [Büroreinigung](/zielgruppen/buero-gewerbe) und [Kosten einer Büroreinigung](/wissen/kosten-bueroreinigung)." },
-            { title: "Treppenhäuser", text: "[Hausverwaltungen](/zielgruppen/hausverwaltungen) und Vermieter bekommen feste Termine und eine schriftliche Liste der Arbeiten. Auf Wunsch schreiben wir auf, was wann erledigt wurde." },
-            { title: "Fenster", text: "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne." },
+            { title: "Büroreinigung in Rottweil", text: "Saubermatik Reinigungsservice reinigt Büros und Praxen in Rottweil nach einem festen Plan. Tage und Uhrzeiten sprechen wir mit Ihnen ab. In Praxen richten wir uns nach Ihrem Hygieneplan. Mehr dazu: [Büroreinigung](/zielgruppen/buero-gewerbe) und [Kosten einer Büroreinigung](/wissen/kosten-bueroreinigung)." },
+            { title: "Treppenhausreinigung in Rottweil", text: "[Hausverwaltungen](/zielgruppen/hausverwaltungen) und Vermieter bekommen feste Termine und eine schriftliche Liste der Arbeiten. Auf Wunsch schreiben wir auf, was wann erledigt wurde." },
+            { title: "Fensterreinigung in Rottweil", text: "Wir reinigen [Fenster](/leistungen/fenster-glasreinigung) innen und außen, auf Wunsch auch die Rahmen. Außen nutzen wir oft eine lange Stange mit Bürste und entmineralisiertem Wasser. So brauchen wir an vielen Gebäuden keine Hebebühne." },
             { title: "Raffstore", text: "[Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall vor Ihren Fenstern. Wir reinigen sie mit weichen Bürsten und reinem Wasser, ohne Hochdruck." },
             { title: "Kernstadt und Ortschaften", text: "Wir kommen in die Kernstadt und nach Feckenhausen, Göllsdorf, Hausen, Neufra, Neukirch und Zepfenhan. Zwischen Meßstetten und Rottweil liegt Schömberg. Auch dort reinigen wir." },
           ],

@@ -99,6 +99,14 @@ export const ARBEITSWEISE: PageContent = {
   ],
   faq: [
     {
+      question: "Bleibt die Qualität auch nach den ersten Wochen gut?",
+      answer: "Dafür gibt es den Plan und die eigene Kontrolle. Wir prüfen unsere Arbeit auch im laufenden Betrieb. Passt etwas nicht, bessern wir nach und ändern den Ablauf, wenn es öfter vorkommt.",
+    },
+    {
+      question: "Was ist im Preis enthalten und was kostet extra?",
+      answer: "Das steht im schriftlichen Angebot: was wir tun, wie oft und was es kostet. Dort steht auch, was nach Verbrauch abgerechnet wird, zum Beispiel Seife und Papier.",
+    },
+    {
       question: "Geben Sie eine Garantie auf das Ergebnis?",
       answer: "Nein, eine Garantiezusage geben wir nicht. Wir prüfen unsere Arbeit selbst und bessern nach, wenn etwas nicht passt.",
     },

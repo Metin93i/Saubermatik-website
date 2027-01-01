@@ -29,9 +29,9 @@ export const albstadt: CityContent = {
           photo: "glasStange",
           position: "50% 40%",
           items: [
-            { title: "Büro, Laden und Praxis", text: "In Albstadt reinigen wir [Büros und Läden](/zielgruppen/buero-gewerbe) regelmäßig nach einem festen Plan, meist früh morgens oder nach Feierabend. In [Praxen](/zielgruppen/praxen-gesundheitswesen) gilt Ihr Hygieneplan. Was wir übernehmen und was bei Ihrem Team bleibt, schreiben wir vorher auf." },
+            { title: "Büroreinigung in Albstadt", text: "In Albstadt reinigen wir [Büros und Läden](/zielgruppen/buero-gewerbe) regelmäßig nach einem festen Plan, meist früh morgens oder nach Feierabend. In [Praxen](/zielgruppen/praxen-gesundheitswesen) gilt Ihr Hygieneplan. Was wir übernehmen und was bei Ihrem Team bleibt, schreiben wir vorher auf." },
             { title: "Treppenhausreinigung in Albstadt", text: "Für [Hausverwaltungen](/zielgruppen/hausverwaltungen), Vermieter und Eigentümergemeinschaften reinigen wir an festen Tagen Eingang, Stufen, Geländer und Podeste. Soll die Firma die Kehrwoche ablösen? Was dabei gilt, steht im [Ratgeber zur Kehrwoche](/wissen/kehrwoche)." },
-            { title: "Fenster", text: "Wir putzen [Fenster](/leistungen/fenster-glasreinigung) an Wohnhäusern, Büros und Läden, auf Wunsch mit Rahmen. An vielen Gebäuden arbeiten wir vom Boden aus mit einer langen Stange und reinem Wasser." },
+            { title: "Fensterreinigung in Albstadt", text: "Wir putzen [Fenster](/leistungen/fenster-glasreinigung) an Wohnhäusern, Büros und Läden, auf Wunsch mit Rahmen. An vielen Gebäuden arbeiten wir vom Boden aus mit einer langen Stange und reinem Wasser." },
             { title: "Raffstore", text: "[Raffstore](/leistungen/raffstore-lamellenreinigung) und andere Außenjalousien reinigen wir mit weichen Bürsten, ohne Hochdruck. Vorher schauen wir nach sichtbaren Schäden." },
             { title: "Alle neun Stadtteile", text: "Wir kommen nach Burgfelden, Ebingen, Laufen, Lautlingen, Margrethausen, Onstmettingen, Pfeffingen, Tailfingen und Truchtelfingen. Lautlingen, Laufen und Ebingen liegen direkt neben Meßstetten." },
           ],

@@ -6,12 +6,13 @@ export const fenster: ServiceContent = {
   serviceType: "Fensterreinigung und Glasreinigung",
   wo: "Wo reinigen wir Fenster und Glas?",
   meta: {
-    title: "Fenster- und Glasreinigung im Zollernalbkreis",
+    title: "Fensterreinigung und Glasreinigung im Zollernalbkreis",
+    absoluteTitle: true,
     description:
       "Fenster putzen lassen im Zollernalbkreis: außen mit Teleskopstange und Reinwasser, innen von Hand. Für Firmen und Privathäuser. Angebot kostenlos.",
   },
   crumb: "Fenster- und Glasreinigung",
-  h1: "Fenster- und Glasreinigung",
+  h1: "Fensterreinigung und Glasreinigung",
   lead:
     "Saubermatik Reinigungsservice reinigt Fenster, Schaufenster und Glasfassaden im Zollernalbkreis, in Rottweil und Umgebung, für Firmen und Privathäuser. Außen arbeiten wir oft vom Boden aus mit Teleskopstange und reinem Wasser.",
   bild: { scene: "objekt-fenster" },

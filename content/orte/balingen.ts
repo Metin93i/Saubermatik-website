@@ -29,9 +29,10 @@ export const balingen: CityContent = {
           photo: "glasfassade",
           position: "50% 30%",
           items: [
-            { title: "Büro und Praxis", text: "Für Ihr Büro oder Ihre Praxis in Balingen legen wir gemeinsam fest, welche Räume wie oft gereinigt werden. Das steht in einer schriftlichen Liste. So wissen beide Seiten, was zur [Unterhaltsreinigung](/leistungen/unterhaltsreinigung) gehört. In Praxen richten wir uns nach Ihrem Hygieneplan." },
-            { title: "Treppenhaus", text: "Wir reinigen Eingänge, Stufen und Geländer in Balinger Wohnhäusern an festen Tagen. Auf Wunsch halten wir fest, was wann erledigt wurde. Mehr dazu steht auf der Seite für [Hausverwaltungen](/zielgruppen/hausverwaltungen)." },
-            { title: "Fenster und Raffstore", text: "[Fenster](/leistungen/fenster-glasreinigung) reinigen wir innen und außen. [Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser. Beides machen wir auch für Privatleute." },
+            { title: "Büroreinigung in Balingen", text: "Für Ihr [Büro](/zielgruppen/buero-gewerbe) oder Ihre [Praxis](/zielgruppen/praxen-gesundheitswesen) legen wir gemeinsam fest, welche Räume wie oft gereinigt werden. Das steht in einer schriftlichen Liste. So wissen beide Seiten, was zur [Unterhaltsreinigung](/leistungen/unterhaltsreinigung) gehört. In Praxen richten wir uns nach Ihrem Hygieneplan." },
+            { title: "Treppenhausreinigung in Balingen", text: "Wir reinigen Eingänge, Stufen und Geländer in Balinger Wohnhäusern an festen Tagen. Auf Wunsch halten wir fest, was wann erledigt wurde. Mehr dazu steht auf der Seite für [Hausverwaltungen](/zielgruppen/hausverwaltungen)." },
+            { title: "Fensterreinigung in Balingen", text: "[Fenster](/leistungen/fenster-glasreinigung) reinigen wir innen und außen, auf Wunsch mit Rahmen. Wir kommen zu Firmen und zu [Privatleuten](/zielgruppen/privathaushalte)." },
+            { title: "Raffstore", text: "[Raffstore](/leistungen/raffstore-lamellenreinigung) sind die Außenjalousien aus Metall. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, auch am Privathaus." },
           ],
         },
       ],

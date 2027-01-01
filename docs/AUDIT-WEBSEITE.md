@@ -28,7 +28,7 @@ Titel und H1 wörtlich aus der gebauten Seite. „Daten“ nennt die strukturier
 | `/` | Gebäudereinigung Meßstetten & Zollernalbkreis \| Saubermatik | Büro, Fenster und Treppenhaus reinigen lassen. | 835 | FAQPage |
 | `/leistungen` | Gebäudereinigung: Alle Leistungen im Überblick \| Saubermatik | Reinigung innen, außen und rund ums Haus | 299 | BreadcrumbList, FAQPage |
 | `/leistungen/unterhaltsreinigung` | Unterhaltsreinigung im Zollernalbkreis \| Saubermatik | Unterhaltsreinigung | 817 | BreadcrumbList, Service, FAQPage |
-| `/leistungen/fenster-glasreinigung` | Fenster- und Glasreinigung im Zollernalbkreis \| Saubermatik | Fenster- und Glasreinigung | 837 | BreadcrumbList, Service, FAQPage |
+| `/leistungen/fenster-glasreinigung` | Fensterreinigung und Glasreinigung im Zollernalbkreis | Fensterreinigung und Glasreinigung | 837 | BreadcrumbList, Service, FAQPage |
 | `/leistungen/raffstore-lamellenreinigung` | Raffstore und Außenjalousien reinigen lassen \| Saubermatik | Raffstore reinigen lassen | 1016 | BreadcrumbList, Service, FAQPage |
 | `/leistungen/grundreinigung` | Grund- und Bauendreinigung im Zollernalbkreis \| Saubermatik | Grundreinigung und Bauendreinigung | 730 | BreadcrumbList, Service, FAQPage |
 | `/leistungen/treppenhausreinigung` | Treppenhausreinigung im Zollernalbkreis \| Saubermatik | Treppenhausreinigung | 815 | BreadcrumbList, Service, FAQPage |
