@@ -50,7 +50,7 @@ export const burladingen: CityContent = {
         {
           kind: "text",
           text: [
-            "In Burladingen gilt die Räumpflicht für Gehwege auch vor leeren Häusern und vor unbebauten Grundstücken. Darauf weist das Ordnungsamt hin. Auch Hecken und Rasen wachsen weiter, wenn niemand im Haus wohnt.",
+            "In Burladingen gilt die Räumpflicht für Gehwege auch vor leeren Häusern und vor unbebauten Grundstücken. Darauf weist das Ordnungsamt hin.",
             "Sie haben ein Haus geerbt oder wohnen weit weg? Dann können Sie Arbeit abgeben:",
           ],
         },
@@ -58,7 +58,6 @@ export const burladingen: CityContent = {
           kind: "links",
           items: [
             { href: "/leistungen/hausmeisterservice", title: "Nach dem Haus sehen", line: "Kontrollgang, Mülltonnen und Meldung von Schäden." },
-            { href: "/leistungen/gruenanlagenpflege", title: "Garten in Ordnung halten", line: "Rasen mähen, Hecke schneiden, Laub entfernen." },
             { href: "/leistungen/entruempelung", title: "Haus räumen", line: "Entrümpelung vor Verkauf oder Vermietung, besenrein übergeben." },
           ],
         },
@@ -98,7 +97,7 @@ export const burladingen: CityContent = {
   faq: [
     {
       question: "Kommen Sie auch für ein einzelnes Wohnhaus nach Burladingen?",
-      answer: "Ja, zum Beispiel für Fenster, Raffstore, Garten oder eine Grundreinigung. Schicken Sie uns gern ein Foto.",
+      answer: "Ja, zum Beispiel für Fenster, Raffstore, Entrümpelung oder eine Grundreinigung. Schicken Sie uns gern ein Foto.",
     },
     {
       question: "Bis wann muss der Gehweg in Burladingen geräumt sein?",

@@ -68,7 +68,7 @@ export const messstetten: CityContent = {
   ],
   cta: {
     title: "Besichtigung in Meßstetten vereinbaren",
-    text: "Rufen Sie an oder schreiben Sie kurz, um was es geht. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Rufen Sie an oder schreiben Sie kurz, worum es geht. Besichtigung und Angebot sind kostenlos und unverbindlich.",
   },
   updatedAt: "2027-01-01",
 };

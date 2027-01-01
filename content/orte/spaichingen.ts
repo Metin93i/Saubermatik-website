@@ -49,7 +49,7 @@ export const spaichingen: CityContent = {
       blocks: [
         {
           kind: "text",
-          text: "Anlieger müssen in Spaichingen den Gehweg vor ihrem Grundstück reinigen, nicht nur im Winter. Die Satzung nennt Schmutz, Unrat, Unkraut und Laub. Der Kehricht darf nicht zum Nachbarn und nicht in die Straßenrinne.",
+          text: "Anlieger müssen in Spaichingen den Gehweg vor ihrem Grundstück reinigen, nicht nur im Winter. Die Satzung von 1990 nennt Schmutz, Unrat, Unkraut und Laub. Der Kehricht darf nicht zum Nachbarn und nicht in die Straßenrinne.",
         },
         {
           kind: "text",

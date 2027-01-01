@@ -13,7 +13,7 @@ export const IMPRESSUM = {
   },
   crumb: "Impressum",
   h1: "Impressum",
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 } as const;
 
 export const IMPRESSUM_ABSCHNITTE: readonly Abschnitt[] = [
@@ -49,7 +49,7 @@ export const IMPRESSUM_ABSCHNITTE: readonly Abschnitt[] = [
     blocks: [
       {
         kind: "text",
-        text: `„${SITE_NAME}“ ist die Geschäftsbezeichnung des Unternehmens ${SITE_LEGAL_NAME}, Inhaber ${SITE_OWNER}.`,
+        text: `„${SITE_NAME}“ ist die Geschäftsbezeichnung des Unternehmens. Inhaber ist ${SITE_OWNER}.`,
       },
     ],
   },

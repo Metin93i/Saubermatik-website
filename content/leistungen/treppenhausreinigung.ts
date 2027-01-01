@@ -165,6 +165,6 @@ export const treppenhaus: ServiceContent = {
       { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernehmen darf." },
     ],
   },
-  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
   updatedAt: "2027-01-01",
 };

@@ -6,8 +6,8 @@
 export type ServiceGroup = "glas" | "innen" | "objekt";
 
 export const SERVICE_GROUPS: Record<ServiceGroup, string> = {
-  glas: "Glas und Fassade",
   innen: "Innenräume",
+  glas: "Glas und Fassade",
   objekt: "Rund ums Objekt",
 };
 

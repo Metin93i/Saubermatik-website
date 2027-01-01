@@ -107,12 +107,8 @@ export const ARBEITSWEISE: PageContent = {
       answer: "Nein. Wir orientieren uns an dieser Norm, wenn wir Ergebnisse prüfen. Ein Zertifikat ist damit nicht verbunden.",
     },
     {
-      question: "Was passiert, wenn etwas nicht passt?",
-      answer: "Melden Sie es per Telefon, WhatsApp oder QR-Code im Objekt. Wir sehen es uns an und bessern nach.",
-    },
-    {
       question: "Wie bekomme ich Nachweise?",
-      answer: "Auf Wunsch als Protokoll (PDF). Sie bekommen es auf Anfrage.",
+      answer: "Auf Wunsch halten wir die Einsätze in einem Protokoll fest. Sie bekommen es als PDF.",
     },
   ],
   cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },

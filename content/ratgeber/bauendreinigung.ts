@@ -184,7 +184,7 @@ export const bauendreinigung: GuideContent = {
         },
         {
           kind: "links",
-          items: [{ href: "/leistungen/grundreinigung", title: "Grundreinigung und Baureinigung", line: "Ablauf und Vorbereitung bei uns." }],
+          items: [{ href: "/leistungen/grundreinigung", title: "Grund- und Bauendreinigung", line: "Ablauf und Vorbereitung bei uns." }],
         },
       ],
     },
@@ -255,6 +255,7 @@ export const bauendreinigung: GuideContent = {
   cta: {
     title: "Wann sind Ihre Handwerker fertig?",
     text: "Nennen Sie uns Ort, Fläche und den geplanten Einzug. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    photo: "glasfassade",
   },
   updatedAt: "2027-01-01",
 };

@@ -12,7 +12,7 @@ export const raffstoreReinigen: GuideContent = {
   crumb: "Raffstore reinigen",
   h1: "Raffstore reinigen: So geht es richtig",
   lead:
-    "Raffstores reinigt man mit Wasser, einem weichen Tuch oder einer weichen Bürste und wenig Druck. Man arbeitet von oben nach unten, eine Lamelle nach der anderen. Die Hersteller empfehlen das mindestens einmal im Jahr, manche zweimal. Hochdruckreiniger, Dampf und scharfe Mittel schaden der Anlage.",
+    "Raffstores reinigt man mit Wasser, einem weichen Tuch oder einer weichen Bürste und wenig Druck. Man arbeitet von oben nach unten. Die Hersteller empfehlen das mindestens einmal im Jahr, manche zweimal. Hochdruckreiniger, Dampf und scharfe Mittel schaden der Anlage.",
   bild: { scene: "raffstore" },
   sections: [
     {
@@ -30,7 +30,7 @@ export const raffstoreReinigen: GuideContent = {
             { title: "Herunterfahren", text: "Fahren Sie den Raffstore ganz herunter. Stellen Sie die Lamellen waagerecht. So kommen Sie an beide Seiten." },
             { title: "Strom aus", text: "Schalten Sie die Automatik aus und unterbrechen Sie den Strom. Sonst kann die Anlage von selbst losfahren." },
             { title: "Groben Schmutz lösen", text: "Nehmen Sie eine weiche Bürste oder einen schwachen Wasserstrahl. Halten Sie Wasser von Motor, Kabeln und Oberschiene fern. Die Führungsschienen reinigen Sie am besten trocken. ROMA schreibt das so vor." },
-            { title: "Lamellen wischen", text: "Wischen Sie jede Lamelle einzeln mit einem weichen, feuchten Tuch. Bei Bedarf hilft ein mildes, stark verdünntes Mittel. Drücken Sie nicht fest, sonst knickt die Lamelle. Vorsicht: Die Kanten flacher Lamellen sind scharf. Streichen Sie nicht darüber und greifen Sie nicht zwischen den Lamellen hindurch." },
+            { title: "Lamellen wischen", text: "Wischen Sie die Lamellen von oben nach unten mit einem weichen, feuchten Tuch. Bei Bedarf hilft ein mildes, stark verdünntes Mittel. Drücken Sie nicht fest, sonst knickt die Lamelle. Vorsicht: Die Kanten flacher Lamellen sind scharf. Streichen Sie nicht darüber und greifen Sie nicht zwischen den Lamellen hindurch." },
             { title: "Klar nachspülen", text: "Spülen Sie mit klarem Wasser nach, bevor der gelöste Schmutz antrocknet. Kalkarmes Wasser ist am besten." },
             { title: "Trocknen und prüfen", text: "Schalten Sie den Strom wieder ein. Öffnen und schließen Sie die Lamellen, damit das Wasser abläuft. Fahren Sie die Anlage einmal unter Aufsicht hoch und herunter. Zum Schluss schalten Sie die Automatik wieder ein." },
           ],
@@ -188,5 +188,5 @@ export const raffstoreReinigen: GuideContent = {
     ],
   },
   cta: { title: "Zu hoch oder zu viele?", text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 };

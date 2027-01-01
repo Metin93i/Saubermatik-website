@@ -8,7 +8,7 @@ export const winter: ServiceContent = {
   meta: {
     title: "Winterdienst im Zollernalbkreis",
     description:
-      "Winterdienst für Hausverwaltungen und Firmen: Räumen und Streuen nach schriftlichem Plan mit Flächen, Zeiten und Streumittel. Jetzt für den Winter anfragen.",
+      "Winterdienst für Hausverwaltungen und Firmen: Räumen und Streuen nach schriftlichem Plan. Ob es klappt, hängt von Lage und freier Kapazität ab.",
   },
   crumb: "Winterdienst",
   h1: "Winterdienst",
@@ -137,6 +137,6 @@ export const winter: ServiceContent = {
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge und kleine Arbeiten am Objekt." },
     ],
   },
-  cta: { title: "Welche Wege müssen frei sein?", text: "Nennen Sie uns Adresse und Flächen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-27",
+  cta: { title: "Welche Wege müssen frei sein?", text: "Nennen Sie uns Adresse und Flächen. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-01",
 };

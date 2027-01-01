@@ -5,7 +5,7 @@
   gap: 0.75rem;
 }
 
-.feld {
+.kachel {
   position: relative;
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
@@ -14,14 +14,14 @@
   background: var(--color-weiss);
 }
 
-.feld__bild {
+.kachel__bild {
   position: relative;
   min-height: 7rem;
   overflow: clip;
   background: var(--grund);
 }
 
-.feld__bild img {
+.kachel__bild img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -29,25 +29,19 @@
   object-fit: cover;
 }
 
-/* Beim Zeigen zieht eine orange Bahn über das Textfeld, wie mit dem Abzieher. */
-.feld__text {
+.kachel__text {
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 0.875rem 1rem;
-  background-image: linear-gradient(100deg, var(--color-orange) 0 50%, transparent 50.1%);
-  background-repeat: no-repeat;
-  background-size: 230% 100%;
-  background-position: 100% 0;
-  transition: background-position 0.55s var(--ease-glide);
 }
 
-.feld h3 {
+.kachel h3 {
   font-size: 1.125rem;
   line-height: 1.2;
 }
 
-.feld p {
+.kachel p {
   margin-top: 0.25rem;
   color: var(--color-grau);
   font-size: 1rem;
@@ -55,7 +49,7 @@
   transition: color 0.2s linear;
 }
 
-.feld__link {
+.kachel__link {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-decoration-color: var(--color-rand);
@@ -63,23 +57,23 @@
 }
 
 /* Das ganze Feld ist der Link. Die Links im Satz darunter liegen darüber. */
-.feld__link::after {
+.kachel__link::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
 
-.feld__link:focus-visible {
+.kachel__link:focus-visible {
   outline: none;
 }
 
-.feld:has(.feld__link:focus-visible) {
+.kachel:has(.kachel__link:focus-visible) {
   outline: 3px solid var(--color-tinte);
   outline-offset: 3px;
 }
 
-.feld__mehr a {
+.kachel__mehr a {
   position: relative;
   z-index: 1;
   text-decoration: underline;
@@ -87,28 +81,37 @@
   text-underline-offset: 0.2em;
 }
 
-.feld:first-child {
+.kachel:first-child {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.feld:first-child .feld__bild {
+.kachel:first-child .kachel__bild {
   aspect-ratio: 16 / 10;
 }
 
-.feld:first-child h3 {
+.kachel:first-child h3 {
   font-size: 1.375rem;
 }
 
+/* Beim Zeigen zieht eine orange Bahn über das Textfeld, wie mit dem Abzieher. */
 @media (hover: hover) {
-  .feld:hover .feld__text {
+  .kachel__text {
+    background-image: linear-gradient(100deg, var(--color-orange) 0 50%, transparent 50.1%);
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    transition: background-position 0.55s var(--ease-glide);
+  }
+
+  .kachel:hover .kachel__text {
     background-position: 0 0;
   }
 
-  .feld:hover .feld__link {
+  .kachel:hover .kachel__link {
     text-decoration-color: currentColor;
   }
 
-  .feld:hover p {
+  .kachel:hover p {
     color: var(--color-tinte);
   }
 }
@@ -119,47 +122,47 @@
     gap: 1rem;
   }
 
-  .feld {
+  .kachel {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
   }
 
-  .feld__bild {
+  .kachel__bild {
     min-height: 11rem;
   }
 
-  .feld__text {
+  .kachel__text {
     justify-content: start;
     min-height: 6.75rem;
     padding: 1rem 1.25rem 1.25rem;
   }
 
-  .feld:first-child {
+  .kachel:first-child {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 21.99rem) {
-  .feld:not(:first-child) {
+  .kachel:not(:first-child) {
     grid-template-columns: 5.25rem minmax(0, 1fr);
   }
 
-  .feld__text {
+  .kachel__text {
     padding-inline: 0.75rem;
   }
 
-  .feld h3 {
+  .kachel h3 {
     font-size: 1.0625rem;
   }
 }
 
 /* Vier schmale Spalten: „Treppenhausreinigung“ soll in eine Zeile passen. */
 @media (min-width: 64rem) and (max-width: 79.99rem) {
-  .feld:not(:first-child) h3 {
+  .kachel:not(:first-child) h3 {
     font-size: 1rem;
   }
 
-  .feld__text {
+  .kachel__text {
     padding-inline: 1rem;
   }
 }
@@ -169,26 +172,38 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .feld:first-child {
+  .kachel:first-child {
     grid-column: span 2;
     grid-row: span 2;
   }
 
-  .feld:first-child .feld__bild {
+  .kachel:first-child .kachel__bild {
     aspect-ratio: auto;
   }
 
-  .feld:first-child .feld__text {
+  .kachel:first-child .kachel__text {
     padding: 1.5rem 1.75rem 1.75rem;
   }
 
-  .feld:first-child h3 {
+  .kachel:first-child h3 {
     font-size: clamp(1.75rem, 2.4vw, 2.25rem);
     font-stretch: var(--breite-titel);
     font-weight: 740;
   }
 
-  .feld:first-child p {
+  .kachel:first-child p {
     font-size: 1.0625rem;
+  }
+}
+
+/* Handy mit stark vergrößerter Schrift: Das Bild steht über dem Text, sonst zerfallen die Wörter. */
+@media (max-width: 16.49rem) {
+  .kachel:not(:first-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kachel__bild {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
 }

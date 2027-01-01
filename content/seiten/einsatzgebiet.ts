@@ -33,7 +33,7 @@ export const EINSATZGEBIET: PageContent = {
           rows: [
             [
               "Regelmäßige Reinigung",
-              "Unterhaltsreinigung, Büro, Praxis, Treppenhaus, Hausmeisterservice und Grünanlagenpflege",
+              "Unterhaltsreinigung in Büro und Praxis, Treppenhausreinigung, Hausmeisterservice und Grünanlagenpflege",
               `${namen(REGULAR_CITIES)}. Auch die Orte dazwischen.`,
             ],
             [
@@ -65,11 +65,11 @@ export const EINSATZGEBIET: PageContent = {
     },
     {
       id: "nachbarorte",
-      title: "Auch in den Orten dazwischen",
+      title: "Auch in diesen Orten",
       blocks: [
         {
           kind: "text",
-          text: "Sie müssen nicht in einer Stadt wohnen. Wir kommen auch in die kleineren Orte:",
+          text: "Ihr Ort hat hier keine eigene Seite? Wir kommen trotzdem, zum Beispiel hierher:",
         },
         {
           kind: "angaben",

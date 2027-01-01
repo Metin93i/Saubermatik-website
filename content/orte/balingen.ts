@@ -15,7 +15,7 @@ export const balingen: CityContent = {
   crumb: "Balingen",
   h1: "Gebäudereinigung in Balingen",
   lead:
-    "Saubermatik Reinigungsservice ist Ihre Reinigungsfirma für Balingen. Wir übernehmen die Gebäudereinigung in Büros, Praxen und Treppenhäusern nach festem Plan und reinigen Fenster und Raffstore.",
+    "Saubermatik Reinigungsservice aus Meßstetten ist Ihre Reinigungsfirma für Balingen. Wir übernehmen die Gebäudereinigung in Büros, Praxen und Treppenhäusern nach festem Plan und reinigen Fenster und Raffstore.",
   bild: { photo: "glasStange" },
   direkt: true,
   sections: [

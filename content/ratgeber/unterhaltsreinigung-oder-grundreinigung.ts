@@ -22,12 +22,12 @@ export const unterhaltOderGrund: GuideContent = {
       blocks: [
         {
           kind: "tabelle",
-          caption: "Unterhaltsreinigung, Grundreinigung und Bauschlussreinigung im Vergleich",
-          head: ["Punkt", "Unterhaltsreinigung", "Grundreinigung", "Bauschlussreinigung"],
+          caption: "Unterhaltsreinigung, Grundreinigung und Bauendreinigung im Vergleich",
+          head: ["Punkt", "Unterhaltsreinigung", "Grundreinigung", "Bauendreinigung"],
           rows: [
             ["Ziel", "Den Zustand halten", "Den Zustand wiederherstellen", "Räume nach dem Bauen bezugsfertig machen"],
             ["Wie oft", "Regelmäßig nach Plan", "In großen Abständen oder bei Bedarf", "Einmal, nach Neubau, Umbau oder Renovierung"],
-            ["Typische Arbeit", "Wischen, saugen, Sanitärräume, Papierkörbe", "Festen Schmutz und alte Pflegefilme lösen", "Mörtel, Gips, Farbe, Folien und Etiketten entfernen"],
+            ["Typische Arbeit", "Wischen, saugen, Sanitärräume, Papierkörbe", "Festen Schmutz und alte Pflegefilme lösen", "Baustaub, Farbspritzer, Folien und Etiketten entfernen, Glas und Böden reinigen"],
             ["Räume", "Eingerichtet und in Betrieb", "Möglichst leer", "Leer, vor dem Einzug"],
           ],
         },
@@ -76,7 +76,7 @@ export const unterhaltOderGrund: GuideContent = {
         {
           kind: "text",
           text: [
-            "Für dieselbe Arbeit gibt es oft mehrere Namen. Die Reinigung nach dem Bauen heißt zum Beispiel Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Nicht jede Firma meint damit dasselbe. Mehr dazu steht im Ratgeber [Bauendreinigung](/wissen/bauendreinigung).",
+            "Für dieselbe Arbeit gibt es oft mehrere Namen. Die Bauendreinigung heißt zum Beispiel auch Bauschlussreinigung, Baufeinreinigung oder Erstreinigung. Nicht jede Firma meint damit dasselbe. Was dazugehört, steht im Ratgeber [Bauendreinigung](/wissen/bauendreinigung).",
             "Achten Sie deshalb nicht auf den Namen. Lassen Sie sich aufschreiben, welche Arbeiten enthalten sind. Mehr dazu steht im Ratgeber [Reinigungsangebote vergleichen](/wissen/reinigungsangebote-vergleichen).",
           ],
         },
@@ -90,7 +90,7 @@ export const unterhaltOderGrund: GuideContent = {
           kind: "links",
           items: [
             { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Tuchfarben und Ablauf der regelmäßigen Reinigung." },
-            { href: "/leistungen/grundreinigung", title: "Grund- und Bauschlussreinigung", line: "Nach Bau, Umbau oder Auszug." },
+            { href: "/leistungen/grundreinigung", title: "Grund- und Bauendreinigung", line: "Nach Bau, Umbau oder Auszug." },
           ],
         },
       ],
@@ -149,5 +149,5 @@ export const unterhaltOderGrund: GuideContent = {
     ],
   },
   cta: { title: "Nicht sicher, was Sie brauchen?", text: "Wir sehen uns die Räume an und sagen es Ihnen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2026-12-23",
+  updatedAt: "2027-01-01",
 };

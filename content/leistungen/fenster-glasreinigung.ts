@@ -164,6 +164,6 @@ export const fenster: ServiceContent = {
       { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung und Gewerbereinigung", line: "Glas und laufende Reinigung aus einer Hand." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fenster ansehen?", photo: "glasStange" },
+  cta: { title: "Sollen wir uns Ihre Fenster ansehen?", photo: "glasfassade" },
   updatedAt: "2027-01-01",
 };

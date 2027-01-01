@@ -30,7 +30,10 @@ export const REQUEST_LABEL = "Angebot anfragen";
 /** Ratgeber, bei denen klar ist, um welche Leistung es geht. */
 const LEISTUNG_IM_RATGEBER: Record<string, ServiceSlug> = {
   "kosten-treppenhausreinigung": "treppenhausreinigung",
-  "raeum-und-streupflicht": "winterdienst",
+  "kosten-bueroreinigung": "unterhaltsreinigung",
+  "reinigungsfirma-wechseln": "unterhaltsreinigung",
+  kehrwoche: "treppenhausreinigung",
+  bauendreinigung: "grundreinigung",
   "raffstore-reinigen": "raffstore-lamellenreinigung",
   "reinigungsangebote-vergleichen": "unterhaltsreinigung",
   "reinwasser-verfahren": "fenster-glasreinigung",

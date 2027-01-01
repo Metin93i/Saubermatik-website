@@ -1,7 +1,7 @@
 import { Bild } from "@/components/ui/Bild";
 import { PHOTOS, type PhotoId } from "@/lib/config/photos";
 
-const FOTOS: readonly PhotoId[] = ["glasfassade", "glasStange", "raffstoreEinsatz", "gruenpflege", "fensterfront", "rasenpflege"];
+const FOTOS: readonly PhotoId[] = ["glasfassade", "glasStange", "raffstoreEinsatz", "fensterfront", "rasenpflege"];
 
 /** Echte Aufnahmen von Einsätzen in ihrem eigenen Format. Die Reihe lässt sich zur Seite wischen oder mit den Pfeiltasten bewegen. */
 export function Einblicke() {

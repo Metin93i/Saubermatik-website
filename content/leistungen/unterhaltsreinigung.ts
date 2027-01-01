@@ -75,7 +75,7 @@ export const unterhalt: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos. Danach bekommen Sie ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
+            "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos. Danach bekommen Sie ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Dabei halten wir auch schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
             "Im Alltag prüfen wir die Arbeit anhand des Plans, in Anlehnung an DIN EN 13549. Auf Wunsch bekommen Sie ein Protokoll als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
@@ -163,6 +163,6 @@ export const unterhalt: ServiceContent = {
       { href: "/leistungen/grundreinigung", title: "Grundreinigung", line: "Der gründliche Start, bevor die regelmäßige Reinigung beginnt." },
     ],
   },
-  cta: { title: "Wie oft sollen wir kommen?", text: "Wir sehen uns die Räume an und schlagen einen Plan vor. Kostenlos und unverbindlich." },
+  cta: { title: "Wie oft sollen wir kommen?", text: "Wir sehen uns die Räume an und schlagen einen Plan vor. Kostenlos und unverbindlich.", photo: "glasfassade" },
   updatedAt: "2027-01-01",
 };

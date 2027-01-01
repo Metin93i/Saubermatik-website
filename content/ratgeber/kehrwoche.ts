@@ -224,7 +224,7 @@ export const kehrwoche: GuideContent = {
             },
             RAEUMREGELN.messstetten.quelle,
             RAEUMREGELN.hechingen.quelle,
-            { href: RAEUMREGELN.spaichingen.quelle.href, title: "Stadt Spaichingen: Streupflichtsatzung von 1990 (PDF)" },
+            RAEUMREGELN.spaichingen.quelle,
             { href: "https://www.tuebingen.de/verwaltung/uploads/streupflichtsatzung.pdf", title: "Stadt Tübingen: Streupflichtsatzung (PDF)" },
             {
               href: "https://www.balingen.de/site/Balingen-2020/get/documents_E1719002241/balingen/Balingen_Objekte/Stadtrecht/Internet-1-2-Streupflichtsatzung.pdf",

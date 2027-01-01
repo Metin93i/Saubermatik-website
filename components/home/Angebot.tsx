@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { grundfarbe } from "@/components/three/grund";
-import { SCENES, type SceneId } from "@/components/three/scenes";
+import { SCENES, sceneAusschnitt, type SceneId } from "@/components/three/scenes";
 import { Bild } from "@/components/ui/Bild";
 import { Satz } from "@/components/ui/Satz";
 import { getService, type ServiceSlug } from "@/lib/config/services";
@@ -9,24 +9,22 @@ import { getService, type ServiceSlug } from "@/lib/config/services";
 /**
  * Alle Leistungen am selben Gebäude. Orange ist die Stelle, an der wir arbeiten.
  * Die regelmäßige Reinigung hat das große Feld, die übrigen Felder sind gleich groß.
- * `blick` sagt, wo im Bild gearbeitet wird. So bleibt die Person auch im kleinen Ausschnitt am Handy zu sehen.
  * `mehr` verlinkt die Seiten, die zu diesem Feld gehören.
  */
-const FELDER: { slug: ServiceSlug; scene: SceneId; blick: string; mehr?: string }[] = [
+const FELDER: { slug: ServiceSlug; scene: SceneId; mehr?: string }[] = [
   {
     slug: "unterhaltsreinigung",
     scene: "objekt-unterhalt",
-    blick: "60%",
-    mehr: "Zum Beispiel [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen).",
+    mehr: "Mehr dazu: [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen).",
   },
-  { slug: "treppenhausreinigung", scene: "objekt-treppenhaus", blick: "46%" },
-  { slug: "fenster-glasreinigung", scene: "objekt-fenster", blick: "38%" },
-  { slug: "grundreinigung", scene: "objekt-grund", blick: "46%" },
-  { slug: "gruenanlagenpflege", scene: "objekt-gruen", blick: "56%" },
-  { slug: "hausmeisterservice", scene: "objekt-hausmeister", blick: "40%" },
-  { slug: "raffstore-lamellenreinigung", scene: "objekt-lamellen", blick: "36%" },
-  { slug: "fassadenreinigung", scene: "objekt-fassade", blick: "47%" },
-  { slug: "entruempelung", scene: "objekt-raeumen", blick: "34%" },
+  { slug: "treppenhausreinigung", scene: "objekt-treppenhaus" },
+  { slug: "fenster-glasreinigung", scene: "objekt-fenster" },
+  { slug: "grundreinigung", scene: "objekt-grund" },
+  { slug: "gruenanlagenpflege", scene: "objekt-gruen" },
+  { slug: "hausmeisterservice", scene: "objekt-hausmeister" },
+  { slug: "raffstore-lamellenreinigung", scene: "objekt-lamellen" },
+  { slug: "fassadenreinigung", scene: "objekt-fassade" },
+  { slug: "entruempelung", scene: "objekt-raeumen" },
 ];
 
 export function Angebot() {
@@ -40,27 +38,27 @@ export function Angebot() {
           <p className="max-w-[30rem] lg:col-span-5 lg:col-start-8">Wählen Sie eine Leistung oder verbinden Sie mehrere. Orange zeigt, wo wir arbeiten.</p>
         </div>
         <ul className="felder">
-          {FELDER.map(({ slug, scene, blick, mehr }) => {
+          {FELDER.map(({ slug, scene, mehr }) => {
             const s = getService(slug);
             return (
-              <li key={slug} className="feld" style={{ "--grund": grundfarbe(scene) } as CSSProperties}>
-                <div className="feld__bild">
+              <li key={slug} className="kachel" style={{ "--grund": grundfarbe(scene) } as CSSProperties}>
+                <div className="kachel__bild">
                   <Bild
                     src={SCENES[scene].poster}
                     alt=""
                     sizes={mehr ? "(min-width: 64rem) 42rem, 100vw" : "(min-width: 64rem) 21rem, (min-width: 40rem) 50vw, 8rem"}
-                    style={{ objectPosition: `${blick} 50%` }}
+                    style={{ objectPosition: sceneAusschnitt(scene) }}
                   />
                 </div>
-                <div className="feld__text">
+                <div className="kachel__text">
                   <h3>
-                    <Link href={`/leistungen/${slug}`} className="feld__link">
+                    <Link href={`/leistungen/${slug}`} className="kachel__link">
                       {s.title}
                     </Link>
                   </h3>
                   <p>{s.line}.</p>
                   {mehr ? (
-                    <p className="feld__mehr">
+                    <p className="kachel__mehr">
                       <Satz>{mehr}</Satz>
                     </p>
                   ) : null}

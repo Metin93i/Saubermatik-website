@@ -72,7 +72,7 @@ export const sigmaringen: CityContent = {
     },
     {
       id: "tonnen",
-      title: "Mülltonnen: um 6 Uhr müssen sie draußen stehen",
+      title: "Mülltonnen: Um 6 Uhr müssen sie draußen stehen",
       blocks: [
         {
           kind: "text",
@@ -99,9 +99,13 @@ export const sigmaringen: CityContent = {
       answer: "Im Treppenhaus oft ja. Büros und Praxen reinigen wir meist öfter. Nach der kostenlosen Besichtigung schlagen wir einen Abstand vor.",
     },
     {
+      question: "Kann ich Sie auch für meine Wohnung beauftragen?",
+      answer: "Ja, zum Beispiel für eine Grundreinigung vor dem Einzug oder nach dem Auszug. Auch Fenster und Entrümpelung übernehmen wir. Mehr steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
+    },
+    {
       question: "Kümmern Sie sich auch um Laub und Hecken?",
       answer:
-        "Ja. An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir Laub, Rasen, Hecken und die Wege am Haus. Was der Umfang ist, steht vorher im Angebot.",
+        "Ja. An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir Laub, Rasen, Hecken und die Wege am Haus. Was dazugehört, steht vorher im Angebot.",
     },
   ],
   related: {

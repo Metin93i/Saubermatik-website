@@ -79,3 +79,5 @@
 2027-01-01 · ratgeber · Vier neue Ratgeber: Kosten der Büroreinigung, Kehrwoche, Bauendreinigung, Reinigungsfirma wechseln; Kosten im Treppenhaus mit Durchschnitt des Mieterbunds
 2027-01-01 · design · Startseite unter dem Film neu (Leistungen als Felder, Privat oder Betrieb, dunkles Kurzprofil, große Ziffern), größere Schrift, Abschluss mit echtem Foto auf jeder Seite
 2027-01-01 · inhaber-wunsch · Keine Aussagen mehr zu Ansprechpartnern, Winterdienst nicht mehr beworben und durch Grünpflege ersetzt
+2027-01-01 · endpruefung · Felder im Anfrageformular wieder richtig dargestellt, eigene Vorschaubilder für Links, Menü beginnt mit den Innenräumen, Person in jedem Modellbild ganz zu sehen, passendes Foto im Abschluss je Seite
+2027-01-01 · endpruefung · Zahlen des Mieterbunds mit richtiger Einheit, Datenschutz und Impressum berichtigt, Fragen von Privatkunden in Hechingen, Sigmaringen und Tuttlingen, Seitenliste im Audit auf 46 Seiten nachgeführt

@@ -21,6 +21,8 @@ const SIZE = { width: 1200, height: 630 };
 const FOTOS = {
   "foto-glasfassade": { datei: "einsatz-glasfassade-hoehe.jpg", position: "50% 96%" },
   "foto-gruenpflege": { datei: "einsatz-gruenanlagenpflege.jpg", position: "50% 47%" },
+  "foto-glasStange": { datei: "einsatz-glas-stange.jpg", position: "50% 40%" },
+  "foto-raffstoreBuero": { datei: "einsatz-raffstore-buero.jpg", position: "50% 50%" },
 };
 
 const data = async (file, type) => `data:${type};base64,${(await readFile(path.join(ROOT, file))).toString("base64")}`;

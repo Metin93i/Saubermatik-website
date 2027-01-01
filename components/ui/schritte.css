@@ -63,9 +63,13 @@
     gap: 3rem 0;
   }
 
-  /* Sechs Schritte stehen immer in zwei Reihen, fünf nur auf schmalen Rechnern. Sonst werden die Spalten zu eng. */
+  /* Sechs, sieben und acht Schritte stehen immer in zwei Reihen, fünf nur auf schmalen Rechnern. Sonst werden die Spalten zu eng. */
   .schritte--breit[data-n="6"] {
     --spalten: 3;
+  }
+
+  .schritte--breit:is([data-n="7"], [data-n="8"]) {
+    --spalten: 4;
   }
 
   .schritte--breit li {

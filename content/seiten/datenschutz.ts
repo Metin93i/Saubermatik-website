@@ -18,7 +18,7 @@ export const DATENSCHUTZ = {
   crumb: "Datenschutz",
   h1: "Datenschutzerklärung",
   lead: "Hier steht, welche Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns schreiben. Kurz gesagt: Wir setzen keine Cookies und nutzen keine Statistik-Dienste. Ihre Angaben verwenden wir, um Ihnen zu antworten.",
-  updatedAt: "2026-12-27",
+  updatedAt: "2027-01-01",
 } as const;
 
 export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
@@ -199,7 +199,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
     blocks: [
       {
         kind: "text",
-        text: "Schriften, Bilder und Modelle kommen von unserem eigenen Server. Die Karte haben wir selbst gezeichnet. Beim Besuch der Website baut Ihr Browser dafür keine Verbindung zu Google oder anderen Anbietern auf. Es gibt Links zu Google Maps, zu unseren Bewertungen bei Google und zu Instagram. Erst wenn Sie einen öffnen, gehen Daten an Google.",
+        text: "Schriften, Bilder und Modelle kommen von unserem eigenen Server. Die Karte haben wir selbst gezeichnet. Beim Besuch der Website baut Ihr Browser dafür keine Verbindung zu Google oder anderen Anbietern auf. Es gibt Links zu Google Maps, zu unseren Bewertungen bei Google und zu Instagram. Erst wenn Sie einen öffnen, gehen Daten an den Anbieter. Bei Google Maps und den Bewertungen ist das Google, bei Instagram ist es Meta.",
       },
     ],
   },

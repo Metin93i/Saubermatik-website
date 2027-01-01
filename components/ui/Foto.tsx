@@ -25,7 +25,7 @@ export function Foto({ photo, sizes, caption, className = "", priority = false, 
           alt={p.alt}
           sizes={sizes}
           vorrang={priority}
-          className={`block w-full ${ratio ? "aspect-3/4 object-cover" : "h-auto"}`}
+          className={`block w-full rounded-feld ${ratio ? "aspect-3/4 object-cover" : "h-auto"}`}
         />
       </div>
       {text ? <figcaption className="type-klein mt-3 text-grau">{text}</figcaption> : null}

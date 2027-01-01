@@ -78,7 +78,7 @@ export const RAEUMREGELN = {
     ende: "22 Uhr",
     breite: "In der Regel mindestens 1,50 Meter. Gibt es auf keiner Straßenseite einen Gehweg, gilt die Pflicht für einen 1,50 Meter breiten Streifen am Fahrbahnrand.",
     streumittel: "Sand, Splitt oder Asche. Auftauende Mittel wie Salz sind verboten.",
-    quelle: { href: "https://www.spaichingen.de/ceasy/resource/?id=9297", title: "Stadt Spaichingen: Streupflicht-Satzung (PDF)" },
+    quelle: { href: "https://www.spaichingen.de/ceasy/resource/?id=9297", title: "Stadt Spaichingen: Streupflichtsatzung von 1990 (PDF)" },
   },
   tuttlingen: {
     ort: "Tuttlingen",

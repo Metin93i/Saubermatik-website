@@ -148,8 +148,22 @@ export const SCENES = {
 } as const;
 
 export type SceneId = keyof typeof SCENES;
-/** Ausschnitt, wenn das Standbild eine Fläche füllt: Freie Modelle stehen in der Mitte, Nahansichten beginnen links. */
-export const sceneAusschnitt = (id: SceneId) => (SCENES[id].fit === "frei" ? "50% 50%" : "0 50%");
+/** Wo im Bild gearbeitet wird. So bleibt die Person auch in einem schmalen Ausschnitt zu sehen. */
+const BLICK: Partial<Record<SceneId, string>> = {
+  "objekt-unterhalt": "60%",
+  "objekt-innen": "60%",
+  "objekt-treppenhaus": "46%",
+  "objekt-fenster": "38%",
+  "objekt-lamellen": "36%",
+  "objekt-fassade": "47%",
+  "objekt-grund": "46%",
+  "objekt-gruen": "56%",
+  "objekt-hausmeister": "40%",
+  "objekt-raeumen": "34%",
+  "objekt-winter": "45%",
+};
+/** Ausschnitt, wenn das Standbild eine Fläche füllt: Freie Modelle stehen in der Mitte, Nahansichten dort, wo gearbeitet wird. */
+export const sceneAusschnitt = (id: SceneId) => (SCENES[id].fit === "frei" ? "50% 50%" : `${BLICK[id] ?? "0"} 50%`);
 /** Nahansicht einer Ansicht, falls sie eine hat. */
 export function sceneShot(id: SceneId): ObjektShot | undefined {
   const s = SCENES[id];

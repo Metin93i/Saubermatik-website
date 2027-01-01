@@ -50,6 +50,10 @@ export const raeumpflicht: GuideContent = {
           kind: "text",
           text: "Schneit es tagsüber weiter oder wird es wieder glatt, müssen Sie noch einmal räumen und streuen. Das gilt bis zu der Uhrzeit, die bei „Pflicht endet um“ steht.",
         },
+        {
+          kind: "text",
+          text: "In Burladingen muss der Gehweg werktags ab 7 Uhr und an Sonn- und Feiertagen ab 8 Uhr frei sein. Die Quelle steht auf der Seite [Burladingen](/standorte/burladingen).",
+        },
       ],
     },
     {
@@ -148,7 +152,7 @@ export const raeumpflicht: GuideContent = {
     },
     {
       id: "abgeben",
-      title: "Winterdienst abgeben: Was bleibt bei Ihnen?",
+      title: "Räumen abgeben: Was bleibt bei Ihnen?",
       blocks: [
         {
           kind: "text",
@@ -162,7 +166,7 @@ export const raeumpflicht: GuideContent = {
           kind: "links",
           items: [
             { href: "/leistungen/winterdienst", title: "Winterdienst", line: "So sieht ein Winterdienstplan bei uns aus." },
-            { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Außenanlagen und Winterdienst von einem Betrieb." },
+            { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
           ],
         },
       ],
@@ -184,12 +188,12 @@ export const raeumpflicht: GuideContent = {
     {
       question: "Darf ich Salz streuen?",
       answer:
-        "Meist nur in Ausnahmen, zum Beispiel bei Eisregen oder auf Treppen. Das Straßengesetz des Landes will, dass Salz so wenig wie möglich eingesetzt wird. Normal sind Splitt, Sand oder Granulat.",
+        "Meist nur in Ausnahmen, zum Beispiel bei Eisregen oder auf Treppen. In Spaichingen ist Salz auf Gehwegen ganz verboten. Das Straßengesetz des Landes will, dass Salz so wenig wie möglich eingesetzt wird. Normal sind Splitt, Sand oder Granulat.",
     },
     {
       question: "Auf meiner Straßenseite gibt es keinen Gehweg. Muss ich räumen?",
       answer:
-        "Das hängt von der Stadt ab. In Albstadt, Hechingen, Meßstetten, Tübingen und Tuttlingen sind nur die Anlieger auf der Seite mit dem Gehweg zuständig. In anderen Städten hilft ein Blick in die Satzung. Gibt es auf keiner Seite einen Gehweg, müssen Sie meist einen Streifen am Fahrbahnrand räumen.",
+        "Das hängt von der Stadt ab. In Albstadt, Hechingen, Meßstetten, Spaichingen, Tübingen und Tuttlingen sind nur die Anlieger auf der Seite mit dem Gehweg zuständig. In anderen Städten hilft ein Blick in die Satzung. Gibt es auf keiner Seite einen Gehweg, müssen Sie meist einen Streifen am Fahrbahnrand räumen.",
     },
     {
       question: "Wer bezahlt den Winterdienst im Mietshaus?",
@@ -209,6 +213,6 @@ export const raeumpflicht: GuideContent = {
       { href: "/wissen/kosten-treppenhausreinigung", title: "Ratgeber: Kosten der Treppenhausreinigung", line: "Was den Preis bestimmt." },
     ],
   },
-  cta: { title: "Welche Wege sollen wir frei halten?", text: "Nennen Sie uns Adresse und Flächen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Was sollen wir an Ihrem Haus übernehmen?", text: "Nennen Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
   updatedAt: "2027-01-01",
 };

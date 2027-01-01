@@ -14,7 +14,8 @@ import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
 import { PHOTOS } from "@/lib/config/photos";
 import type { Crumb } from "@/lib/seo/jsonld";
 
-const SIZES = "(min-width: 64rem) 60vw, 100vw";
+/** Auf schmalen Rechnern ist das Bildfenster hochkant. Das Bild muss dort breiter sein als das Fenster. */
+const SIZES = "(min-width: 90rem) 60vw, (min-width: 80rem) 80vw, (min-width: 64rem) 115vw, 100vw";
 
 function Fenster({ bild }: { bild: BildAngabe }) {
   if ("karte" in bild) {

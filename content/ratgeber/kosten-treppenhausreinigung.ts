@@ -12,7 +12,7 @@ export const kostenTreppenhaus: GuideContent = {
   crumb: "Kosten der Treppenhausreinigung",
   h1: "Was kostet eine Treppenhausreinigung?",
   lead:
-    "Der Preis einer Treppenhausreinigung hängt von der Zeit ab. Nach Richtwerten der RAL-Gütegemeinschaft dauert eine Reinigung bei 60 Quadratmetern Treppenhaus etwa 18 bis 28 Minuten, bei 100 Quadratmetern etwa 30 bis 46 Minuten. Dazu kommen Anfahrt, Fenster und Keller. Mieter zahlten 2024 für Gebäudereinigung im Schnitt 0,21 Euro je Quadratmeter im Monat.",
+    "Der Preis einer Treppenhausreinigung hängt von der Zeit ab. Nach Richtwerten der RAL-Gütegemeinschaft dauert eine Reinigung bei 60 Quadratmetern Treppenhaus etwa 18 bis 28 Minuten, bei 100 Quadratmetern etwa 30 bis 46 Minuten. Dazu kommen Anfahrt, Fenster und Keller. Mieter zahlten 2024 für Gebäudereinigung im Schnitt 0,21 Euro im Monat je Quadratmeter Wohnfläche.",
   bild: { scene: "objekt-treppenhaus" },
   sections: [
     {
@@ -72,11 +72,11 @@ export const kostenTreppenhaus: GuideContent = {
       blocks: [
         {
           kind: "text",
-          text: "Mieter in Deutschland zahlten 2024 für die Gebäudereinigung im Schnitt 0,21 Euro je Quadratmeter im Monat. Das steht im Betriebskostenspiegel des Deutschen Mieterbunds. Mit der Wohnfläche gerechnet ergibt das für ein ganzes Haus:",
+          text: "Mieter in Deutschland zahlten 2024 für die Gebäudereinigung im Schnitt 0,21 Euro im Monat je Quadratmeter Wohnfläche. Das steht im Betriebskostenspiegel des Deutschen Mieterbunds. Für ein ganzes Haus ergibt das:",
         },
         {
           kind: "tabelle",
-          caption: "Rechenbeispiel mit dem Durchschnitt des Mieterbunds: 0,21 Euro je Quadratmeter im Monat",
+          caption: "Rechenbeispiel mit dem Durchschnitt des Mieterbunds: 0,21 Euro im Monat je Quadratmeter Wohnfläche",
           head: ["Haus", "Wohnfläche", "Gebäudereinigung im Monat"],
           rows: [
             ["4 Wohnungen mit je 70 Quadratmetern", "280 Quadratmeter", "Rund 59 Euro"],
@@ -225,6 +225,6 @@ export const kostenTreppenhaus: GuideContent = {
       { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
     ],
   },
-  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
   updatedAt: "2027-01-01",
 };

@@ -109,7 +109,7 @@ export const hausmeister: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis für den Hausmeisterservice hängt davon ab, was wir übernehmen und wie oft wir kommen. Zum Vergleich: Mieter in Deutschland zahlten 2024 für den Hauswart im Schnitt 0,21 Euro je Quadratmeter im Monat. Das ist ein Durchschnitt und nicht unser Preis.",
+          text: "Der Preis für den Hausmeisterservice hängt davon ab, was wir übernehmen und wie oft wir kommen. Zum Vergleich: Mieter in Deutschland zahlten 2024 für den Hauswart im Schnitt 0,21 Euro im Monat je Quadratmeter Wohnfläche. Das ist ein Durchschnitt und nicht unser Preis.",
         },
         {
           kind: "tabelle",
@@ -119,7 +119,7 @@ export const hausmeister: ServiceContent = {
             ["Aufgaben", "Nur Mülltonnen bereitstellen macht wenig Arbeit. Kontrollgänge und kleine Arbeiten brauchen mehr Zeit."],
             ["Abstand der Besuche", "Jede Woche, alle zwei Wochen oder einmal im Monat."],
             ["Größe der Anlage", "Mehrere Häuser und lange Wege brauchen mehr Zeit."],
-            ["Kombination", "Treppenhaus, Grünpflege und Winterdienst lassen sich mit einer Anfahrt verbinden."],
+            ["Kombination", "Treppenhaus und Grünpflege lassen sich mit einer Anfahrt verbinden."],
           ],
         },
         {

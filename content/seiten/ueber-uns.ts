@@ -10,7 +10,7 @@ const names = (list: readonly { name: string }[]) => list.map((c) => c.name).joi
 export const UEBER_UNS: PageContent = {
   path: "/ueber-uns",
   meta: {
-    title: "Über uns: Reinigungsfirma aus Meßstetten",
+    title: "Über uns: Wer wir sind und was wir anbieten",
     description:
       "Saubermatik ist eine Reinigungsfirma aus Meßstetten auf der Schwäbischen Alb. Wer wir sind, was wir anbieten und was nicht.",
   },

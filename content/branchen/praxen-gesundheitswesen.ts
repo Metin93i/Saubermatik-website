@@ -117,7 +117,7 @@ export const praxen: AudienceContent = {
     {
       question: "Müssen Toiletten in der Praxis desinfiziert werden?",
       answer:
-        "Im Normalfall nicht. Die Kassenärztliche Vereinigung Baden-Württemberg nennt die tägliche Nassreinigung mit einem üblichen Reiniger als Standard. Nach einer nachgewiesenen ansteckenden Erkrankung gilt etwas anderes. Maßgeblich ist Ihr Hygieneplan.",
+        "Im Normalfall nicht. Die [Kassenärztliche Vereinigung Baden-Württemberg](https://www.kvbawue.de/praxis/qualitaetssicherung/hygiene-medizinprodukte/faq) nennt die tägliche Nassreinigung mit einem üblichen Reiniger als Standard. Anders ist es bei einer nachgewiesenen ansteckenden Erkrankung. Dann wird die Toilette sofort desinfiziert. Maßgeblich ist Ihr Hygieneplan.",
     },
     {
       question: "Was kostet die Praxisreinigung?",
@@ -143,6 +143,6 @@ export const praxen: AudienceContent = {
       { href: "/leistungen/grundreinigung", title: "Grundreinigung", line: "Vor der Eröffnung oder nach einem Umbau." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Praxis ansehen?", text: "Gern außerhalb der Sprechzeiten. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Sollen wir uns Ihre Praxis ansehen?", text: "Gern außerhalb der Sprechzeiten. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasfassade" },
   updatedAt: "2027-01-01",
 };

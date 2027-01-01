@@ -71,7 +71,7 @@ export const hausverwaltungen: AudienceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Wege, Treppen und Zufahrten müssen sicher sein, besonders bei Eis und Laub. Verantwortlich ist zuerst der Eigentümer, in einer WEG die Gemeinschaft der Eigentümer. Die Verwaltung organisiert das für sie. Aufgaben lassen sich übertragen, aber nur mit klaren Regeln. Deshalb steht im Vertrag, welche Flächen dazugehören, wann wir ausrücken und welches Streumittel wir nutzen.",
+          text: "Wege, Treppen und Zufahrten müssen das ganze Jahr sicher sein. Verantwortlich ist zuerst der Eigentümer, in einer WEG die Gemeinschaft der Eigentümer. Die Verwaltung organisiert das für sie. Aufgaben lassen sich übertragen, aber nur mit klaren Regeln. Deshalb steht im Vertrag, welche Flächen dazugehören und was wir dort tun.",
         },
         {
           kind: "hinweis",

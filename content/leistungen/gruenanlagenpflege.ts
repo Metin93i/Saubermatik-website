@@ -14,7 +14,7 @@ export const gruen: ServiceContent = {
   crumb: "Grünanlagenpflege",
   h1: "Gartenpflege und Grünanlagenpflege",
   lead:
-    "Saubermatik Reinigungsservice pflegt Außenanlagen im Zollernalbkreis, in Rottweil und Umgebung, zum Beispiel für Wohnanlagen und Firmen. Dazu gehören Rasen, Hecken, Beete, Wege und Laub, nach einem festen Jahresplan.",
+    "Saubermatik Reinigungsservice pflegt Außenanlagen im Zollernalbkreis, in Rottweil und Umgebung, zum Beispiel für Wohnanlagen und Firmen. Wir kümmern uns um Rasen, Hecken, Beete, Wege und Laub. Das geht nach einem Jahresplan oder als einzelner Auftrag.",
   bild: { scene: "objekt-gruen" },
   facts: [
     { term: "Für wen", text: "Wohnanlagen, Hausverwaltungen und Firmen" },
@@ -88,7 +88,7 @@ export const gruen: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis der Grünanlagenpflege hängt von der Größe der Anlage ab und davon, wie gepflegt sie aussehen soll. Zum Vergleich: Mieter in Deutschland zahlten 2024 für die Gartenpflege im Schnitt 0,15 Euro je Quadratmeter im Monat. Das ist ein Durchschnitt und nicht unser Preis.",
+          text: "Der Preis der Grünanlagenpflege hängt von der Größe der Anlage ab und davon, wie gepflegt sie aussehen soll. Zum Vergleich: Mieter in Deutschland zahlten 2024 für die Gartenpflege im Schnitt 0,15 Euro im Monat je Quadratmeter Wohnfläche. Gemeint ist die Fläche der Wohnung, nicht die des Gartens. Das ist ein Durchschnitt und nicht unser Preis.",
         },
         {
           kind: "tabelle",

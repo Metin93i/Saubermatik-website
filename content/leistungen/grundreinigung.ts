@@ -3,17 +3,17 @@ import type { ServiceContent } from "@/content/types";
 export const grund: ServiceContent = {
   slug: "grundreinigung",
   path: "/leistungen/grundreinigung",
-  serviceType: "Grundreinigung und Baureinigung",
+  serviceType: "Grundreinigung und Bauendreinigung",
   wo: "Wo übernehmen wir die Grundreinigung?",
   meta: {
-    title: "Grund- und Baureinigung im Zollernalbkreis",
+    title: "Grund- und Bauendreinigung im Zollernalbkreis",
     description:
-      "Grundreinigung nach Umbau, Auszug oder vor dem Einzug: Baustaub, alte Pflegefilme und festsitzender Schmutz. Abgestimmt auf Ihren Boden. Angebot kostenlos.",
+      "Grundreinigung und Bauendreinigung nach Umbau, Auszug oder vor dem Einzug: Baustaub, alte Pflegefilme, fester Schmutz. Besichtigung und Angebot kostenlos.",
   },
   crumb: "Grundreinigung",
-  h1: "Grundreinigung und Baureinigung",
+  h1: "Grundreinigung und Bauendreinigung",
   lead:
-    "Saubermatik Reinigungsservice übernimmt Grundreinigung und Bauendreinigung im Zollernalbkreis, in Rottweil und Umgebung. Wir entfernen Baustaub, alte Pflegefilme und festsitzenden Schmutz, nach dem Umbau, vor dem Einzug oder nach dem Auszug.",
+    "Saubermatik Reinigungsservice übernimmt Grundreinigung und Bauendreinigung im Zollernalbkreis, in Rottweil und Umgebung. Wir entfernen Baustaub, alte Pflegefilme und festsitzenden Schmutz. Das lohnt sich nach dem Umbau, vor dem Einzug oder nach dem Auszug.",
   bild: { scene: "objekt-grund" },
   facts: [
     { term: "Wann", text: "Nach Umbau, vor Einzug, nach Auszug" },
@@ -154,6 +154,6 @@ export const grund: ServiceContent = {
       { href: "/leistungen/entruempelung", title: "Entrümpelung", line: "Wenn die Räume erst leer werden müssen." },
     ],
   },
-  cta: { title: "Bis wann müssen die Räume fertig sein?", text: "Nennen Sie uns den Termin. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Bis wann müssen die Räume fertig sein?", text: "Nennen Sie uns den Termin. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasfassade" },
   updatedAt: "2027-01-01",
 };

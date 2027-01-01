@@ -101,7 +101,7 @@ export const raffstore: ServiceContent = {
           kind: "umfang",
           ja: {
             title: "Das ist in Ordnung",
-            items: ["Weiches Tuch oder weiche Bürste", "Klares Wasser, bei Bedarf ein mildes Mittel", "Wenig Druck, eine Lamelle nach der anderen"],
+            items: ["Weiches Tuch oder weiche Bürste", "Klares Wasser, bei Bedarf ein mildes Mittel", "Wenig Druck, von oben nach unten"],
           },
           nein: {
             title: "Das schadet der Anlage",
@@ -215,7 +215,7 @@ export const raffstore: ServiceContent = {
   cta: {
     title: "Wie viele Raffstores sind es?",
     text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.",
-    photo: "raffstoreEinsatz",
+    photo: "raffstoreBuero",
   },
   updatedAt: "2027-01-01",
 };

@@ -23,8 +23,7 @@ export function organizationNode(): JsonLdNode {
     "@id": orgId(),
     // Derselbe Name wie im Google-Profil.
     name: SITE_LEGAL_NAME,
-    alternateName: SITE_NAME,
-    legalName: SITE_LEGAL_NAME,
+    alternateName: "Saubermatik",
     url: `${origin}/`,
     telephone: getBusinessPhone().e164,
     logo: `${origin}/logo.png`,

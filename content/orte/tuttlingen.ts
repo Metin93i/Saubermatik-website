@@ -118,6 +118,10 @@ export const tuttlingen: CityContent = {
       answer: "In der Regel vor oder nach der Arbeitszeit, in Praxen außerhalb der Sprechzeiten. Die Zeiten halten wir im Plan fest.",
     },
     {
+      question: "Arbeiten Sie in Tuttlingen auch für Privatleute?",
+      answer: "Ja, zum Beispiel an Fenstern und Raffstores. Am besten legen Sie beides auf einen Termin. Mehr steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
+    },
+    {
       question: "Bis wann muss der Gehweg am Sonntag geräumt sein?",
       answer: "In Tuttlingen bis 8.30 Uhr. Werktags ist es 7 Uhr. Schneit es weiter, müssen Sie bis 21 Uhr nachräumen.",
     },
@@ -133,6 +137,6 @@ export const tuttlingen: CityContent = {
       { href: "/standorte/spaichingen", title: "Gebäudereinigung in Spaichingen", line: "Die Nachbarstadt Richtung Rottweil." },
     ],
   },
-  cta: { title: "Welche Räume in Tuttlingen sind es?", text: "Büro, Praxis oder Wohnhaus: Schreiben Sie uns kurz, worum es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Was sollen wir in Tuttlingen sauber machen?", text: "Büro, Praxis oder Wohnhaus: Schreiben Sie uns kurz, worum es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2027-01-01",
 };

@@ -107,7 +107,11 @@ export const hechingen: CityContent = {
     },
     {
       question: "Bis wann muss der Gehweg am Sonntag frei sein?",
-      answer: "In Hechingen bis 8 Uhr. In Albstadt und Balingen haben Anlieger bis 9 Uhr Zeit. Alle Städte stehen im [Ratgeber](/wissen/raeum-und-streupflicht).",
+      answer: "In Hechingen bis 8 Uhr. In Albstadt und Balingen haben Anlieger bis 9 Uhr Zeit. Weitere Städte stehen im [Ratgeber](/wissen/raeum-und-streupflicht).",
+    },
+    {
+      question: "Putzen Sie in Hechingen auch bei Privatleuten?",
+      answer: "Ja. Wir putzen Fenster innen und außen und reinigen Raffstores. Was wir zu Hause noch übernehmen, steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
     },
     {
       question: "In welchen Stadtteilen arbeiten Sie?",
@@ -121,6 +125,6 @@ export const hechingen: CityContent = {
       { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Rechenbeispiel mit Marktwerten und Quellen." },
     ],
   },
-  cta: { title: "Welche Räume in Hechingen sind es?", text: "Schreiben Sie uns, was gereinigt werden soll. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Welche Räume sollen wir in Hechingen reinigen?", text: "Schreiben Sie uns, was gereinigt werden soll. Besichtigung und Angebot sind kostenlos und unverbindlich." },
   updatedAt: "2027-01-01",
 };

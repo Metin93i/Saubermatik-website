@@ -136,6 +136,6 @@ export const entruempelung: ServiceContent = {
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kleine Arbeiten und Kontrollgänge am Objekt." },
     ],
   },
-  cta: { title: "Was soll weg?", text: "Beschreiben Sie kurz Räume und Termin. Besichtigung und Angebot sind kostenlos und unverbindlich." },
+  cta: { title: "Was soll weg?", text: "Beschreiben Sie kurz Räume und Termin. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
   updatedAt: "2027-01-01",
 };
