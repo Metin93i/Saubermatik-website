@@ -389,5 +389,49 @@
       1280
     ],
     "webp": 1280
+  },
+  "/images/ki-treppe.jpg": {
+    "name": "ki-treppe-46b38316",
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
+  },
+  "/images/ki-grund.jpg": {
+    "name": "ki-grund-b4bf024b",
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
+  },
+  "/images/ki-bau.jpg": {
+    "name": "ki-bau-5a876ede",
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
+  },
+  "/images/ki-modell.jpg": {
+    "name": "ki-modell-114790cc",
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      640,
+      960,
+      1280
+    ],
+    "webp": 1280
   }
 }

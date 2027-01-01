@@ -44,7 +44,7 @@ const portal = ["portal-qr-meldung-handy", "portal-meldungsliste-handy", "portal
   qualitaet: 70,
 }));
 /** Mit KI erstellte Bilder für den Film oben auf der Startseite. Im Film steht der Hinweis dazu. */
-const ki = ["ki-buero", "ki-fenster", "ki-garten", "ki-winter"].map((n) => ({
+const ki = ["ki-buero", "ki-fenster", "ki-garten", "ki-winter", "ki-treppe", "ki-grund", "ki-bau", "ki-modell"].map((n) => ({
   src: `/images/${n}.jpg`,
   avif: [640, 960, 1280],
   webp: 1280,

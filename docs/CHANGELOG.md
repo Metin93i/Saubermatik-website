@@ -70,3 +70,4 @@
 2026-12-30 · ortsseiten · eigene Seite Meßstetten, Büro und Fenster auf den Ortsseiten zuerst, dort alle Leistungen genannt
 2027-01-01 · startfilm · großer Film oben mit vier Kapiteln, vorerst KI-Standbilder mit sichtbarem Hinweis, ersetzt das Gebäudemodell auf der Startseite
 2027-01-01 · startfilm · vier KI-Videos (Higgsfield) statt der Standbilder, selbst gehostet in public/video
+2027-01-01 · startfilm · acht Kapitel (auch Treppenhaus, Grund- und Bauendreinigung, Modell mit Figuren), Logo auf Hemd und Hausschild, Wisch-Übergang

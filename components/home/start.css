@@ -38,8 +38,25 @@
   opacity: 0;
 }
 
-.film__bild[data-aktiv] {
+.film__bild[data-vorher] {
+  z-index: 1;
   opacity: 1;
+}
+
+.film__bild[data-aktiv] {
+  z-index: 2;
+  opacity: 1;
+}
+
+/* Abzieher: die orange Kante läuft mit dem neuen Bild von links nach rechts. Nur mit Bewegung sichtbar. */
+.film__wischer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 3;
+  display: none;
+  width: 0.875rem;
+  background: var(--color-orange);
+  box-shadow: 0.25rem 0 0 var(--color-kohle);
 }
 
 .film__bild img,
@@ -63,6 +80,7 @@
 }
 
 .film__hinweis {
+  z-index: 4;
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
@@ -73,11 +91,12 @@
 }
 
 .film__leiste {
+  z-index: 4;
   position: absolute;
   inset: auto 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1rem;
+  gap: 0 0.5rem;
   padding: 2.5rem var(--rand-seite) 0.25rem;
   color: var(--color-weiss);
   background: linear-gradient(transparent, rgb(22 22 21 / 0.92) 55%);
@@ -104,16 +123,53 @@
   background: var(--color-orange);
 }
 
+/* Acht Kapitel passen erst auf breiten Bildschirmen nebeneinander. Darunter: Balken für alle, Name nur für das laufende. */
+.film__titel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.film__name {
+  flex: 1 0 0;
+  order: 1;
+  align-self: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .film__halt {
-  flex-basis: 100%;
+  order: 2;
   min-height: 2.75rem;
+  margin-left: auto;
   text-align: right;
   font-size: 0.875rem;
 }
 
-@media (min-width: 40rem) {
+/* Zeilenumbruch nach den Balken */
+.film__leiste::after {
+  content: "";
+  flex-basis: 100%;
+}
+
+@media (min-width: 80rem) {
+  .film__titel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .film__name,
+  .film__leiste::after {
+    display: none;
+  }
+
   .film__halt {
-    flex: 0 0 auto;
     align-self: end;
   }
 }
@@ -125,13 +181,28 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .film__bild {
-    transition: opacity 0.9s ease;
+  .film__bild[data-wisch] {
+    animation: film-wisch 0.7s ease-in-out both;
+  }
+
+  .film__wischer {
+    display: block;
+    animation: film-wischer 0.7s ease-in-out both;
   }
 
   .film__balken > span {
     transition: width 0.25s linear;
   }
+}
+
+@keyframes film-wisch {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes film-wischer {
+  from { left: 0; }
+  to { left: 100%; }
 }
 
 /* Liste der Leistungen auf der Startseite */
