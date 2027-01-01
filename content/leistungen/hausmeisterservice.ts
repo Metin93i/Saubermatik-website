@@ -14,13 +14,14 @@ export const hausmeister: ServiceContent = {
   h1: "Hausmeisterservice",
   lead:
     "Saubermatik Reinigungsservice übernimmt den Hausmeisterservice im Zollernalbkreis, in Rottweil und Umgebung. Wir machen Kontrollgänge, stellen Mülltonnen bereit, erledigen einfache kleine Arbeiten und melden Schäden.",
-  bild: { scene: "objekt-hausmeister" },
+  bild: { modell: "hausmeister" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Gewerbe" },
     { term: "Grundlage", text: "Schriftlicher Plan je Objekt" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
+  fotos: ["gruenpflege", "rasenpflege"],
   sections: [
     {
       id: "aufgaben",
@@ -161,6 +162,6 @@ export const hausmeister: ServiceContent = {
       { href: "/leistungen/treppenhausreinigung", title: "Treppenhausreinigung", line: "Der Eingang prägt den ersten Eindruck." },
     ],
   },
-  cta: { title: "Worum sollen wir uns kümmern?", text: "Wir gehen mit Ihnen durch das Objekt und schlagen einen Plan vor. Kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Worum sollen wir uns kümmern?", text: "Wir gehen mit Ihnen durch das Objekt und schlagen einen Plan vor. Kostenlos und unverbindlich.", photo: "glasfassade" },
+  updatedAt: "2027-01-02",
 };

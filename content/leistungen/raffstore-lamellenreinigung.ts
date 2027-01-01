@@ -15,7 +15,7 @@ export const raffstore: ServiceContent = {
   h1: "Raffstore reinigen lassen",
   lead:
     "Raffstores sind Außenjalousien aus Metall. Saubermatik Reinigungsservice reinigt sie im Zollernalbkreis, in Rottweil und Umgebung. Wir reinigen die Lamellen mit weichen Bürsten und reinem Wasser, ohne Hochdruck.",
-  bild: { scene: "raffstore", live: true },
+  bild: { modell: "raffstore" },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge bis Stuttgart und Bodensee" },
@@ -23,6 +23,12 @@ export const raffstore: ServiceContent = {
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
+    {
+      id: "einsatz",
+      title: "Aus unseren Einsätzen",
+      layout: "breit",
+      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz", "raffstoreFlechten", "raffstoreLamellen"] }],
+    },
     {
       id: "ablauf",
       title: "So reinigen wir Ihre Raffstores",
@@ -38,12 +44,6 @@ export const raffstore: ServiceContent = {
           ],
         },
       ],
-    },
-    {
-      id: "einsatz",
-      title: "Aus unseren Einsätzen",
-      layout: "breit",
-      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz", "raffstoreFlechten", "raffstoreLamellen"] }],
     },
     {
       id: "warum",
@@ -87,7 +87,6 @@ export const raffstore: ServiceContent = {
         },
         { kind: "text", text: "Nennt die Anleitung Ihrer Anlage kürzere Abstände, gelten diese." },
       ],
-      danach: { scene: "objekt-lamellen", position: "50% 55%" },
     },
     {
       id: "selbst",
@@ -217,5 +216,5 @@ export const raffstore: ServiceContent = {
     text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.",
     photo: "raffstoreBuero",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

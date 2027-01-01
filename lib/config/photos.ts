@@ -1,5 +1,5 @@
 /**
- * Echte Fotos von Einsätzen. Nur diese Bilder zeigen, keine Symbolbilder und keine KI-Bilder (Ausnahme: der Film oben, `components/home/Startfilm.tsx`).
+ * Echte Fotos von Einsätzen. Hier stehen nie Symbolbilder oder KI-Bilder. Die 3D-Modelle haben ihr eigenes Verzeichnis in `modelle.ts`.
  * Die Bildzeile nennt nur, was zu sehen ist.
  *
  * `width` und `height` gelten für das fertige Bild. `fensterfront` ist ein Ausschnitt, siehe `scripts/bilder.mjs`.

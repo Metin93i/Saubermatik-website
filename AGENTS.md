@@ -3,7 +3,7 @@
 ## Stack
 
 - **Next.js 16.5.3** (App Router), **React 19**, **TypeScript 5**, **Tailwind CSS 4**, **npm**
-- 3D: **three** und **@react-three/fiber** (nur für zwei Modelle, siehe „Gestaltung“)
+- 3D: fertige Bilder von Modellen (`lib/config/modelle.ts`), kein 3D im Browser
 - Deploy: Hostinger-VPS, PM2-App **`saubermatik-web`** auf Port **3000**
   (siehe `ecosystem.config.js`, `.github/workflows/deploy.yml`)
 - Next.js 16 weicht von älterem Wissen ab — bei Unklarheit
@@ -55,9 +55,9 @@ Das Layout muss ohne Bild vollständig aussehen: Sektion einspaltig bzw. Text ü
 
 ## Gestaltung
 
-**Grundgedanke:** Eine seriöse Reinigungsfirma aus der Region. Ruhige Flächen, große klare Schrift, echte Fotos und ein weißes Architekturmodell. **Orange zeigt, wo wir arbeiten.**
+**Grundgedanke:** Eine seriöse Reinigungsfirma aus der Region. Ruhige Flächen, große klare Schrift, echte Fotos und realistische 3D-Modelle der Leistungen. **Orange zeigt, wo gearbeitet wird:** in den Modellen die Fläche, die Kleidung und das Werkzeug, auf der Seite die Kante des Abziehers.
 
-**Vorgaben des Inhabers (2026-12-23):** 3D sparsam. Die Seite muss seriös wirken. Animationen sind erlaubt. Keine Emojis. SecureOps steht im Hintergrund, wird aber gut erklärt.
+**Vorgaben des Inhabers (2027-01-02):** Die Leistungen zeigen die 3D-Modelle von der Testseite vom 01.01.2027 mit demselben Motiv, Aufbau und Blickwinkel, aber sehr realistisch und nicht wie gezeichnet. Man erkennt sofort eine Reinigungsfirma. Echte eigene Fotos stehen weit vorn, auch auf der Startseite. Der orange Effekt beim Scrollen ist ausdrücklich erwünscht. Die Seite muss seriös wirken. Animationen sind erlaubt. Keine Emojis. SecureOps steht im Hintergrund, wird aber gut erklärt.
 
 ### Farben
 
@@ -88,22 +88,25 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 - Keine Großbuchstaben als Stilmittel. „Meßstetten“ würde sonst zu „MESSSTETTEN“.
 - Keine kleinen Zeilen über Überschriften (Ausnahme laut Auftrag: die Ortszeile auf der Startseite), keine Symbole neben Leistungen, keine Pfeile hinter Links, keine gleichförmigen Kartenraster.
 - Überschrift links, Inhalt rechts. Im Seitenkopf steht der Text links und ein Bildfenster rechts.
-- Startseite unter dem Film: Leistungen als Felder in verschiedenen Größen mit Bildern des Modells, danach „Privat oder Betrieb“, echte Fotos, drei Schritte mit großen Ziffern, ein dunkles Kurzprofil, SecureOps, Karte, Fragen. Große Ziffern gibt es nur dort.
-- Jede Seite endet mit dem orangen Abschluss (`Abschluss.tsx`): links die Frage, rechts ein echtes Foto mit schräger Kante wie beim Abzieher. Die schräge Kante gibt es sonst nirgends. Steht dasselbe Foto schon oben, bekommt der Abschluss ein anderes oder keines.
+- Startseite unter dem Film: zuerst echte Fotos als Band, dann die Leistungen als Felder in verschiedenen Größen mit den 3D-Modellen, „Vorher und nachher“, „Privat oder Betrieb“, drei Schritte mit großen Ziffern, ein dunkles Kurzprofil mit Foto, SecureOps, Karte, Fragen. Große Ziffern gibt es nur dort.
+- Jede Seite endet mit dem orangen Abschluss (`Abschluss.tsx`): links die Frage, rechts ein echtes Foto mit schräger Kante wie beim Abzieher. Steht dasselbe Foto schon oben, bekommt der Abschluss ein anderes oder keines.
 - Lange Wörter dürfen in Überschriften nicht umbrechen. Nach einer Änderung an Größe oder Spalte bei 320, 1024 und 1920 Pixeln prüfen, zum Beispiel mit „Treppenhausreinigung“.
 - Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt **„Angebot anfragen“**. Ausnahmen laut Auftrag vom 27.12.2026: Startseite und die Ortsseiten Rottweil, Balingen, Albstadt beginnen mit „Jetzt anrufen“, die Raffstore-Seite hat „Preis für meine Raffstore anfragen“, Hausverwaltungen „Besichtigung vereinbaren“.
 
 ### 3D und Bewegung
 
-- **Bewegt:** der Film oben auf der Startseite und das Raffstore-Modell auf der Raffstore-Seite. Alle anderen Seiten zeigen Standbilder desselben Gebäudes, ein echtes Foto oder die Karte. Formulare bekommen kein 3D.
-- Das Modell ist weiß und grau. Orange ist nur die Stelle, an der gearbeitet wird. In jedem Bild ist höchstens eine Person zu sehen.
-- Ohne WebGL, bei wenig Leistung und bei „weniger Bewegung“ bleibt das Standbild stehen.
+- **3D-Modelle** sind fertige Bilder, alle am selben Gebäude: weißer Putz, dunkle Rahmen, gläserner Treppenturm, warmes Licht, hellgrauer Grund. Vorlage ist das eigene 3D-Modell. Eine KI hat nur Material und Licht ergänzt. In jedem Bild arbeitet höchstens eine Person in oranger Arbeitskleidung, klein im Bild und nicht erkennbar. Orange ist die Stelle, um die es geht, zum Beispiel die Treppe, die Lamellen oder die Fassade. Keine Schrift, keine Logos, keine Automarken.
+- Jedes große Modell trägt den Hinweis „3D-Modell, mit KI erstellt“ (`Hinweis3D.tsx`). Formulare bekommen kein Modell.
+- **Orange beim Scrollen** (Wunsch des Inhabers, 02.01.2027): Die Fläche zieht sich schräg von links nach rechts auf und beim Hochscrollen zurück. Erlaubt am Seitenende, hinter Schritten, in den Feldern der Leistungen und im Vergleich „vorher und nachher“. Höchstens zwei große orange Flächen je Seite. Details in `docs/architecture.md`.
+- **Bewegt** ist sonst nur der Film oben auf der Startseite und das kurze Video auf der Raffstore-Seite.
 - Bewegung läuft über CSS, ohne Animationsbibliothek. Alles ist auch ohne Animation sichtbar und nur innerhalb von `prefers-reduced-motion: no-preference` bewegt.
 - Titel und Hauptknopf erscheinen sofort. Die Seite übernimmt nie das Scrollen. Kein Modell bleibt beim Scrollen stehen (Wunsch des Inhabers, 28.12.2026). **Ausnahme** (Wunsch des Inhabers, 01.01.2027): der Film oben auf der Startseite. Seine Bühne bleibt stehen, und das normale Scrollen spielt ihn vor und zurück. Was länger als fünf Sekunden läuft, lässt sich anhalten.
 
 ### Bilder
 
-- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er ist eine Kamerafahrt durch ein Haus aus KI-Bildern und trägt sichtbar den Hinweis dazu. Er läuft als Bildfolge (`public/film`), nicht als Video, weil Videos beim Scrollen am iPhone ruckeln.
+- **Echte Fotos sind immer echt:** nur eigene Aufnahmen mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken, keine mit KI veränderten oder erfundenen Einsatzfotos.
+- Mit KI erstellt sind nur zwei Dinge, beide auf Wunsch des Inhabers und beide mit sichtbarem Hinweis: der Film oben auf der Startseite und die 3D-Modelle. Sie stehen nie als Beleg für einen echten Auftrag. Der Film läuft als Bildfolge (`public/film`), nicht als Video, weil Videos beim Scrollen am iPhone ruckeln.
+- Echte Fotos stehen als Band (`Fotoreihe.tsx`) direkt unter dem Seitenkopf, wenn sie zur Seite passen. Gibt es zu einer Leistung kein passendes Foto, fehlt das Band.
 - Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.
 
 ### Nach jeder Änderung an der Oberfläche

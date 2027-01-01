@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type SyntheticEvent } from "react";
 import { Bild, type BildSrc } from "@/components/ui/Bild";
 
-export type Auslage = { href: string; src: BildSrc; grund: string; position: string };
+export type Auslage = { href: string; src: BildSrc; position: string };
 
 const GROSS_MIT_MAUS = "(hover: hover) and (min-width: 64rem)";
 
@@ -51,7 +51,6 @@ export function Schaufenster({ id, title, auslagen, children }: { id: string; ti
                 key={a.href}
                 className="schaufenster__bild"
                 data-lage={i === vorn ? (hinten === null ? "ruht" : "vorn") : i === hinten ? "hinten" : undefined}
-                style={{ "--grund": a.grund } as CSSProperties}
               >
                 <Bild src={a.src} alt="" sizes="(min-width: 64rem) 28rem, 100vw" style={{ objectPosition: a.position }} />
               </span>

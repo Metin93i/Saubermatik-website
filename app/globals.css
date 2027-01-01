@@ -16,6 +16,8 @@
   --color-stein: #e6e8e5;
   --color-kohle: #161615;
   --color-kohle-text: #b9bfbc;
+  /* Grund der 3D-Modelle. */
+  --color-modell: #d9ded8;
   --color-orange: #f47920;
   --color-orange-tief: #e06a12;
   --color-ops: #0066b3;
@@ -582,23 +584,31 @@
   }
 }
 
-/* ─── Abschluss ──────────────────────────────────────────────────────────────
-   Die orange Fläche am Ende jeder Seite. Sie zieht sich schräg auf.
+/* ─── Orange zieht auf ───────────────────────────────────────────────────────
+   Die orange Fläche zieht sich beim Scrollen schräg von links nach rechts auf. Hochscrollen dreht das um.
+   Am Ende jeder Seite (.abschluss) und hinter den Schritten bis zum Ergebnis (.orangezug).
    Nur die Farbe bewegt sich. Text und Knopf sind immer ganz zu lesen. */
-.abschluss {
+.abschluss,
+.orangezug {
   background: var(--color-orange);
   color: var(--color-tinte);
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .abschluss {
+    .abschluss,
+    .orangezug {
       position: relative;
       isolation: isolate;
       background: none;
     }
 
-    .abschluss::before {
+    .orangezug.bg-weiss {
+      background: var(--color-weiss);
+    }
+
+    .abschluss::before,
+    .orangezug::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -607,6 +617,11 @@
       animation: aufziehen linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 75%;
+    }
+
+    /* Mitten auf der Seite läuft die Kante langsamer. So erreicht sie einen Schritt nach dem anderen. */
+    .orangezug::before {
+      animation-range: entry 10% cover 46%;
     }
   }
 }
@@ -618,4 +633,58 @@
   to {
     clip-path: polygon(0 0, 112vw 0, 100vw 100%, 0 100%);
   }
+}
+
+/* ─── Orange zieht durch ─────────────────────────────────────────────────────
+   Am Handy gibt es kein Zeigen mit der Maus. Dort zieht die orange Bahn beim Scrollen durch die Zeile,
+   die gerade in der Mitte des Bildschirms steht. Die Schrift ist dort immer dunkel, grau wäre auf Orange zu schwach. */
+@media screen and (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bahn.durchzug,
+    .kachel__text.durchzug {
+      background-image: linear-gradient(100deg, transparent 31%, var(--color-orange) 31.1% 69%, transparent 69.1%);
+      background-repeat: no-repeat;
+      background-size: 340% 100%;
+      animation: durchziehen linear both;
+      animation-timeline: view();
+      animation-range: cover 34% cover 66%;
+      transition: none;
+    }
+
+    .durchzug p,
+    .durchzug .bahn__text {
+      color: var(--color-tinte);
+    }
+
+    /* Die Farbe steht links und rechts etwas über, die Schrift bleibt auf der Linie der Überschrift. */
+    .bahn.durchzug {
+      margin-inline: -0.75rem;
+      padding-inline: 0.75rem;
+    }
+  }
+}
+
+@keyframes durchziehen {
+  0% {
+    background-position: 100% 0;
+  }
+  38%,
+  62% {
+    background-position: 50% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Steht an jedem 3D-Modell, das groß zu sehen ist. Gehört zu Hinweis3D.tsx. */
+.hinweis3d {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 0.25rem 0.625rem;
+  background: var(--color-modell);
+  color: var(--color-tinte);
+  font-size: 0.8125rem;
 }

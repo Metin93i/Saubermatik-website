@@ -11,7 +11,7 @@ export function Zeilen({ items, level = 3, className = "" }: { items: readonly Z
     <ul className={`bahnen linie-oben ${className}`}>
       {items.map((item, i) => (
         <li key={item.href + item.title} data-zeile={i}>
-          <Link href={item.href} className="bahn">
+          <Link href={item.href} className="bahn durchzug">
             <Heading className="bahn__titel">{item.title}</Heading>
             {item.line ? <span className="bahn__text">{item.line}</span> : null}
           </Link>

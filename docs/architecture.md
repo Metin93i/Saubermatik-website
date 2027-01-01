@@ -1,6 +1,6 @@
 # Architektur der Website
 
-Stand: 2027-01-01. Beschreibt die Technik hinter der neuen Gestaltung. Was auf den Seiten steht, zeigt `docs/AUDIT-WEBSEITE.md`. Regeln für Farben, Schrift, 3D und Bewegung stehen in `AGENTS.md` unter „Gestaltung“.
+Stand: 2027-01-02. Beschreibt die Technik hinter der neuen Gestaltung. Was auf den Seiten steht, zeigt `docs/AUDIT-WEBSEITE.md`. Regeln für Farben, Schrift, 3D und Bewegung stehen in `AGENTS.md` unter „Gestaltung“.
 
 ## Kurz gesagt
 
@@ -15,13 +15,12 @@ Stand: 2027-01-01. Beschreibt die Technik hinter der neuen Gestaltung. Was auf d
 |--------|--------|
 | `app/` | Adressen der Website. Eine Seitendatei holt nur den passenden Inhalt und gibt ihn an einen Baustein. Dazu Stile und Schrift. |
 | `content/` | Alle Texte: `leistungen/`, `branchen/`, `orte/`, `ratgeber/`, `seiten/` und die Startseite. `gebiet.ts` baut die Listen der Orte und Leistungen. |
-| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Bildband, Schaufenster, Bereiche, Tabelle, Schritte, Fragen, Karte, Abschluss. |
-| `components/home/` | Startseite: Film, Leistungen, Privat oder Betrieb, Fotos, Ablauf, Kurzprofil. |
-| `components/three/` | 3D-Modelle, Bühne und das Verzeichnis aller Ansichten (`scenes.ts`). |
+| `components/ui/` | Bausteine für Unterseiten: Seitenkopf, Abschnitt, Fotoreihe, Vergleich, Schaufenster, Bereiche, Tabelle, Schritte, Fragen, Karte, Abschluss. |
+| `components/home/` | Startseite: Film, echte Fotos, Leistungen, Vorher und Nachher, Privat oder Betrieb, Ablauf, Kurzprofil. |
 | `components/anfrage/` | Formulare: Angebot, Rückruf, Bewerbung. |
 | `components/secureops/` | Beispielansicht des Kundenportals zum Ausprobieren. |
 | `lib/anfrage/` | Prüfen, Speichern und Verschicken von Anfragen. |
-| `lib/config/` | Stammdaten: Leistungen, Orte, Branchen, Telefon, Zeiten, Menü. |
+| `lib/config/` | Stammdaten: Leistungen, Orte, Branchen, Telefon, Zeiten, Menü. Dazu die Verzeichnisse der Fotos und 3D-Modelle. |
 | `lib/seo/` | Titel, strukturierte Daten, Seitenliste, Weiterleitungen. |
 | `scripts/` | Werkzeuge für Bilder. Laufen nur von Hand. |
 | `ops/` | Deploy, nginx-Vorlage, Meldung neuer Seiten an Suchmaschinen. |
@@ -35,7 +34,7 @@ Besonderheiten:
 - Links im Text schreibt man als `[Text](/pfad)`.
 - Hat eine Linkliste zu jedem Eintrag ein Bild, zeigt sie automatisch das Schaufenster (`Schaufenster.tsx`).
 - `layout: "breit"` stellt die Überschrift über den Inhalt. `knopf: true` setzt „Angebot anfragen“ unter die Überschrift. Das gibt es nur dort, wo es um Preis oder Angebot geht.
-- `danach` zeigt nach einem Abschnitt ein Bild über die volle Breite (`Bildband.tsx`). Höchstens eines je Seite.
+- `fotos` zeigt zwei bis vier echte Fotos als Band direkt unter dem Seitenkopf (`Fotoreihe.tsx`).
 - Der Block `bereiche` stellt Leistungen als Liste neben ein Foto. Die Ortsseiten nutzen ihn.
 - `bewertung: true` zeigt im Seitenkopf die Zeile zu den Bewertungen bei Google. Zahl und Tag stehen an einer Stelle in `lib/config/site.ts`.
 - `cta.photo` wählt das Foto im orangen Abschluss. Ohne Angabe ist es die Grünpflege, `false` lässt es weg.
@@ -115,7 +114,7 @@ Der Bilddienst von Next.js ist aus. In Version 16.2.6 blieb ein Bild für alle B
 
 | Skript | Zweck | Wann |
 |--------|-------|------|
-| `scripts/standbilder.mjs` | Baut die Standbilder der 3D-Modelle (`public/3d`). Braucht `npm run dev` und Playwright. | Nach einer Änderung am Modell |
+| `public/3d` | Originale der 3D-Modelle, siehe unten. | Von Hand |
 | `public/video` | Kurze stumme Videos von Einsätzen, ohne Ton und ohne Standortdaten. Gezeigt mit `components/ui/Film.tsx`. | Von Hand mit ffmpeg |
 | `public/film/v1` | Startfilm als Bildfolge: 301 Bilder quer (1600 × 900) und 301 hoch (720 × 1536). `components/home/Startfilm.tsx` malt sie beim Scrollen auf eine Leinwand. Neue Bilder kommen in einen neuen Ordner (`v2`), weil Browser die alten ein Jahr behalten. | Blender und Python, Quellen im Projektordner unter `website/film/neu` |
 | `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). Mit `schnitt` zeigt die Seite nur einen Teil eines Fotos. Das Original bleibt, wie es ist. | Nach jeder Änderung an `public/3d` oder an einem Foto |
@@ -125,19 +124,25 @@ Alle erzeugten Dateien gehören mit ins Repository. Auf dem Server läuft keines
 
 Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das übernimmt `Vorladen.tsx` im Browser. Ein `preload` in einer Server-Komponente würde schon wirken, wenn irgendwo ein Link zu dieser Seite sichtbar ist. Dann laden Besucher Bilder, die sie nie sehen.
 
-## 3D
+## 3D-Modelle
 
-- `components/three/scenes.ts` ist das Verzeichnis aller Ansichten mit Standbild, Format und Bildbeschreibung.
-- `SceneFrame.tsx` zeigt immer zuerst das Standbild. Das bewegte Modell lädt erst, wenn es sichtbar ist und jemand die Maus bewegt, scrollt oder tippt.
-- Beim Rundgang gehört zu jeder Station ein Standbild. Es erscheint erst, wenn der Browser es fertig entpackt hat. So ist das Fenster beim Wechsel nie leer.
-- Kein bewegtes Modell bei „weniger Bewegung“, Datensparmodus, sehr langsamem Netz, zwei oder weniger Prozessorkernen, ohne WebGL 2 oder ohne Grafikkarte.
-- Das Netz zählt nur vor dem Start. Ein laufendes Modell bleibt, auch wenn das Netz schlechter wird. Schaltet jemand „weniger Bewegung“ ein, verschwindet es sofort.
-- `runtime/Takt.tsx` zeichnet Bild für Bild und misst dabei. Schafft das Gerät keine 24 Bilder je Sekunde, verschwindet das Modell und das Standbild bleibt bis zum Neuladen. Das nächste Bild beginnt erst, wenn die Grafikkarte mit dem vorigen fertig ist. So bleiben Klicks und Scrollen auch auf schwachen Geräten frei.
-- Der Pausenknopf am Modell gilt für alle Modelle der Seite. Ein angehaltenes Modell zeichnet nach dem Neuladen ein Bild und wartet dann.
-- Formen und Materialien in `kit/geo.ts` und `kit/materials.ts` sind geteilt. `Stage` gibt sie beim Verlassen der Seite frei. Neue geteilte Formen gehören in `gibFormenFrei()`, sonst bleibt der alte Renderer im Speicher.
-- `three` und `@react-three/fiber` laden nur auf der Startseite und auf der Raffstore-Seite.
-- `/modell/<kennung>?poster` zeigt eine Ansicht einzeln. Diese Adresse gibt es nur beim Entwickeln.
-- Für eine ganz neue Ansicht braucht `public/3d` zuerst irgendein Bild unter dem neuen Namen. Dann `bilder.mjs`, `standbilder.mjs` und noch einmal `bilder.mjs` ausführen. Sonst lädt die Vorlage für das Standbild nicht.
+- Die Modelle sind fertige Bilder, alle am selben Gebäude. Grundlage ist das eigene 3D-Modell, das bis zum 01.01.2027 im Browser lief. Jedes Standbild davon ging einzeln als Vorlage durch eine Bild-KI. Motiv, Aufbau und Blickwinkel sind gleich geblieben, Material und Licht sind neu. Ein bewegtes 3D im Browser gibt es nicht mehr. `three` und `@react-three/fiber` sind entfernt, der alte Code steht im Git-Verlauf (`components/three`).
+- `lib/config/modelle.ts` ist das Verzeichnis mit Datei und Bildbeschreibung. Die Originale liegen in `public/3d` (2400 × 1600).
+- Neues Modell: Bild als WebP nach `public/3d` legen, in `modelle.ts` eintragen, dann `bilder.mjs` und `vorschaubilder.mjs` ausführen. `blick` hält die Person in schmalen Ausschnitten im Bild. `nah` ist die Nahaufnahme für die kleinen Felder der Startseite am Handy.
+- Erstellt am 02.01.2027 mit Higgsfield, Modell `nano_banana_3`, 2k, 3 zu 2. Texte, Vorlagen und Originale liegen im Projektordner unter `website/bilder-leistungen/nach-vorlage`. Für Außenansichten bekommt die KI die Vorlage und das fertige Bild `haus` für die Materialien. Für Innenansichten bekommt sie nur die Vorlage, sonst übernimmt sie den falschen Blickwinkel. Automarken sind von Hand entfernt.
+- `vorher` und `nachher` gehören nur zum Vergleich (`Vergleich.tsx`). Sie sind aus dem Bild `grund` entstanden und liegen genau übereinander.
+- `Hinweis3D.tsx` schreibt „3D-Modell, mit KI erstellt“ an jedes große Modell. Bei den kleinen Feldern auf der Startseite steht derselbe Hinweis im Satz darüber.
+
+## Orange beim Scrollen
+
+| Klasse | Wo | Was passiert |
+|--------|----|--------------|
+| `.abschluss` | Ende jeder Seite | Die orange Fläche zieht sich schräg von links nach rechts auf. |
+| `.orangezug` | „In drei Schritten zum Angebot“ und breite Abschnitte, die mit Schritten beginnen | Dasselbe, aber langsamer. Die Kante erreicht einen Schritt nach dem anderen. |
+| `.durchzug` | Felder der Leistungen und große Linklisten, nur ohne Maus | Eine orange Bahn zieht durch die Zeile in der Mitte des Bildschirms. Mit Maus passiert das beim Zeigen. |
+| `.vergleich` | Startseite und Grundreinigung | Eine orange Kante wischt das Bild von vorher nach nachher. |
+
+Alles läuft über `animation-timeline: view()` ohne Skript und dreht sich beim Hochscrollen um. Kann ein Browser das nicht oder ist „weniger Bewegung“ eingestellt, steht die orange Fläche von Anfang an da. Beim Vergleich steht die Kante dann in der Mitte.
 
 ## Wenn etwas nicht lädt
 
@@ -165,7 +170,7 @@ Für einen Link wie `#rueckruf` legt der Browser selbst einen Eintrag im Verlauf
 ## Sicherheit und Datenschutz
 
 - `next.config.ts` setzt die Content-Security-Policy und weitere Kopfzeilen.
-- Keine Cookies, keine Statistik, keine fremden Schriften oder Karten. Im Browser liegt nur ein Eintrag: ob das 3D-Modell angehalten ist (`sm-3d-pause`, bis zum Schließen des Tabs).
+- Keine Cookies, keine Statistik, keine fremden Schriften oder Karten. Die Website legt auch keine Einträge im Browser ab.
 - Die Karte des Einsatzgebiets ist selbst gezeichnet (`Gebietskarte.tsx`).
 
 ## Deploy

@@ -13,7 +13,7 @@ export const kostenBuero: GuideContent = {
   h1: "Was kostet eine Büroreinigung?",
   lead:
     "In einem Rechenbeispiel mit Stundensätzen aus dem Jahr 2026 kostet die Reinigung eines Büros mit 150 Quadratmetern etwa 255 bis 460 Euro netto im Monat. Das gilt für zwei Termine pro Woche. Der Preis einer Büroreinigung hängt vor allem von der Zeit und der Zahl der Termine ab.",
-  bild: { scene: "objekt-unterhalt" },
+  bild: { modell: "buero" },
   sections: [
     {
       id: "beispiel",

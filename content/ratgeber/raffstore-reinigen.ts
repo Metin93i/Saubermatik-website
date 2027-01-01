@@ -13,7 +13,7 @@ export const raffstoreReinigen: GuideContent = {
   h1: "Raffstore reinigen: So geht es richtig",
   lead:
     "Raffstores reinigt man mit Wasser, einem weichen Tuch oder einer weichen Bürste und wenig Druck. Man arbeitet von oben nach unten. Die Hersteller empfehlen das mindestens einmal im Jahr, manche zweimal. Hochdruckreiniger, Dampf und scharfe Mittel schaden der Anlage.",
-  bild: { scene: "raffstore" },
+  bild: { modell: "raffstore" },
   sections: [
     {
       id: "anleitung",

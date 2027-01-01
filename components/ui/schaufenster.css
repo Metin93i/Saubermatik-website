@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   visibility: hidden;
-  background: var(--grund);
+  background: var(--color-modell);
 }
 
 .schaufenster__bild img {

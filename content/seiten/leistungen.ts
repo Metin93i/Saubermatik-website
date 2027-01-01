@@ -26,7 +26,8 @@ export const LEISTUNGEN: PageContent = {
   h1: "Reinigung innen, außen und rund ums Haus",
   lead:
     "Saubermatik Reinigungsservice reinigt und betreut Gebäude im Zollernalbkreis, in Rottweil und Umgebung. Sie können eine einzelne Leistung wählen oder mehrere verbinden. Besichtigung und Angebot sind kostenlos.",
-  bild: { scene: "objekt" },
+  bild: { modell: "haus" },
+  fotos: ["glasfassade", "raffstoreEinsatz", "gruenpflege"],
   sections: [
     { id: "innen", title: "Innenräume", blocks: [group("innen")] },
     { id: "glas", title: "Glas und Fassade", blocks: [group("glas")] },
@@ -69,6 +70,6 @@ export const LEISTUNGEN: PageContent = {
       answer: "Nichts. Besichtigung und Angebot sind kostenlos und unverbindlich.",
     },
   ],
-  cta: { title: "Was sollen wir für Sie reinigen?" },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was sollen wir für Sie reinigen?", photo: "glasStange" },
+  updatedAt: "2027-01-02",
 };

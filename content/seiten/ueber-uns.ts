@@ -52,7 +52,7 @@ export const UEBER_UNS: PageContent = {
       id: "arbeit",
       title: "Bei der Arbeit",
       blocks: [
-        { kind: "text", text: "Die Fotos auf dieser Website stammen von unseren Einsätzen. Nur der große Film oben auf der Startseite ist mit KI erstellt. Dort steht das auch im Bild." },
+        { kind: "text", text: "Die Fotos auf dieser Website sind echt und stammen von unseren Einsätzen. Der Film oben auf der Startseite und die 3D-Modelle der Leistungen sind mit KI erstellt. Das steht jeweils dabei." },
         { kind: "fotos", photos: ["glasfassade", "fensterfront"] },
       ],
     },
@@ -112,5 +112,5 @@ export const UEBER_UNS: PageContent = {
     ],
   },
   cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

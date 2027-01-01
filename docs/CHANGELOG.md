@@ -86,3 +86,7 @@
 2027-01-01 · inhaber-wunsch · Gartenpflege gibt es auch bei Privathäusern: ergänzt auf Grünanlagenpflege, Privathaushalte, Startseite und acht Ortsseiten, mit Steuerhinweis und Quelle
 2027-01-01 · suche · Nach den Suchdaten der Kundengewinnung: Büro-, Fenster- und Treppenhausreinigung stehen auf den Ortsseiten Albstadt, Balingen und Rottweil als eigene Punkte, die Fensterseite heißt „Fensterreinigung und Glasreinigung“, zwei Fragen zu Qualität und Preis ergänzt
 2027-01-01 · bewertungen · Zeile mit Zahl und Sternen bleibt (Entscheidung des Inhabers), 30 Bewertungen und Schnitt 5,0 nachgeprüft, Stand auf den 01.01.2027 gesetzt
+2027-01-02 · 3d-modelle · Die 3D-Modelle der Leistungen sehen jetzt echt aus: gleiches Motiv und gleicher Blickwinkel wie vorher, Material und Licht mit KI ergänzt (14 Bilder mit Hinweis, dazu zwei für den Vergleich), three.js ist entfernt
+2027-01-02 · echte-fotos · Echte Fotos stehen auf der Startseite direkt nach dem Film und auf acht Seiten als Band unter dem Seitenkopf, ein Foto auch im Kurzprofil
+2027-01-02 · oranger-effekt · Die orange Fläche, die sich beim Scrollen von links nach rechts aufzieht, gibt es jetzt auch bei den Schritten, bei den Leistungen am Handy und im neuen Vergleich „vorher und nachher“
+2027-01-02 · datenschutz · Abschnitt „Bewegtes Modell“ und der Eintrag „sm-3d-pause“ entfallen, weil es beides nicht mehr gibt

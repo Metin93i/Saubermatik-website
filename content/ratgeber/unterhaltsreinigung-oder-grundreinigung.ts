@@ -13,7 +13,7 @@ export const unterhaltOderGrund: GuideContent = {
   h1: "Unterhaltsreinigung oder Grundreinigung?",
   lead:
     "Die Unterhaltsreinigung hält Räume sauber. Sie findet regelmäßig statt, zum Beispiel jeden Tag oder jede Woche. Die Grundreinigung stellt einen guten Zustand wieder her. Sie löst alten Schmutz und ist nur selten nötig, etwa vor einem Einzug oder wenn der Boden stumpf bleibt. Meist braucht ein Gebäude beides, eins nach dem anderen.",
-  bild: { scene: "objekt-grund" },
+  bild: { modell: "grund" },
   sections: [
     {
       id: "vergleich",

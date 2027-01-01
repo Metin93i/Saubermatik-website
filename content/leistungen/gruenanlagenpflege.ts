@@ -15,13 +15,14 @@ export const gruen: ServiceContent = {
   h1: "Gartenpflege und Grünanlagenpflege",
   lead:
     "Saubermatik Reinigungsservice pflegt Gärten im Zollernalbkreis, in Rottweil und Umgebung, für Privathäuser, Wohnanlagen und Firmen. Wir kümmern uns um Rasen, Hecken, Beete und Laub, nach Jahresplan oder einmalig.",
-  bild: { scene: "objekt-gruen" },
+  bild: { modell: "gruen" },
   facts: [
     { term: "Für wen", text: "Privathäuser, Wohnanlagen, Hausverwaltungen und Firmen" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Wildkraut", text: "Mechanisch oder thermisch, ohne Herbizide" },
     { term: "Zeitraum", text: "Nach Jahresplan oder einmalig, zum Beispiel für den Heckenschnitt" },
   ],
+  fotos: ["gruenpflege", "rasenpflege"],
   sections: [
     {
       id: "jahr",
@@ -78,7 +79,6 @@ export const gruen: ServiceContent = {
           kind: "text",
           text: "Wildkraut entfernen wir mechanisch oder thermisch, ohne Herbizide. Auf befestigten Flächen sind Herbizide ohnehin verboten (§ 12 Abs. 2 PflSchG). Das gilt auch für Hof, Weg und Garagenzufahrt.",
         },
-        { kind: "fotos", photos: ["gruenpflege", "rasenpflege"] },
       ],
     },
     {
@@ -157,5 +157,5 @@ export const gruen: ServiceContent = {
     text: "Privathaus, Wohnanlage oder Firma: Besichtigung und Angebot sind kostenlos und unverbindlich.",
     photo: false,
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

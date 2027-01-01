@@ -1,5 +1,5 @@
-import type { SceneId } from "@/components/three/scenes";
 import type { CityPageSlug, CitySlug } from "@/lib/config/cities";
+import type { ModellId } from "@/lib/config/modelle";
 import type { PhotoId } from "@/lib/config/photos";
 import type { ServiceSlug } from "@/lib/config/services";
 import type { FaqItem } from "@/lib/seo/jsonld";
@@ -28,6 +28,8 @@ export type Block =
   | { kind: "foto"; photo: PhotoId; caption?: string }
   /** Zwei Fotos nebeneinander, im selben Ausschnitt. */
   | { kind: "fotos"; photos: readonly [PhotoId, PhotoId] }
+  /** Derselbe Raum vor und nach der Reinigung, als 3D-Modell. Der Abzieher wischt beim Scrollen von links nach rechts. */
+  | { kind: "vergleich" }
   /** Echte Aufnahmen als Raster, auf Wunsch mit dem Video. */
   | { kind: "galerie"; photos: readonly PhotoId[]; film?: true }
   /** Rechtlicher oder sachlicher Hinweis in ruhiger Form. */
@@ -49,17 +51,12 @@ export type Abschnitt = {
   layout?: "breit";
   /** Knopf „Angebot anfragen“ zu diesem Abschnitt. Nur dort, wo es um Preis oder Angebot geht. */
   knopf?: true;
-  /** Bild über die volle Breite nach diesem Abschnitt. Höchstens eines je Seite. */
-  danach?: Ansicht;
 };
 
-/** Ansicht des Modells oder echtes Foto. */
-export type Ansicht =
-  | { scene: SceneId; live?: boolean; position?: string }
-  /** `fahrt`: Im Seitenkopf fährt der Blick beim Scrollen von unten nach oben über das Foto. */
-  | { photo: PhotoId; position?: string; fahrt?: true };
+/** 3D-Modell oder echtes Foto. */
+export type Ansicht = { modell: ModellId; position?: string } | { photo: PhotoId; position?: string };
 
-/** Was im Fenster des Seitenkopfs steht: Ansicht des Modells, echtes Foto oder Karte. */
+/** Was im Fenster des Seitenkopfs steht: 3D-Modell, echtes Foto oder Karte. */
 export type Bild = Ansicht | { karte: CitySlug };
 
 export type PageContent = {
@@ -78,6 +75,8 @@ export type PageContent = {
   bild?: Bild;
   /** Vier kurze Angaben unter dem Seitenkopf. */
   facts?: readonly Angabe[];
+  /** Zwei bis vier echte Fotos als Band direkt unter dem Seitenkopf. Nur Fotos, die zur Seite passen. */
+  fotos?: readonly PhotoId[];
   sections: readonly Abschnitt[];
   faq?: readonly FaqItem[];
   related?: { title?: string; items: readonly { href: string; title: string; line?: string }[] };

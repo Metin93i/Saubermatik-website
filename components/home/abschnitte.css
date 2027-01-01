@@ -1,4 +1,58 @@
-/* Abschnitte der Startseite unter dem Film: zwei Wege, Fotoreihe und Kurzprofil. */
+/* Abschnitte der Startseite unter dem Film: echte Fotos, Vorher und Nachher, zwei Wege und Kurzprofil. */
+
+/* ─── Echte Fotos ─── Die Reihe selbst steht in fotoreihe.css. */
+.einblicke {
+  padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0;
+}
+
+.einblicke__kopf {
+  display: grid;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 64rem) {
+  .einblicke__kopf {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+
+  .einblicke__kopf h2 {
+    grid-column: span 7;
+  }
+
+  .einblicke__kopf p {
+    grid-column: 8 / span 5;
+    max-width: 30rem;
+  }
+}
+
+/* ─── Vorher und nachher ─── Gleicher Aufbau wie der Seitenkopf: Text links, Bild rechts bis zum Rand. */
+.unterschied {
+  display: grid;
+  background: var(--color-weiss);
+}
+
+.unterschied__text {
+  padding: clamp(3rem, 2rem + 4vw, 5rem) var(--rand-seite) 2rem;
+}
+
+.unterschied__text p {
+  max-width: 34rem;
+}
+
+@media (min-width: 64rem) {
+  .unterschied {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+  }
+
+  .unterschied__text {
+    grid-column: 2;
+    padding: 2rem 2.5rem 2rem 0;
+  }
+}
 
 /* ─── Zuhause oder Betrieb ─── */
 .wege {
@@ -11,9 +65,23 @@
 .weg {
   display: flex;
   flex-direction: column;
-  padding: 1.75rem 1.25rem;
+  padding: 0 1.25rem 1.75rem;
+  overflow: clip;
   border-radius: var(--radius-feld);
-  background: var(--color-papier);
+  background: var(--color-weiss);
+}
+
+/* Das Bild reicht bis an den Rand des Feldes. */
+.weg__bild {
+  aspect-ratio: 16 / 10;
+  margin: 0 -1.25rem 1.5rem;
+  background: var(--color-modell);
+}
+
+.weg__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .weg h3 {
@@ -69,50 +137,15 @@
   }
 
   .weg {
-    padding: 2.5rem;
+    padding: 0 2.5rem 2.5rem;
+  }
+
+  .weg__bild {
+    margin: 0 -2.5rem 2.25rem;
   }
 }
 
-/* ─── Fotoreihe ─── Jedes Foto behält sein Format, alle sind gleich hoch. Die Reihe läuft rechts aus dem Bild. */
-.reihe {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-inline: max(var(--rand-seite), (100% - 84rem) / 2);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: max(var(--rand-seite), (100% - 84rem) / 2);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-tinte) transparent;
-  padding-bottom: 1rem;
-}
-
-.reihe > li {
-  flex: none;
-  scroll-snap-align: start;
-}
-
-.reihe figure {
-  width: min-content;
-}
-
-.reihe img {
-  display: block;
-  width: auto;
-  max-width: none;
-  height: clamp(20rem, 38vw, 34rem);
-  border-radius: var(--radius-feld);
-  object-fit: cover;
-}
-
-@media (min-width: 64rem) {
-  .reihe {
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-}
-
-/* ─── Kurzprofil ─── */
+/* ─── Kurzprofil ─── Text und Angaben links, rechts ein echtes Foto. */
 .profil dl {
   display: grid;
   gap: 1.75rem 2rem;
@@ -130,17 +163,52 @@
   margin-top: 0.25rem;
 }
 
+.profil figure {
+  margin-top: 2.5rem;
+}
+
+.profil img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-feld);
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.profil figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
 @media (min-width: 40rem) {
   .profil dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .profil figure {
+    max-width: 24rem;
+  }
 }
 
 @media (min-width: 64rem) {
+  .profil__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 1.5rem clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
+  }
+
   .profil dl {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5rem 2rem;
-    margin-top: 4rem;
-    padding-top: 2.5rem;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
+
+  .profil figure {
+    margin-top: 0;
+  }
+
+  .profil img {
+    aspect-ratio: 512 / 800;
   }
 }

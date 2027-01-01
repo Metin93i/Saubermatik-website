@@ -44,10 +44,10 @@ npm run build
 
 ## Bilder
 
-Nach einer Änderung an einem Foto oder an einem Standbild:
+Nach einer Änderung an einem Foto oder an einem 3D-Modell:
 
 ```bash
 node scripts/bilder.mjs
 ```
 
-Die neuen Dateien in `public/bild` gehören mit ins Repository. Standbilder der 3D-Modelle und Vorschaubilder für geteilte Links haben eigene Skripte, siehe `docs/architecture.md`.
+Die neuen Dateien in `public/bild` gehören mit ins Repository. Für die Vorschaubilder geteilter Links gibt es ein eigenes Skript, siehe `docs/architecture.md`.

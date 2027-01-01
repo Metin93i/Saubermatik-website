@@ -63,7 +63,7 @@
   position: relative;
   overflow: clip;
   height: clamp(15rem, 66vw, 30rem);
-  background: var(--grund, #e4e4de);
+  background: var(--color-modell);
 }
 
 .skopf__bild--karte {
@@ -256,18 +256,5 @@
       animation-range: normal;
       animation-timing-function: var(--ease-glide);
     }
-
-    /* Der Blick fährt beim Scrollen an der Stange hoch, von der Person bis zur Bürste. */
-    .skopf__bild[data-fahrt] img {
-      animation: foto-hoch linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 28rem;
-    }
-  }
-}
-
-@keyframes foto-hoch {
-  to {
-    object-position: 50% 8%;
   }
 }

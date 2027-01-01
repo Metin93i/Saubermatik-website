@@ -6,6 +6,7 @@ import { Galerie } from "@/components/ui/Galerie";
 import { Satz } from "@/components/ui/Satz";
 import { Schritte } from "@/components/ui/Schritte";
 import { Tabelle } from "@/components/ui/Tabelle";
+import { Vergleich } from "@/components/ui/Vergleich";
 import { Zeilen } from "@/components/ui/Zeilen";
 import type { Block } from "@/content/types";
 import { PHOTOS } from "@/lib/config/photos";
@@ -103,6 +104,8 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
           ))}
         </div>
       );
+    case "vergleich":
+      return <Vergleich sizes="(min-width: 90rem) 84rem, 100vw" />;
     case "galerie":
       return <Galerie photos={block.photos} film={block.film} eng={!breit} />;
     case "hinweis":

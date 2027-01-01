@@ -1,29 +1,23 @@
-import { Bild } from "@/components/ui/Bild";
-import { PHOTOS, type PhotoId } from "@/lib/config/photos";
+import Link from "next/link";
+import { Fotoreihe } from "@/components/ui/Fotoreihe";
 
-const FOTOS: readonly PhotoId[] = ["glasfassade", "glasStange", "raffstoreEinsatz", "fensterfront", "rasenpflege"];
-
-/** Echte Aufnahmen von Einsätzen in ihrem eigenen Format. Die Reihe lässt sich zur Seite wischen oder mit den Pfeiltasten bewegen. */
+/** Echte Aufnahmen von Einsätzen. Sie stehen gleich nach dem Film, damit jeder sieht: Diese Firma gibt es wirklich. */
 export function Einblicke() {
   return (
-    <section className="abschnitt" aria-labelledby="einblicke">
-      <div className="wrap">
-        <h2 id="einblicke">So sieht unsere Arbeit aus</h2>
-        <p className="mt-4 max-w-[34rem]">Alle Aufnahmen stammen von unseren Einsätzen.</p>
+    <section className="einblicke" aria-labelledby="einblicke">
+      <div className="wrap einblicke__kopf">
+        <h2 id="einblicke" className="type-gross">
+          So sieht unsere Arbeit aus
+        </h2>
+        <p>
+          Das sind echte Fotos von unseren Einsätzen. Mehr über uns lesen Sie unter{" "}
+          <Link href="/ueber-uns" className="link">
+            Über Saubermatik
+          </Link>
+          .
+        </p>
       </div>
-      <ul className="reihe" tabIndex={0} aria-label="Fotos von unseren Einsätzen">
-        {FOTOS.map((id) => {
-          const p = PHOTOS[id];
-          return (
-            <li key={id}>
-              <figure>
-                <Bild src={p.src} alt={p.alt} sizes="(min-width: 64rem) 32rem, 80vw" style={{ aspectRatio: `${p.width} / ${p.height}` }} />
-                <figcaption className="type-klein mt-3 text-grau">{p.caption}</figcaption>
-              </figure>
-            </li>
-          );
-        })}
-      </ul>
+      <Fotoreihe photos={["glasfassade", "raffstoreEinsatz", "glasStange", "rasenpflege"]} labelledBy="einblicke" />
     </section>
   );
 }

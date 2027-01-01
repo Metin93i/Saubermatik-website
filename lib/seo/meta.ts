@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { SCENES } from "@/components/three/scenes";
 import type { Bild, PageContent } from "@/content/types";
+import { MODELLE } from "@/lib/config/modelle";
 import { PHOTOS } from "@/lib/config/photos";
 import { SITE_NAME } from "@/lib/config/site";
 
 /** Vorschaubilder für geteilte Links, 1200 × 630. Die Dateien baut scripts/vorschaubilder.mjs. */
-const STANDARDBILD = { url: "/og/saubermatik.jpg", alt: "Modell eines Bürogebäudes. Daneben steht: Gebäudereinigung im Zollernalbkreis." };
+const STANDARDBILD = { url: "/og/saubermatik.jpg", alt: "3D-Modell eines aufgeschnittenen Bürohauses, an dem gereinigt wird. Daneben steht: Gebäudereinigung im Zollernalbkreis." };
 
 export function vorschaubild(bild?: Bild) {
-  if (bild && "scene" in bild) return { url: `/og/${bild.scene}.jpg`, alt: SCENES[bild.scene].alt };
+  if (bild && "modell" in bild) return { url: `/og/modell-${bild.modell}.jpg`, alt: MODELLE[bild.modell].alt };
   if (bild && "photo" in bild) return { url: `/og/foto-${bild.photo}.jpg`, alt: PHOTOS[bild.photo].alt };
   return STANDARDBILD;
 }

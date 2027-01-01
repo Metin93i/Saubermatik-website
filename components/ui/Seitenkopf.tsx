@@ -1,15 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
-import { grundfarbe } from "@/components/three/grund";
-import { SceneFrame } from "@/components/three/SceneFrame";
-import { SCENES, sceneAusschnitt } from "@/components/three/scenes";
 import { Anrufen } from "@/components/ui/Anrufen";
 import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
 import { Bewertungszeile, Direktwege } from "@/components/ui/Direkt";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
+import { Hinweis3D } from "@/components/ui/Hinweis3D";
 import { Satz } from "@/components/ui/Satz";
 import { Seitenpfad } from "@/components/ui/Seitenpfad";
 import type { Angabe, Bild as BildAngabe } from "@/content/types";
+import { MODELLE, modellBlick } from "@/lib/config/modelle";
 import { REQUEST_HREF, REQUEST_LABEL } from "@/lib/config/navigation";
 import { PHOTOS } from "@/lib/config/photos";
 import type { Crumb } from "@/lib/seo/jsonld";
@@ -28,26 +27,16 @@ function Fenster({ bild }: { bild: BildAngabe }) {
   if ("photo" in bild) {
     const p = PHOTOS[bild.photo];
     return (
-      <div className="skopf__bild" data-fahrt={bild.fahrt}>
+      <div className="skopf__bild">
         <Bild src={p.src} alt={p.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: bild.position }} />
       </div>
     );
   }
-  const s = SCENES[bild.scene];
+  const m = MODELLE[bild.modell];
   return (
-    <div className="skopf__bild" style={{ "--grund": grundfarbe(bild.scene) } as CSSProperties}>
-      {bild.live ? (
-        <SceneFrame scene={bild.scene} alt={s.alt} sizes={SIZES} priority />
-      ) : (
-        <Bild
-          src={s.poster}
-          alt={s.alt}
-          sizes={SIZES}
-          vorrang
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: sceneAusschnitt(bild.scene) }}
-        />
-      )}
+    <div className="skopf__bild">
+      <Bild src={m.src} alt={m.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: bild.position ?? modellBlick(bild.modell) }} />
+      <Hinweis3D />
     </div>
   );
 }

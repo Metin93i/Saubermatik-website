@@ -14,7 +14,7 @@ export const kehrwoche: GuideContent = {
   h1: "Kehrwoche: Wer muss putzen und darf eine Firma ran?",
   lead:
     "Mieter müssen in der Kehrwoche nur putzen, wenn es im Mietvertrag steht oder in einer Hausordnung, die zum Vertrag gehört. Eine Firma darf die Arbeit übernehmen. Beauftragt sie ein Mieter, zahlt er selbst. Will der Vermieter auf eine Firma umstellen, braucht er in der Regel die Zustimmung der Mieter.",
-  bild: { scene: "objekt-treppenhaus" },
+  bild: { modell: "treppenhaus" },
   sections: [
     {
       id: "pflicht",

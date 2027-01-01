@@ -4,6 +4,7 @@ import { Angebot } from "@/components/home/Angebot";
 import { Einblicke } from "@/components/home/Einblicke";
 import { Kurzprofil } from "@/components/home/Kurzprofil";
 import { Startbereich } from "@/components/home/Startbereich";
+import { VorherNachher } from "@/components/home/VorherNachher";
 import { Zuhause } from "@/components/home/Zuhause";
 import { PortalBilder } from "@/components/secureops/PortalBilder";
 import { JsonLd } from "@/components/JsonLd";
@@ -26,9 +27,10 @@ export default function HomePage() {
   return (
     <>
       <Startbereich />
-      <Angebot />
-      <Zuhause />
       <Einblicke />
+      <Angebot />
+      <VorherNachher />
+      <Zuhause />
       <Ablauf />
       <Kurzprofil />
       <PortalBilder kurz />

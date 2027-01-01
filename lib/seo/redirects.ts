@@ -59,8 +59,8 @@ export const WEITERLEITUNGEN: Weiterleitung[] = [
 
   // Alte Vorschaubilder mit überholten Aussagen. Früher geteilte Links zeigen so das neue Bild.
   fest("/images/og-image.jpg", "/og/saubermatik.jpg"),
-  fest("/images/og-secureops.jpg", "/og/objekt-melden.jpg"),
-  fest("/images/banner-secureops-digitalisierung.png", "/og/objekt-melden.jpg"),
+  fest("/images/og-secureops.jpg", "/og/saubermatik.jpg"),
+  fest("/images/banner-secureops-digitalisierung.png", "/og/saubermatik.jpg"),
   // Auf dem alten Foto ist eine fremde Werbetafel lesbar. Es soll nicht mehr in der Bildersuche stehen.
   fest("/images/einsatz-fensterreinigung-reinwasser.jpg", "/og/foto-glasfassade.jpg"),
 

@@ -16,7 +16,7 @@ export const hausverwaltungen: AudienceContent = {
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
     "Saubermatik Reinigungsservice übernimmt Treppenhaus, Mülltonnen und Grünpflege für Hausverwaltungen, Vermieter und Eigentümergemeinschaften (WEG). Für jedes Haus gibt es einen schriftlichen Plan. Die Kosten weisen wir je Objekt aus.",
-  bild: { scene: "objekt-hausmeister" },
+  bild: { modell: "hausmeister" },
   bewertung: true,
   facts: [
     { term: "Kosten", text: "Getrennt nach Objekt und Leistung" },
@@ -24,6 +24,7 @@ export const hausverwaltungen: AudienceContent = {
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
+  fotos: ["glasfassade", "gruenpflege", "rasenpflege"],
   sections: [
     {
       id: "leistungen",
@@ -63,7 +64,6 @@ export const hausverwaltungen: AudienceContent = {
           text: "Das Kundenportal heißt [SecureOps](/secureops). Es gehört zu unserer Leistung und kostet nicht extra.",
         },
       ],
-      danach: { scene: "objekt-melden", position: "50% 75%" },
     },
     {
       id: "pflicht",
@@ -148,6 +148,6 @@ export const hausverwaltungen: AudienceContent = {
       { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen und ihr Status an einem Ort." },
     ],
   },
-  cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasStange" },
+  updatedAt: "2027-01-02",
 };

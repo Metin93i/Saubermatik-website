@@ -14,7 +14,7 @@ export const buero: AudienceContent = {
   h1: "Büroreinigung und Gewerbereinigung",
   lead:
     "Saubermatik Reinigungsservice reinigt Büros, Kanzleien, Läden und Gewerbeflächen im Zollernalbkreis, in Rottweil und Umgebung. Wir kommen in der Regel früh morgens oder nach Feierabend und arbeiten nach einem festen Plan.",
-  bild: { scene: "objekt-innen" },
+  bild: { modell: "etage" },
   bewertung: true,
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },
@@ -22,6 +22,7 @@ export const buero: AudienceContent = {
     { term: "Größe", text: "Vom Einzelbüro bis zur Gewerbefläche" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
+  fotos: ["fensterfront", "raffstoreEinsatz", "rasenpflege"],
   sections: [
     {
       id: "bereiche",
@@ -150,5 +151,5 @@ export const buero: AudienceContent = {
     ],
   },
   cta: { title: "Sollen wir uns Ihr Büro ansehen?", photo: "glasfassade" },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

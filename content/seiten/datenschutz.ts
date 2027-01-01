@@ -5,7 +5,7 @@ import { getBusinessPhone } from "@/lib/phone";
 
 /**
  * Beschreibt genau das, was die Website tut. Ändert sich die Verarbeitung, ändern sich Text und Datum mit.
- * Betroffen sind vor allem lib/anfrage, app/api/lead, components/anfrage und components/three/SceneFrame.tsx.
+ * Betroffen sind vor allem lib/anfrage, app/api/lead und components/anfrage.
  */
 const phone = getBusinessPhone();
 
@@ -18,7 +18,7 @@ export const DATENSCHUTZ = {
   crumb: "Datenschutz",
   h1: "Datenschutzerklärung",
   lead: "Hier steht, welche Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns schreiben. Kurz gesagt: Wir setzen keine Cookies und nutzen keine Statistik-Dienste. Ihre Angaben verwenden wir, um Ihnen zu antworten.",
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 } as const;
 
 export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
@@ -177,19 +177,8 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
         kind: "text",
         text: [
           "Diese Website setzt keine Cookies.",
-          "Auf einigen Seiten bewegt sich ein Modell. Wenn Sie es anhalten, merkt sich Ihr Browser das unter dem Namen „sm-3d-pause“. Der Eintrag bleibt auf Ihrem Gerät und verschwindet, wenn Sie den Tab schließen. Das ist nötig, damit Ihre Einstellung gilt (§ 25 Abs. 2 Nr. 2 TDDDG).",
           "Wenn Sie ein Formular anfangen und kurz auf eine andere Seite gehen, bleiben Ihre Eingaben erhalten. Sie stehen nur im Arbeitsspeicher des offenen Tabs. Wenn Sie die Seite neu laden oder den Tab schließen, sind sie weg.",
         ],
-      },
-    ],
-  },
-  {
-    id: "modell",
-    title: "Bewegtes Modell",
-    blocks: [
-      {
-        kind: "text",
-        text: "Das Modell zeichnet Ihr Browser selbst. Vorher prüft er, ob Ihr Gerät dafür geeignet ist und ob Sie weniger Bewegung oder weniger Daten eingestellt haben. Beim Start misst er, ob das Modell flüssig läuft. Sonst sehen Sie ein Standbild. Das Ergebnis bleibt auf Ihrem Gerät. An uns wird nichts übertragen.",
       },
     ],
   },
@@ -199,7 +188,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
     blocks: [
       {
         kind: "text",
-        text: "Schriften, Bilder und Modelle kommen von unserem eigenen Server. Die Karte haben wir selbst gezeichnet. Beim Besuch der Website baut Ihr Browser dafür keine Verbindung zu Google oder anderen Anbietern auf. Es gibt Links zu Google Maps, zu unseren Bewertungen bei Google und zu Instagram. Erst wenn Sie einen öffnen, gehen Daten an den Anbieter. Bei Google Maps und den Bewertungen ist das Google, bei Instagram ist es Meta.",
+        text: "Schriften, Bilder und der Film kommen von unserem eigenen Server. Die Karte haben wir selbst gezeichnet. Beim Besuch der Website baut Ihr Browser dafür keine Verbindung zu Google oder anderen Anbietern auf. Es gibt Links zu Google Maps, zu unseren Bewertungen bei Google und zu Instagram. Erst wenn Sie einen öffnen, gehen Daten an den Anbieter. Bei Google Maps und den Bewertungen ist das Google, bei Instagram ist es Meta.",
       },
     ],
   },

@@ -14,7 +14,7 @@ export const unterhalt: ServiceContent = {
   h1: "Unterhaltsreinigung",
   lead:
     "Saubermatik Reinigungsservice übernimmt die Unterhaltsreinigung von Büros, Praxen und Gewerberäumen im Zollernalbkreis, in Rottweil und Umgebung. Wir reinigen regelmäßig nach einem festen Plan, in der Regel früh morgens oder nach Feierabend.",
-  bild: { scene: "objekt-unterhalt" },
+  bild: { modell: "buero" },
   bewertung: true,
   facts: [
     { term: "Zeiten", text: "Früh morgens oder nach Feierabend" },

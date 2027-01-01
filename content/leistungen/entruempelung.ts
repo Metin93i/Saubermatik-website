@@ -15,7 +15,7 @@ export const entruempelung: ServiceContent = {
   h1: "Entrümpelung und Haushaltsauflösung",
   lead:
     "Saubermatik Reinigungsservice räumt Wohnungen, Häuser, Keller und Gewerberäume im Zollernalbkreis, in Rottweil und Umgebung. Vorher klären wir mit Ihnen, was bleibt. Die Räume übergeben wir besenrein, auf Wunsch gründlich gereinigt.",
-  bild: { scene: "objekt-raeumen" },
+  bild: { modell: "raeumen" },
   facts: [
     { term: "Entsorgung", text: "Getrennt nach Wertstoffen, Sperrmüll und Restmüll" },
     { term: "Ergebnis", text: "Besenreine Übergabe" },

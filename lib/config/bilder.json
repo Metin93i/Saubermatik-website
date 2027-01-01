@@ -1,8 +1,8 @@
 {
-  "/3d/objekt-fassade.webp": {
-    "name": "objekt-fassade-155fc18b",
-    "width": 2240,
-    "height": 1400,
+  "/3d/buero.webp": {
+    "name": "buero-46dc0bba",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -12,10 +12,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-fenster.webp": {
-    "name": "objekt-fenster-2fe8c2fe",
-    "width": 2240,
-    "height": 1400,
+  "/3d/etage.webp": {
+    "name": "etage-fa996f1a",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -25,10 +25,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-glas.webp": {
-    "name": "objekt-glas-cf844ec4",
-    "width": 2240,
-    "height": 1400,
+  "/3d/fassade.webp": {
+    "name": "fassade-a58a4ce5",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -38,10 +38,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-gruen.webp": {
-    "name": "objekt-gruen-96825633",
-    "width": 2240,
-    "height": 1400,
+  "/3d/fenster.webp": {
+    "name": "fenster-3e65c098",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -51,10 +51,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-grund.webp": {
-    "name": "objekt-grund-f6a79c8e",
-    "width": 2240,
-    "height": 1400,
+  "/3d/gruen.webp": {
+    "name": "gruen-958a2093",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -64,10 +64,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-hausmeister.webp": {
-    "name": "objekt-hausmeister-5bb6fe24",
-    "width": 2240,
-    "height": 1400,
+  "/3d/grund.webp": {
+    "name": "grund-34be4130",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -77,10 +77,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-innen.webp": {
-    "name": "objekt-innen-07ebd24e",
-    "width": 2240,
-    "height": 1400,
+  "/3d/haus.webp": {
+    "name": "haus-bd9e3cdd",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -90,10 +90,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-lamellen.webp": {
-    "name": "objekt-lamellen-cb1c5a01",
-    "width": 2240,
-    "height": 1400,
+  "/3d/hausmeister.webp": {
+    "name": "hausmeister-f2232236",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -103,10 +103,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-melden.webp": {
-    "name": "objekt-melden-8a01570f",
-    "width": 2240,
-    "height": 1400,
+  "/3d/lamellen.webp": {
+    "name": "lamellen-9fc37ee3",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -116,10 +116,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-praxis.webp": {
-    "name": "objekt-praxis-3099d30f",
-    "width": 2240,
-    "height": 1400,
+  "/3d/nachher.webp": {
+    "name": "nachher-8fc5c51c",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -129,10 +129,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-raeumen.webp": {
-    "name": "objekt-raeumen-411dd1f8",
-    "width": 2240,
-    "height": 1400,
+  "/3d/praxis.webp": {
+    "name": "praxis-35641729",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -142,49 +142,10 @@
     ],
     "webp": 1280
   },
-  "/3d/objekt-treppenhaus.webp": {
-    "name": "objekt-treppenhaus-c89f213d",
-    "width": 2240,
-    "height": 1400,
-    "avif": [
-      640,
-      960,
-      1280,
-      1680,
-      2240
-    ],
-    "webp": 1280
-  },
-  "/3d/objekt-unterhalt.webp": {
-    "name": "objekt-unterhalt-493b6fc6",
-    "width": 2240,
-    "height": 1400,
-    "avif": [
-      640,
-      960,
-      1280,
-      1680,
-      2240
-    ],
-    "webp": 1280
-  },
-  "/3d/objekt-winter.webp": {
-    "name": "objekt-winter-229d2c5a",
-    "width": 2240,
-    "height": 1400,
-    "avif": [
-      640,
-      960,
-      1280,
-      1680,
-      2240
-    ],
-    "webp": 1280
-  },
-  "/3d/objekt.webp": {
-    "name": "objekt-8497bcf5",
-    "width": 2480,
-    "height": 1400,
+  "/3d/raeumen.webp": {
+    "name": "raeumen-8ef6c3d7",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
@@ -195,15 +156,54 @@
     "webp": 1280
   },
   "/3d/raffstore.webp": {
-    "name": "raffstore-12f5ef93",
-    "width": 2160,
-    "height": 1200,
+    "name": "raffstore-1bfcdde6",
+    "width": 2400,
+    "height": 1600,
     "avif": [
       640,
       960,
       1280,
       1680,
-      2160
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/treppenhaus.webp": {
+    "name": "treppenhaus-33785eb0",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/vorher.webp": {
+    "name": "vorher-51efdf6f",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/winter.webp": {
+    "name": "winter-f511815f",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
     ],
     "webp": 1280
   },

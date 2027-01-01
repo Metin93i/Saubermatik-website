@@ -14,7 +14,7 @@ export const winter: ServiceContent = {
   h1: "Winterdienst",
   lead:
     "Saubermatik räumt und streut Gehwege, Zufahrten und Parkflächen für Hausverwaltungen und Firmen. Flächen, Zeiten und Streumittel stehen vorher in einem Plan. Die Räum- und Streupflicht übernehmen wir nach schriftlicher Vereinbarung.",
-  bild: { scene: "objekt-winter" },
+  bild: { modell: "winter" },
   facts: [
     { term: "Für wen", text: "Hausverwaltungen, WEG, Vermieter und Firmen" },
     { term: "Grundlage", text: "Schriftliche Vereinbarung mit Plan" },

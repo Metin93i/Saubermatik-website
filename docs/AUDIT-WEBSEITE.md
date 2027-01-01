@@ -1,6 +1,6 @@
 # IST-Stand der Website
 
-**Stand:** 2027-01-01, neue Gestaltung, noch nicht live (PR 28)
+**Stand:** 2027-01-02, neue Gestaltung, noch nicht live (PR 28)
 **Zweck:** Zeigt, was die Website heute enthält, ohne dass man den Code lesen muss. Bei jeder Änderung an Seiten, Titeln oder Abläufen nachführen.
 **Früherer Stand:** Die Fassung vor dem Umbau steht in der Git-Historie dieser Datei.
 
@@ -10,7 +10,8 @@
 |-------|-------|
 | Technik | Next.js 16.5.3, React 19.2.4, TypeScript 5, Tailwind CSS 4, npm |
 | Schrift | Archivo, selbst gehostet (`app/fonts`) |
-| 3D | three 0.188.0 und @react-three/fiber 9.8.2, nur auf `/leistungen/raffstore-lamellenreinigung`. Auf `/` läuft oben der Film. |
+| 3D | 14 Bilder vom eigenen 3D-Modell, mit KI realistisch gemacht und gekennzeichnet (`lib/config/modelle.ts`). Dazu zwei Bilder für den Vergleich „vorher und nachher“. Kein bewegtes 3D im Browser. Auf `/` läuft oben der Film. |
+| Echte Fotos | 10 eigene Fotos und ein Video. Auf `/` direkt nach dem Film, auf passenden Leistungs- und Zielgruppenseiten als Band unter dem Seitenkopf. |
 | E-Mail | Resend 6 |
 | Seiten in der Sitemap | 46 |
 | Fertig gebaut | alle Seiten bis auf `/kontakt/danke` |
@@ -79,7 +80,6 @@ Dazu kommen Seiten außerhalb der Sitemap:
 | `/kontakt/danke` | Bestätigung nach dem Absenden mit Nummer. Für Suchmaschinen gesperrt. |
 | 404 | Eigene Fehlerseite mit Links zu Leistungen, Einsatzgebiet, Ratgeber und Kontakt. |
 | Ladefehler | Eigene Seite mit „Seite neu laden“ und Telefonnummer (`app/error.tsx`). Sie erscheint nur, wenn eine Datei fehlt. Hat jemand ein Formular angefangen, führt ein Knopf dorthin zurück. |
-| `/modell/<kennung>` | Werkzeug für Standbilder. Nur beim Entwickeln erreichbar. |
 
 ### Weggefallen und weitergeleitet
 

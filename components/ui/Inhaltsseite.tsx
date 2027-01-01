@@ -1,17 +1,16 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
-import { grundfarbe } from "@/components/three/grund";
-import { SCENES, sceneAusschnitt } from "@/components/three/scenes";
 import { Abschluss } from "@/components/ui/Abschluss";
-import { Bildband } from "@/components/ui/Bildband";
 import { Bloecke } from "@/components/ui/Bloecke";
 import { Button } from "@/components/ui/Button";
+import { Fotoreihe } from "@/components/ui/Fotoreihe";
 import { Fragen } from "@/components/ui/Fragen";
 import { Schaufenster, type Auslage } from "@/components/ui/Schaufenster";
 import { Seitenkopf } from "@/components/ui/Seitenkopf";
 import { Verzeichnis } from "@/components/ui/Verzeichnis";
 import { Zeilen } from "@/components/ui/Zeilen";
 import type { Abschnitt, PageContent } from "@/content/types";
+import { MODELLE, modellBlick } from "@/lib/config/modelle";
 import { REQUEST_HREF, REQUEST_LABEL, anfrageLink, whatsappSatz } from "@/lib/config/navigation";
 import { PHOTOS } from "@/lib/config/photos";
 import { formatDate } from "@/lib/content/plain";
@@ -23,12 +22,15 @@ function auslagenVon(section: Abschnitt): Auslage[] | null {
   if (section.layout === "breit" || block?.kind !== "links") return null;
   const auslagen = block.items.flatMap(({ href, bild }): Auslage[] => {
     if (!bild) return [];
-    return "scene" in bild
-      ? [{ href, src: SCENES[bild.scene].poster, grund: grundfarbe(bild.scene), position: sceneAusschnitt(bild.scene) }]
-      : [{ href, src: PHOTOS[bild.photo].src, grund: "transparent", position: bild.position ?? "50% 50%" }];
+    return "modell" in bild
+      ? [{ href, src: MODELLE[bild.modell].src, position: bild.position ?? modellBlick(bild.modell) }]
+      : [{ href, src: PHOTOS[bild.photo].src, position: bild.position ?? "50% 50%" }];
   });
   return auslagen.length === block.items.length ? auslagen : null;
 }
+
+/** Breite Abschnitte, die mit Schritten beginnen, füllen sich beim Scrollen orange, wie der Abschluss. */
+const istAblauf = (s: Abschnitt) => s.layout === "breit" && s.blocks[0]?.kind === "schritte";
 
 /**
  * Ein Abschnitt: Überschrift links, Inhalt rechts. Mit `layout: "breit"` steht die Überschrift oben.
@@ -47,7 +49,7 @@ export function InhaltsAbschnitt({ section, weiss = false, anfrage = REQUEST_HRE
     );
   }
   return (
-    <section className={`abschnitt ${weiss ? "bg-weiss" : ""}`} aria-labelledby={section.id}>
+    <section className={`abschnitt ${istAblauf(section) ? "orangezug" : weiss ? "bg-weiss" : ""}`} aria-labelledby={section.id}>
       <div className={`wrap ${breit ? "" : "grid gap-x-6 gap-y-7 lg:grid-cols-12"} ${section.knopf ? "lg:grid-rows-[auto_1fr]" : ""}`}>
         <h2 id={section.id} className={breit ? "mb-9 max-w-[18em] lg:mb-14" : section.knopf ? "lg:col-span-5 lg:pr-12 lg:wrap-normal" : "titel-links"}>
           {section.title}
@@ -91,6 +93,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
   return (
     <div className="inhaltsseite">
       <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} knopfText={content.knopfText} direkt={content.direkt ? whatsappSatz(content.path) : undefined} bewertung={content.bewertung} />
+      {content.fotos ? <Fotoreihe photos={content.fotos} className="fotoreihe--kopf" /> : null}
       {nachKopf}
       {verzeichnis ? (
         <nav className="wrap grid gap-x-6 gap-y-4 py-9 lg:grid-cols-12 lg:py-12" aria-labelledby="verzeichnis">
@@ -103,10 +106,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
         </nav>
       ) : null}
       {sections.map((section, i) => (
-        <Fragment key={section.id}>
-          <InhaltsAbschnitt section={section} weiss={i % 2 === 0} anfrage={anfrage} knopfText={content.knopfText} />
-          {section.danach ? <Bildband bild={section.danach} /> : null}
-        </Fragment>
+        <InhaltsAbschnitt key={section.id} section={section} weiss={i % 2 === 0} anfrage={anfrage} knopfText={content.knopfText} />
       ))}
       {faq?.length ? <Fragen items={faq} weiss={fragenWeiss} /> : null}
       {related ? (

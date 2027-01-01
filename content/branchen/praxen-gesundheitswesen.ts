@@ -15,7 +15,7 @@ export const praxen: AudienceContent = {
   h1: "Praxisreinigung",
   lead:
     "Saubermatik Reinigungsservice reinigt Arztpraxen und andere Praxen im Zollernalbkreis, in Rottweil und in Tübingen. Grundlage ist Ihr Hygieneplan. In der Regel kommen wir außerhalb der Sprechzeiten.",
-  bild: { scene: "objekt-praxis" },
+  bild: { modell: "praxis" },
   facts: [
     { term: "Grundlage", text: "Ihr Hygieneplan" },
     { term: "Zeiten", text: "In der Regel außerhalb der Sprechzeiten" },

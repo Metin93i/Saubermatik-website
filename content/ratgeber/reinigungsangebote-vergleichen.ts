@@ -13,7 +13,7 @@ export const angeboteVergleichen: GuideContent = {
   h1: "Reinigungsangebote vergleichen: Darauf kommt es an",
   lead:
     "Zwei Angebote lassen sich nur vergleichen, wenn beide dieselbe Arbeit meinen. Geben Sie deshalb jeder Firma die gleiche Liste mit Räumen, Flächen und Häufigkeit. Sehen Sie dann nicht nur auf den Preis, sondern auch auf die eingeplante Zeit. Ist sie sehr knapp, fragen Sie nach.",
-  bild: { scene: "objekt-innen" },
+  bild: { modell: "etage" },
   sections: [
     {
       id: "schritte",

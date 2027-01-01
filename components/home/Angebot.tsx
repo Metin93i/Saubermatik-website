@@ -1,30 +1,28 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { grundfarbe } from "@/components/three/grund";
-import { SCENES, sceneAusschnitt, type SceneId } from "@/components/three/scenes";
 import { Bild } from "@/components/ui/Bild";
 import { Satz } from "@/components/ui/Satz";
+import { MODELLE, modellFeld, type ModellId } from "@/lib/config/modelle";
 import { getService, type ServiceSlug } from "@/lib/config/services";
 
 /**
- * Alle Leistungen am selben Gebäude. Orange ist die Stelle, an der wir arbeiten.
+ * Alle Leistungen als 3D-Modell am selben Gebäude.
  * Die regelmäßige Reinigung hat das große Feld, die übrigen Felder sind gleich groß.
  * `mehr` verlinkt die Seiten, die zu diesem Feld gehören.
  */
-const FELDER: { slug: ServiceSlug; scene: SceneId; mehr?: string }[] = [
+const FELDER: { slug: ServiceSlug; modell: ModellId; mehr?: string }[] = [
   {
     slug: "unterhaltsreinigung",
-    scene: "objekt-unterhalt",
+    modell: "buero",
     mehr: "Mehr dazu: [Büroreinigung](/zielgruppen/buero-gewerbe) und [Praxisreinigung](/zielgruppen/praxen-gesundheitswesen).",
   },
-  { slug: "treppenhausreinigung", scene: "objekt-treppenhaus" },
-  { slug: "fenster-glasreinigung", scene: "objekt-fenster" },
-  { slug: "grundreinigung", scene: "objekt-grund" },
-  { slug: "gruenanlagenpflege", scene: "objekt-gruen" },
-  { slug: "hausmeisterservice", scene: "objekt-hausmeister" },
-  { slug: "raffstore-lamellenreinigung", scene: "objekt-lamellen" },
-  { slug: "fassadenreinigung", scene: "objekt-fassade" },
-  { slug: "entruempelung", scene: "objekt-raeumen" },
+  { slug: "treppenhausreinigung", modell: "treppenhaus" },
+  { slug: "fenster-glasreinigung", modell: "fenster" },
+  { slug: "grundreinigung", modell: "grund" },
+  { slug: "gruenanlagenpflege", modell: "gruen" },
+  { slug: "hausmeisterservice", modell: "hausmeister" },
+  { slug: "raffstore-lamellenreinigung", modell: "lamellen" },
+  { slug: "fassadenreinigung", modell: "fassade" },
+  { slug: "entruempelung", modell: "raeumen" },
 ];
 
 export function Angebot() {
@@ -35,22 +33,22 @@ export function Angebot() {
           <h2 id="leistungen" className="type-gross lg:col-span-7">
             Unsere Leistungen
           </h2>
-          <p className="max-w-[30rem] lg:col-span-5 lg:col-start-8">Wählen Sie eine Leistung oder verbinden Sie mehrere. Orange zeigt, wo wir arbeiten.</p>
+          <p className="max-w-[30rem] lg:col-span-5 lg:col-start-8">Wählen Sie eine Leistung oder verbinden Sie mehrere. Orange zeigt, wo wir arbeiten. Die Bilder sind 3D-Modelle, mit KI erstellt.</p>
         </div>
         <ul className="felder">
-          {FELDER.map(({ slug, scene, mehr }) => {
+          {FELDER.map(({ slug, modell, mehr }) => {
             const s = getService(slug);
             return (
-              <li key={slug} className="kachel" style={{ "--grund": grundfarbe(scene) } as CSSProperties}>
+              <li key={slug} className="kachel">
                 <div className="kachel__bild">
                   <Bild
-                    src={SCENES[scene].poster}
+                    src={MODELLE[modell].src}
                     alt=""
-                    sizes={mehr ? "(min-width: 64rem) 42rem, 100vw" : "(min-width: 64rem) 21rem, (min-width: 40rem) 50vw, 8rem"}
-                    style={{ objectPosition: sceneAusschnitt(scene) }}
+                    sizes={mehr ? "(min-width: 64rem) 42rem, 100vw" : "(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 24rem"}
+                    style={modellFeld(modell)}
                   />
                 </div>
-                <div className="kachel__text">
+                <div className="kachel__text durchzug">
                   <h3>
                     <Link href={`/leistungen/${slug}`} className="kachel__link">
                       {s.title}

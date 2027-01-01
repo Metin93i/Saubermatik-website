@@ -14,13 +14,14 @@ export const fassade: ServiceContent = {
   h1: "Fassadenreinigung",
   lead:
     "Saubermatik Reinigungsservice reinigt Fassaden aus Glas, Metall, Klinker und Putz im Zollernalbkreis, in Rottweil und Umgebung. Das Material bestimmt das Verfahren. Bevor wir anfangen, testen wir an einer kleinen Stelle.",
-  bild: { photo: "glasfassade", position: "50% 92%", fahrt: true },
+  bild: { modell: "fassade" },
   facts: [
     { term: "Schmutz", text: "Staub, Ruß, Algen und Moos" },
     { term: "Vorgehen", text: "Ansehen, testen, dann reinigen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
   ],
+  fotos: ["glasfassade", "glasStange", "fensterfront"],
   sections: [
     {
       id: "material",
@@ -136,6 +137,6 @@ export const fassade: ServiceContent = {
       { href: "/leistungen/gruenanlagenpflege", title: "Grünanlagenpflege", line: "Damit auch der Bereich davor gepflegt ist." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasStange" },
-  updatedAt: "2027-01-01",
+  cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
+  updatedAt: "2027-01-02",
 };

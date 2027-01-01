@@ -4,7 +4,8 @@
 @import "../components/site-header.css";
 
 @import "../components/ui/seitenkopf.css";
-@import "../components/ui/bildband.css";
+@import "../components/ui/fotoreihe.css";
+@import "../components/ui/vergleich.css";
 @import "../components/ui/bloecke.css";
 @import "../components/ui/zeilen.css";
 @import "../components/ui/tabelle.css";
@@ -17,7 +18,6 @@
 @import "../components/ui/abschluss.css";
 @import "../components/ui/bereiche.css";
 
-@import "../components/three/scene-frame.css";
 @import "../components/home/start.css";
 @import "../components/home/angebot.css";
 @import "../components/home/abschnitte.css";

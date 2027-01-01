@@ -16,7 +16,7 @@ export const privat: AudienceContent = {
   h1: "Reinigung für Haus und Wohnung",
   lead:
     "Saubermatik Reinigungsservice kommt im Zollernalbkreis, in Rottweil und Umgebung auch zu Privatkunden. Wir putzen Fenster, pflegen den Garten und reinigen Wohnungen beim Umzug. Auch Raffstores und Entrümpelung übernehmen wir.",
-  bild: { scene: "raffstore" },
+  bild: { modell: "raffstore" },
   bewertung: true,
   facts: [
     { term: "Für wen", text: "Eigentümer und Mieter" },
@@ -24,6 +24,7 @@ export const privat: AudienceContent = {
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
+  fotos: ["glasStange", "gruenpflege", "raffstoreTropfen"],
   sections: [
     {
       id: "leistungen",
@@ -147,6 +148,6 @@ export const privat: AudienceContent = {
       { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten." },
     ],
   },
-  cta: { title: "Was sollen wir für Sie übernehmen?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was sollen wir für Sie übernehmen?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
+  updatedAt: "2027-01-02",
 };

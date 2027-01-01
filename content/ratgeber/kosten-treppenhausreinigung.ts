@@ -13,7 +13,7 @@ export const kostenTreppenhaus: GuideContent = {
   h1: "Was kostet eine Treppenhausreinigung?",
   lead:
     "Der Preis einer Treppenhausreinigung hängt von der Zeit ab. Nach Richtwerten der RAL-Gütegemeinschaft dauert eine Reinigung bei 60 Quadratmetern Treppenhaus etwa 18 bis 28 Minuten, bei 100 Quadratmetern etwa 30 bis 46 Minuten. Dazu kommen Anfahrt, Fenster und Keller. Mieter zahlten 2024 für Gebäudereinigung im Schnitt 0,21 Euro im Monat je Quadratmeter Wohnfläche.",
-  bild: { scene: "objekt-treppenhaus" },
+  bild: { modell: "treppenhaus" },
   sections: [
     {
       id: "preis",

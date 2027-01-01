@@ -18,16 +18,16 @@ const SCHRITTE: readonly Schritt[] = [
   },
 ];
 
-/** Drei Schritte bis zum Start. */
+/** Drei Schritte bis zum Start. Die Fläche füllt sich beim Scrollen orange, einen Schritt nach dem anderen. */
 export function Ablauf() {
   return (
-    <section className="abschnitt" aria-labelledby="ablauf">
+    <section className="abschnitt orangezug bg-weiss" aria-labelledby="ablauf">
       <div className="wrap">
         <h2 id="ablauf" className="type-kapitel max-w-[13em]">
           In drei Schritten zum Angebot
         </h2>
         <Schritte items={SCHRITTE} breit gross className="mt-10 lg:mt-16" />
-        <Button href={REQUEST_HREF} className="mt-10 lg:mt-14">
+        <Button href={REQUEST_HREF} variant="tinte" className="mt-10 lg:mt-14">
           {REQUEST_LABEL}
         </Button>
       </div>

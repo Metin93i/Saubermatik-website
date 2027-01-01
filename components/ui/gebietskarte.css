@@ -1,5 +1,5 @@
 /* Karte des Einsatzgebiets. Gehört zu Gebietskarte.tsx.
-   Orange zeigt, wo wir arbeiten. Wie am Gebäudemodell. */
+   Orange zeigt, wo wir arbeiten. */
 .karte {
   display: block;
   width: 100%;

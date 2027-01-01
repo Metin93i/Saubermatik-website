@@ -14,7 +14,7 @@ export const grund: ServiceContent = {
   h1: "Grundreinigung und Bauendreinigung",
   lead:
     "Saubermatik Reinigungsservice übernimmt Grundreinigung und Bauendreinigung im Zollernalbkreis, in Rottweil und Umgebung. Wir entfernen Baustaub, alte Pflegefilme und festsitzenden Schmutz. Das lohnt sich nach dem Umbau, vor dem Einzug oder nach dem Auszug.",
-  bild: { scene: "objekt-grund" },
+  bild: { modell: "grund" },
   facts: [
     { term: "Wann", text: "Nach Umbau, vor Einzug, nach Auszug" },
     { term: "Böden", text: "Zum Beispiel Linoleum, PVC, Stein und Fliesen" },
@@ -39,6 +39,12 @@ export const grund: ServiceContent = {
           ],
         },
       ],
+    },
+    {
+      id: "vorher-nachher",
+      title: "Vorher und nachher",
+      layout: "breit",
+      blocks: [{ kind: "vergleich" }],
     },
     {
       id: "ablauf",
@@ -155,5 +161,5 @@ export const grund: ServiceContent = {
     ],
   },
   cta: { title: "Bis wann müssen die Räume fertig sein?", text: "Nennen Sie uns den Termin. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasfassade" },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

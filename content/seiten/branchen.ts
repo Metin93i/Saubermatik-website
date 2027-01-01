@@ -2,10 +2,10 @@ import type { Ansicht, PageContent } from "@/content/types";
 import { AUDIENCES } from "@/lib/config/audiences";
 
 const BILDER: Record<(typeof AUDIENCES)[number]["slug"], Ansicht> = {
-  hausverwaltungen: { scene: "objekt-treppenhaus" },
-  "buero-gewerbe": { scene: "objekt-innen" },
-  "praxen-gesundheitswesen": { scene: "objekt-praxis" },
-  privathaushalte: { scene: "raffstore" },
+  hausverwaltungen: { modell: "treppenhaus" },
+  "buero-gewerbe": { modell: "etage" },
+  "praxen-gesundheitswesen": { modell: "praxis" },
+  privathaushalte: { modell: "raffstore" },
 };
 
 export const BRANCHEN: PageContent = {

@@ -14,7 +14,7 @@ export const treppenhaus: ServiceContent = {
   h1: "Treppenhausreinigung",
   lead:
     "Saubermatik Reinigungsservice reinigt Treppenhäuser im Zollernalbkreis, in Rottweil und Umgebung nach einem festen Plan. Dazu gehören Stufen, Podeste, Handläufe, Eingang und Briefkästen. Auf Wunsch nehmen wir Fenster und Keller dazu.",
-  bild: { scene: "objekt-treppenhaus" },
+  bild: { modell: "treppenhaus" },
   facts: [
     { term: "Turnus", text: "Üblich ist jede Woche oder alle zwei Wochen" },
     { term: "Abrechnung", text: "Getrennt nach Objekt" },
@@ -74,7 +74,6 @@ export const treppenhaus: ServiceContent = {
           text: "Ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV.",
         },
       ],
-      danach: { scene: "objekt-hausmeister" },
     },
     {
       id: "nachweis",

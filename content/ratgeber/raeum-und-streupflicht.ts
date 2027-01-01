@@ -33,7 +33,7 @@ export const raeumpflicht: GuideContent = {
   h1: "Räum- und Streupflicht: Wer, bis wann und womit?",
   lead:
     "Bei Schnee und Eis müssen meist die Anlieger den Gehweg vor dem Haus frei machen. In den neun Städten auf dieser Seite muss er montags bis freitags bis 7 Uhr geräumt und gestreut sein. An Sonn- und Feiertagen haben Sie etwas länger Zeit. Salz ist meist nur in Ausnahmen erlaubt.",
-  bild: { scene: "objekt-winter" },
+  bild: { modell: "winter" },
   sections: [
     {
       id: "zeiten",

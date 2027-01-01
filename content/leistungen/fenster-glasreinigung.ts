@@ -15,13 +15,14 @@ export const fenster: ServiceContent = {
   h1: "Fensterreinigung und Glasreinigung",
   lead:
     "Saubermatik Reinigungsservice reinigt Fenster, Schaufenster und Glasfassaden im Zollernalbkreis, in Rottweil und Umgebung, für Firmen und Privathäuser. Außen arbeiten wir oft vom Boden aus mit Teleskopstange und reinem Wasser.",
-  bild: { scene: "objekt-fenster" },
+  bild: { modell: "fenster" },
   facts: [
     { term: "Für wen", text: "Firmen, Hausverwaltungen und Privathäuser" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
+  fotos: ["glasfassade", "glasStange", "fensterfront"],
   sections: [
     {
       id: "verfahren",
@@ -58,7 +59,6 @@ export const fenster: ServiceContent = {
             "Arbeiten in der Höhe führen wir mit persönlicher Schutzausrüstung gegen Absturz aus. Dafür sind wir geschult nach DGUV 112-198 und DGUV 112-199.",
           ],
         },
-        { kind: "fotos", photos: ["glasStange", "fensterfront"] },
       ],
     },
     {
@@ -165,6 +165,6 @@ export const fenster: ServiceContent = {
       { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung und Gewerbereinigung", line: "Glas und laufende Reinigung aus einer Hand." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fenster ansehen?", photo: "glasfassade" },
-  updatedAt: "2027-01-01",
+  cta: { title: "Sollen wir uns Ihre Fenster ansehen?", photo: "raffstoreEinsatz" },
+  updatedAt: "2027-01-02",
 };

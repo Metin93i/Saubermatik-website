@@ -13,7 +13,7 @@ export const bauendreinigung: GuideContent = {
   h1: "Bauendreinigung: Was gehört dazu und wer zahlt?",
   lead:
     "Zur Bauendreinigung gehören Glas, Rahmen, Türen, Böden und Bäder. Baustaub, Folien und Aufkleber kommen weg. Wer zahlt, regelt der Bauvertrag. Ist das Regelwerk VOB vereinbart, beseitigt jede Baufirma den Schmutz ihrer eigenen Arbeit. Die Feinreinigung am Ende ist damit nicht abgedeckt. Fehlt sie im Vertrag, zahlt sie meist der Bauherr.",
-  bild: { scene: "objekt-grund" },
+  bild: { modell: "grund" },
   sections: [
     {
       id: "umfang",

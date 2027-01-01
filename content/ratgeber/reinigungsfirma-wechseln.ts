@@ -13,7 +13,7 @@ export const firmaWechseln: GuideContent = {
   h1: "Reinigungsfirma wechseln: So klappt es ohne Lücke",
   lead:
     "Der Wechsel der Reinigungsfirma klappt ohne Lücke, wenn Sie die neue Firma auswählen, bevor Sie der alten kündigen. Lesen Sie zuerst im Vertrag nach, welche Laufzeit und welche Kündigungsfrist gelten. Legen Sie dann Plan, Schlüssel und Starttag schriftlich fest.",
-  bild: { scene: "objekt-unterhalt" },
+  bild: { modell: "buero" },
   sections: [
     {
       id: "maengel",

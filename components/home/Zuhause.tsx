@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
+import { MODELLE, modellBlick, type ModellId } from "@/lib/config/modelle";
 import { REQUEST_HREF } from "@/lib/config/navigation";
 import { whatsappHref } from "@/lib/phone";
 
 type Seite = {
   id: string;
+  modell: ModellId;
   title: string;
   text: string;
   links: readonly { href: string; title: string; line: string }[];
@@ -16,6 +19,7 @@ type Seite = {
 const SEITEN: readonly Seite[] = [
   {
     id: "zuhause",
+    modell: "raffstore",
     title: "Für Ihr Zuhause",
     text: "Sie wohnen im eigenen Haus oder zur Miete? Wir kommen auch zu Ihnen. Einen Teil der Arbeitskosten können Sie oft von der Steuer absetzen.",
     links: [
@@ -29,6 +33,7 @@ const SEITEN: readonly Seite[] = [
   },
   {
     id: "unternehmen",
+    modell: "etage",
     title: "Für Ihren Betrieb",
     text: "Wir reinigen nach einem festen Plan, auf Wunsch vor oder nach Ihren Öffnungszeiten. Was dazugehört, steht in einer schriftlichen Liste.",
     links: [
@@ -44,12 +49,15 @@ const SEITEN: readonly Seite[] = [
 
 export function Zuhause() {
   return (
-    <section className="abschnitt bg-weiss" aria-labelledby="zielgruppen">
+    <section className="abschnitt" aria-labelledby="zielgruppen">
       <div className="wrap">
         <h2 id="zielgruppen">Privat oder Betrieb?</h2>
         <div className="wege">
           {SEITEN.map((s) => (
             <section key={s.id} className="weg" aria-labelledby={s.id}>
+              <div className="weg__bild">
+                <Bild src={MODELLE[s.modell].src} alt="" sizes="(min-width: 64rem) 41rem, 100vw" style={{ objectPosition: modellBlick(s.modell) }} />
+              </div>
               <h3 id={s.id}>{s.title}</h3>
               <p>{s.text}</p>
               <ul>
