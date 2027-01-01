@@ -1,38 +1,90 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Bild, type BildSrc } from "@/components/ui/Bild";
 
-const KAPITEL: readonly { titel: string; src: BildSrc; alt: string }[] = [
-  { titel: "Büro", src: "/images/ki-buero.jpg", alt: "Eine Person wischt den Boden einer hellen Eingangshalle." },
-  { titel: "Fenster", src: "/images/ki-fenster.jpg", alt: "Eine Person reinigt Fenster eines Bürohauses mit einer langen Stange." },
-  { titel: "Außenanlagen", src: "/images/ki-garten.jpg", alt: "Eine Person schneidet eine Hecke vor einem Bürohaus." },
-  { titel: "Winterdienst", src: "/images/ki-winter.jpg", alt: "Eine Person räumt Schnee vom Weg zu einem Bürohaus." },
+const KAPITEL: readonly { titel: string; src: BildSrc; video: string; alt: string; ausschnitt: string }[] = [
+  { titel: "Büro", src: "/images/ki-buero.jpg", video: "/video/film-buero.mp4", alt: "Eine Person wischt den Boden einer hellen Eingangshalle.", ausschnitt: "50% 8%" },
+  { titel: "Fenster", src: "/images/ki-fenster.jpg", video: "/video/film-fenster.mp4", alt: "Eine Person reinigt Fenster eines Bürohauses mit einer langen Stange.", ausschnitt: "50% 35%" },
+  { titel: "Außenanlagen", src: "/images/ki-garten.jpg", video: "/video/film-garten.mp4", alt: "Eine Person schneidet eine Hecke vor einem Bürohaus.", ausschnitt: "50% 72%" },
+  { titel: "Winterdienst", src: "/images/ki-winter.jpg", video: "/video/film-winter.mp4", alt: "Eine Person räumt Schnee vom Weg zu einem Bürohaus.", ausschnitt: "50% 55%" },
 ];
 
 /**
  * Großer Film oben auf der Startseite: ein Kapitel je Leistung.
- * Bis die KI-Videos da sind, sind es KI-Bilder mit langsamer Kamerafahrt. Der Hinweis „mit KI erstellt“ bleibt sichtbar.
- * Bei „weniger Bewegung“ steht das erste Bild, gewechselt wird nur per Knopf.
+ * Die Videos sind mit KI erstellt, der Hinweis dazu bleibt sichtbar. Unter jedem Video liegt sein erstes Bild,
+ * damit auch ohne Wiedergabe (weniger Bewegung, Stromsparmodus) nichts fehlt.
  */
 export function Startfilm() {
   const [aktiv, setAktiv] = useState(0);
   const [halt, setHalt] = useState(false);
-  const weiter = () => setAktiv((i) => (i + 1) % KAPITEL.length);
+  const [sichtbar, setSichtbar] = useState(true);
+  const [ruhig, setRuhig] = useState(true);
+  const [stand, setStand] = useState(0);
+  const film = useRef<HTMLDivElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
+
+  useEffect(() => {
+    const frage = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const lesen = () => setRuhig(frage.matches);
+    lesen();
+    frage.addEventListener("change", lesen);
+    const io = new IntersectionObserver(([e]) => setSichtbar(e.isIntersecting), { threshold: 0.2 });
+    if (film.current) io.observe(film.current);
+    return () => {
+      frage.removeEventListener("change", lesen);
+      io.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === aktiv && !halt && sichtbar && !ruhig) {
+        v.muted = true;
+        v.play().catch(() => undefined);
+      } else v.pause();
+    });
+  }, [aktiv, halt, sichtbar, ruhig]);
+
+  function zeige(i: number) {
+    const v = videos.current[i];
+    if (v) v.currentTime = 0;
+    setStand(0);
+    setAktiv(i);
+  }
 
   return (
-    <div className="film" data-halt={halt || undefined}>
+    <div className="film" ref={film}>
       {KAPITEL.map((k, i) => (
-        <div key={k.src} className="film__bild" data-aktiv={i === aktiv || undefined} aria-hidden={i !== aktiv}>
+        <div key={k.src} className="film__bild" data-aktiv={i === aktiv || undefined} aria-hidden={i !== aktiv} style={{ "--ausschnitt": k.ausschnitt } as CSSProperties}>
           <Bild src={k.src} alt={k.alt} sizes="100vw" vorrang={i === 0} />
+          {ruhig ? null : (
+            <video
+              ref={(v) => {
+                videos.current[i] = v;
+              }}
+              src={k.video}
+              muted
+              playsInline
+              preload={i === aktiv ? "auto" : "none"}
+              aria-hidden="true"
+              onPlaying={(e) => e.currentTarget.setAttribute("data-laeuft", "")}
+              onTimeUpdate={(e) => {
+                const v = e.currentTarget;
+                if (i === aktiv && v.duration) setStand(v.currentTime / v.duration);
+              }}
+              onEnded={() => zeige((i + 1) % KAPITEL.length)}
+            />
+          )}
         </div>
       ))}
-      <p className="film__hinweis">Bilder mit KI erstellt</p>
+      <p className="film__hinweis">{ruhig ? "Bilder" : "Videos"} mit KI erstellt</p>
       <div className="film__leiste">
         {KAPITEL.map((k, i) => (
-          <button key={k.src} type="button" className="film__kapitel" aria-pressed={i === aktiv} onClick={() => setAktiv(i)}>
+          <button key={k.src} type="button" className="film__kapitel" aria-pressed={i === aktiv} onClick={() => zeige(i)}>
             <span className="film__balken">
-              {i === aktiv ? <span key={aktiv} onAnimationEnd={weiter} /> : null}
+              {i === aktiv ? <span style={{ width: `${(ruhig ? 1 : stand) * 100}%` }} /> : null}
             </span>
             {k.titel}
           </button>

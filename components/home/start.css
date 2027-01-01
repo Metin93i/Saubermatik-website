@@ -42,11 +42,24 @@
   opacity: 1;
 }
 
-.film__bild img {
+.film__bild img,
+.film__bild video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Auf breiten Bildschirmen wird oben und unten abgeschnitten: je Kapitel so, dass die Person ganz bleibt. */
+  object-position: var(--ausschnitt);
+}
+
+.film__bild video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.film__bild video[data-laeuft] {
+  opacity: 1;
 }
 
 .film__hinweis {
@@ -116,27 +129,9 @@
     transition: opacity 0.9s ease;
   }
 
-  .film__bild[data-aktiv] img {
-    animation: film-fahrt 7s linear both;
-  }
-
   .film__balken > span {
-    animation: film-balken 6s linear both;
+    transition: width 0.25s linear;
   }
-
-  .film[data-halt] * {
-    animation-play-state: paused !important;
-  }
-}
-
-@keyframes film-fahrt {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
-}
-
-@keyframes film-balken {
-  from { width: 0; }
-  to { width: 100%; }
 }
 
 /* Liste der Leistungen auf der Startseite */

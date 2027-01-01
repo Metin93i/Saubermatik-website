@@ -95,7 +95,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 ### Bilder
 
-- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er ist mit KI erstellt und trägt sichtbar den Hinweis dazu.
+- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er besteht aus KI-Videos (und ihren ersten Bildern) und trägt sichtbar den Hinweis dazu.
 - Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.
 
 ### Nach jeder Änderung an der Oberfläche
