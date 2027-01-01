@@ -9,15 +9,15 @@ export const gruen: ServiceContent = {
     title: "Gartenpflege und Grünanlagenpflege im Zollernalbkreis",
     absoluteTitle: true,
     description:
-      "Gartenpflege und Grünanlagenpflege für Wohnanlagen und Firmen: Rasen, Hecken, Beete, Wege und Laub nach einem Jahresplan. Ohne Herbizide. Angebot kostenlos.",
+      "Gartenpflege und Grünanlagenpflege für Privathäuser, Wohnanlagen und Firmen: Rasen, Hecken, Beete, Wege und Laub. Ohne Herbizide. Angebot kostenlos.",
   },
   crumb: "Grünanlagenpflege",
   h1: "Gartenpflege und Grünanlagenpflege",
   lead:
-    "Saubermatik Reinigungsservice pflegt Außenanlagen im Zollernalbkreis, in Rottweil und Umgebung, zum Beispiel für Wohnanlagen und Firmen. Wir kümmern uns um Rasen, Hecken, Beete, Wege und Laub. Das geht nach einem Jahresplan oder als einzelner Auftrag.",
+    "Saubermatik Reinigungsservice pflegt Gärten im Zollernalbkreis, in Rottweil und Umgebung, für Privathäuser, Wohnanlagen und Firmen. Wir kümmern uns um Rasen, Hecken, Beete und Laub, nach Jahresplan oder einmalig.",
   bild: { scene: "objekt-gruen" },
   facts: [
-    { term: "Für wen", text: "Wohnanlagen, Hausverwaltungen und Firmen" },
+    { term: "Für wen", text: "Privathäuser, Wohnanlagen, Hausverwaltungen und Firmen" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Wildkraut", text: "Mechanisch oder thermisch, ohne Herbizide" },
     { term: "Zeitraum", text: "Nach Jahresplan oder einmalig, zum Beispiel für den Heckenschnitt" },
@@ -41,6 +41,19 @@ export const gruen: ServiceContent = {
         {
           kind: "text",
           text: "Der Plan richtet sich nach Fläche, Bepflanzung und Nutzung. Auf der Alb beginnt die Saison später als im Neckartal. Auch das planen wir ein.",
+        },
+      ],
+    },
+    {
+      id: "privathaus",
+      title: "Gartenpflege am eigenen Haus",
+      blocks: [
+        {
+          kind: "text",
+          text: [
+            "Wir kommen auch zu einem einzelnen Haus. Sie können uns für einen Termin holen, zum Beispiel für den Heckenschnitt. Oder wir pflegen den Garten über das ganze Jahr.",
+            "Leben Sie selbst in dem Haus, können Sie einen Teil der Arbeitskosten oft von der Steuer absetzen. Wie das geht, steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte#steuer).",
+          ],
         },
       ],
     },
@@ -75,7 +88,7 @@ export const gruen: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Wir gehen über die Anlage und nehmen Flächen, Hecken und Beete auf. Danach bekommen Sie ein Angebot mit den Arbeiten für das ganze Jahr. Wir kommen in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage.",
+            "Wir gehen mit Ihnen durch den Garten oder über die Anlage und nehmen Flächen, Hecken und Beete auf. Danach bekommen Sie ein Angebot für das ganze Jahr oder für den einzelnen Termin. Bei einem Jahresplan kommen wir in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage.",
             "Auf Wunsch besprechen wir einmal im Jahr, was gut lief und was sich ändern soll. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
@@ -88,7 +101,7 @@ export const gruen: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis der Grünanlagenpflege hängt von der Größe der Anlage ab und davon, wie gepflegt sie aussehen soll. Zum Vergleich: Mieter in Deutschland zahlten 2024 für die Gartenpflege im Schnitt 0,15 Euro im Monat je Quadratmeter Wohnfläche. Gemeint ist die Fläche der Wohnung, nicht die des Gartens. Das ist ein Durchschnitt und nicht unser Preis.",
+          text: "Der Preis der Gartenpflege hängt von der Größe der Fläche ab und davon, wie gepflegt sie aussehen soll. Zum Vergleich: Mieter in Deutschland zahlten 2024 für die Gartenpflege im Schnitt 0,15 Euro im Monat je Quadratmeter Wohnfläche. Gemeint ist die Fläche der Wohnung, nicht die des Gartens. Das ist ein Durchschnitt und nicht unser Preis.",
         },
         {
           kind: "tabelle",
@@ -116,6 +129,10 @@ export const gruen: ServiceContent = {
   ],
   faq: [
     {
+      question: "Pflegen Sie auch private Gärten?",
+      answer: "Ja. Wir mähen Rasen, schneiden Hecken, halten Beete in Ordnung und nehmen Laub auf. Am besten schicken Sie uns vorab ein Foto vom Garten.",
+    },
+    {
       question: "Was passiert mit Rasenschnitt und Laub?",
       answer: "Ob wir das Schnittgut mitnehmen oder auf dem Grundstück lassen, legen wir im Angebot fest.",
     },
@@ -131,10 +148,14 @@ export const gruen: ServiceContent = {
   related: {
     items: [
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge, Mülltonnen und kleine Arbeiten." },
-      { href: "/leistungen/treppenhausreinigung", title: "Treppenhausreinigung", line: "Drinnen sauber, draußen gepflegt." },
+      { href: "/zielgruppen/privathaushalte", title: "Für Privathaushalte", line: "Was wir an Haus und Wohnung noch übernehmen." },
       { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Alles rund um das Haus von einem Betrieb." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Anlage ansehen?", photo: false },
+  cta: {
+    title: "Sollen wir uns Ihren Garten ansehen?",
+    text: "Privathaus, Wohnanlage oder Firma: Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    photo: false,
+  },
   updatedAt: "2027-01-01",
 };

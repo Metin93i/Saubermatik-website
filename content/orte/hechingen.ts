@@ -111,7 +111,7 @@ export const hechingen: CityContent = {
     },
     {
       question: "Putzen Sie in Hechingen auch bei Privatleuten?",
-      answer: "Ja. Wir putzen Fenster innen und außen und reinigen Raffstores. Was wir zu Hause noch übernehmen, steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
+      answer: "Ja. Wir putzen Fenster innen und außen, reinigen Raffstores und pflegen Gärten. Was wir zu Hause noch übernehmen, steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
     },
     {
       question: "In welchen Stadtteilen arbeiten Sie?",

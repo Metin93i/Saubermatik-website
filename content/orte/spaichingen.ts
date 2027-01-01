@@ -95,7 +95,7 @@ export const spaichingen: CityContent = {
     },
     {
       question: "Übernehmen Sie in Spaichingen auch kleine Aufträge?",
-      answer: "Ja, zum Beispiel Fenster an einem Wohnhaus oder ein kleines Büro. Beschreiben Sie uns kurz, worum es geht.",
+      answer: "Ja, zum Beispiel Fenster oder Garten an einem Wohnhaus oder ein kleines Büro. Beschreiben Sie uns kurz, worum es geht.",
     },
     {
       question: "Bis wann muss man räumen und streuen?",

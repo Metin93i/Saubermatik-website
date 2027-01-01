@@ -105,7 +105,7 @@ export const sigmaringen: CityContent = {
     {
       question: "Kümmern Sie sich auch um Laub und Hecken?",
       answer:
-        "Ja. An Wohnanlagen, Mehrfamilienhäusern und Firmengebäuden übernehmen wir Laub, Rasen, Hecken und die Wege am Haus. Was dazugehört, steht vorher im Angebot.",
+        "Ja. An Privathäusern, Wohnanlagen und Firmengebäuden übernehmen wir Laub, Rasen, Hecken und die Wege am Haus. Was dazugehört, steht vorher im Angebot.",
     },
   ],
   related: {

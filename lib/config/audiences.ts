@@ -15,7 +15,7 @@ export const AUDIENCES = [
     slug: "privathaushalte",
     href: "/zielgruppen/privathaushalte",
     title: "Privathaushalte",
-    line: "Fenster, Raffstores, Grundreinigung und Entrümpelung für Haus und Wohnung.",
+    line: "Fenster, Garten, Grundreinigung, Raffstores und Entrümpelung für Haus und Wohnung.",
     objekt: "privat",
   },
   {

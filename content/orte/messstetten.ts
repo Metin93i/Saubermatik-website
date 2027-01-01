@@ -63,7 +63,7 @@ export const messstetten: CityContent = {
   ],
   faq: [
     { question: "Reinigen Sie auch kleine Büros?", answer: "Ja. Schreiben Sie uns, wie groß die Fläche ist und wie oft wir kommen sollen." },
-    { question: "Putzen Sie auch bei Privatleuten die Fenster?", answer: "Ja, in Meßstetten und in der Umgebung." },
+    { question: "Putzen Sie auch bei Privatleuten die Fenster?", answer: "Ja, in Meßstetten und in der Umgebung. Auch den Garten pflegen wir, zum Beispiel Rasen und Hecken." },
     { question: "Was kostet das?", answer: "Das hängt von Fläche, Zustand und Häufigkeit ab. Sie kennen den Preis, bevor wir anfangen." },
   ],
   cta: {

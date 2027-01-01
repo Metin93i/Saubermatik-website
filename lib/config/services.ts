@@ -57,7 +57,7 @@ export const SERVICES = [
   {
     slug: "gruenanlagenpflege",
     title: "Grünanlagenpflege",
-    line: "Gartenpflege für Wohnanlagen und Firmen: Rasen, Hecken, Beete und Wege",
+    line: "Gartenpflege für Privathäuser, Wohnanlagen und Firmen",
     group: "objekt",
     fern: false,
   },

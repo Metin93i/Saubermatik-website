@@ -27,7 +27,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Reinigen Sie auch bei Privatleuten?",
     answer:
-      "Ja. Wir putzen Fenster, reinigen Raffstores, machen die Grundreinigung beim Umzug und entrümpeln. Besichtigung und Angebot sind kostenlos.",
+      "Ja. Wir putzen Fenster, pflegen Gärten, reinigen Raffstores, machen die Grundreinigung beim Umzug und entrümpeln. Besichtigung und Angebot sind kostenlos.",
   },
   {
     question: "Was ist SecureOps?",

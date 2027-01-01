@@ -119,7 +119,7 @@ export const tuttlingen: CityContent = {
     },
     {
       question: "Arbeiten Sie in Tuttlingen auch für Privatleute?",
-      answer: "Ja, zum Beispiel an Fenstern und Raffstores. Am besten legen Sie beides auf einen Termin. Mehr steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
+      answer: "Ja, zum Beispiel an Fenstern und Raffstores oder im Garten. Am besten legen Sie mehrere Arbeiten auf einen Termin. Mehr steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte).",
     },
     {
       question: "Bis wann muss der Gehweg am Sonntag geräumt sein?",

@@ -19,12 +19,12 @@ const SEITEN: readonly Seite[] = [
     title: "Für Ihr Zuhause",
     text: "Sie wohnen im eigenen Haus oder zur Miete? Wir kommen auch zu Ihnen. Einen Teil der Arbeitskosten können Sie oft von der Steuer absetzen.",
     links: [
-      { href: "/leistungen/fenster-glasreinigung", title: "Fenster putzen", line: "Innen und außen, auf Wunsch mit Rahmen" },
+      { href: "/leistungen/fenster-glasreinigung", title: "Fenster putzen", line: "Innen und außen, auf Wunsch auch die Raffstores" },
+      { href: "/leistungen/gruenanlagenpflege", title: "Garten pflegen", line: "Rasen, Hecken und Laub" },
       { href: "/leistungen/grundreinigung", title: "Reinigung beim Umzug", line: "Vor dem Einzug oder nach dem Auszug" },
-      { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Jalousien", line: "Mit weichen Bürsten, ohne Hochdruck" },
       { href: "/leistungen/entruempelung", title: "Entrümpelung", line: "Haus, Wohnung, Keller oder Garage" },
     ],
-    knopf: { href: whatsappHref("Guten Tag, ich möchte eine Reinigung für mein Zuhause anfragen."), title: "Foto per WhatsApp schicken" },
+    knopf: { href: whatsappHref("Guten Tag, ich möchte ein Angebot für mein Zuhause anfragen."), title: "Foto per WhatsApp schicken" },
     mehr: { href: "/zielgruppen/privathaushalte", title: "Mehr für Privatleute" },
   },
   {

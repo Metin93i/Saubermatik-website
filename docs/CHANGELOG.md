@@ -83,3 +83,4 @@
 2027-01-01 · endpruefung · Zahlen des Mieterbunds mit richtiger Einheit, Datenschutz und Impressum berichtigt, Fragen von Privatkunden in Hechingen, Sigmaringen und Tuttlingen, Seitenliste im Audit auf 46 Seiten nachgeführt
 2027-01-01 · startseite · unter dem Film stehen Satz und Knöpfe nicht mehr doppelt, nur noch der Weg zum Formular und die Bewertungen
 2027-01-01 · doku · STATUS auf den Stand vom 01.01.2027 gebracht, alle 46 Seiten auch in Firefox und WebKitGTK geprüft
+2027-01-01 · inhaber-wunsch · Gartenpflege gibt es auch bei Privathäusern: ergänzt auf Grünanlagenpflege, Privathaushalte, Startseite und acht Ortsseiten, mit Steuerhinweis und Quelle

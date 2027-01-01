@@ -45,7 +45,7 @@ export const LEISTUNGEN: PageContent = {
             ["[Mehrfamilienhaus](/zielgruppen/hausverwaltungen)", "Treppenhaus, Hausmeisterservice, Grünpflege"],
             ["Laden und Ausstellung", "Schaufenster, Böden, Eingang"],
             ["Halle und Werkstatt", "Fassade, Fenster, Grundreinigung"],
-            ["[Privathaus](/zielgruppen/privathaushalte)", "Fenster, Raffstore, Grundreinigung, Entrümpelung"],
+            ["[Privathaus](/zielgruppen/privathaushalte)", "Fenster, Garten, Raffstore, Grundreinigung, Entrümpelung"],
           ],
         },
       ],

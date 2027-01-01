@@ -17,7 +17,7 @@ import { pageMeta } from "@/lib/seo/meta";
 export const metadata: Metadata = pageMeta({
   title: "Gebäudereinigung Meßstetten & Zollernalbkreis | Saubermatik",
   description:
-    "Büro, Treppenhaus und Grünpflege für Firmen und Hausverwaltungen, Fenster auch für Privatleute. Zollernalbkreis und Rottweil. Angebot kostenlos.",
+    "Büro, Treppenhaus, Fenster und Garten: Reinigung und Pflege für Firmen, Hausverwaltungen und Privatleute. Zollernalbkreis und Rottweil. Angebot kostenlos.",
   path: "/",
   absoluteTitle: true,
 });

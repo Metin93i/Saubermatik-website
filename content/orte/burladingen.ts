@@ -97,7 +97,7 @@ export const burladingen: CityContent = {
   faq: [
     {
       question: "Kommen Sie auch für ein einzelnes Wohnhaus nach Burladingen?",
-      answer: "Ja, zum Beispiel für Fenster, Raffstore, Entrümpelung oder eine Grundreinigung. Schicken Sie uns gern ein Foto.",
+      answer: "Ja, zum Beispiel für Fenster, Garten, Entrümpelung oder eine Grundreinigung. Schicken Sie uns gern ein Foto.",
     },
     {
       question: "Bis wann muss der Gehweg in Burladingen geräumt sein?",

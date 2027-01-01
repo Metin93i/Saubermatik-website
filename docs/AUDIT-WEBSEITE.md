@@ -114,7 +114,7 @@ Jede Leistungs- und Branchenseite nennt am Ende die Orte, in denen es die Leistu
 - Raffstore: weiche Bürsten, entmineralisiertes Wasser, kein Hochdruck. Die Bürste erfasst mehrere Lamellen auf einmal.
 - Höhenarbeit geschult nach DGUV 112-198/199. Mitglied der Handwerkskammer Reutlingen.
 - SecureOps ist das Kundenportal mit zwei Funktionen: Melde-QR und Meldungen mit Status. Es gehört zur Reinigung und ist keine Software zum Kauf.
-- Privathaushalte: Fenster, Raffstores, Grundreinigung und Entrümpelung. Garten, Winterdienst und eine Haushaltshilfe stehen dort nicht (siehe G, Punkt 8).
+- Privathaushalte: Fenster, Gartenpflege (bestätigt am 01.01.2027), Raffstores, Grundreinigung und Entrümpelung. Winterdienst und eine Haushaltshilfe stehen dort nicht (siehe G, Punkt 8).
 - Keine eigenen Preise, keine Referenzen, keine Kundenzahlen. Marktwerte stehen nur mit Quelle da (RAL-Richtwerte, Betriebskostenspiegel des Mieterbunds, CleanCalc) und mit dem Hinweis, dass es keine Preise von Saubermatik sind.
 - Bewertungen: nur die Zeile „30 Bewertungen bei Google, alle mit 5 Sternen“ mit Tag und Link. Zahl und Tag stehen in `lib/config/site.ts` und müssen von Hand nachgeführt werden. In den strukturierten Daten stehen sie nicht.
 
@@ -150,7 +150,7 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 5. **Winterdienst:** Gibt es ihn in allen 13 Orten, auch in Tübingen? Und auch an Sonn- und Feiertagen?
 6. **Gehweg und Tonnen:** Die Seite sagt, dass wir Gehwege auf Wunsch auch ohne Schnee reinigen und Tonnen nach der Leerung zurückstellen. Stimmt beides?
 7. **Desinfektion in Praxen:** Die Seite sagt sie zu, immer nach dem Hygieneplan der Praxis. Stimmt das?
-8. **Privathaushalte:** Gibt es dort auch Garten, Winterdienst oder eine regelmäßige Reinigung? Bisher steht nichts davon auf der Seite.
+8. **Privathaushalte:** Gartenpflege ist bestätigt (01.01.2027). Gibt es dort auch eine regelmäßige Reinigung der Wohnung? Davon steht nichts auf der Seite.
 9. **Sonderleistungen:** Gibt es Teppichreinigung, Reinigung von Photovoltaik oder eine Hebebühne? Bisher steht nichts davon auf der Seite.
 10. **Karriere:** Werden zurzeit Leute gesucht? Die Seite lädt zu einer freien Bewerbung ein und nennt keine offene Stelle.
 11. **Abläufe:** Bitte die Beschreibungen der Arbeit einmal lesen. Neu formuliert sind zum Beispiel: Probe an einer kleinen Stelle, neuer Termin bei schlechtem Wetter, Raffstores herunterfahren und Automatik ausschalten, Wertsachen beim Räumen zur Seite legen, Unterlagen und Bildschirme nicht anfassen.

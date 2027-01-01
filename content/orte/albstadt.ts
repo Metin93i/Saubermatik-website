@@ -62,7 +62,7 @@ export const albstadt: CityContent = {
   faq: [
     { question: "Wie bekomme ich schnell einen Preis?", answer: "Schicken Sie ein Foto per WhatsApp. Schreiben Sie dazu, wie viele Fenster, Raffstore oder Stockwerke es sind." },
     { question: "Übernehmen Sie in Albstadt auch Hausmeister und Garten?", answer: "Ja. Mülltonnen, Kontrollgänge, Rasen und Hecken lassen sich mit der Reinigung verbinden. Sie bekommen dafür ein gemeinsames Angebot." },
-    { question: "Kommen Sie auch zu Privatleuten?", answer: "Ja, zum Beispiel für Fenster, Raffstore oder eine Grundreinigung beim Umzug. Alles dazu steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte)." },
+    { question: "Kommen Sie auch zu Privatleuten?", answer: "Ja, zum Beispiel für Fenster, Garten, Raffstore oder eine Grundreinigung beim Umzug. Alles dazu steht auf der Seite [Privathaushalte](/zielgruppen/privathaushalte)." },
   ],
   cta: {
     title: "Was sollen wir in Albstadt reinigen?",
