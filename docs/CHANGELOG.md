@@ -1,3 +1,4 @@
+2027-01-02 · sicherheit · Next.js 16.2.6 auf 16.5.3 und abhängige Pakete aktualisiert, npm audit ohne Fund
 2027-01-01 · datenschutz · Absatz zur Kontaktaufnahme per WhatsApp in Abschnitt 5 ergänzt
 2026-11-26 · inhalte · Texte zum Kundenportal aktualisiert: Zusatz „im Aufbau“ und „künftig“ entfallen, Umfang unverändert (Melde-QR, Anfragen mit Status, Dokumente); Zugang wird zum Start der Zusammenarbeit eingerichtet
 2026-11-25 · mobil · Fester Knopf „Anfrage stellen“ gleitet weg, sobald die Fußzeile sichtbar ist; Fußzeile hat mobil unten Abstand in Knopfhöhe, Impressum/Datenschutz wieder antippbar
