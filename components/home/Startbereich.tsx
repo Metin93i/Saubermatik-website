@@ -1,26 +1,35 @@
 import { Startfilm } from "@/components/home/Startfilm";
+import { Button } from "@/components/ui/Button";
 import { Direktwege } from "@/components/ui/Direkt";
 import { REQUEST_HREF, whatsappSatz } from "@/lib/config/navigation";
+import { getBusinessPhone, whatsappHref } from "@/lib/phone";
 
-/** Kopf der Startseite: großer Film, darunter Titel und die Wege zu uns. Alles scrollt normal mit. */
+/** Kopf der Startseite: erst die Kamerafahrt mit Titel und Knöpfen darauf, danach beginnt die Seite. */
 export function Startbereich() {
+  const phone = getBusinessPhone();
   return (
-    <section className="start" aria-labelledby="start-titel">
-      <Startfilm />
-      <div className="wrap start__text">
+    <>
+      <Startfilm>
         <div>
-          <p className="type-klein mb-3 font-semibold text-grau">Aus Meßstetten für den Zollernalbkreis und Rottweil</p>
-          <h1 id="start-titel" className="start__titel">
-            Büro, Fenster und Treppenhaus reinigen lassen. <span className="start__ort">Im Zollernalbkreis und in Rottweil.</span>
+          <p className="fahrt__ort">Aus Meßstetten für den Zollernalbkreis und Rottweil</p>
+          <h1 id="start-titel" className="fahrt__h1">
+            Büro, Fenster und Treppenhaus reinigen lassen.
           </h1>
         </div>
-        <div>
-          <p className="type-lead max-w-[34rem]">
-            Für Firmen, Hausverwaltungen, Praxen und Privatleute. Regelmäßig oder einmalig. Besichtigung und Angebot sind kostenlos.
-          </p>
-          <Direktwege formular={REQUEST_HREF} whatsapp={whatsappSatz()} className="mt-6" />
+        <div className="fahrt__knoepfe">
+          <Button href={phone.telHref}>Jetzt anrufen</Button>
+          <Button href={whatsappHref(whatsappSatz())} variant="linie-hell">
+            Foto per WhatsApp
+          </Button>
         </div>
+      </Startfilm>
+      <div className="wrap start__text">
+        <p className="type-lead max-w-[34rem]">
+          Reinigung im Zollernalbkreis und in Rottweil. Für Firmen, Hausverwaltungen, Praxen und Privatleute. Regelmäßig oder einmalig.
+          Besichtigung und Angebot sind kostenlos.
+        </p>
+        <Direktwege formular={REQUEST_HREF} whatsapp={whatsappSatz()} />
       </div>
-    </section>
+    </>
   );
 }

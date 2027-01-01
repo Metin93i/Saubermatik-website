@@ -91,11 +91,11 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 - Das Modell ist weiß und grau. Orange ist nur die Stelle, an der gearbeitet wird. In jedem Bild ist höchstens eine Person zu sehen.
 - Ohne WebGL, bei wenig Leistung und bei „weniger Bewegung“ bleibt das Standbild stehen.
 - Bewegung läuft über CSS, ohne Animationsbibliothek. Alles ist auch ohne Animation sichtbar und nur innerhalb von `prefers-reduced-motion: no-preference` bewegt.
-- Titel und Hauptknopf erscheinen sofort. Die Seite übernimmt nie das Scrollen. Kein Modell bleibt beim Scrollen stehen (Wunsch des Inhabers, 28.12.2026). Was länger als fünf Sekunden läuft, lässt sich anhalten.
+- Titel und Hauptknopf erscheinen sofort. Die Seite übernimmt nie das Scrollen. Kein Modell bleibt beim Scrollen stehen (Wunsch des Inhabers, 28.12.2026). **Ausnahme** (Wunsch des Inhabers, 01.01.2027): der Film oben auf der Startseite. Seine Bühne bleibt stehen, und das normale Scrollen spielt ihn vor und zurück. Was länger als fünf Sekunden läuft, lässt sich anhalten.
 
 ### Bilder
 
-- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er besteht aus KI-Videos (und ihren ersten Bildern) und trägt sichtbar den Hinweis dazu.
+- Nur eigene Fotos mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken und keine KI-Fotos. **Einzige Ausnahme** (Wunsch des Inhabers, 01.01.2027): der große Film oben auf der Startseite. Er ist eine Kamerafahrt aus KI-Videos (mit dem ersten Bild davor) und trägt sichtbar den Hinweis dazu.
 - Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.
 
 ### Nach jeder Änderung an der Oberfläche

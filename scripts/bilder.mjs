@@ -43,13 +43,8 @@ const portal = ["portal-qr-meldung-handy", "portal-meldungsliste-handy", "portal
   ...FOTOS,
   qualitaet: 70,
 }));
-/** Mit KI erstellte Bilder für den Film oben auf der Startseite. Im Film steht der Hinweis dazu. */
-const ki = ["ki-buero", "ki-fenster", "ki-garten", "ki-winter", "ki-treppe", "ki-grund", "ki-bau", "ki-modell"].map((n) => ({
-  src: `/images/${n}.jpg`,
-  avif: [640, 960, 1280],
-  webp: 1280,
-  qualitaet: 58,
-}));
+/** Erstes Bild des KI-Films oben auf der Startseite. Im Film steht der Hinweis dazu. */
+const ki = [{ src: "/images/ki-fahrt.jpg", avif: [640, 960, 1280, 1920], webp: 1280, qualitaet: 58 }];
 
 await mkdir(OUT, { recursive: true });
 const vorhanden = new Set(await readdir(OUT));

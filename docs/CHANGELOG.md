@@ -71,3 +71,4 @@
 2027-01-01 · startfilm · großer Film oben mit vier Kapiteln, vorerst KI-Standbilder mit sichtbarem Hinweis, ersetzt das Gebäudemodell auf der Startseite
 2027-01-01 · startfilm · vier KI-Videos (Higgsfield) statt der Standbilder, selbst gehostet in public/video
 2027-01-01 · startfilm · acht Kapitel (auch Treppenhaus, Grund- und Bauendreinigung, Modell mit Figuren), Logo auf Hemd und Hausschild, Wisch-Übergang
+2027-01-01 · startfilm · eine durchgehende KI-Kamerafahrt durch ein Haus (Außenflächen, Glas, Innenreinigung, Grünpflege), bildschirmfüllend und vom Scrollen gesteuert, ersetzt die acht Einzelvideos
