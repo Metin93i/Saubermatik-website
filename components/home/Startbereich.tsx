@@ -29,7 +29,10 @@ export function Startbereich() {
       </Startfilm>
       {/* Anrufen und WhatsApp stehen schon im Film. Hier folgen nur der dritte Weg und die Bewertungen. */}
       <div id="nach-film" className="wrap start__text">
-        <p className="type-lead max-w-[34rem]">Wir reinigen regelmäßig nach festem Plan oder einmalig, wenn es gebraucht wird.</p>
+        <p className="type-lead max-w-[36rem]">
+          Saubermatik Reinigungsservice reinigt im Zollernalbkreis und in Rottweil, regelmäßig nach festem Plan oder einmalig, wenn es
+          gebraucht wird.
+        </p>
         <div>
           <Link href={REQUEST_HREF} className="link inline-flex min-h-11 items-center font-semibold">
             Lieber kurz schreiben
