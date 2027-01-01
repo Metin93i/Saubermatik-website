@@ -20,7 +20,7 @@ const pillars = [
   },
   {
     title: "Dokumentierte Checks & Eskalation",
-    body: "Abweichungen werden sichtbar, bevor sie zum Dauerproblem werden. Wir arbeiten mit klaren Eskalationspfaden: erst digital dokumentiert, dann persönlich gelöst – mit festem Ansprechpartner.",
+    body: "Abweichungen werden sichtbar, bevor sie zum Dauerproblem werden. Wir arbeiten mit klaren Eskalationspfaden: erst digital dokumentiert, dann gelöst.",
   },
   {
     title: "DIN-orientierte Standards",

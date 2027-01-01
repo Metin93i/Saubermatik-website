@@ -1,7 +1,7 @@
 const POINTS = [
   {
-    title: "Fester Ansprechpartner",
-    text: "Der Inhaber persönlich – kennt Ihre Objekte und ist direkt erreichbar.",
+    title: "Schriftliche Absprachen",
+    text: "Umfang, Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich.",
   },
   {
     title: "Digitales Kundenportal",
@@ -37,7 +37,7 @@ export function StartTrustBar() {
           ))}
         </ul>
         <p className="mt-6 border-t border-[#e1e4e9] pt-4 text-xs leading-5 text-muted sm:text-sm">
-          Höhenarbeit geschult nach DGUV 112-198/199 · Fester Ansprechpartner
+          Höhenarbeit geschult nach DGUV 112-198/199 · Telefonisch
           Mo–Sa 08:00–22:00 erreichbar
         </p>
       </div>

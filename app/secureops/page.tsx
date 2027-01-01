@@ -207,8 +207,7 @@ export default function SecureOpsPage() {
             <div className="space-y-5 text-base leading-[1.75] text-foreground/90">
               <p>
                 SecureOps ist kein Überwachungssystem und soll keines sein. Es
-                ersetzt auch nicht das Gespräch: Sie haben bei uns einen festen
-                Ansprechpartner, kein Callcenter.
+                ersetzt auch nicht das Gespräch.
               </p>
               <p>
                 Was dokumentiert wird und in welcher Tiefe, entscheiden wir
@@ -280,7 +279,7 @@ export default function SecureOpsPage() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <AnfrageCta
               title="SecureOps im Gespräch ansehen"
-              text="Am besten zeigen wir es Ihnen direkt an Ihrem Objekt. Schreiben Sie uns kurz, um welches Objekt es geht – wir melden uns zügig. Fester Ansprechpartner statt Callcenter."
+              text="Am besten zeigen wir es Ihnen direkt an Ihrem Objekt. Schreiben Sie uns kurz, um welches Objekt es geht – wir melden uns zügig."
             />
           </div>
         </section>

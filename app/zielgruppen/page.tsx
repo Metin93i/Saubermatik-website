@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 export const metadata: Metadata = {
   title: "Für wen wir arbeiten",
   description:
-    "Jede Branche hat eigene Anforderungen an Sauberkeit, Abläufe und Nachweise. Deshalb arbeiten wir nicht nach Schema F, sondern mit einem Plan, der zu Ihrem Objekt passt – und mit einem festen Ansprechpartner statt Callcenter.",
+    "Jede Branche hat eigene Anforderungen an Sauberkeit, Abläufe und Nachweise. Deshalb arbeiten wir nicht nach Schema F, sondern mit einem Plan, der zu Ihrem Objekt passt.",
   alternates: { canonical: "/zielgruppen" },
 };
 
@@ -45,8 +45,7 @@ export default function ZielgruppenHubPage() {
         <p className="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
           Jede Branche hat eigene Anforderungen an Sauberkeit, Abläufe und
           Nachweise. Deshalb arbeiten wir nicht nach Schema F, sondern mit einem
-          Plan, der zu Ihrem Objekt passt – und mit einem festen Ansprechpartner
-          statt Callcenter.
+          Plan, der zu Ihrem Objekt passt.
         </p>
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

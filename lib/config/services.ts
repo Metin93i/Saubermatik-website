@@ -10,7 +10,7 @@ export const SERVICES = [
     funnelLabel: "Unterhalt & Büro",
     emoji: "🏢",
     summary:
-      "Intervallbasierte Sauberkeit für Büros, Praxen und Gewerbeflächen – mit dokumentierten Einsätzen und festem Ansprechpartner.",
+      "Intervallbasierte Sauberkeit für Büros, Praxen und Gewerbeflächen – mit dokumentierten Einsätzen und festem Plan.",
     body: [
       "Staubwischen, Sanitär, Bodenpflege und Verbrauchsmaterial nach Plan: Sie behalten die Kontrolle über Qualität und Budget.",
       "Ideal, wenn Sie keine Überraschungen wollen – sondern einen Partner, der mitdenkt.",
@@ -62,7 +62,7 @@ export const SERVICES = [
       "Repräsentative Eingangsbereiche und Treppenhäuser für WEG, Miethäuser und Gewerbeimmobilien.",
     body: [
       "Geländer, Bodenbeläge, Spiegel und Zugänge werden intervalbasiert gepflegt – ohne Störung der Mieterströme.",
-      "Dokumentierte Touren und ein fester Ansprechpartner reduzieren Verwaltungsaufwand.",
+      "Dokumentierte Touren und feste Intervalle reduzieren Verwaltungsaufwand.",
     ],
   },
   {

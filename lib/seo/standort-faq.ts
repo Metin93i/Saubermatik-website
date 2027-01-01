@@ -12,11 +12,11 @@ export function getStandortFaqItems(city: StandortCity): StandortFaqItem[] {
   return [
     {
       question: `Bieten Sie tägliche Unterhaltsreinigung für Büros in ${label} an?`,
-      answer: `Ja. Saubermatik plant Unterhaltsreinigung für Büros, Kanzleien und Praxen in ${label} mit digitalem Leistungsverzeichnis, 4-Farb-Hygiene und festen Intervallen – täglich bis wöchentlich, abgestimmt auf Ihre Fläche und Nutzung. Ihr fester Ansprechpartner – der Inhaber persönlich – koordiniert die Einsätze aus Meßstetten; Nachweise erhalten Facility Manager und Eigentümer als Protokoll (PDF).`,
+      answer: `Ja. Saubermatik plant Unterhaltsreinigung für Büros, Kanzleien und Praxen in ${label} mit digitalem Leistungsverzeichnis, 4-Farb-Hygiene und festen Intervallen – täglich bis wöchentlich, abgestimmt auf Ihre Fläche und Nutzung. Wir koordinieren die Einsätze aus Meßstetten; Nachweise erhalten Facility Manager und Eigentümer als Protokoll (PDF).`,
     },
     {
       question: `Wie schnell sind Sie bei Notfällen (z.B. Glasbruch, Wasserschaden) in ${label} vor Ort?`,
-      answer: `Für ${label} und die Region Zollernalb halten wir Eskalationswege bereit: Glasbruch, Wasserschaden oder Sonderreinigung nach Events werden prioritär disponiert – Reaktionszeiten für Notfälle vereinbaren wir im Vertrag. Sie erreichen Ihren festen Ansprechpartner direkt; Sonderfahrten protokollieren wir nachvollziehbar.`,
+      answer: `Für ${label} und die Region Zollernalb halten wir Eskalationswege bereit: Glasbruch, Wasserschaden oder Sonderreinigung nach Events werden prioritär disponiert – Reaktionszeiten für Notfälle vereinbaren wir im Vertrag. Sonderfahrten protokollieren wir nachvollziehbar.`,
     },
     {
       question: `Übernehmen Sie die Verkehrssicherungspflicht (Winterdienst) für Hausverwaltungen in ${label}?`,

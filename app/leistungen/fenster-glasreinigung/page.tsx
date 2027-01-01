@@ -280,7 +280,7 @@ export default function FensterGlasreinigungPage() {
             </h2>
             <ul className="mt-4 list-inside list-disc space-y-2 text-sm leading-7 text-muted">
               <li>
-                Reinwasser-Osmose + Handwerk – ein Anbieter, ein Ansprechpartner
+                Reinwasser-Osmose + Handwerk – alles von einem Anbieter
               </li>
               <li>
                 Carbon-Teleskopstangen bis ca. 20 m – Hubsteiger-Verzicht wo

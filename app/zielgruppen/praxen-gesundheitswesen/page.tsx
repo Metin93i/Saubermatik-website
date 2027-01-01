@@ -80,10 +80,8 @@ export default function PraxenGesundheitswesenPage() {
             </h2>
             <p>
               Wir reinigen außerhalb der Sprechzeiten – früh, abends oder am
-              Wochenende, wie es in Ihren Praxisablauf passt. Sie haben einen
-              festen Ansprechpartner – den Inhaber persönlich –, der Ihre
-              Praxis und Ihren Plan kennt.
-              Kein Callcenter, keine wechselnden Zuständigkeiten.
+              Wochenende, wie es in Ihren Praxisablauf passt. Was
+              wann gereinigt wird, legen wir vorab in einem Plan mit Ihnen fest.
             </p>
           </article>
 
@@ -144,7 +142,7 @@ export default function PraxenGesundheitswesenPage() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <AnfrageCta
               title="Angebot für Ihre Praxis anfragen"
-              text="Beschreiben Sie uns kurz Ihre Praxis – Größe, Räume und gewünschte Zeiten genügen für den Anfang. Wir melden uns zügig. Fester Ansprechpartner statt Callcenter."
+              text="Beschreiben Sie uns kurz Ihre Praxis – Größe, Räume und gewünschte Zeiten genügen für den Anfang. Wir melden uns zügig."
               note="Besichtigung und Angebot sind kostenlos und unverbindlich."
             />
           </div>

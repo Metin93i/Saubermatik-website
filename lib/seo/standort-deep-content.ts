@@ -51,8 +51,8 @@ function buildCoreCitySections(
       id: "partner",
       title: `Ihr Facility-Partner in ${label}`,
       paragraphs: [
-        `Saubermatik ist Ihr Ansprechpartner für Gebäudereinigung und Facility-Services in ${label} – mit Sitz in Meßstetten im Herzen der Zollernalb. Kurze Wege entlang ${infra} bedeuten schnelle Reaktionszeiten, einen festen Ansprechpartner – den Inhaber persönlich – und weniger anonyme Subunternehmer-Ketten.`,
-        `Ob Unterhaltsreinigung, Glas- und Fassadenpflege, Treppenhaus für WEG, Winterdienst oder Hausmeisterservice: Sie erhalten ein digitales Leistungsverzeichnis, eine vor Leistungsbeginn schriftlich geregelte Vertretung bei Urlaub oder Ausfall und einen festen Ansprechpartner, der Ihre Objekte kennt – nicht nur Ihre Postleitzahl.`,
+        `Saubermatik ist Ihr Dienstleister für Gebäudereinigung und Facility-Services in ${label} – mit Sitz in Meßstetten im Herzen der Zollernalb. Kurze Wege entlang ${infra} bedeuten schnelle Reaktionszeiten und weniger anonyme Subunternehmer-Ketten.`,
+        `Ob Unterhaltsreinigung, Glas- und Fassadenpflege, Treppenhaus für WEG, Winterdienst oder Hausmeisterservice: Sie erhalten ein digitales Leistungsverzeichnis und eine vor Leistungsbeginn schriftlich geregelte Vertretung bei Urlaub oder Ausfall.`,
         `Facility Manager und Geschäftsführung in ${label} profitieren von messbarer Qualität (Reinigung in Anlehnung an DIN EN 13549), transparenten Protokollen und SLAs, die intern verteidigbar sind – bei Audits, Eigentümerversammlungen und Vertragsverlängerungen.`,
       ],
     },
@@ -62,7 +62,7 @@ function buildCoreCitySections(
       paragraphs: [
         industryLead,
         `Medizintechnik, Produktion, Mittelstand oder historische Bestände – jedes Profil braucht andere Schwerpunkte: Desinfektionszonen, Hallenboden, Schaufenster oder sensibler Werterhalt. Wir definieren das vor Vertragsstart schriftlich, nicht auf der Rechnung nachträglich.`,
-        `Die Anbindung über ${infra} macht ${label} zum planbaren Einsatzgebiet: Touren werden gebündelt und Leerfahrten minimiert; Vertretung bei Ausfällen regeln wir vor Leistungsbeginn schriftlich – mit einem klaren Ansprechpartner.`,
+        `Die Anbindung über ${infra} macht ${label} zum planbaren Einsatzgebiet: Touren werden gebündelt und Leerfahrten minimiert; Vertretung bei Ausfällen regeln wir vor Leistungsbeginn schriftlich.`,
       ],
     },
     {
@@ -99,7 +99,7 @@ const REGIONAL_FOCUS_VARIANTS = [
   (label: string) =>
     `Für ${label} kombinieren wir regionale Nähe mit überregionaler Prozessqualität: dieselben SLAs und digitale Standards wie in unseren Kernstädten, angepasst an Anfahrt und Objektstruktur.`,
   (label: string) =>
-    `In ${label} setzen Unternehmen und Verwaltungen auf Verlässlichkeit statt Billig-Anbieter. Saubermatik liefert dokumentierte Touren und einen festen Ansprechpartner mit Namen – den Inhaber persönlich, nicht anonyme Wechsel.`,
+    `In ${label} setzen Unternehmen und Verwaltungen auf Verlässlichkeit statt Billig-Anbieter. Saubermatik liefert dokumentierte Touren und klare Absprachen.`,
 ] as const;
 
 function buildRegionalSections(
@@ -112,7 +112,7 @@ function buildRegionalSections(
 
   const regionalIntro = isHq
     ? [
-        `Meßstetten ist unser Firmensitz – hier starten Tourenplanung, Ansprechpartner-Betreuung und das Saubermatik-Kundenportal. Für Objekte in Meßstetten bedeutet das: kürzeste Wege und fester Ansprechpartner statt Callcenter.`,
+        `Meßstetten ist unser Firmensitz – hier starten Tourenplanung und das Saubermatik-Kundenportal. Für Objekte in Meßstetten bedeutet das: kürzeste Wege.`,
         `Als regional verwurzelter Partner kennen wir Zollernalbkreis und angrenzende Räume nicht aus dem Navi, sondern aus täglicher Praxis: WEG, Mittelstand, Praxen und Gewerbe mit unterschiedlichsten Anforderungen.`,
         `Vertretung bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich; digitale Protokolle und dokumentierte Qualität sind bei uns kein Upsell – sie sind die Betriebslogik, mit der Meßstetten und die gesamte Region bedient werden.`,
       ]
@@ -135,7 +135,7 @@ function buildRegionalSections(
       title: `Regionale Verankerung: Zollernalbkreis bis Stuttgart und Bodensee`,
       paragraphs: [
         `Zollernalbkreis, Sigmaringen, Rottweil, Hechingen und Tübingen verbinden Mittelstand, Industrie, Handel und Wohnbestand – mit unterschiedlichen Reinigungsanforderungen. Projektaufträge übernehmen wir bis Stuttgart und an den Bodensee. Saubermatik orchestriert diese Vielfalt über digitale LVs: von Büro und Praxis über Produktions-Sozialräume bis Treppenhaus und Außenanlage.`,
-        `Regionale Nähe heißt für ${label}: schnelle Reaktion bei Notfällen (Glasbruch, Wasserschaden, Sonderreinigung), kurze Entscheidungswege und ein fester Ansprechpartner, der Ihre Objektlogik kennt und behält. Kein Callcenter in einer fernen Metropole – sondern Meßstetten als Steuerungszentrale.`,
+        `Regionale Nähe heißt für ${label}: schnelle Reaktion bei Notfällen (Glasbruch, Wasserschaden, Sonderreinigung) und kurze Entscheidungswege. Gesteuert wird alles aus Meßstetten.`,
         `Wir vermeiden Doorway-Pages: Jede Stadt erhält eigenen, substanziellen Fließtext mit lokaler Einordnung – keine leeren Copy-Paste-Landings ohne regionalen Mehrwert.`,
       ],
     },
@@ -144,7 +144,7 @@ function buildRegionalSections(
       title: `Verkehrssicherung, Winterdienst & Hausverwaltung`,
       paragraphs: [
         `Verkehrssicherungspflicht ist in ${label} kein Nebenthema: Winterdienst, Treppenhaus, Glätte auf Zufahrten und Räum- und Streupflicht mit schriftlichem Plan und Protokoll. Saubermatik liefert dokumentierte Einsätze und eine objektbezogene Abrechnung; ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV (Umfang je nach Objekt und Vereinbarung).`,
-        `Hausverwaltungen und WEG in ${label} können bei uns Treppenhaus, Grünpflege, Winterdienst und Hausmeisterservice bündeln – ein fester Ansprechpartner, ein SLA, Meldungen per Melde-QR im Kundenportal. Mieterzufriedenheit steigt, wenn Intervalle stimmen und Mängel proaktiv gemeldet werden.`,
+        `Hausverwaltungen und WEG in ${label} können bei uns Treppenhaus, Grünpflege, Winterdienst und Hausmeisterservice bündeln – ein SLA, Meldungen per Melde-QR im Kundenportal. Mieterzufriedenheit steigt, wenn Intervalle stimmen und Mängel proaktiv gemeldet werden.`,
         `Notfall-Reaktionszeiten sind vertraglich steuerbar: Glasbruch, Wasserschaden oder kurzfristige Sonderreinigung werden nach denselben vereinbarten Abläufen disponiert wie der tägliche Unterhalt – transparent für Sie, steuerbar für uns.`,
       ],
     },
@@ -161,7 +161,7 @@ function buildRegionalSections(
       title: `Digitale Qualitätssicherung für ${label}`,
       paragraphs: [
         `Einsätze in ${label} protokollieren wir nachvollziehbar – Nachweise erhalten Sie als Protokoll (PDF), Meldungen laufen per Melde-QR über das Kundenportal – keine monatliche Überraschung, keine undokumentierte „war schon jemand da?“-Diskussion.`,
-        `Vertretung bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich – Ihr fester Ansprechpartner ist der Inhaber persönlich. Das ist der Unterschied zwischen Reinigung als Einkaufsposition und Facility mit klarem Ansprechpartner in ${label} und der gesamten Region.`,
+        `Vertretung bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich. Das ist der Unterschied zwischen Reinigung als Einkaufsposition und Facility mit klaren Absprachen in ${label} und der gesamten Region.`,
       ],
     },
   ];
@@ -188,7 +188,7 @@ export function buildStandortDeepContent(
 
   const heroSubtitle =
     profile !== null
-      ? `${profile.industryFocus} – mit Protokollen (PDF), dokumentierter Verkehrssicherung und festem Ansprechpartner aus Meßstetten.`
+      ? `${profile.industryFocus} – mit Protokollen (PDF), dokumentierter Verkehrssicherung und kurzen Wegen aus Meßstetten.`
       : `Zollernalbkreis und Umkreis (Sigmaringen, Rottweil, Hechingen, Tübingen): regionale Nähe, schnelle Reaktionszeiten und SLAs für Unterhalt, Glas, Winterdienst und Hausverwaltung. Projektaufträge bis Stuttgart und an den Bodensee.`;
 
   const sections =

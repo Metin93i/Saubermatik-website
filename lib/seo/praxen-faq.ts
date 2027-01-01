@@ -17,12 +17,7 @@ export const PRAXEN_FAQ_ITEMS: readonly FaqPair[] = [
     answer:
       "Ja, auf Wunsch. Wir dokumentieren Einsätze als Protokoll (PDF) und stellen Ihnen die Nachweise bereit – auch im Kundenportal SecureOps. Den Umfang stimmen wir auf Ihre Anforderungen ab.",
   },
-  {
-    question: "Wer ist unser Ansprechpartner?",
-    answer:
-      "Ihr fester Ansprechpartner ist der Inhaber persönlich – vom Angebot bis zum laufenden Betrieb. Kein Callcenter.",
-  },
-] as const;
+  ] as const;
 
 export function getPraxenFaqItems(): readonly FaqPair[] {
   return PRAXEN_FAQ_ITEMS;

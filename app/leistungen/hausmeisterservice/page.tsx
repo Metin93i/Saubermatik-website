@@ -113,7 +113,7 @@ export default function HausmeisterservicePage() {
               Facility-Teams bei genau den Aufgaben, die den Alltag sprengen:
               Kleinreparaturen, Kontrollgänge, Koordination mit Handwerkern,
               Schlüssel und Lieferanten. Einsätze werden als Protokoll (PDF)
-              dokumentiert, Meldungen laufen per Melde-QR im Kundenportal – Ihr fester Ansprechpartner ist der Inhaber persönlich,
+              dokumentiert, Meldungen laufen per Melde-QR im Kundenportal –
               ohne WhatsApp-Ketten oder Zettelwirtschaft.
             </p>
             <p>
@@ -157,8 +157,8 @@ export default function HausmeisterservicePage() {
             </h2>
             <p className="mt-4 text-base leading-7 text-muted">
               Hausmeister, Treppenhausreinigung, Grünpflege und Winterdienst aus
-              einem Portfolio vermeiden Schnittstellenchaos – ein
-              Ansprechpartner, ein SLA, ein Kundenportal. Besonders
+              einem Portfolio vermeiden Schnittstellenchaos –
+              ein SLA, ein Kundenportal. Besonders
               für{" "}
               <Link
                 href="/zielgruppen/hausverwaltungen"

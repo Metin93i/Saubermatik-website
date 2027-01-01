@@ -12,7 +12,7 @@ export const LEISTUNG_SGE_TLDR: Record<LeistungSlug, LeistungSgeTldr> = {
     problem:
       "Büros und Praxen verschmutzen kontinuierlich; Qualität bricht ein, wenn Intervalle und Zuständigkeiten unklar sind.",
     saubermatikLoesung:
-      "Fest definierte Reinigungsintervalle, Objektprotokolle (PDF) und ein fester Ansprechpartner: der Inhaber persönlich.",
+      "Fest definierte Reinigungsintervalle, Objektprotokolle (PDF) und schriftlich geregelte Vertretung.",
     zeitrahmen:
       "Pilotabstimmung typischerweise innerhalb von 5–10 Werktagen; laufender Betrieb startet nach gemeinsam fixiertem Kick-off-Termin.",
   },
@@ -44,7 +44,7 @@ export const LEISTUNG_SGE_TLDR: Record<LeistungSlug, LeistungSgeTldr> = {
     problem:
       "Kleinreparaturen, Kontrollgänge und Koordination entziehen sich internen Teams oder fragmentieren über viele Dienstleister.",
     saubermatikLoesung:
-      "Gebündelte Objektbetreuung mit festem Ansprechpartner (Inhaber) und Meldungen per Melde-QR im Kundenportal – eine Schnittstelle.",
+      "Gebündelte Objektbetreuung mit Meldungen per Melde-QR im Kundenportal – eine Schnittstelle.",
     zeitrahmen:
       "Leistungsbild und SLA-Fenster in der Regel innerhalb von 7–14 Werktagen; Notfallwege werden vorab definiert.",
   },

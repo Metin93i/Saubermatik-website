@@ -5,7 +5,7 @@ export type FaqPair = { question: string; answer: string };
 /** PAA-orientierte FAQs pro Leistungssslug (FAQPage JSON-LD). */
 export function getLeistungFaqItems(slug: LeistungSlug): readonly FaqPair[] {
   const commonClosing =
-    "Ihr fester Ansprechpartner ist der Inhaber persönlich – von Meßstetten aus mit kurzer Anbindung an Ihre Region.";
+    "Wir kommen aus Meßstetten und haben kurze Wege in Ihre Region.";
 
   const bySlug: Partial<Record<LeistungSlug, readonly FaqPair[]>> = {
     "fenster-glasreinigung": [
@@ -78,7 +78,7 @@ export function getLeistungFaqItems(slug: LeistungSlug): readonly FaqPair[] {
       {
         question: "Wer haftet bei Beschädigungen in der Gemeinschaftsfläche?",
         answer:
-          "Wir arbeiten versichert und materialgerecht. Reklamationen laufen über Ihren festen Ansprechpartner (Inhaber) und werden protokolliert.",
+          "Wir arbeiten versichert und materialgerecht. Reklamationen nehmen wir per Telefon, E-Mail oder WhatsApp an und protokollieren sie.",
       },
     ],
     hausmeisterservice: [

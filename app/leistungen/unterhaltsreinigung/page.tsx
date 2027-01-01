@@ -66,7 +66,7 @@ export default function UnterhaltsreinigungPage() {
             </nav>
             <h1 className="mt-6 max-w-4xl text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
               Unterhaltsreinigung für Gewerbe und Büros. 4-Farb-System,
-              dokumentierte Einsätze und ein fester Ansprechpartner.
+              dokumentierte Einsätze und ein schriftlicher Plan.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">
               Saubermatik liefert Unterhaltsreinigung als Prozesssystem – nicht
@@ -231,7 +231,7 @@ export default function UnterhaltsreinigungPage() {
               <p>
                 Vertretung und Kapazität bei Urlaub oder Ausfall regeln wir vor
                 Leistungsbeginn schriftlich, damit Ihr Objekt im Rhythmus
-                bleibt. Ihr fester Ansprechpartner ist der Inhaber persönlich.
+                bleibt.
                 Genau das unterscheidet dokumentierte Reinigung von
                 Subunternehmer-Chaos.
               </p>
@@ -311,8 +311,7 @@ export default function UnterhaltsreinigungPage() {
                 HACCP in Teeküchen und Pausenräumen, optimierte Flächenleistung
               </li>
               <li>
-                Fester Ansprechpartner (Inhaber); Vertretung vor
-                Leistungsbeginn schriftlich geregelt
+                Vertretung vor Leistungsbeginn schriftlich geregelt
               </li>
             </ul>
           </div>

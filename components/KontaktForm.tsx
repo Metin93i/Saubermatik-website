@@ -144,7 +144,7 @@ export function KontaktForm({ className = "" }: Props) {
           Vielen Dank. Wir melden uns innerhalb eines Werktags.
         </h2>
         <p className="mt-3 text-sm leading-6 text-muted">
-          Sie hören von einem festen Ansprechpartner – ohne Druck, ohne
+          Wir melden uns bei Ihnen – ohne Druck, ohne
           Kleingedrucktes. Wenn es schneller gehen muss, rufen Sie uns direkt
           an oder schreiben Sie uns per WhatsApp.
         </p>

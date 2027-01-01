@@ -1,3 +1,4 @@
+2027-01-01 · inhalte · Aussagen über Ansprechpartner, Callcenter und den persönlichen Kontakt zum Inhaber entfernt (Seiten, Titel, Beschreibungen, FAQ, llms.txt); Impressum und Datenschutz unverändert
 2027-01-01 · datenschutz · Absatz zur Kontaktaufnahme per WhatsApp in Abschnitt 5 ergänzt
 2026-11-26 · inhalte · Texte zum Kundenportal aktualisiert: Zusatz „im Aufbau“ und „künftig“ entfallen, Umfang unverändert (Melde-QR, Anfragen mit Status, Dokumente); Zugang wird zum Start der Zusammenarbeit eingerichtet
 2026-11-25 · mobil · Fester Knopf „Anfrage stellen“ gleitet weg, sobald die Fußzeile sichtbar ist; Fußzeile hat mobil unten Abstand in Knopfhöhe, Impressum/Datenschutz wieder antippbar

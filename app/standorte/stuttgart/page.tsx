@@ -15,7 +15,7 @@ const chunks = [
   {
     id: "einleitung",
     title: "Warum Saubermatik für Stuttgart?",
-    body: `Stuttgart ist kein „Nebenbei“-Markt für uns: Die Region ist über die B14 und B27 eng mit dem Zollernalbkreis und unserem Stützpunkt Meßstetten verbunden. Über diese Anbindung übernehmen wir Projektaufträge für Gewerbeimmobilien, Praxen, Kanzleien und repräsentative Eingänge in Stadtteilen wie Degerloch, Vaihingen oder Bad Cannstatt – termintreu und nach Absprache. Anders als anonyme Großanbieter arbeiten wir mit einem festen Ansprechpartner – dem Inhaber persönlich – und dokumentierten Touren: Sie erhalten Protokolle darüber, was wann erledigt wurde, statt nur zu hören, dass „jemand da war“.`,
+    body: `Stuttgart ist kein „Nebenbei“-Markt für uns: Die Region ist über die B14 und B27 eng mit dem Zollernalbkreis und unserem Stützpunkt Meßstetten verbunden. Über diese Anbindung übernehmen wir Projektaufträge für Gewerbeimmobilien, Praxen, Kanzleien und repräsentative Eingänge in Stadtteilen wie Degerloch, Vaihingen oder Bad Cannstatt – termintreu und nach Absprache. Anders als anonyme Großanbieter arbeiten wir mit dokumentierten Touren: Sie erhalten Protokolle darüber, was wann erledigt wurde, statt nur zu hören, dass „jemand da war“.`,
   },
   {
     id: "glas-mitte",

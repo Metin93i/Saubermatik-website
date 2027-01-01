@@ -48,14 +48,14 @@ const treppenhausreinigung: LeistungDeepContent = {
       paragraphs: [
         "Repräsentativität beginnt im Treppenhaus: Eingang, Spiegel, Glas, Briefkastenzonen und Fahrstuhl-Vorhallen prägen den ersten Eindruck bei Vermietung, Verkauf und Mieterwechsel. Saubermatik plant Touren so, dass Störungen minimal bleiben – abgestimmte Zeitfenster, leise Geräte, klare Zuständigkeiten zwischen Reinigung, Hausmeister und Winterdienst.",
         "Für Hausverwaltungen ist die Betriebskostenabrechnung zentral: Ob Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV; ausgewiesen werden müssen sie objektbezogen, nachvollziehbar und verhältnismäßig. Unsere transparenten Rechnungen und Leistungsprotokolle (PDF) liefern genau die Granularität, die Eigentümerversammlungen und Prüfer erwarten – keine Pauschale ohne Nachweis, sondern dokumentierte Intervalle pro Liegenschaft.",
-        "Kombinieren Sie Treppenhausreinigung mit unserem Hausverwaltungs-Portfolio: ein Ansprechpartner, ein SLA, ein Kundenportal. Das reduziert Schnittstellenchaos zwischen Grünpflege, Winterdienst und Objektbetreuung.",
+        "Kombinieren Sie Treppenhausreinigung mit unserem Hausverwaltungs-Portfolio: ein SLA, ein Kundenportal. Das reduziert Schnittstellenchaos zwischen Grünpflege, Winterdienst und Objektbetreuung.",
       ],
     },
     {
       title: "Deep Dive 3: Dokumentierte Touren & Mieterzufriedenheit",
       paragraphs: [
-        "Mieterbeschwerden entstehen selten wegen „zu wenig Politik“ – sie entstehen wegen Unzuverlässigkeit und fehlender Transparenz. Unsere Einsatzprotokolle (PDF) machen Touren nachvollziehbar: Wann wurde welches Treppenhaus gereinigt? Gab es Sonderereignisse (Umzug, Bau, Wasserschaden)? Ihr persönlicher Ansprechpartner kann Abweichungen anhand dokumentierter Einsätze adressieren.",
-        "Ein fester Ansprechpartner – der Inhaber persönlich – und dokumentierte Touren sichern Wiedererkennung und Qualität. Verwalter sparen Koordinationszeit; Mieter erleben Konstanz. Vertretung und Kapazität bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich.",
+        "Mieterbeschwerden entstehen selten wegen „zu wenig Politik“ – sie entstehen wegen Unzuverlässigkeit und fehlender Transparenz. Unsere Einsatzprotokolle (PDF) machen Touren nachvollziehbar: Wann wurde welches Treppenhaus gereinigt? Gab es Sonderereignisse (Umzug, Bau, Wasserschaden)? Abweichungen lassen sich so anhand dokumentierter Einsätze klären.",
+        "Feste Intervalle und dokumentierte Touren sichern Qualität. Verwalter sparen Koordinationszeit; Mieter erleben Konstanz. Vertretung und Kapazität bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich.",
         "Ob WEG, Mietshaus oder Gewerbeobjekt: Treppenhausreinigung wird zum planbaren Qualitätsmerkmal statt zum Reklamationsmagneten.",
       ],
     },
@@ -114,7 +114,7 @@ const winterdienst: LeistungDeepContent = {
       paragraphs: [
         "Ob Winterdienstkosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV; ausgewiesen werden müssen sie objektbezogen und nachvollziehbar. Unsere Rechnungen und Protokolle (PDF) weisen die Kosten objektbezogen aus – inklusive Einsatzhäufigkeit und Sonderfahrten bei Extremwetter.",
         "Mieterkommunikation profitiert von Verlässlichkeit: Reklamationen können mit Protokoll beantwortet werden, statt mit Vermutungen.",
-        "Kombinieren Sie Winterdienst mit unseren Leistungen für Hausverwaltungen für ein durchgängiges Liegenschaftsbild – ein persönlicher Ansprechpartner, ein SLA, ein Kundenportal.",
+        "Kombinieren Sie Winterdienst mit unseren Leistungen für Hausverwaltungen für ein durchgängiges Liegenschaftsbild – ein SLA, ein Kundenportal.",
       ],
     },
   ],
@@ -289,7 +289,7 @@ const entruempelung: LeistungDeepContent = {
       paragraphs: [
         "Entrümpelung ohne Endreinigung ist halbe Arbeit. Staub, Klebereste, Bodenbelagsrückstände und Geruchsbelastungen verhindern Übergabe. Saubermatik schließt mit materialspezifischer Reinigung ab – von Grundreinigung bis Unterhaltsstart.",
         "Übergabeprotokolle als PDF (Flächenliste, Entsorgungsnachweise) geben Verwaltern und Erben Sicherheit gegenüber Behörden und Käufern. Bei Bedarf koordinieren wir Schlüsselrückgabe und Zutritt mit Hausverwaltung.",
-        "Ein Ansprechpartner, ein Termin, ein sauberer Abschluss – das ist der Saubermatik-Standard.",
+        "Ein Termin, ein sauberer Abschluss – das ist der Saubermatik-Standard.",
       ],
     },
   ],

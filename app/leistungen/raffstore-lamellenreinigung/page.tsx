@@ -179,8 +179,7 @@ export default function RaffstoreLamellenreinigungPage() {
                 Fensterfronten mit vielen Behängen. Wir stimmen die Termine auf
                 Ihren Betrieb ab und arbeiten die Anlagen systematisch ab.
                 Hausverwaltungen bündeln wir gerne zu Sammelterminen für das
-                ganze Objekt. Sie haben bei uns einen festen Ansprechpartner –
-                kein Callcenter.
+                ganze Objekt.
               </p>
             </div>
           </article>
@@ -247,7 +246,7 @@ export default function RaffstoreLamellenreinigungPage() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <AnfrageCta
               title="Angebot anfragen"
-              text="Beschreiben Sie uns kurz Ihr Objekt – Anzahl der Fenster oder Behänge und der Ort genügen. Wir melden uns zügig mit einem unverbindlichen Angebot. Fester Ansprechpartner statt Callcenter."
+              text="Beschreiben Sie uns kurz Ihr Objekt – Anzahl der Fenster oder Behänge und der Ort genügen. Wir melden uns zügig mit einem unverbindlichen Angebot."
             />
           </div>
         </section>

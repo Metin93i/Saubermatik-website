@@ -18,11 +18,11 @@ import { getStartseiteFaqItems } from "@/lib/seo/startseite-faq";
 
 export const metadata: Metadata = {
   description:
-    "Saubermatik aus Meßstetten: Gebäudereinigung für Zollernalbkreis, Sigmaringen, Rottweil, Hechingen und Tübingen – Projekte bis Stuttgart und an den Bodensee. Fester Ansprechpartner, dokumentierte Einsätze.",
+    "Saubermatik aus Meßstetten: Gebäudereinigung für Zollernalbkreis, Sigmaringen, Rottweil, Hechingen und Tübingen – Projekte bis Stuttgart und an den Bodensee. Schriftliche Absprachen, dokumentierte Einsätze.",
 };
 
 const trustItems = [
-  "Fester Ansprechpartner statt Callcenter",
+  "Besichtigung und Angebot kostenlos und unverbindlich",
   "Inhabergeführt: Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich",
   "Regional verwurzelt: Zollernalbkreis, Sigmaringen, Rottweil, Hechingen, Tübingen – Projekte bis Stuttgart und an den Bodensee",
 ] as const;
@@ -57,7 +57,7 @@ const secureOpsPoints = [
   },
   {
     icon: UserCheckIcon,
-    text: "Fester Ansprechpartner statt Callcenter",
+    text: "Eigener Zugang nur für Ihre Objekte",
   },
 ] as const;
 
@@ -129,8 +129,7 @@ export default function Home() {
           <p className="max-w-4xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
             Saubermatik ist ein Reinigungsservice aus Meßstetten. Bei uns
             bekommen Sie keinen Textbaustein aus der Großstadt, sondern einen
-            festen Ansprechpartner: den Inhaber persönlich.
-            Ob Verkehrssicherung für Hausverwaltungen, Praxisreinigung nach
+            Plan, der zu Ihrem Objekt passt. Ob Verkehrssicherung für Hausverwaltungen, Praxisreinigung nach
             abgestimmtem Plan oder die Unterhaltsreinigung Ihres Büros: Wir
             halten Ihre Immobilien im Zollernalbkreis, in Sigmaringen, Rottweil,
             Hechingen und Tübingen im Rhythmus – Projektaufträge bis Stuttgart
@@ -147,17 +146,14 @@ export default function Home() {
           </h2>
           <p className="mt-4 max-w-4xl text-base leading-7 text-muted sm:text-lg">
             Wir übernehmen Verantwortung für Ihre Liegenschaft: klare
-            Intervalle, nachvollziehbare Qualität und einen festen
-            Ansprechpartner, der weiß, was in Kanzleien, Praxen und
-            Gewerbeobjekten zählt. Digital gestützt heißt bei uns: weniger
+            Intervalle und nachvollziehbare Qualität für Kanzleien, Praxen und
+            Gewerbeobjekte. Digital gestützt heißt bei uns: weniger
             Telefonate – mehr Ruhe im Alltag.
           </p>
           <p className="mt-4 max-w-4xl text-base leading-7 text-muted">
             Regional verwurzelt zwischen Zollernalbkreis, Sigmaringen, Rottweil,
             Hechingen und Tübingen bleiben Entscheidungswege kurz – Projektaufträge
-            übernehmen wir bis Stuttgart und an den Bodensee. Wer bei uns
-            anruft, landet nicht in einer Hotline, sondern beim Inhaber
-            persönlich.
+            übernehmen wir bis Stuttgart und an den Bodensee.
           </p>
         </div>
       </section>
@@ -293,7 +289,6 @@ export default function Home() {
                 Vertretung, schriftlich geregelt
               </h3>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                Ihr fester Ansprechpartner ist der Inhaber persönlich.
                 Vertretung und Kapazität regeln wir vor Leistungsbeginn
                 schriftlich – so bleibt Ihr Objekt im Rhythmus, ohne dass Sie
                 jedes Mal selbst koordinieren müssen.
@@ -401,7 +396,7 @@ export default function Home() {
         <div className={PAGE_CONTAINER}>
           <AnfrageCta
             title="Objekt anfragen"
-            text="Fläche, Intervalle, Sonderzonen: Nach einer Begehung erhalten Sie ein unverbindliches Angebot. Fester Ansprechpartner statt Callcenter."
+            text="Fläche, Intervalle, Sonderzonen: Nach einer Begehung erhalten Sie ein unverbindliches Angebot."
             note={CTA_NOTE}
           />
         </div>

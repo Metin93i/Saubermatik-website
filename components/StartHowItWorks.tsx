@@ -1,7 +1,7 @@
 const STEPS = [
   "Anfrage stellen – per Formular, Telefon oder WhatsApp",
   "Kostenlose Besichtigung – wir schauen uns Ihr Objekt an",
-  "Angebot & Start – klar kalkuliert, mit festem Ansprechpartner",
+  "Angebot & Start – klar kalkuliert, schriftlich vereinbart",
 ] as const;
 
 export function StartHowItWorks() {

@@ -51,7 +51,7 @@ export const STANDORTE_BY_CITY: Record<StandortCity, StandortContent> = {
   messstetten: {
     headline: "Gebäudereinigung in Meßstetten",
     paragraphs: [
-      "Mit Sitz in Meßstetten sind wir mitten in der Zollernalb – kurze Wege und ein fester Ansprechpartner, der Ihre Objekte dauerhaft betreut: der Inhaber persönlich.",
+      "Mit Sitz in Meßstetten sind wir mitten in der Zollernalb – kurze Wege zu Ihren Objekten und klare Absprachen.",
       "Protokolle (PDF) machen Touren und Qualität nachvollziehbar; Vertretung bei Ausfällen regeln wir vor Leistungsbeginn schriftlich.",
     ],
   },
@@ -100,14 +100,14 @@ export const STANDORTE_BY_CITY: Record<StandortCity, StandortContent> = {
   schoemberg: {
     headline: "Gebäudereinigung in Schömberg",
     paragraphs: [
-      "Schömberg liegt in unserem typischen Einsatzradius: kurze Wege, persönliche Betreuung statt anonymer Hotline.",
+      "Schömberg liegt in unserem typischen Einsatzradius: kurze Wege und klare Absprachen.",
       "Wenn sich etwas ändert, erfahren wir es direkt – und reagieren, bevor Qualität oder Termine leiden.",
     ],
   },
   tuttlingen: {
     headline: "Gebäudereinigung in Tuttlingen",
     paragraphs: [
-      "Von Meßstetten aus sind wir schnell in Tuttlingen im Einsatz – mit lokaler Erreichbarkeit und festem Ansprechpartner.",
+      "Von Meßstetten aus sind wir schnell in Tuttlingen im Einsatz – mit festem Plan und klaren Absprachen.",
       "Ob Unterhalt, Glas oder Objektlogistik: Wir planen digital und liefern zuverlässig.",
     ],
   },
@@ -115,13 +115,13 @@ export const STANDORTE_BY_CITY: Record<StandortCity, StandortContent> = {
     headline: "Gebäudereinigung in Rottweil",
     paragraphs: [
       "Auch in Rottweil sind wir für Sie da – termintreu, versichert und mit Fokus auf langfristige Zusammenarbeit.",
-      "Von der Erstberatung bis zur laufenden Betreuung: ein Ansprechpartner, eine saubere Linie – nachvollziehbar dokumentiert.",
+      "Von der Erstberatung bis zur laufenden Betreuung: eine saubere Linie – nachvollziehbar dokumentiert.",
     ],
   },
   "villingen-schwenningen": {
     headline: "Gebäudereinigung in Villingen-Schwenningen",
     paragraphs: [
-      "Für Villingen-Schwenningen organisieren wir Reinigung und Objektbetreuung mit belastbarer Planung und festem Ansprechpartner.",
+      "Für Villingen-Schwenningen organisieren wir Reinigung und Objektbetreuung mit belastbarer Planung und klaren Absprachen.",
       "Digitale Protokolle schaffen Klarheit bei Übergaben und Qualität – besonders bei größeren Flächen und mehreren Zugängen.",
     ],
   },
@@ -149,8 +149,8 @@ export const STANDORTE_BY_CITY: Record<StandortCity, StandortContent> = {
   reutlingen: {
     headline: "Gebäudereinigung in Reutlingen",
     paragraphs: [
-      "Für Reutlingen liefern wir Facility-nahe Reinigungsleistungen mit klarem Scope und festem Ansprechpartner.",
-      "Wir dokumentieren Einsätze nachvollziehbar – mit steuerbaren Standards und einem festen Ansprechpartner.",
+      "Für Reutlingen liefern wir Facility-nahe Reinigungsleistungen mit klarem Scope und schriftlichem Angebot.",
+      "Wir dokumentieren Einsätze nachvollziehbar – mit steuerbaren Standards.",
     ],
   },
   ueberlingen: {

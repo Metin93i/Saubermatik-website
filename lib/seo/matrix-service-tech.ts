@@ -32,7 +32,7 @@ export const MATRIX_SERVICE_TECH: Record<
     operationalTitle: "Betrieb: Intervalle, Touren & Vertretung",
     operationalParagraphs: [
       "Unterhaltsreinigung lebt von Konstanz: feste Zeitfenster, feste Checklisten. Saubermatik plant Touren entlang realer Verkehrsachsen; Vertretung bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich.",
-      "Verbrauchsmaterial (Seifen, Papier, Müllbeutel) kann optional integriert werden — ein Ansprechpartner, eine Rechnung. Jedes Objekt erhält sein digitales LV, die Zentrale behält den Überblick.",
+      "Verbrauchsmaterial (Seifen, Papier, Müllbeutel) kann optional integriert werden — alles auf einer Rechnung. Jedes Objekt erhält sein digitales LV, die Zentrale behält den Überblick.",
       "Bei Vertragsverlängerung legen wir die Protokolle zu Einsätzen und Reaktionszeiten vor. Das ist Handwerk mit nachvollziehbarer Dokumentation — nicht anonyme Subunternehmer-Ketten.",
     ],
   },
@@ -75,8 +75,8 @@ export const MATRIX_SERVICE_TECH: Record<
     ],
     operationalTitle: "WEG-Touren & Vertretung",
     operationalParagraphs: [
-      "Ein fester Ansprechpartner — der Inhaber persönlich — sichert Wiedererkennung und Qualität. Verwalter sparen Koordinationszeit; Mieter erleben Konstanz. Vertretung bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich.",
-      "Kombination mit Winterdienst, Grünpflege und Hausmeisterservice aus einem Portfolio: ein Ansprechpartner, ein SLA, ein Kundenportal.",
+      "Feste Intervalle und dokumentierte Touren sichern Qualität. Verwalter sparen Koordinationszeit; Mieter erleben Konstanz. Vertretung bei Urlaub oder Ausfall regeln wir vor Leistungsbeginn schriftlich.",
+      "Kombination mit Winterdienst, Grünpflege und Hausmeisterservice aus einem Portfolio: ein SLA, ein Kundenportal.",
       "Vom Einzel-MFH bis zum Verwalter-Portfolio — Umfang und Kapazität klären wir vor dem Angebot.",
     ],
   },
@@ -87,7 +87,7 @@ export const MATRIX_SERVICE_TECH: Record<
     technicalParagraphs: [
       "Hausmeisterservice bei Saubermatik bedeutet mehr als „mal eben reparieren“: strukturierte Kontrollgänge, definierte Reaktionszeiten, dokumentierte Mängelmeldungen und klare Grenzen zwischen Hausmeister-Light und Gewerke-Beauftragung. Jede Liegenschaft erhält ein digitales Betriebshandbuch — Schlüssel, Zugänge, Notfallkontakte, wiederkehrende Aufgaben.",
       "Typische Leistungen: Ausfälle der Beleuchtung melden (Wechsel nach Festlegung durch eine Elektrofachkraft), einfache Kleinreparaturen ohne Eingriff in Elektro-, Sanitär-, Brandschutz- und Sicherheitstechnik (Fachgewerke koordinieren wir nach Freigabe), Müllplatz-Pflege, Übergabeprotokolle bei Mieterwechsel, Begleitung von Fremdfirmen nach Vorgabe des Auftraggebers. Für Hausverwaltungen ist das die Entlastung des technischen Property Managements — ohne Vollzeit-Hausmeister auf der Payroll.",
-      "Im MFH-Kontext kombinieren wir Hausmeister-Light mit Treppenhausreinigung, Winterdienst und Grünpflege — ein integriertes Liegenschafts-SLA statt vier getrennter Verträge mit vier Ansprechpartnern.",
+      "Im MFH-Kontext kombinieren wir Hausmeister-Light mit Treppenhausreinigung, Winterdienst und Grünpflege — ein integriertes Liegenschafts-SLA statt vier getrennter Verträge.",
     ],
     complianceTitle: "Verkehrssicherung & NK-Abrechnung",
     complianceParagraphs: [
@@ -95,10 +95,10 @@ export const MATRIX_SERVICE_TECH: Record<
       "Kosten weisen wir objektbezogen aus; ob sie umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV. Digitale Protokolle ersetzen Zettelwirtschaft im Keller — Verwalter und Beirat sehen, was wann erledigt wurde.",
       "Eskalationswege sind vordefiniert: Was erledigt der Hausmeister sofort, was geht an den zuständigen Gewerk? Klare Regeln verhindern teure Verzögerungen.",
     ],
-    operationalTitle: "WE-Umfang & fester Ansprechpartner",
+    operationalTitle: "WE-Umfang & Vertretung",
     operationalParagraphs: [
       "Für Mehrfamilienhäuser staffeln wir Touren nach Objekt – eine erste Orientierung besprechen wir im Gespräch, das verbindliche Angebot folgt nach Objektbegehung.",
-      "Ihr fester Ansprechpartner ist der Inhaber persönlich — über das gesamte Portfolio: ein Gesicht, ein SLA.",
+      "Für das gesamte Portfolio gilt ein SLA.",
       "Ausfälle: Vertretung bei Krankheit und Urlaub regeln wir vor Leistungsbeginn schriftlich — damit das Objekt im Rhythmus bleibt.",
     ],
   },
@@ -109,7 +109,7 @@ export const MATRIX_SERVICE_TECH: Record<
     technicalParagraphs: [
       "Grünanlagenpflege unterstützt Werterhalt und Verkehrssicherheit zugleich: Rasen, Hecken, Beete und Wege werden so gepflegt, dass kein Wildwuchs entsteht; auffällige Äste oder Schäden an Bäumen melden wir — Baumkontrolle und Baumpflege übernimmt ein qualifizierter Fachbetrieb. Saubermatik plant Jahresprogramme — nicht reaktives Mähen „wenn es aussieht“, sondern saisonale Intervalle mit dokumentierten Einsätzen.",
       "Laubentsorgung im Herbst, Schnitt im Winter (unter Beachtung der Schnittzeiten nach § 39 BNatSchG: 1.3.–30.9. nur schonende Form- und Pflegeschnitte), Rasenpflege im Frühjahr, Bewässerungs-Checks im Sommer: alles im digitalen LV. Kombination mit Winterdienst und Gehwegreinigung eliminiert Schnittstellen an Eingängen und Zufahrten.",
-      "Für Gewerbeobjekte und WEG: repräsentative Außenwirkung — ein Ansprechpartner, ein SLA.",
+      "Für Gewerbeobjekte und WEG: repräsentative Außenwirkung — ein SLA.",
     ],
     complianceTitle: "Verkehrssicherung im Außenbereich",
     complianceParagraphs: [
@@ -120,7 +120,7 @@ export const MATRIX_SERVICE_TECH: Record<
     operationalTitle: "Saisonplan & Touren",
     operationalParagraphs: [
       "Wetter und Vegetationsphase steuern Einsätze — Verschiebungen kommunizieren wir proaktiv.",
-      "Ihr fester Ansprechpartner — der Inhaber persönlich — kennt die Objekte: Hecken, Beete, sensibles Pflaster.",
+      "Besonderheiten der Objekte halten wir im Plan fest: Hecken, Beete, sensibles Pflaster.",
       "Für Wohnanlagen, WEG und Gewerbeflächen — Umfang und Kapazität klären wir vor dem Angebot.",
     ],
   },
@@ -153,7 +153,7 @@ export const MATRIX_SERVICE_TECH: Record<
     technicalParagraphs: [
       "Grundreinigung und Bauendreinigung sind meilensteingetrieben: Nach Sanierung, Neubau oder Mieterwechsel muss der Zustand abnahmefähig sein — besenrein reicht selten. Saubermatik entfernt Baustaub, Zementschleier, Folienreste und Feinpartikel materialspezifisch, ohne Oberflächen zu beschädigen.",
       "DIN 18365 und VOB/C-orientierte Übergaben: Bodenbeläge werden eingepflegt, Sanitär desinfiziert, Glas und Rahmen final gereinigt. In Praxen und Laboren: Desinfektion nach Hygieneplan, Mittel nach anerkannten Standards, dokumentierte Freigabe.",
-      "Projektleitung koordiniert Gewerke, Termine und Zugänge — ein Ansprechpartner bis zur keys-off-Übergabe.",
+      "Projektleitung koordiniert Gewerke, Termine und Zugänge — bis zur keys-off-Übergabe.",
     ],
     complianceTitle: "Abnahme & Hygiene-Freigabe",
     complianceParagraphs: [

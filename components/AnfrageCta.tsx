@@ -15,7 +15,7 @@ type Props = {
  */
 export function AnfrageCta({
   title = "Anfrage stellen",
-  text = "Beschreiben Sie uns kurz Ihr Anliegen – wir melden uns innerhalb eines Werktags. Fester Ansprechpartner statt Callcenter.",
+  text = "Beschreiben Sie uns kurz Ihr Anliegen – wir melden uns innerhalb eines Werktags.",
   note,
   className = "",
 }: Props) {

@@ -71,12 +71,12 @@ export default function BueroGewerbePage() {
 
           <article className="mt-16 max-w-3xl space-y-5 text-base leading-[1.75] text-foreground/90">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Ein Ansprechpartner, klare Abläufe
+              Ein Plan, klare Abläufe
             </h2>
             <p>
-              Sie bekommen bei uns einen festen Ansprechpartner – den Inhaber
-              persönlich –, der Ihr Objekt kennt. Wünsche, Änderungen und kurzfristige Anliegen klären Sie
-              direkt – ohne Ticketsystem und ohne Callcenter.
+              Was gereinigt wird und wann, steht in einem Plan für Ihr Objekt.
+              Wünsche, Änderungen und kurzfristige Anliegen sagen Sie uns einfach
+              per Telefon, E-Mail oder WhatsApp.
             </p>
           </article>
 
@@ -138,7 +138,7 @@ export default function BueroGewerbePage() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <AnfrageCta
               title="Angebot für Ihr Büro anfragen"
-              text="Schreiben Sie uns kurz Fläche, Nutzung und gewünschten Rhythmus – wir melden uns zügig mit einem unverbindlichen Angebot. Fester Ansprechpartner statt Callcenter."
+              text="Schreiben Sie uns kurz Fläche, Nutzung und gewünschten Rhythmus – wir melden uns zügig mit einem unverbindlichen Angebot."
               note="Besichtigung und Angebot sind kostenlos und unverbindlich."
             />
           </div>

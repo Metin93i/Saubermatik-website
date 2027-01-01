@@ -5,7 +5,7 @@ import { buildTelHref } from "@/lib/phone";
 export const metadata: Metadata = {
   title: "Über uns",
   description:
-    "Saubermatik aus Meßstetten: regionale Wurzeln, inhabergeführte B2B-Reinigung und ein fester Ansprechpartner für Zollernalbkreis, Sigmaringen, Rottweil, Hechingen und Tübingen – Projekte bis Stuttgart und an den Bodensee.",
+    "Saubermatik aus Meßstetten: regionale Wurzeln, inhabergeführte B2B-Reinigung für Zollernalbkreis, Sigmaringen, Rottweil, Hechingen und Tübingen – Projekte bis Stuttgart und an den Bodensee.",
   alternates: { canonical: "/ueber-uns" },
 };
 
@@ -42,10 +42,7 @@ export default function UeberUnsPage() {
           bevor Ihr Objekt darunter leidet.
         </p>
         <p>
-          Zuverlässigkeit heißt auch: Sie erreichen den Inhaber persönlich –
-          und damit den, der entscheidet. Keine anonyme Hotline, kein endloses
-          Weiterreichen – sondern ein fester Ansprechpartner, der Ihre Flächen
-          und Rhythmen kennenlernt. Vertretung und Kapazität regeln wir vor
+          Zuverlässigkeit heißt auch: Was wir vereinbaren, halten wir fest. Vertretung und Kapazität regeln wir vor
           Leistungsbeginn schriftlich.
         </p>
         <p>

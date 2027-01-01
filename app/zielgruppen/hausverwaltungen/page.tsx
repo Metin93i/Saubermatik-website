@@ -35,9 +35,8 @@ export default function HausverwaltungenPage() {
               für Haftung, Nebenkostenabrechnung und Mieterzufriedenheit.
               Saubermatik bündelt operative Leistungen in einem vertraglich
               messbaren System: mit dokumentierten Einsätzen (Protokoll
-              (PDF), Umfang je nach Objekt und Vereinbarung) und einem festen
-              Ansprechpartner – dem Inhaber persönlich –, der Ihre
-              Liegenschaften kennt.
+              (PDF), Umfang je nach Objekt und Vereinbarung) und
+              festen Intervallen für jede Liegenschaft.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -206,8 +205,7 @@ export default function HausverwaltungenPage() {
                   Auffälligkeiten – defekte Lampen, lose Geländer,
                   Vandalismus, Sturmschäden – möglichst bevor der erste Mieter
                   anruft. Meldungen von Mietern laufen per Melde-QR ins
-                  Kundenportal. Ihr fester Ansprechpartner – der
-                  Inhaber – stimmt das weitere Vorgehen mit Ihnen ab;
+                  Kundenportal. Das weitere Vorgehen stimmen wir mit Ihnen ab;
                   Fachgewerke koordinieren wir nach Freigabe. Ziel ist nicht
                   „null Beschwerden“
                   als Marketingphrase, sondern weniger Eskalationen, die bei
@@ -275,7 +273,7 @@ export default function HausverwaltungenPage() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <AnfrageCta
               title="Liegenschaftsportfolio anfragen"
-              text="Objektanzahl, WE-Struktur und Leistungsmix – wir erstellen ein Angebot für Ihre Hausverwaltung. Fester Ansprechpartner statt Callcenter."
+              text="Objektanzahl, WE-Struktur und Leistungsmix – wir erstellen ein Angebot für Ihre Hausverwaltung."
               note="Besichtigung und Angebot sind kostenlos und unverbindlich."
             />
           </div>

@@ -49,7 +49,7 @@ function buildLocalBlockA(
     const zones = formatZones(profile.industrialZones);
     const infra = formatInfrastructure(profile.infrastructure);
     const leads = [
-      `${cityLabel} ist geprägt von ${profile.industryFocus} Für ${serviceLabel} bedeutet das: SLAs, die zur lokalen Wirtschaft passen — nicht generische Textbausteine aus der Großstadt. Saubermatik verbindet Meßstetten als Firmensitz mit Branchenkompetenz vor Ort: digitale Leistungsverzeichnisse, dokumentierte Qualität und einen persönlichen Ansprechpartner für Facility Manager, Hausverwaltungen und Geschäftsführung.`,
+      `${cityLabel} ist geprägt von ${profile.industryFocus} Für ${serviceLabel} bedeutet das: SLAs, die zur lokalen Wirtschaft passen — nicht generische Textbausteine aus der Großstadt. Saubermatik verbindet Meßstetten als Firmensitz mit Branchenkompetenz vor Ort: digitale Leistungsverzeichnisse und dokumentierte Qualität für Facility Manager, Hausverwaltungen und Geschäftsführung.`,
       `In ${cityLabel} planen wir ${serviceLabel} entlang realer Gewerbestrukturen — ${zones} und die Anbindung über ${infra} sind Planungsanker für Touren und Reaktionszeiten. Nachweise erhalten Sie als Protokoll (PDF); Meldungen laufen per Melde-QR über das Kundenportal.`,
       `Der Wirtschaftsschwerpunkt (${profile.industryFocus}) verlangt mehr als Intervalle von der Stange: Sonderbereiche, Werterhalt sensibler Substanz und Verkehrssicherungspflicht werden vor Vertragsstart schriftlich fixiert — nachvollziehbar für Einkauf und Eigentümerversammlungen.`,
     ];
@@ -60,19 +60,19 @@ function buildLocalBlockA(
         leads[variant % 3]!,
         leads[(variant + 1) % 3]!,
         leads[(variant + 2) % 3]!,
-        `Saubermatik ist in ${cityLabel} kein Vermittler anonymer Subunternehmer, sondern Ihr verbindlicher, inhabergeführter Partner mit digitalen Protokollen und festem Ansprechpartner aus Meßstetten — dem Inhaber persönlich. ${serviceLabel} wird so planbar — für Einkauf, Facility und Eigentümer.`,
+        `Saubermatik ist in ${cityLabel} kein Vermittler anonymer Subunternehmer, sondern Ihr verbindlicher, inhabergeführter Partner aus Meßstetten mit digitalen Protokollen. ${serviceLabel} wird so planbar — für Einkauf, Facility und Eigentümer.`,
       ],
     };
   }
 
   const regionalLeads = isHq
     ? [
-        `Meßstetten ist unser Firmensitz — für ${serviceLabel} bedeutet das kürzeste Wege, fester Ansprechpartner statt Callcenter und maximale Reaktionsgeschwindigkeit. Disposition, persönliche Betreuung durch den Inhaber und das Kundenportal sind hier zu Hause.`,
-        `Als regional verwurzelter Partner kennen wir WEG, Mittelstand, Praxen und Gewerbe nicht aus dem Navi, sondern aus täglicher Praxis. ${serviceLabel} wird mit festem Ansprechpartner (Inhaber), digitalen Protokollen und schriftlich vereinbarten Qualitätskriterien umgesetzt — nicht als anonyme Subunternehmer-Kette.`,
+        `Meßstetten ist unser Firmensitz — für ${serviceLabel} bedeutet das kürzeste Wege und maximale Reaktionsgeschwindigkeit. Disposition, Planung und das Kundenportal sind hier zu Hause.`,
+        `Als regional verwurzelter Partner kennen wir WEG, Mittelstand, Praxen und Gewerbe nicht aus dem Navi, sondern aus täglicher Praxis. ${serviceLabel} wird mit digitalen Protokollen und schriftlich vereinbarten Qualitätskriterien umgesetzt — nicht als anonyme Subunternehmer-Kette.`,
         `Vertretung und Kapazität regeln wir vor Leistungsbeginn schriftlich — damit klar ist, was bei Urlaub oder Krankheit passiert. Transparente SLAs, keine versteckten Kosten.`,
       ]
     : [
-        `${cityLabel} liegt im Zollernalbkreis und Umkreis — ${serviceLabel} von Saubermatik kombiniert regionale Nähe aus Meßstetten mit überregionaler Prozessqualität. Kurze Anfahrten, ein fester Ansprechpartner, dieselben digitalen Standards wie in unseren Kernstädten.`,
+        `${cityLabel} liegt im Zollernalbkreis und Umkreis — ${serviceLabel} von Saubermatik kombiniert regionale Nähe aus Meßstetten mit überregionaler Prozessqualität. Kurze Anfahrten und dieselben digitalen Standards wie in unseren Kernstädten.`,
         `Für ${cityLabel} setzen Unternehmen und Hausverwaltungen auf Verlässlichkeit statt Billig-Anbieter. Wir liefern dokumentierte Touren, Verkehrssicherungsnachweise und SLAs, die intern verteidigbar sind — bei Audits, Versicherern und Mieterversammlungen.`,
         `Ob Unterhalt, Glas, Winterdienst oder Objektbetreuung: ${serviceLabel} wird schriftlich geplant und als Protokoll (PDF) nachgewiesen; Meldungen laufen per Melde-QR über das Kundenportal. Ein Partner statt vier Schnittstellen.`,
       ];
@@ -82,7 +82,7 @@ function buildLocalBlockA(
     title: `${serviceLabel} in ${cityLabel}: regional verwurzelt`,
     paragraphs: [
       ...regionalLeads,
-      `Für ${cityLabel} gilt: ${serviceLabel} mit Saubermatik bedeutet einen festen Ansprechpartner und ein SLA — von der Erstbegehung bis zur Vertragsverlängerung. Wir dokumentieren jede Leistung so, dass Sie sie intern verteidigen können.`,
+      `Für ${cityLabel} gilt: ${serviceLabel} mit Saubermatik bedeutet ein klares SLA — von der Erstbegehung bis zur Vertragsverlängerung. Wir dokumentieren jede Leistung so, dass Sie sie intern verteidigen können.`,
     ],
   };
 }
@@ -106,7 +106,7 @@ function buildSynergyBlockC(
     "fenster-glasreinigung": [
       `Glasflächen prägen den ersten Eindruck von Unternehmen in ${cityLabel} — ${industry} Verunreinigte Fassaden und Fenster mindern Mietwert und Markenwirkung. Saubermatik liefert streifenfreie Ergebnisse mit Osmose, Teleskop und TRBS-2121-konformer Sicherheit.`,
       `In Medizintechnik- und High-Tech-Clustern der Region zählt jeder Schmutzeintrag an Schleusen und Produktionsnähe. Wir planen ${serviceLabel} deshalb nicht isoliert, sondern als Teil der Gebäudehygiene — kombinierbar mit Unterhalt und Fassadenpflege.`,
-      `Verwalter und Facility sparen Koordination: ein Turnus, ein Protokoll, ein Ansprechpartner für ${cityLabel} und Umgebung.`,
+      `Verwalter und Facility sparen Koordination: ein Turnus, ein Protokoll für ${cityLabel} und Umgebung.`,
     ],
     treppenhausreinigung: [
       `Treppenhäuser in ${cityLabel} sind Haftungs- und Kostenblock zugleich — ${industry} Saubermatik dokumentiert Leistungen nachvollziehbar — für WEG, MFH und Gewerbe; ob die Kosten umlagefähig sind, richtet sich nach Mietvertrag und § 2 BetrKV.`,
@@ -115,7 +115,7 @@ function buildSynergyBlockC(
     ],
     hausmeisterservice: [
       `Hausmeisterservice in ${cityLabel} entlastet Verwalter technisch: ${industry} Kontrollgänge, einfache Kleinreparaturen ohne Eingriff in Elektro-, Sanitär-, Brandschutz- und Sicherheitstechnik, Schlüssel, Übergaben — dokumentiert statt zettelbasiert. Fachgewerke koordinieren wir nach Freigabe.`,
-      `Im MFH-Kontext reicht ${serviceLabel} von 4 WE bis zum Verwalter-Portfolio — Umfang und Kapazität klären wir vor dem Angebot; ein fester Ansprechpartner (Inhaber), ein SLA, WE-Richtwerte nach Objekt-Audit.`,
+      `Im MFH-Kontext reicht ${serviceLabel} von 4 WE bis zum Verwalter-Portfolio — Umfang und Kapazität klären wir vor dem Angebot; ein SLA, WE-Richtwerte nach Objekt-Audit.`,
       `Verkehrssicherung und NK-Abrechnung aus einer Hand — nachvollziehbar dokumentiert für Eigentümerversammlungen.`,
     ],
     winterdienst: [
@@ -126,7 +126,7 @@ function buildSynergyBlockC(
     gruenanlagenpflege: [
       `Grünanlagen in ${cityLabel} unterstützen Werterhalt und Verkehrssicherheit — ${industry} Jahresprogramm statt Wildwuchs.`,
       `Laub, Fallholz, Rasen — dokumentiert, saisonal, kombiniert mit Winterdienst an Zufahrten.`,
-      `Repräsentative Außenwirkung für Gewerbe und WEG — ein Ansprechpartner.`,
+      `Repräsentative Außenwirkung für Gewerbe und WEG.`,
     ],
     grundreinigung: [
       `Grundreinigung in ${cityLabel} nach Bau, Sanierung oder Mieterwechsel — ${industry} VOB/C-orientiert, besenrein, abnahmefähig.`,
@@ -146,7 +146,7 @@ function buildSynergyBlockC(
     sonstiges: [
       `Spezialanfragen in ${cityLabel} — ${industry} Teppich, Events, Sonderdesinfektion — messbares LV statt Schätzung.`,
       `Ausschreibungsfähig, QM in Anlehnung an DIN EN 13549, RKI/VAH wo nötig.`,
-      `Projektleitung durch den Inhaber — Umfang und Kapazität klären wir vor dem Angebot.`,
+      `Umfang und Kapazität klären wir vor dem Angebot.`,
     ],
   };
 
@@ -241,7 +241,7 @@ function buildDigitalBlock(
     title: `Kundenportal & Nachweise: ${serviceLabel} in ${cityLabel}`,
     paragraphs: [
       `Im Saubermatik-Kundenportal läuft alles zusammen: Meldungen per Melde-QR, Anfragen mit Status und Dokumente an einem Ort. Nachweise erhalten Sie als Protokoll (PDF) — für Abrechnung, ISO-Audits, BetrKV und Eigentümer-Reports. Vertretung und Kapazität für Ihr Objekt in ${cityLabel} regeln wir vor Leistungsbeginn schriftlich.`,
-      `${serviceLabel} wird damit planbar — vom Einzelobjekt bis zum Multi-Standort-Portfolio. Ihr fester Ansprechpartner ist der Inhaber persönlich — über Vertragslaufzeit, Anpassungen und Eskalationen: ein Gesicht, ein SLA, keine Hotline.`,
+      `${serviceLabel} wird damit planbar — vom Einzelobjekt bis zum Multi-Standort-Portfolio. Laufzeit und Anpassungen vereinbaren wir schriftlich.`,
       `Einstieg in vier Schritten: Bedarf klären, Begehung, unverbindliches Angebot, Start im Objekt. Das ist Facility-Service auf Augenhöhe — regional aus Meßstetten, digital dokumentiert.`,
       `Protokolle (PDF), Versicherungsnachweise und Unterweisungsbelege stellen wir auf Anfrage bereit — für ${cityLabel} und alle Standorte in Ihrem Portfolio. Im Kundenportal liegen Dokumente gesammelt an einem Ort.`,
       `Wenn Sie ${serviceLabel} in ${cityLabel} neu vergeben oder wechseln wollen: Starten Sie mit einer unverbindlichen Begehung. Wir liefern ein schriftliches LV mit klaren SLAs — ohne versteckte Kosten, ohne Platzhalter, ohne Großstadt-Textbausteine.`,
@@ -298,8 +298,8 @@ export function buildMatrixDeepContent(
   const blockD = buildDigitalBlock(cityLabel, tech.breadcrumbLabel);
 
   const heroVariants = [
-    `${tech.breadcrumbLabel} in ${cityLabel}: Saubermatik liefert messbare SLAs, digitale Protokolle und einen festen Ansprechpartner — für ${getLocalEntityProfile(city)?.industryFocus ?? "Unternehmen und Verwaltungen in der Zollernalb"}.`,
-    `${tech.breadcrumbLabel} für ${cityLabel} — von Meßstetten aus, mit schriftlichem Leistungsverzeichnis, festem Ansprechpartner (Inhaber) und vor Leistungsbeginn geregelter Vertretung. Handwerk mit nachvollziehbarer Dokumentation.`,
+    `${tech.breadcrumbLabel} in ${cityLabel}: Saubermatik liefert messbare SLAs und digitale Protokolle — für ${getLocalEntityProfile(city)?.industryFocus ?? "Unternehmen und Verwaltungen in der Zollernalb"}.`,
+    `${tech.breadcrumbLabel} für ${cityLabel} — von Meßstetten aus, mit schriftlichem Leistungsverzeichnis und vor Leistungsbeginn geregelter Vertretung. Handwerk mit nachvollziehbarer Dokumentation.`,
     `${cityLabel} · ${tech.breadcrumbLabel}: Saubermatik orientiert sich an anerkannten Vorgaben (${tech.normRefs.slice(0, 2).join(", ")}) und verbindet das mit lokaler Präsenz — transparente Preise, dokumentierte Touren, keine versteckten Kosten.`,
   ];
 

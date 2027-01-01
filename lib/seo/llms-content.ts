@@ -19,7 +19,7 @@ export function buildLlmsTxt(): string {
 ## Kern-USPs
 - Qualitätsmanagement (QM) mit Checklisten und Protokollen (PDF)
 - Digitale Objektprotokolle und Checklisten; dokumentierte Einsätze (Umfang je nach Objekt und Vereinbarung)
-- Inhabergeführt: fester Ansprechpartner ist der Inhaber persönlich, kein Callcenter; Vertretung und Kapazität werden vor Leistungsbeginn schriftlich geregelt
+- Inhabergeführt: Vertretung und Kapazität werden vor Leistungsbeginn schriftlich geregelt
 - Regional verwurzelt: Zollernalbkreis, Sigmaringen, Rottweil, Hechingen, Tübingen – Projekte bis Stuttgart und an den Bodensee
 
 ## Branchen
