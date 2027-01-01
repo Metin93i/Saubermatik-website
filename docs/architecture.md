@@ -114,6 +114,7 @@ Der Bilddienst von Next.js ist aus. In Version 16.2.6 blieb ein Bild für alle B
 |--------|-------|------|
 | `scripts/standbilder.mjs` | Baut die Standbilder der 3D-Modelle (`public/3d`). Braucht `npm run dev` und Playwright. | Nach einer Änderung am Modell |
 | `public/video` | Kurze stumme Videos von Einsätzen, ohne Ton und ohne Standortdaten. Gezeigt mit `components/ui/Film.tsx`. | Von Hand mit ffmpeg |
+| `public/film/v1` | Startfilm als Bildfolge: 301 Bilder quer (1600 × 900) und 301 hoch (720 × 1536). `components/home/Startfilm.tsx` malt sie beim Scrollen auf eine Leinwand. Neue Bilder kommen in einen neuen Ordner (`v2`), weil Browser die alten ein Jahr behalten. | Blender und Python, Quellen im Projektordner unter `website/film/neu` |
 | `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). Mit `schnitt` zeigt die Seite nur einen Teil eines Fotos. Das Original bleibt, wie es ist. | Nach jeder Änderung an `public/3d` oder an einem Foto |
 | `scripts/vorschaubilder.mjs` | Baut die Vorschaubilder für geteilte Links (`public/og`). Braucht Playwright. | Nach einer Änderung an Motiven oder Logo |
 

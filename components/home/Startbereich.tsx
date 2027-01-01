@@ -16,14 +16,17 @@ export function Startbereich() {
             Büro, Fenster und Treppenhaus reinigen lassen.
           </h1>
         </div>
-        <div className="fahrt__knoepfe">
-          <Button href={phone.telHref}>Jetzt anrufen</Button>
-          <Button href={whatsappHref(whatsappSatz())} variant="linie-hell">
-            Foto per WhatsApp
-          </Button>
+        <div>
+          <p className="fahrt__satz">Für Firmen, Praxen, Hausverwaltungen und Privatleute. Besichtigung und Angebot sind kostenlos.</p>
+          <div className="fahrt__knoepfe">
+            <Button href={phone.telHref}>Jetzt anrufen</Button>
+            <Button href={whatsappHref(whatsappSatz())} variant="linie-hell">
+              Foto per WhatsApp
+            </Button>
+          </div>
         </div>
       </Startfilm>
-      <div className="wrap start__text">
+      <div id="nach-film" className="wrap start__text">
         <p className="type-lead max-w-[34rem]">
           Reinigung im Zollernalbkreis und in Rottweil. Für Firmen, Hausverwaltungen, Praxen und Privatleute. Regelmäßig oder einmalig.
           Besichtigung und Angebot sind kostenlos.
