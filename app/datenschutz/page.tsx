@@ -87,7 +87,7 @@ export default function DatenschutzPage() {
 
         <section>
           <h2 className="text-xl font-bold text-foreground">
-            5. Kontaktaufnahme per Telefon oder E-Mail
+            5. Kontaktaufnahme per Telefon, E-Mail oder WhatsApp
           </h2>
           <p className="mt-4">
             Wenn Sie uns per Telefon oder E-Mail kontaktieren, verarbeiten wir
@@ -96,6 +96,16 @@ export default function DatenschutzPage() {
             und f DSGVO). Die Daten werden gelöscht, sobald sie für die
             Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen
             Aufbewahrungspflichten entgegenstehen.
+          </p>
+          <p className="mt-4">
+            Sie können uns auch über WhatsApp schreiben. Das ist freiwillig.
+            Auf unserer Website steht nur ein Link. Daten gehen erst an
+            WhatsApp, wenn Sie ihn öffnen. WhatsApp gehört zu Meta. Anbieter in
+            der EU ist die WhatsApp Ireland Limited. Daten können auch außerhalb
+            der EU verarbeitet werden, zum Beispiel in den USA. Wir verwenden
+            Ihre Nummer, Ihren Namen und Ihre Nachricht, um Ihnen zu antworten
+            (Art. 6 Abs. 1 lit. b und f DSGVO). Telefon und E-Mail stehen Ihnen
+            genauso offen.
           </p>
         </section>
 
