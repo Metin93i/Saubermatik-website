@@ -158,7 +158,7 @@ Alle Formulare gehen an `/api/lead`. Die Website speichert zuerst und verschickt
 ### Vertrauen
 
 12. **Fotos:** Vier bis sechs eigene Fotos helfen am meisten. Gut sind: ein Büro, ein Treppenhaus, eine Praxis, eine Hecke vorher und nachher, die Ausrüstung. Sie helfen mehr als jeder weitere Text. Wer zu sehen ist, muss zustimmen.
-13. **Bewertungen:** Die Zeile nennt 30 Bewertungen, Stand 27.12.2026. Vor dem Start und danach etwa jeden Monat prüfen.
+13. **Bewertungen:** Entschieden am 01.01.2027: Die Zeile bleibt mit Zahl und Sternen. 30 Bewertungen, Schnitt 5,0, am 01.01.2027 im Google-Profil nachgeprüft. Vor dem Start und danach jeden Monat prüfen. Kommt eine Bewertung mit weniger Sternen dazu, muss der Satz „alle mit 5 Sternen“ geändert werden.
 14. **E-Mail-Adresse:** Sie steht nur im Impressum und im Datenschutz. Soll sie auch auf die Kontaktseite? Dann muss jemand das Postfach täglich lesen.
 
 ### Technik und Recht

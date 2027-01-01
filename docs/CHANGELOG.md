@@ -85,3 +85,4 @@
 2027-01-01 · doku · STATUS auf den Stand vom 01.01.2027 gebracht, alle 46 Seiten auch in Firefox und WebKitGTK geprüft
 2027-01-01 · inhaber-wunsch · Gartenpflege gibt es auch bei Privathäusern: ergänzt auf Grünanlagenpflege, Privathaushalte, Startseite und acht Ortsseiten, mit Steuerhinweis und Quelle
 2027-01-01 · suche · Nach den Suchdaten der Kundengewinnung: Büro-, Fenster- und Treppenhausreinigung stehen auf den Ortsseiten Albstadt, Balingen und Rottweil als eigene Punkte, die Fensterseite heißt „Fensterreinigung und Glasreinigung“, zwei Fragen zu Qualität und Preis ergänzt
+2027-01-01 · bewertungen · Zeile mit Zahl und Sternen bleibt (Entscheidung des Inhabers), 30 Bewertungen und Schnitt 5,0 nachgeprüft, Stand auf den 01.01.2027 gesetzt
