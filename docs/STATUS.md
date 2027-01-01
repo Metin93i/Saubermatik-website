@@ -1,26 +1,26 @@
 # STATUS · saubermatik-website
 
-Stand: **2026-12-25** · Branch `claude/sweet-dirac-cgtxav`
+Stand: **2027-01-01** · Branch `claude/sweet-dirac-cgtxav`
 
 ## Wo wir stehen
 
 - Live ist noch die frühere Website (Stand 2026-11-27).
 - Die neue Website ist fertig gebaut und liegt im Branch oben. Sie geht erst online, wenn der Inhaber den Pull Request annimmt.
 
-## In diesem Schritt entstanden
+## Was die neue Website enthält
 
-- Neue Gestaltung für alle Seiten, ohne Emojis und ohne fremde Server.
-- Zwei bewegte 3D-Modelle: Gebäude auf der Startseite, Raffstore auf der Raffstore-Seite.
-- SecureOps als kurzer Abschnitt auf der Startseite und als eigene Seite mit Beispiel zum Ausprobieren.
-- Neue Texte für 39 Seiten, davon sechs Ratgeber und sieben Orte mit geprüften Angaben.
-- Anfrage in drei Schritten, Rückruf und Bewerbung. Das Formular fragt nur, was zur Leistung passt. Anfragen werden gespeichert und dann verschickt.
+- Oben auf der Startseite ein Film als Bildfolge, den das Scrollen vor und zurück spielt. Dazu das bewegte 3D-Modell auf der Raffstore-Seite. Alles andere sind Standbilder oder echte Fotos.
+- 46 Seiten: zehn Leistungen, vier Zielgruppen, zehn Ortsseiten und zehn Ratgeber mit Quellen. Jede beginnt mit der Antwort und dem Firmennamen.
+- SecureOps als kurzer Abschnitt auf der Startseite und als eigene Seite.
+- Anfrage auf einer Seite mit Fotos, Rückruf und Bewerbung. Anfragen werden gespeichert und dann verschickt.
 - Weiterleitungen für alle früheren Adressen.
 
-## Geprüft am 2026-12-25
+## Geprüft am 2027-01-01
 
-- Alle 39 Seiten in Firefox 162 und WebKitGTK (die Technik hinter Safari) bei vier Breiten: keine Fehler gefunden.
-- Anfrage mit Foto, Rückruf, Bewerbung und Menü in beiden Browsern. E-Mails gingen an einen nachgestellten Versanddienst.
-- Build und Formulare auch mit Node 24.
+- Alle 46 Seiten in Chromium und in WebKitGTK (die Technik hinter Safari), schmal und breit: keine Fehler, nichts läuft über den Rand.
+- 177 frühere Adressen leiten mit genau einem Schritt weiter. Keine kaputten Links innerhalb der Website.
+- Anfrageformular in Chromium mit Fehlermeldungen bis zur Danke-Seite, ohne echten Mailversand.
+- Firefox wurde zuletzt am 25.12.2026 geprüft, also vor dem neuen Aufbau der Startseite.
 - Noch offen: echtes iPhone und Safari auf dem Mac, echter Versand über Resend, das bewegte 3D-Modell auf einem Gerät mit Grafikkarte in Firefox und Safari, die Quellenlinks.
 
 ## Vor dem Livegang

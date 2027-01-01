@@ -82,3 +82,4 @@
 2027-01-01 · endpruefung · Felder im Anfrageformular wieder richtig dargestellt, eigene Vorschaubilder für Links, Menü beginnt mit den Innenräumen, Person in jedem Modellbild ganz zu sehen, passendes Foto im Abschluss je Seite
 2027-01-01 · endpruefung · Zahlen des Mieterbunds mit richtiger Einheit, Datenschutz und Impressum berichtigt, Fragen von Privatkunden in Hechingen, Sigmaringen und Tuttlingen, Seitenliste im Audit auf 46 Seiten nachgeführt
 2027-01-01 · startseite · unter dem Film stehen Satz und Knöpfe nicht mehr doppelt, nur noch der Weg zum Formular und die Bewertungen
+2027-01-01 · doku · STATUS auf den Stand vom 01.01.2027 gebracht, alle 46 Seiten auch in WebKitGTK geprüft
