@@ -64,11 +64,11 @@ Nach einem erfolgreichen Deploy liest `ops/indexnow.mjs` die Sitemap der laufend
 - Der Deploy kann daran nie scheitern. Klappt die Meldung nicht, versucht es der nächste Deploy.
 - Es werden nur öffentliche Adressen der Website gesendet.
 - Die Schlüsseldatei in `public/` ist absichtlich öffentlich. Sie beweist, dass die Meldung von uns kommt. Nicht löschen.
-- Was schon gemeldet ist, steht in `indexnow.json` im Datenordner.
+- Was schon gemeldet ist, steht in `indexnow.json`. Die Datei liegt in `~/saubermatik-daten` bei dem Benutzer, der den Deploy ausführt.
 
 ## Datenordner auf dem Server
 
-Anfragen und Bewerbungen liegen auf dem Server in `~/saubermatik-daten` oder im Ordner aus `LEAD_DATA_DIR`. Der Ordner entsteht bei der ersten Anfrage von selbst. Er enthält persönliche Daten. Er gehört nicht ins Repository und nicht in den Website-Ordner. Nach 180 Tagen löscht die Website die Einträge.
+Anfragen und Bewerbungen liegen auf dem Server in `/var/lib/saubermatik-web/daten`. Der Ordner gehört dem Benutzer `saubermatik-web`, unter dem die Website läuft, und ist Teil der täglichen Sicherung. Steht in `LEAD_DATA_DIR` ein anderer Ordner, gilt dieser. Gibt es beides nicht, nimmt die Website `~/saubermatik-daten` und legt den Ordner selbst an. Er enthält persönliche Daten. Er gehört nicht ins Repository und nicht in den Website-Ordner. Nach 180 Tagen löscht die Website die Einträge.
 
 ## Einmalig von Hand
 

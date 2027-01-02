@@ -26,11 +26,12 @@ Stand: **2027-01-02** · Branch `claude/sweet-dirac-cgtxav`
 
 1. Pull Request ansehen und die Seite am Handy und am Rechner prüfen.
 2. Jeden Quellenlink auf den Ratgebern und Ortsseiten einmal im Browser öffnen und mit dem Text vergleichen. Das ging in der Cloud-Sitzung nicht, dort waren fremde Seiten gesperrt.
-3. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`.env.local`).
+3. Prüfen, ob `RESEND_API_KEY` und `LEAD_EMAIL_RECIPIENT` auf dem Server gesetzt sind (`/var/www/saubermatik-web/.env`).
 4. Die nginx-Grenze für Fotos ist seit 27.12. gesetzt (`client_max_body_size 10M`).
 5. Pull Request annehmen. Der Deploy läuft danach von selbst. Er wird rot, wenn Anfragen nicht ankommen.
-6. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen.
-7. `curl -sIL https://saubermatik-reinigung.de` und mit `www` prüfen. Die Weiterleitung darf keine Schleife geben.
+6. `https://www.saubermatik-reinigung.de/api/lead/status` öffnen. Dort muss `{"ok":true}` stehen. Dann lassen sich Anfragen speichern und verschicken.
+7. Eine Testanfrage mit fünf Fotos senden und die E-Mail prüfen.
+8. `curl -sIL https://saubermatik-reinigung.de` und mit `www` prüfen. Die Weiterleitung darf keine Schleife geben.
 
 ## Nach dem Livegang
 

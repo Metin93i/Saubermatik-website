@@ -1,4 +1,5 @@
 import { randomInt } from "node:crypto";
+import { accessSync } from "node:fs";
 import { access, constants, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -17,7 +18,8 @@ import type { AnfrageDaten, BewerbungDaten, RueckrufDaten } from "@/lib/anfrage/
  * Verschieben ist ein einziger Schritt. So kann auch bei mehreren Prozessen (PM2-Cluster)
  * immer nur einer eine Anfrage verschicken.
  *
- * Der Ordner liegt außerhalb von Repository und Website. Pfad: LEAD_DATA_DIR oder ~/saubermatik-daten.
+ * Der Ordner liegt außerhalb von Repository und Website. Reihenfolge: LEAD_DATA_DIR, dann der Ordner auf unserem Server,
+ * sonst ~/saubermatik-daten.
  */
 export type Anhang = { datei: string; name: string; typ: string; bytes: number };
 
@@ -48,9 +50,22 @@ export const TAG_MS = 24 * 60 * 60_000;
 const NUMMER = /^SM-\d{6}-[A-Z2-9]{4}$/;
 export const istNummer = (nr: string) => NUMMER.test(nr);
 
-function wurzel(): string {
-  return process.env.LEAD_DATA_DIR?.trim() || path.join(/* turbopackIgnore: true */ homedir(), "saubermatik-daten");
+/** Dieser Ordner gehört auf dem Server dem Benutzer der Website und ist Teil der täglichen Sicherung. */
+const SERVER_ORDNER = "/var/lib/saubermatik-web/daten";
+
+function finde(): string {
+  const eigener = process.env.LEAD_DATA_DIR?.trim();
+  if (eigener) return eigener;
+  try {
+    accessSync(/* turbopackIgnore: true */ SERVER_ORDNER, constants.W_OK);
+    return SERVER_ORDNER;
+  } catch {
+    return path.join(/* turbopackIgnore: true */ homedir(), "saubermatik-daten");
+  }
 }
+
+let gefunden: string | undefined;
+const wurzel = () => (gefunden ??= finde());
 const pfad = (...teile: string[]) => path.join(/* turbopackIgnore: true */ wurzel(), ...teile);
 const jsonPfad = (ordner: Ordner, nr: string) => pfad(ordner, `${nr}.json`);
 const dateienPfad = (nr: string) => pfad("dateien", nr);
