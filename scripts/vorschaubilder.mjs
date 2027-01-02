@@ -25,6 +25,9 @@ const FOTOS = {
   "foto-raffstoreBuero": { datei: "einsatz-raffstore-buero.jpg", position: "50% 50%" },
 };
 
+/** Hier säße die Person sonst am Bildrand. */
+const MODELL_POSITION = { "modell-fenster": "50% 88%" };
+
 const data = async (file, type) => `data:${type};base64,${(await readFile(path.join(ROOT, file))).toString("base64")}`;
 
 const [schrift, logo] = await Promise.all([
@@ -61,7 +64,7 @@ async function seite(name) {
     const { datei, position } = FOTOS[name];
     return `<img class="voll" style="object-position:${position}" src="${await data(`public/images/${datei}`, "image/jpeg")}">${schild()}`;
   }
-  return `<img class="voll" src="${await data(`public/3d/${name.replace(/^modell-/, "")}.webp`, "image/webp")}">${schild("schild--oben")}`;
+  return `<img class="voll" style="object-position:${MODELL_POSITION[name] ?? "50% 50%"}" src="${await data(`public/3d/${name.replace(/^modell-/, "")}.webp`, "image/webp")}">${schild("schild--oben")}`;
 }
 
 /** Diese beiden gehören zum Vergleich und stehen in keinem Seitenkopf. */

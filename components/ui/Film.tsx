@@ -40,7 +40,7 @@ export function Film({ name, label, caption }: { name: string; label: string; ca
       <div className="relative">
         <video
           ref={video}
-          className="block aspect-3/4 w-full object-cover"
+          className="block aspect-3/4 w-full rounded-feld object-cover"
           src={`/video/${name}.mp4`}
           poster={`/video/${name}.webp`}
           muted
@@ -51,7 +51,7 @@ export function Film({ name, label, caption }: { name: string; label: string; ca
           onPlay={() => setLaeuft(true)}
           onPause={() => setLaeuft(false)}
         />
-        <button type="button" onClick={umschalten} className="type-klein absolute right-2 bottom-2 min-h-11 bg-weiss px-3 font-semibold text-tinte">
+        <button type="button" onClick={umschalten} className="type-klein absolute right-2 bottom-2 min-h-11 rounded-ctl bg-weiss px-3 font-semibold text-tinte">
           {laeuft ? "Anhalten" : "Abspielen"}
         </button>
       </div>

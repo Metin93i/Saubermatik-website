@@ -8,6 +8,10 @@
   border-radius: var(--radius-feld);
 }
 
+.schaufenster .hinweis3d {
+  z-index: 2;
+}
+
 .schaufenster__bild {
   position: absolute;
   inset: 0;

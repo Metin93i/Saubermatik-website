@@ -130,6 +130,16 @@
         animation-timeline: --schritte;
         animation-range: cover calc(17% + var(--i) * 32% / (var(--n) - 1)) cover calc(18% + var(--i) * 32% / (var(--n) - 1));
       }
+
+      /* Zieht dahinter die orange Fläche auf, beginnt die Linie früher. So kommen Fläche, Linie und Nummer zusammen an. */
+      .orangezug .schritte--breit li::before {
+        animation-range: cover calc(2% + var(--i) * 32% / (var(--n) - 1)) cover calc(2% + (var(--i) + 1) * 32% / (var(--n) - 1));
+      }
+
+      .orangezug .schritte--breit li .schritte__zahl,
+      .orangezug .schritte--breit li:first-child .schritte__zahl {
+        animation-range: cover calc(1% + var(--i) * 32% / (var(--n) - 1)) cover calc(2% + var(--i) * 32% / (var(--n) - 1));
+      }
     }
   }
 }
@@ -208,6 +218,22 @@
 .schritte--gross h3 {
   padding-top: 0;
   font-size: 1.5rem;
+}
+
+/* Stark vergrößert: Die Ziffer steht über dem Text, sonst zerfallen die Wörter. */
+@media (max-width: 16.49rem) {
+  .schritte--gross li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schritte--gross .schritte__zahl {
+    grid-row: auto;
+    margin-bottom: 0.75rem;
+  }
+
+  .schritte--gross li > :not(.schritte__zahl) {
+    grid-column: 1;
+  }
 }
 
 @media (min-width: 64rem) {

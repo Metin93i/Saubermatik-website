@@ -90,3 +90,7 @@
 2027-01-02 · echte-fotos · Echte Fotos stehen auf der Startseite direkt nach dem Film und auf acht Seiten als Band unter dem Seitenkopf, ein Foto auch im Kurzprofil
 2027-01-02 · oranger-effekt · Die orange Fläche, die sich beim Scrollen von links nach rechts aufzieht, gibt es jetzt auch bei den Schritten, bei den Leistungen am Handy und im neuen Vergleich „vorher und nachher“
 2027-01-02 · datenschutz · Abschnitt „Bewegtes Modell“ und der Eintrag „sm-3d-pause“ entfallen, weil es beides nicht mehr gibt
+2027-01-02 · endpruefung · Schrift auf den orangen Feldern ist wieder dunkel, Namen der Leistungen brechen am Handy nicht mehr mitten im Wort, kleine Felder zeigen die Arbeit näher, Fotos stehen am Tablet in einer Zeile
+2027-01-02 · kennzeichnung · Hinweis „3D-Modell, mit KI erstellt“ steht jetzt auch in den Schaufenstern und bei „Privat oder Betrieb?“; über den Fotobändern steht „Echte Fotos von unseren Einsätzen“
+2027-01-02 · vorher-nachher · „Vorher“ zeigt Baustaub und Fußspuren statt Bauschutt, denn Schutt abfahren gehört nicht zur Reinigung
+2027-01-02 · ladezeit · Fotobänder laden passende Größen, auf einem scharfen Laptop etwa ein Drittel der früheren Menge

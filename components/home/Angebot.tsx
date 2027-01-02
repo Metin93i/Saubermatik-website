@@ -44,7 +44,7 @@ export function Angebot() {
                   <Bild
                     src={MODELLE[modell].src}
                     alt=""
-                    sizes={mehr ? "(min-width: 64rem) 42rem, 100vw" : "(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 24rem"}
+                    sizes={mehr ? "(min-width: 64rem) 42rem, 100vw" : "(min-width: 64rem) 30rem, (min-width: 40rem) 66vw, 24rem"}
                     style={modellFeld(modell)}
                   />
                 </div>

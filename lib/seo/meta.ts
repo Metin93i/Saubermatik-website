@@ -5,7 +5,7 @@ import { PHOTOS } from "@/lib/config/photos";
 import { SITE_NAME } from "@/lib/config/site";
 
 /** Vorschaubilder für geteilte Links, 1200 × 630. Die Dateien baut scripts/vorschaubilder.mjs. */
-const STANDARDBILD = { url: "/og/saubermatik.jpg", alt: "3D-Modell eines aufgeschnittenen Bürohauses, an dem gereinigt wird. Daneben steht: Gebäudereinigung im Zollernalbkreis." };
+const STANDARDBILD = { url: "/og/saubermatik.jpg", alt: "3D-Modell eines Bürogebäudes mit gläsernem Treppenturm. Eine Person reinigt das Glas vom Gehweg aus. Daneben steht: Gebäudereinigung im Zollernalbkreis." };
 
 export function vorschaubild(bild?: Bild) {
   if (bild && "modell" in bild) return { url: `/og/modell-${bild.modell}.jpg`, alt: MODELLE[bild.modell].alt };

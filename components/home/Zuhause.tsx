@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
+import { Hinweis3D } from "@/components/ui/Hinweis3D";
 import { MODELLE, modellBlick, type ModellId } from "@/lib/config/modelle";
 import { REQUEST_HREF } from "@/lib/config/navigation";
 import { whatsappHref } from "@/lib/phone";
@@ -57,6 +58,7 @@ export function Zuhause() {
             <section key={s.id} className="weg" aria-labelledby={s.id}>
               <div className="weg__bild">
                 <Bild src={MODELLE[s.modell].src} alt="" sizes="(min-width: 64rem) 41rem, 100vw" style={{ objectPosition: modellBlick(s.modell) }} />
+                <Hinweis3D />
               </div>
               <h3 id={s.id}>{s.title}</h3>
               <p>{s.text}</p>

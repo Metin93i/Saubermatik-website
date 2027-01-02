@@ -1,6 +1,6 @@
 # STATUS · saubermatik-website
 
-Stand: **2027-01-01** · Branch `claude/sweet-dirac-cgtxav`
+Stand: **2027-01-02** · Branch `claude/sweet-dirac-cgtxav`
 
 ## Wo wir stehen
 
@@ -9,18 +9,18 @@ Stand: **2027-01-01** · Branch `claude/sweet-dirac-cgtxav`
 
 ## Was die neue Website enthält
 
-- Oben auf der Startseite ein Film als Bildfolge, den das Scrollen vor und zurück spielt. Dazu das bewegte 3D-Modell auf der Raffstore-Seite. Alles andere sind Standbilder oder echte Fotos.
+- Oben auf der Startseite ein Film als Bildfolge, den das Scrollen vor und zurück spielt. Darunter echte Fotos und realistische Bilder vom eigenen 3D-Modell, mit Hinweis auf die KI. Auf der Raffstore-Seite läuft zusätzlich ein kurzes echtes Video.
 - 46 Seiten: zehn Leistungen, vier Zielgruppen, zehn Ortsseiten und zehn Ratgeber mit Quellen. Jede beginnt mit der Antwort und dem Firmennamen.
 - SecureOps als kurzer Abschnitt auf der Startseite und als eigene Seite.
 - Anfrage auf einer Seite mit Fotos, Rückruf und Bewerbung. Anfragen werden gespeichert und dann verschickt.
 - Weiterleitungen für alle früheren Adressen.
 
-## Geprüft am 2027-01-01
+## Geprüft am 2027-01-02
 
 - Alle 46 Seiten in Chromium, in Firefox 162 und in WebKitGTK (die Technik hinter Safari), schmal und breit: keine Fehler, nichts läuft über den Rand.
-- 177 frühere Adressen leiten mit genau einem Schritt weiter. Keine kaputten Links innerhalb der Website.
+- 212 frühere Adressen leiten richtig weiter (geprüft auf der Testadresse am 01.01.2027). Keine kaputten Links innerhalb der Website.
 - Anfrageformular in Chromium mit Fehlermeldungen bis zur Danke-Seite, ohne echten Mailversand.
-- Noch offen: echtes iPhone und Safari auf dem Mac, echter Versand über Resend, das bewegte 3D-Modell auf einem Gerät mit Grafikkarte in Firefox und Safari, die Quellenlinks.
+- Noch offen: echtes iPhone und Safari auf dem Mac, echter Versand über Resend, die Quellenlinks.
 
 ## Vor dem Livegang
 

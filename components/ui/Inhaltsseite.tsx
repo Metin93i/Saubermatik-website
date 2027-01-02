@@ -23,8 +23,8 @@ function auslagenVon(section: Abschnitt): Auslage[] | null {
   const auslagen = block.items.flatMap(({ href, bild }): Auslage[] => {
     if (!bild) return [];
     return "modell" in bild
-      ? [{ href, src: MODELLE[bild.modell].src, position: bild.position ?? modellBlick(bild.modell) }]
-      : [{ href, src: PHOTOS[bild.photo].src, position: bild.position ?? "50% 50%" }];
+      ? [{ href, src: MODELLE[bild.modell].src, position: bild.position ?? modellBlick(bild.modell), modell: true }]
+      : [{ href, src: PHOTOS[bild.photo].src, position: bild.position ?? "50% 50%", modell: false }];
   });
   return auslagen.length === block.items.length ? auslagen : null;
 }
@@ -93,7 +93,7 @@ export function Inhaltsseite({ content, parents = [], nodes = [], size, fenster,
   return (
     <div className="inhaltsseite">
       <Seitenkopf crumbs={crumbs} title={content.h1} lead={content.lead} bild={content.bild} fenster={fenster} facts={content.facts} cta={anfrage} size={size} knopfText={content.knopfText} direkt={content.direkt ? whatsappSatz(content.path) : undefined} bewertung={content.bewertung} />
-      {content.fotos ? <Fotoreihe photos={content.fotos} className="fotoreihe--kopf" /> : null}
+      {content.fotos ? <Fotoreihe photos={content.fotos} /> : null}
       {nachKopf}
       {verzeichnis ? (
         <nav className="wrap grid gap-x-6 gap-y-4 py-9 lg:grid-cols-12 lg:py-12" aria-labelledby="verzeichnis">

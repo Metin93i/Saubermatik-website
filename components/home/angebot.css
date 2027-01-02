@@ -8,7 +8,8 @@
 .kachel {
   position: relative;
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  /* Das Bild gibt auf schmalen Handys so viel Platz ab, dass „Treppenhausreinigung“ in eine Zeile passt. */
+  grid-template-columns: clamp(5.25rem, 100vw - 15.375rem, 9rem) minmax(0, 1fr);
   overflow: clip;
   border-radius: var(--radius-feld);
   background: var(--color-weiss);
@@ -31,6 +32,13 @@
 }
 
 /* Im kleinen Feld rückt der Blick näher heran, damit die Arbeit zu erkennen ist. Die Werte kommen aus `modellFeld`. */
+@media (min-width: 40rem) {
+  .kachel:not(:first-child) .kachel__bild img {
+    scale: var(--weit-zoom, 1);
+    transform-origin: var(--weit-punkt, 50% 50%);
+  }
+}
+
 @media (max-width: 39.99rem) {
   .kachel:not(:first-child) .kachel__bild img {
     object-position: var(--nah-blick, var(--blick));
@@ -43,11 +51,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0.875rem 1rem;
+  padding: 0.875rem 0.75rem;
 }
 
 .kachel h3 {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.2;
 }
 
@@ -137,7 +145,11 @@
     grid-template-rows: minmax(0, 1fr) auto;
   }
 
-  /* Dasselbe Format wie die Bilder, so ist jedes Modell ganz zu sehen. */
+  /* Der Text sitzt direkt am Bild. Freier Platz liegt unten, so stehen die Überschriften einer Reihe auf einer Linie. */
+  .kachel:not(:first-child) {
+    grid-template-rows: auto 1fr;
+  }
+
   .kachel:not(:first-child) .kachel__bild {
     aspect-ratio: 3 / 2;
   }
@@ -148,22 +160,18 @@
     padding: 1rem 1.25rem 1.25rem;
   }
 
+  .kachel h3 {
+    font-size: 1.125rem;
+  }
+
   .kachel:first-child {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 21.99rem) {
-  .kachel:not(:first-child) {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-  }
-
-  .kachel__text {
-    padding-inline: 0.75rem;
-  }
-
   .kachel h3 {
-    font-size: 1.0625rem;
+    font-size: 1rem;
   }
 }
 

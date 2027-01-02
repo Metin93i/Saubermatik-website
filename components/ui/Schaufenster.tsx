@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type SyntheticEvent } from "react";
 import { Bild, type BildSrc } from "@/components/ui/Bild";
+import { Hinweis3D } from "@/components/ui/Hinweis3D";
 
-export type Auslage = { href: string; src: BildSrc; position: string };
+export type Auslage = { href: string; src: BildSrc; position: string; modell: boolean };
 
 const GROSS_MIT_MAUS = "(hover: hover) and (min-width: 64rem)";
 
@@ -44,19 +45,22 @@ export function Schaufenster({ id, title, auslagen, children }: { id: string; ti
       <div className="titel-links">
         <h2 id={id}>{title}</h2>
         {/* Dasselbe Ziel wie die Zeile rechts, daher für Tastatur und Screenreader ausgeblendet. */}
-        <Link href={auslagen[vorn].href} tabIndex={-1} aria-hidden className="schaufenster">
-          {auslagen.map((a, i) =>
-            i === 0 || mitMaus ? (
-              <span
-                key={a.href}
-                className="schaufenster__bild"
-                data-lage={i === vorn ? (hinten === null ? "ruht" : "vorn") : i === hinten ? "hinten" : undefined}
-              >
-                <Bild src={a.src} alt="" sizes="(min-width: 64rem) 28rem, 100vw" style={{ objectPosition: a.position }} />
-              </span>
-            ) : null,
-          )}
-        </Link>
+        <div className="schaufenster">
+          <Link href={auslagen[vorn].href} tabIndex={-1} aria-hidden>
+            {auslagen.map((a, i) =>
+              i === 0 || mitMaus ? (
+                <span
+                  key={a.href}
+                  className="schaufenster__bild"
+                  data-lage={i === vorn ? (hinten === null ? "ruht" : "vorn") : i === hinten ? "hinten" : undefined}
+                >
+                  <Bild src={a.src} alt="" sizes="(min-width: 64rem) 28rem, 100vw" style={{ objectPosition: a.position }} />
+                </span>
+              ) : null,
+            )}
+          </Link>
+          {auslagen[vorn].modell ? <Hinweis3D /> : null}
+        </div>
       </div>
       <div className="lg:col-span-7 lg:col-start-6" onPointerOver={(e) => zeige(e, 90)} onFocus={(e) => zeige(e, 0)}>
         {children}

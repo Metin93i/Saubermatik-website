@@ -72,13 +72,13 @@
     .vergleich__vorher {
       animation: vergleich-vorher linear both;
       animation-timeline: --vergleich;
-      animation-range: cover 30% cover 66%;
+      animation-range: cover 24% cover 54%;
     }
 
     .vergleich__kante {
       animation: vergleich-kante linear both;
       animation-timeline: --vergleich;
-      animation-range: cover 30% cover 66%;
+      animation-range: cover 24% cover 54%;
     }
   }
 }

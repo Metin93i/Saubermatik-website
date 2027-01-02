@@ -67,6 +67,11 @@
     clip-path: inset(50%);
   }
 
+  /* Lange Ortsnamen und Wörter dürfen auf sehr schmalen Bildschirmen umbrechen. */
+  .tabelle {
+    overflow-wrap: anywhere;
+  }
+
   .tabelle tr {
     padding-block: 0.875rem;
     border-bottom: 1px solid var(--color-linie);

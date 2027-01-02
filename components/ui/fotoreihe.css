@@ -1,5 +1,5 @@
 /* Echte Fotos als Band. Gehört zu Fotoreihe.tsx.
-   Am Handy: ein großes Foto, zwei kleine nebeneinander, dann wieder ein großes. Am Rechner stehen alle in einer Zeile. */
+   Am Handy: ein großes Foto, zwei kleine nebeneinander, dann wieder ein großes. Auf Tablet und Rechner stehen alle in einer Zeile. */
 .fotoreihe {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -24,7 +24,7 @@
   line-height: 1.4;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 39.99rem) {
   .fotoreihe__bild {
     aspect-ratio: 3 / 4;
   }
@@ -48,7 +48,7 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 40rem) {
   .fotoreihe {
     display: flex;
     gap: 0.75rem;
@@ -61,7 +61,7 @@
   }
 
   .fotoreihe__bild {
-    height: clamp(22rem, 36vw, 42rem);
+    height: clamp(18rem, 36vw, 42rem);
   }
 
   .fotoreihe:not([data-n="2"]) > li:first-child figcaption {
@@ -79,13 +79,31 @@
   }
 }
 
-/* Band direkt unter dem Seitenkopf. */
-.fotoreihe--kopf {
-  padding-top: 0.5rem;
+/* Auf sehr breiten Bildschirmen beginnt der Text weiter innen. Dann stehen alle Bildzeilen gleich unter ihrem Foto. */
+@media (min-width: 96rem) {
+  .fotoreihe:not([data-n="2"]) > li:first-child figcaption {
+    padding-left: 0.75rem;
+  }
+}
+
+/* Band direkt unter dem Seitenkopf. Die Zeile darüber trennt die echten Fotos vom 3D-Modell. */
+.fotoband {
+  padding-block: 1.5rem;
+}
+
+.fotoband__zeile {
+  margin-bottom: 0.875rem;
+  font-size: 1.125rem;
+  font-weight: 650;
 }
 
 @media (min-width: 64rem) {
-  .fotoreihe--kopf {
-    padding-top: 0.75rem;
+  .fotoband {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .fotoband__zeile {
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
   }
 }

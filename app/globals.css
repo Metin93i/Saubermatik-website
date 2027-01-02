@@ -52,9 +52,9 @@
   font-family: "Archivo Ersatz breit";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
   font-weight: 600 800;
-  size-adjust: 91.4%;
-  ascent-override: 96%;
-  descent-override: 23%;
+  size-adjust: 94.2%;
+  ascent-override: 93.2%;
+  descent-override: 22.3%;
   line-gap-override: 0%;
 }
 
@@ -514,6 +514,23 @@
     forced-color-adjust: none;
     background: var(--color-kohle);
   }
+
+  /* Zeichen aus Farbflächen sind hier unsichtbar. Als Schrift bleiben sie stehen. */
+  .frage > summary::after {
+    content: "+" / "";
+    width: auto;
+    height: auto;
+    font-size: 1.5rem;
+  }
+
+  .frage[open] > summary::after {
+    content: "–" / "";
+    rotate: none;
+  }
+
+  .punkte li::before {
+    border: 2px solid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -642,16 +659,16 @@
   @supports (animation-timeline: view()) {
     .bahn.durchzug,
     .kachel__text.durchzug {
-      background-image: linear-gradient(100deg, transparent 31%, var(--color-orange) 31.1% 69%, transparent 69.1%);
+      background-image: linear-gradient(100deg, transparent 32%, var(--color-orange) 32.1% 68%, transparent 68.1%);
       background-repeat: no-repeat;
-      background-size: 340% 100%;
+      background-size: 400% 100%;
       animation: durchziehen linear both;
       animation-timeline: view();
       animation-range: cover 34% cover 66%;
       transition: none;
     }
 
-    .durchzug p,
+    .kachel__text.durchzug p,
     .durchzug .bahn__text {
       color: var(--color-tinte);
     }

@@ -105,7 +105,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
         </div>
       );
     case "vergleich":
-      return <Vergleich sizes="(min-width: 90rem) 84rem, 100vw" />;
+      return <Vergleich sizes="(min-width: 90rem) 84rem, (min-width: 40rem) 100vw, 140vw" />;
     case "galerie":
       return <Galerie photos={block.photos} film={block.film} eng={!breit} />;
     case "hinweis":

@@ -73,6 +73,7 @@
 
 /* Das Bild reicht bis an den Rand des Feldes. */
 .weg__bild {
+  position: relative;
   aspect-ratio: 16 / 10;
   margin: 0 -1.25rem 1.5rem;
   background: var(--color-modell);

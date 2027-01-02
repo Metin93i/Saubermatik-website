@@ -22,7 +22,7 @@ export const buero: AudienceContent = {
     { term: "Größe", text: "Vom Einzelbüro bis zur Gewerbefläche" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
   ],
-  fotos: ["fensterfront", "raffstoreEinsatz", "rasenpflege"],
+  fotos: ["glasStange", "raffstoreEinsatz", "rasenpflege"],
   sections: [
     {
       id: "bereiche",

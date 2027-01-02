@@ -78,7 +78,7 @@ const VERZEICHNIS = {
   },
   raeumen: {
     src: "/3d/raeumen.webp",
-    alt: "3D-Modell: Vor dem Gebäude steht ein Container mit alten Möbeln. Eine Person bringt Kartons mit der Sackkarre.",
+    alt: "3D-Modell: Vor dem Gebäude steht ein Container mit einer Matratze, Brettern und Kartons. Eine Person bringt weitere Kartons mit der Sackkarre.",
     blick: "45% 50%",
     nah: [42, 58, 1.5],
   },
@@ -95,9 +95,13 @@ export const MODELLE: Record<ModellId, (typeof VERZEICHNIS)[ModellId] & Modell> 
 /** Ausschnitt, wenn das Bild eine Fläche füllt. */
 export const modellBlick = (id: ModellId): string => MODELLE[id].blick ?? "50% 50%";
 
+/** So nah rückt der Blick auf breiten Bildschirmen höchstens heran. Dort soll noch das Gebäude zu erkennen sein. */
+const WEIT_ZOOM = 1.45;
+
 /**
  * Ausschnitt für die Felder der Startseite als CSS-Variablen (siehe `angebot.css`).
- * Am Handy ist das Feld fast quadratisch, sichtbar sind dann zwei Drittel der Breite.
+ * Am Handy (`--nah-…`) ist das Feld fast quadratisch, sichtbar sind dann zwei Drittel der Breite.
+ * Auf breiten Bildschirmen (`--weit-…`) hat das Feld das Format des Bildes.
  * Gerechnet wird, welcher Punkt beim Vergrößern stehen bleibt, damit `nah` in der Mitte landet.
  */
 export function modellFeld(id: ModellId): Record<`--${string}`, string> {
@@ -112,10 +116,15 @@ export function modellFeld(id: ModellId): Record<`--${string}`, string> {
   const nahOben = klemmen(y / 100 - 1 / (2 * zoom), 1 - 1 / zoom);
   const rest = 1 - 1 / zoom;
   const prozent = (wert: number) => `${Math.round(wert * 1000) / 10}%`;
+  const weit = Math.min(zoom, WEIT_ZOOM);
+  /** Für das ganze Bild: 0 hält den linken oder oberen Rand fest, 1 den rechten oder unteren. */
+  const punkt = (mitte: number) => prozent(klemmen((mitte / 100 - 1 / (2 * weit)) / (1 - 1 / weit), 1));
   return {
     "--blick": blick,
     "--nah-blick": `${prozent(links / (1 - breite))} 50%`,
     "--nah-zoom": String(zoom),
+    "--weit-zoom": String(weit),
+    "--weit-punkt": `${punkt(x)} ${punkt(y)}`,
     "--nah-punkt": `${prozent(klemmen((nahLinks - links) / (breite * rest), 1))} ${prozent(klemmen(nahOben / rest, 1))}`,
   };
 }

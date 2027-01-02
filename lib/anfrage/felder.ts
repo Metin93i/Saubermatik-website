@@ -13,9 +13,9 @@ export const LEISTUNGEN = [
   { value: "treppenhausreinigung", label: "Treppenhaus" },
   { value: "hausmeisterservice", label: "Hausmeister" },
   { value: "gruenanlagenpflege", label: "Garten und Grünpflege" },
-  { value: "winterdienst", label: "Winterdienst" },
   { value: "fassadenreinigung", label: "Fassade" },
   { value: "entruempelung", label: "Entrümpelung" },
+  { value: "winterdienst", label: "Winterdienst" },
   { value: "sonstiges", label: "Etwas anderes" },
 ] as const satisfies readonly (Wahl & { value: ServiceSlug | "sonstiges" })[];
 

@@ -66,7 +66,6 @@ export const UEBER_UNS: PageContent = {
             { term: "Name", text: "Saubermatik Reinigungsservice" },
             { term: "Standort", text: "Schelmenwasenstraße 11, 72469 Meßstetten" },
             { term: "Leistungen", text: `${SERVICES.map((s) => s.title).join(", ")}` },
-            { term: "Schwerpunkt", text: "[Unterhaltsreinigung](/leistungen/unterhaltsreinigung)" },
             { term: "Regelmäßige Reinigung", text: names(REGULAR_CITIES) },
             { term: "Größere Aufträge", text: `${names(PROJECT_CITIES)} und Bodensee` },
             { term: "Erreichbar", text: `Montag bis Samstag, 8 bis 22 Uhr. Telefon und WhatsApp: [${phone.display}](${phone.telHref})` },

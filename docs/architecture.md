@@ -34,7 +34,7 @@ Besonderheiten:
 - Links im Text schreibt man als `[Text](/pfad)`.
 - Hat eine Linkliste zu jedem Eintrag ein Bild, zeigt sie automatisch das Schaufenster (`Schaufenster.tsx`).
 - `layout: "breit"` stellt die Überschrift über den Inhalt. `knopf: true` setzt „Angebot anfragen“ unter die Überschrift. Das gibt es nur dort, wo es um Preis oder Angebot geht.
-- `fotos` zeigt zwei bis vier echte Fotos als Band direkt unter dem Seitenkopf (`Fotoreihe.tsx`).
+- `fotos` zeigt zwei bis vier echte Fotos als Band direkt unter dem Seitenkopf (`Fotoreihe.tsx`). Darüber steht „Echte Fotos von unseren Einsätzen“, damit niemand sie mit den 3D-Modellen verwechselt.
 - Der Block `bereiche` stellt Leistungen als Liste neben ein Foto. Die Ortsseiten nutzen ihn.
 - `bewertung: true` zeigt im Seitenkopf die Zeile zu den Bewertungen bei Google. Zahl und Tag stehen an einer Stelle in `lib/config/site.ts`.
 - `cta.photo` wählt das Foto im orangen Abschluss. Ohne Angabe ist es die Grünpflege, `false` lässt es weg.
@@ -128,7 +128,7 @@ Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das
 
 - Die Modelle sind fertige Bilder, alle am selben Gebäude. Grundlage ist das eigene 3D-Modell, das bis zum 01.01.2027 im Browser lief. Jedes Standbild davon ging einzeln als Vorlage durch eine Bild-KI. Motiv, Aufbau und Blickwinkel sind gleich geblieben, Material und Licht sind neu. Ein bewegtes 3D im Browser gibt es nicht mehr. `three` und `@react-three/fiber` sind entfernt, der alte Code steht im Git-Verlauf (`components/three`).
 - `lib/config/modelle.ts` ist das Verzeichnis mit Datei und Bildbeschreibung. Die Originale liegen in `public/3d` (2400 × 1600).
-- Neues Modell: Bild als WebP nach `public/3d` legen, in `modelle.ts` eintragen, dann `bilder.mjs` und `vorschaubilder.mjs` ausführen. `blick` hält die Person in schmalen Ausschnitten im Bild. `nah` ist die Nahaufnahme für die kleinen Felder der Startseite am Handy.
+- Neues Modell: Bild als WebP nach `public/3d` legen, in `modelle.ts` eintragen, dann `bilder.mjs` und `vorschaubilder.mjs` ausführen. `blick` hält die Person in schmalen Ausschnitten im Bild. `nah` ist die Nahaufnahme für die kleinen Felder der Startseite. Auf Tablet und Rechner rückt der Blick höchstens 1,45-fach heran, damit das Gebäude zu erkennen bleibt.
 - Erstellt am 02.01.2027 mit Higgsfield, Modell `nano_banana_3`, 2k, 3 zu 2. Texte, Vorlagen und Originale liegen im Projektordner unter `website/bilder-leistungen/nach-vorlage`. Für Außenansichten bekommt die KI die Vorlage und das fertige Bild `haus` für die Materialien. Für Innenansichten bekommt sie nur die Vorlage, sonst übernimmt sie den falschen Blickwinkel. Automarken sind von Hand entfernt.
 - `vorher` und `nachher` gehören nur zum Vergleich (`Vergleich.tsx`). Sie sind aus dem Bild `grund` entstanden und liegen genau übereinander.
 - `Hinweis3D.tsx` schreibt „3D-Modell, mit KI erstellt“ an jedes große Modell. Bei den kleinen Feldern auf der Startseite steht derselbe Hinweis im Satz darüber.

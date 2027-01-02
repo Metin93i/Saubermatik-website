@@ -21,10 +21,13 @@ const LISTE = path.join(ROOT, "lib/config/bilder.json");
 
 /** `webp` ist nur der Ersatz für alte Browser ohne AVIF, daher reicht eine Breite. */
 const MODELLE = { avif: [640, 960, 1280, 1680, 2240], webp: 1280, qualitaet: 58 };
-const FOTOS = { avif: [480, 768, 1600], webp: 1024, qualitaet: 56 };
+const FOTOS = { avif: [480, 768, 1100, 1600], webp: 1024, qualitaet: 56 };
 
 const modelle = (await readdir(path.join(ROOT, "public/3d"))).filter((f) => f.endsWith(".webp")).sort().map((f) => ({ src: `/3d/${f}`, ...MODELLE }));
-/** `schnitt` zeigt nur einen Teil des Fotos. Das Original in public/images bleibt, wie es ist. */
+/**
+ * `schnitt` zeigt nur einen Teil des Fotos. Das Original in public/images bleibt, wie es ist.
+ * `qualitaet` weicht ab, wenn viele kleine Halme oder Blätter die Datei sonst sehr groß machen. Wer sie ändert, löscht vorher die alten Dateien des Fotos in public/bild.
+ */
 const fotos = [
   { datei: "einsatz-fensterreinigung-hero.jpg", schnitt: { left: 0, top: 140, width: 512, height: 800 } },
   { datei: "einsatz-glasfassade-hoehe.jpg" },
@@ -35,8 +38,8 @@ const fotos = [
   { datei: "einsatz-raffstore-tropfen.jpg" },
   { datei: "einsatz-raffstore-flechten.jpg" },
   { datei: "einsatz-glas-stange.jpg" },
-  { datei: "einsatz-rasenpflege.jpg" },
-].map(({ datei, schnitt }) => ({ src: `/images/${datei}`, schnitt, ...FOTOS }));
+  { datei: "einsatz-rasenpflege.jpg", qualitaet: 48 },
+].map(({ datei, ...rest }) => ({ src: `/images/${datei}`, ...FOTOS, ...rest }));
 /** Bildschirmfotos aus dem Portal, nur mit erfundenen Daten. Höhere Qualität, damit die Schrift scharf bleibt. */
 const portal = ["portal-qr-meldung-handy", "portal-meldungsliste-handy", "portal-meldung-detail-handy", "portal-meldungsliste-rechner"].map((n) => ({
   src: `/images/${n}.png`,
