@@ -215,7 +215,7 @@ export function mailBestaetigung(e: Extract<Eintrag, { art: "anfrage" }>): Mail 
   const mehr = "Das ist nur eine kurze Übersicht. Ihre übrigen Angaben sind auch bei uns angekommen.";
   const schritte = [
     "Wir melden uns in der Regel innerhalb eines Werktags.",
-    "Wir vereinbaren einen Termin für die kostenlose Besichtigung.",
+    "Fehlt uns etwas, fragen wir nach. Fotos und die ungefähre Größe helfen uns.",
     "Sie bekommen ein schriftliches, unverbindliches Angebot.",
   ];
   const fotos = `${dateien ? "Weitere Fotos" : "Fotos"} oder Unterlagen können Sie einfach als Antwort auf diese E-Mail senden.`;

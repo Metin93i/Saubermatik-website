@@ -8,7 +8,7 @@ export const grund: ServiceContent = {
   meta: {
     title: "Grund- und Bauendreinigung im Zollernalbkreis",
     description:
-      "Grundreinigung und Bauendreinigung nach Umbau, Auszug oder vor dem Einzug: Baustaub, alte Pflegefilme, fester Schmutz. Besichtigung und Angebot kostenlos.",
+      "Grundreinigung und Bauendreinigung nach Umbau, Auszug oder vor dem Einzug: Baustaub, alte Pflegefilme, fester Schmutz. Angebot kostenlos.",
   },
   crumb: "Grundreinigung",
   h1: "Grundreinigung und Bauendreinigung",
@@ -54,7 +54,7 @@ export const grund: ServiceContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Ansehen", text: "Wir prüfen Boden, Zustand und Termin. Sie sagen uns, wie das Ergebnis aussehen soll." },
+            { title: "Anfragen", text: "Sie schicken Fotos. Wir klären Boden, Zustand und Termin. Sie sagen uns, wie das Ergebnis aussehen soll." },
             { title: "Testen", text: "Bei empfindlichen Böden probieren wir das Mittel zuerst an einer kleinen Stelle." },
             { title: "Reinigen", text: "Wir lösen den Schmutz, nehmen ihn auf und spülen nach." },
             { title: "Einpflegen", text: "Wo der Boden es braucht, tragen wir eine neue Pflegeschicht auf. Sie muss trocknen." },
@@ -107,7 +107,7 @@ export const grund: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis einer Grundreinigung hängt vor allem vom Zustand der Räume, vom Boden und von der Fläche ab. Deshalb sehen wir uns die Räume vorher an.",
+          text: "Der Preis einer Grundreinigung hängt vor allem vom Zustand der Räume, vom Boden und von der Fläche ab. Deshalb brauchen wir vorher Fotos und die ungefähre Fläche.",
         },
         {
           kind: "tabelle",
@@ -160,6 +160,6 @@ export const grund: ServiceContent = {
       { href: "/leistungen/entruempelung", title: "Entrümpelung", line: "Wenn die Räume erst leer werden müssen." },
     ],
   },
-  cta: { title: "Bis wann müssen die Räume fertig sein?", text: "Nennen Sie uns den Termin. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasfassade" },
+  cta: { title: "Bis wann müssen die Räume fertig sein?", text: "Nennen Sie uns den Termin. Das Angebot ist kostenlos und unverbindlich.", photo: "glasfassade" },
   updatedAt: "2027-01-02",
 };

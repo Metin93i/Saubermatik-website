@@ -7,13 +7,13 @@ export const messstetten: CityContent = {
   path: "/standorte/messstetten",
   line: "Hier sitzen wir.",
   meta: {
-    title: "Reinigungsfirma Meßstetten: Büro und Fenster | Saubermatik",
+    title: "Gebäudereinigung Meßstetten: Büro, Fenster | Saubermatik",
     absoluteTitle: true,
     description:
-      "Büroreinigung und Fensterreinigung in Meßstetten, für Firmen und privat. Saubermatik sitzt in Meßstetten. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Büroreinigung und Fensterreinigung in Meßstetten, für Firmen und privat. Saubermatik sitzt in Meßstetten. Angebot kostenlos. Telefon 0151 29860059.",
   },
   crumb: "Meßstetten",
-  h1: "Reinigungsfirma in Meßstetten",
+  h1: "Gebäudereinigung in Meßstetten",
   lead:
     "Saubermatik Reinigungsservice ist eine Reinigungsfirma mit Sitz in Meßstetten. Wir übernehmen die Gebäudereinigung für Büros, Praxen und Wohnanlagen und putzen Fenster, auch bei Privatleuten.",
   bild: { photo: "glasStange" },
@@ -31,7 +31,7 @@ export const messstetten: CityContent = {
           items: [
             { title: "Büroreinigung in Meßstetten", text: "Wir reinigen [Büros und Gewerbe](/zielgruppen/buero-gewerbe) in Meßstetten regelmäßig nach einem festen Plan. Welche Räume wie oft drankommen, steht in einer schriftlichen Liste. In [Praxen](/zielgruppen/praxen-gesundheitswesen) richten wir uns nach Ihrem Hygieneplan." },
             { title: "Fensterreinigung in Meßstetten", text: "Wir putzen [Fenster](/leistungen/fenster-glasreinigung) an Büros, Läden und Wohnhäusern, auf Wunsch mit Rahmen. Einmalig oder mit festen Terminen. Auch für [Privathaushalte](/zielgruppen/privathaushalte). Schicken Sie uns gern vorab ein Foto per WhatsApp." },
-            { title: "Kurze Wege rund um Meßstetten", text: "Unser Büro ist in der Schelmenwasenstraße 11 in Meßstetten. Wir kommen in die Kernstadt und nach Hartheim, Heinstetten, Hossingen, Oberdigisheim, Tieringen und Unterdigisheim. Auch die Nachbarorte sind nah, zum Beispiel [Albstadt](/standorte/albstadt), Nusplingen, Obernheim, Straßberg, Winterlingen und Stetten am kalten Markt." },
+            { title: "Kurze Wege rund um Meßstetten", text: "Unser Sitz ist in der Schelmenwasenstraße 11 in Meßstetten. Wir kommen in die Kernstadt und nach Hartheim, Heinstetten, Hossingen, Oberdigisheim, Tieringen und Unterdigisheim. Auch die Nachbarorte sind nah, zum Beispiel [Albstadt](/standorte/albstadt), Nusplingen, Obernheim, Straßberg, Winterlingen und Stetten am kalten Markt." },
           ],
         },
       ],
@@ -67,8 +67,8 @@ export const messstetten: CityContent = {
     { question: "Was kostet das?", answer: "Das hängt von Fläche, Zustand und Häufigkeit ab. Sie kennen den Preis, bevor wir anfangen." },
   ],
   cta: {
-    title: "Besichtigung in Meßstetten vereinbaren",
-    text: "Rufen Sie an oder schreiben Sie kurz, worum es geht. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    title: "Angebot für Meßstetten anfragen",
+    text: "Rufen Sie an oder schreiben Sie kurz, worum es geht. Das Angebot ist kostenlos und unverbindlich.",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

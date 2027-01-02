@@ -9,8 +9,8 @@ const SCHRITTE: readonly Schritt[] = [
     text: "Sie schreiben oder rufen an. Eine Antwort bekommen Sie in der Regel innerhalb eines Werktags.",
   },
   {
-    title: "Besichtigung",
-    text: "Wir sehen uns das Objekt gemeinsam an und klären, was gebraucht wird. Das ist kostenlos.",
+    title: "Fotos und Angaben",
+    text: "Sie schicken uns ein paar Fotos und die ungefähre Größe. Fehlt uns etwas, fragen wir nach.",
   },
   {
     title: "Angebot und Start",

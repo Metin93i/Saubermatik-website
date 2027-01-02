@@ -44,7 +44,7 @@ Titel und H1 wörtlich aus der gebauten Seite. „Daten“ nennt die strukturier
 | `/zielgruppen/praxen-gesundheitswesen` | Praxisreinigung im Zollernalbkreis und in Tübingen | Praxisreinigung | 637 | BreadcrumbList, Service, FAQPage |
 | `/zielgruppen/privathaushalte` | Reinigung für Privathaushalte im Zollernalbkreis | Reinigung für Haus und Wohnung | 645 | BreadcrumbList, Service, FAQPage |
 | `/standorte` | Einsatzgebiet: Zollernalbkreis und Umgebung \| Saubermatik | Wo wir reinigen | 508 | BreadcrumbList, FAQPage |
-| `/standorte/messstetten` | Reinigungsfirma Meßstetten: Büro und Fenster \| Saubermatik | Reinigungsfirma in Meßstetten | 410 | BreadcrumbList, Service, FAQPage |
+| `/standorte/messstetten` | Gebäudereinigung Meßstetten: Büro, Fenster \| Saubermatik | Gebäudereinigung in Meßstetten | 410 | BreadcrumbList, Service, FAQPage |
 | `/standorte/albstadt` | Gebäudereinigung Albstadt: Büro, Praxis, Treppenhaus | Gebäudereinigung in Albstadt | 459 | BreadcrumbList, Service, FAQPage |
 | `/standorte/balingen` | Gebäudereinigung Balingen: Büro, Praxis, Treppenhaus | Gebäudereinigung in Balingen | 464 | BreadcrumbList, Service, FAQPage |
 | `/standorte/hechingen` | Gebäudereinigung Hechingen: Büro, Praxis, WEG \| Saubermatik | Gebäudereinigung in Hechingen | 571 | BreadcrumbList, Service, FAQPage |
@@ -108,7 +108,7 @@ Jede Leistungs- und Branchenseite nennt am Ende die Orte, in denen es die Leistu
 ## D · Kernaussagen
 
 - Reinigungsfirma aus Meßstetten. Aussagen zu Ansprechpartnern gibt es nicht mehr (01.01.2027).
-- Besichtigung und Angebot sind kostenlos und unverbindlich.
+- Das Angebot ist kostenlos und unverbindlich. Grundlage sind Fotos und die ungefähre Größe. Eine „kostenlose Besichtigung“ versprechen wir nicht mehr (02.01.2027).
 - Antwort in der Regel innerhalb eines Werktags. Erreichbar Montag bis Samstag, 08:00 bis 22:00 Uhr.
 - Vertretung und Kapazität werden vor Beginn schriftlich geregelt.
 - Raffstore: weiche Bürsten, entmineralisiertes Wasser, kein Hochdruck. Die Bürste erfasst mehrere Lamellen auf einmal.

@@ -101,7 +101,7 @@ export default function KontaktPage() {
             <br />
             {SITE_OFFICE.postalCode} {SITE_OFFICE.locality}
           </address>
-          <p className="mt-6 max-w-[30rem]">Zur Besichtigung kommen wir zu Ihnen. Wenn Sie zu uns kommen möchten, vereinbaren Sie bitte vorher einen Termin.</p>
+          <p className="mt-6 max-w-[30rem]">Wenn Sie zu uns kommen möchten, vereinbaren Sie bitte vorher einen Termin.</p>
           <p className="mt-6">
             <a href={ROUTE} target="_blank" rel="noopener noreferrer" className="link font-semibold">
               Route in Google Maps öffnen

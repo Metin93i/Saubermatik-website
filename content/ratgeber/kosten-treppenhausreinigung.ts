@@ -225,6 +225,6 @@ export const kostenTreppenhaus: GuideContent = {
       { href: "/zielgruppen/hausverwaltungen", title: "Für Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeisterservice und Grünpflege von einem Betrieb." },
     ],
   },
-  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
-  updatedAt: "2027-01-01",
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Das Angebot ist kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-02",
 };

@@ -87,7 +87,7 @@ export const firmaWechseln: GuideContent = {
           items: [
             { title: "Vertrag lesen", text: "Notieren Sie, wann er endet und bis wann Sie kündigen müssen." },
             { title: "Räume auflisten", text: "Was soll wie oft gereinigt werden? Ein [Muster](/wissen/reinigungsangebote-vergleichen#muster) steht im Ratgeber." },
-            { title: "Besichtigen lassen", text: "Jede neue Firma sollte die Räume sehen, bevor sie rechnet." },
+            { title: "Räume zeigen", text: "Jede neue Firma sollte die Räume kennen, bevor sie rechnet. Das geht vor Ort oder mit Fotos und Maßen." },
             { title: "Firma auswählen", text: "Vergleichen Sie Umfang, Zeit und Preis. Halten Sie den Starttag schriftlich fest." },
             { title: "Kündigen", text: "Schriftlich, mit Datum und rechtzeitig. Bitten Sie um eine Bestätigung." },
             { title: "Übergabe planen", text: "Legen Sie Termine für den Rundgang und die Schlüssel fest." },
@@ -159,7 +159,7 @@ export const firmaWechseln: GuideContent = {
       blocks: [
         {
           kind: "text",
-          text: "Saubermatik Reinigungsservice sieht sich Ihre Räume im Zollernalbkreis, in Rottweil und Umgebung an. Danach bekommen Sie ein schriftliches Angebot. Beides ist kostenlos und unverbindlich. Schlüssel, Zeiten, Meldewege und Vertretung klären wir vor dem Start. Nennen Sie uns am besten gleich das Ende Ihres Vertrags.",
+          text: "Saubermatik Reinigungsservice arbeitet im Zollernalbkreis, in Rottweil und Umgebung. Schicken Sie uns Raumliste und Fotos. Danach bekommen Sie ein schriftliches Angebot. Es ist kostenlos und unverbindlich. Schlüssel, Zeiten, Meldewege und Vertretung klären wir vor dem Start. Nennen Sie uns am besten gleich das Ende Ihres Vertrags.",
         },
         {
           kind: "links",
@@ -213,7 +213,7 @@ export const firmaWechseln: GuideContent = {
     {
       question: "Ist zum Start eine Grundreinigung nötig?",
       answer:
-        "Nur, wenn alter Schmutz festsitzt, den die normale Reinigung nicht löst. Das zeigt die Besichtigung. Die [Grundreinigung](/leistungen/grundreinigung) sollte dann als eigener Posten im Angebot stehen.",
+        "Nur, wenn alter Schmutz festsitzt, den die normale Reinigung nicht löst. Das sieht man oft schon auf Fotos. Die [Grundreinigung](/leistungen/grundreinigung) sollte dann als eigener Posten im Angebot stehen.",
     },
   ],
   related: {
@@ -226,8 +226,8 @@ export const firmaWechseln: GuideContent = {
   },
   cta: {
     title: "Wann soll die neue Reinigung beginnen?",
-    text: "Schreiben Sie uns den Starttag und was gereinigt werden soll. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Schreiben Sie uns den Starttag und was gereinigt werden soll. Das Angebot ist kostenlos und unverbindlich.",
     photo: "glasfassade",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

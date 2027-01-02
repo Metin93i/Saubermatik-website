@@ -159,7 +159,7 @@ export const kostenBuero: GuideContent = {
         },
         {
           kind: "text",
-          text: "Saubermatik Reinigungsservice sieht sich die Räume an. Danach bekommen Sie ein schriftliches Angebot. Beides ist kostenlos und unverbindlich. Wir arbeiten im Zollernalbkreis, in Rottweil und Umgebung.",
+          text: "Ein paar Fotos helfen auch. Danach bekommen Sie von Saubermatik Reinigungsservice ein schriftliches Angebot. Es ist kostenlos und unverbindlich. Wir arbeiten im Zollernalbkreis, in Rottweil und Umgebung.",
         },
       ],
     },
@@ -225,8 +225,8 @@ export const kostenBuero: GuideContent = {
   },
   cta: {
     title: "Wie groß ist Ihr Büro?",
-    text: "Schreiben Sie uns die ungefähre Fläche und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Schreiben Sie uns die ungefähre Fläche und wie oft wir kommen sollen. Das Angebot ist kostenlos und unverbindlich.",
     photo: "glasfassade",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

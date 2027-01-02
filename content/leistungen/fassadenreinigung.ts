@@ -8,7 +8,7 @@ export const fassade: ServiceContent = {
   meta: {
     title: "Fassadenreinigung im Zollernalbkreis",
     description:
-      "Fassadenreinigung für Glas, Metall, Klinker und Putz: erst ansehen, dann an kleiner Stelle testen, dann schonend reinigen. Besichtigung und Angebot kostenlos.",
+      "Fassadenreinigung für Glas, Metall, Klinker und Putz: erst an kleiner Stelle testen, dann schonend reinigen. Angebot kostenlos.",
   },
   crumb: "Fassadenreinigung",
   h1: "Fassadenreinigung",
@@ -17,7 +17,7 @@ export const fassade: ServiceContent = {
   bild: { modell: "fassade" },
   facts: [
     { term: "Schmutz", text: "Staub, Ruß, Algen und Moos" },
-    { term: "Vorgehen", text: "Ansehen, testen, dann reinigen" },
+    { term: "Vorgehen", text: "Klären, testen, dann reinigen" },
     { term: "Höhenarbeit", text: "Geschult nach DGUV 112-198/199" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
   ],
@@ -48,7 +48,7 @@ export const fassade: ServiceContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Ansehen", text: "Wir prüfen Material, Schäden, Höhe und Zugang. Danach bekommen Sie ein schriftliches Angebot." },
+            { title: "Anfragen", text: "Sie schicken Fotos. Wir klären Material, Schäden, Höhe und Zugang. Danach bekommen Sie ein schriftliches Angebot." },
             { title: "Testen", text: "An einer kleinen Stelle sehen Sie vorher, was möglich ist." },
             { title: "Schützen", text: "Pflanzen und Fenster decken wir ab. Wege unter der Fläche sperren wir, wenn es nötig ist." },
             { title: "Reinigen", text: "Wir arbeiten in Bahnen von oben nach unten und spülen nach." },
@@ -63,7 +63,7 @@ export const fassade: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Viele Flächen erreichen wir mit der Teleskopstange vom Boden aus. Wo das nicht reicht, klären wir bei der Besichtigung, was nötig ist. Das steht dann im Angebot.",
+            "Viele Flächen erreichen wir mit der Teleskopstange vom Boden aus. Wo das nicht reicht, klären wir vor dem Angebot, was nötig ist. Das steht dann im Angebot.",
             "Arbeiten in der Höhe führen wir mit persönlicher Schutzausrüstung gegen Absturz aus. Dafür sind wir geschult nach DGUV 112-198 und DGUV 112-199.",
           ],
         },
@@ -89,7 +89,7 @@ export const fassade: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis einer Fassadenreinigung hängt vor allem vom Material und vom Zugang ab. Wir nennen ihn nach der Besichtigung.",
+          text: "Der Preis einer Fassadenreinigung hängt vor allem vom Material und vom Zugang ab. Wir nennen ihn, wenn wir Fläche, Material und Zugang kennen.",
         },
         {
           kind: "tabelle",
@@ -137,6 +137,6 @@ export const fassade: ServiceContent = {
       { href: "/leistungen/gruenanlagenpflege", title: "Grünanlagenpflege", line: "Damit auch der Bereich davor gepflegt ist." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fassade ansehen?", text: "Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
+  cta: { title: "Aus welchem Material ist Ihre Fassade?", text: "Das Angebot ist kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
   updatedAt: "2027-01-02",
 };

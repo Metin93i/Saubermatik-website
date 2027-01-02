@@ -87,7 +87,7 @@ export const SECUREOPS: PageContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Objekt ansehen", text: "Wir sehen uns das Objekt an und klären, wo der Melde-QR hängen soll." },
+            { title: "Objekt beschreiben", text: "Sie nennen uns das Objekt. Wir klären mit Ihnen, wo der Melde-QR hängen soll." },
             { title: "Angebot", text: "Sie bekommen ein Angebot für die Reinigung. SecureOps ist darin enthalten." },
             { title: "Zugang", text: "Zum Start der Zusammenarbeit richten wir Ihren Zugang ein und bringen bei Bedarf den Melde-QR im Objekt an." },
           ],
@@ -122,6 +122,6 @@ export const SECUREOPS: PageContent = {
       answer: "Ja. Wir haben das Kundenportal selbst entwickelt und entwickeln es aus der Praxis heraus laufend weiter.",
     },
   ],
-  cta: { title: "SecureOps an Ihrem Objekt ansehen?", text: "Am besten zeigen wir es Ihnen vor Ort. Schreiben Sie uns kurz, um welches Objekt es geht." },
-  updatedAt: "2027-01-01",
+  cta: { title: "SecureOps für Ihr Objekt nutzen?", text: "Wir zeigen es Ihnen gern am Telefon oder am Bildschirm. Schreiben Sie uns kurz, um welches Objekt es geht." },
+  updatedAt: "2027-01-02",
 };

@@ -40,7 +40,7 @@ export const hechingen: CityContent = {
           items: [
             { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxisreinigung", line: "Nach Hygieneplan, in der Regel außerhalb der Sprechzeiten." },
             { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung", line: "Vor oder nach der Arbeitszeit, mit festem Plan." },
-            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten. Wie wir herankommen, sehen wir bei der Besichtigung." },
+            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten. Wie wir herankommen, klären wir vorher, zum Beispiel mit Fotos." },
           ],
         },
         {
@@ -103,7 +103,7 @@ export const hechingen: CityContent = {
   faq: [
     {
       question: "Reinigen Sie in Hechingen auch kleine Büros?",
-      answer: "Ja, vom Einzelbüro bis zur Gewerbefläche. Wir sehen uns die Räume an und machen einen Plan, der zu Größe und Nutzung passt.",
+      answer: "Ja, vom Einzelbüro bis zur Gewerbefläche. Nennen Sie uns Größe und Nutzung. Dann machen wir einen Plan, der dazu passt.",
     },
     {
       question: "Bis wann muss der Gehweg am Sonntag frei sein?",
@@ -125,6 +125,6 @@ export const hechingen: CityContent = {
       { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Rechenbeispiel mit Marktwerten und Quellen." },
     ],
   },
-  cta: { title: "Welche Räume sollen wir in Hechingen reinigen?", text: "Schreiben Sie uns, was gereinigt werden soll. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Welche Räume sollen wir in Hechingen reinigen?", text: "Schreiben Sie uns, was gereinigt werden soll. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

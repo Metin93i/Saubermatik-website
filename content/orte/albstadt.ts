@@ -15,7 +15,7 @@ export const albstadt: CityContent = {
   crumb: "Albstadt",
   h1: "Gebäudereinigung in Albstadt",
   lead:
-    "Saubermatik Reinigungsservice übernimmt in Albstadt die Gebäudereinigung: Büros, Praxen, Treppenhäuser und Fenster. Unser Sitz ist im Nachbarort Meßstetten, der Weg ist also kurz. Besichtigung und Angebot sind kostenlos.",
+    "Saubermatik Reinigungsservice übernimmt in Albstadt die Gebäudereinigung: Büros, Praxen, Treppenhäuser und Fenster. Unser Sitz ist im Nachbarort Meßstetten, der Weg ist also kurz. Das Angebot ist kostenlos.",
   bild: { photo: "raffstoreBuero" },
   direkt: true,
   sections: [
@@ -66,7 +66,7 @@ export const albstadt: CityContent = {
   ],
   cta: {
     title: "Was sollen wir in Albstadt reinigen?",
-    text: "Rufen Sie an oder schicken Sie ein Foto. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Rufen Sie an oder schicken Sie ein Foto. Das Angebot ist kostenlos und unverbindlich.",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

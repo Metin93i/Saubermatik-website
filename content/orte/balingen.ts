@@ -10,7 +10,7 @@ export const balingen: CityContent = {
     title: "Gebäudereinigung Balingen: Büro, Praxis, Treppenhaus",
     absoluteTitle: true,
     description:
-      "Gebäudereinigung in Balingen und zwölf Stadtteilen: Büro, Praxis, Treppenhaus, Fenster und Raffstore. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Gebäudereinigung in Balingen und zwölf Stadtteilen: Büro, Praxis, Treppenhaus, Fenster und Raffstore. Angebot kostenlos. Telefon 0151 29860059.",
   },
   crumb: "Balingen",
   h1: "Gebäudereinigung in Balingen",
@@ -84,8 +84,8 @@ export const balingen: CityContent = {
     { question: "Was passiert bei Urlaub oder Krankheit?", answer: "Das regeln wir vor dem Start schriftlich mit Ihnen." },
   ],
   cta: {
-    title: "Besichtigung in Balingen vereinbaren",
-    text: "Rufen Sie an oder schreiben Sie kurz, um welches Gebäude es geht. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    title: "Angebot für Balingen anfragen",
+    text: "Rufen Sie an oder schreiben Sie kurz, um welches Gebäude es geht. Das Angebot ist kostenlos und unverbindlich.",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

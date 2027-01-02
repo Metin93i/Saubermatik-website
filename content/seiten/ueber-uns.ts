@@ -70,7 +70,7 @@ export const UEBER_UNS: PageContent = {
             { term: "Größere Aufträge", text: `${names(PROJECT_CITIES)} und Bodensee` },
             { term: "Erreichbar", text: `Montag bis Samstag, 8 bis 22 Uhr. Telefon und WhatsApp: [${phone.display}](${phone.telHref})` },
             { term: "Antwort", text: "In der Regel innerhalb eines Werktags" },
-            { term: "Kosten", text: "Besichtigung und Angebot sind kostenlos und unverbindlich" },
+            { term: "Kosten", text: "Das Angebot ist kostenlos und unverbindlich" },
             { term: "Kundenportal", text: "[SecureOps](/secureops), selbst entwickelt und ohne Aufpreis" },
           ],
         },
@@ -94,7 +94,7 @@ export const UEBER_UNS: PageContent = {
           art: "nein",
           items: [
             "Keinen Notdienst und keine Bereitschaft rund um die Uhr.",
-            "Keine Preisliste im Internet. Den Preis nennen wir nach der kostenlosen Besichtigung.",
+            "Keine Preisliste im Internet. Den Preis nennen wir im kostenlosen Angebot.",
             "Keine Arbeiten an Strom, Wasser, Heizung und Brandschutz. Das machen Fachbetriebe.",
             "Keine Niederlassungen in anderen Städten. Unser Standort ist Meßstetten.",
           ],
@@ -110,6 +110,6 @@ export const UEBER_UNS: PageContent = {
       { href: "/karriere", title: "Karriere", line: "Bei uns arbeiten." },
     ],
   },
-  cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
+  cta: { title: "Lernen wir uns kennen?", text: "Rufen Sie an oder schreiben Sie uns. Das Angebot ist kostenlos und unverbindlich.", photo: false },
   updatedAt: "2027-01-02",
 };

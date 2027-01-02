@@ -8,7 +8,7 @@ export const unterhalt: ServiceContent = {
   meta: {
     title: "Unterhaltsreinigung im Zollernalbkreis",
     description:
-      "Unterhaltsreinigung für Büro, Praxis und Gewerbe: fester Plan, feste Zeiten und vier Tuchfarben für vier Bereiche. Besichtigung und Angebot kostenlos.",
+      "Unterhaltsreinigung für Büro, Praxis und Gewerbe: fester Plan, feste Zeiten und vier Tuchfarben für vier Bereiche. Angebot kostenlos.",
   },
   crumb: "Unterhaltsreinigung",
   h1: "Unterhaltsreinigung",
@@ -70,13 +70,13 @@ export const unterhalt: ServiceContent = {
     },
     {
       id: "ablauf",
-      title: "Vom ersten Rundgang bis zum Alltag",
+      title: "Von der Anfrage bis zum Alltag",
       blocks: [
         {
           kind: "text",
           text: [
-            "Wir gehen mit Ihnen durch die Räume und notieren Flächen, Böden und Wünsche. Das ist kostenlos. Danach bekommen Sie ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Dabei halten wir auch schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
-            "Im Alltag prüfen wir die Arbeit anhand des Plans, in Anlehnung an DIN EN 13549. Auf Wunsch bekommen Sie ein Protokoll als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
+            "Sie nennen uns Räume, Flächen, Böden und Wünsche. Fotos helfen uns. Danach bekommen Sie kostenlos ein Angebot mit Plan. Schlüssel, Zugang und Zeiten klären wir vor dem Start. Dabei halten wir auch schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht.",
+            "Im Alltag prüfen wir die Arbeit anhand des Plans. Auf Wunsch bekommen Sie ein Protokoll als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
       ],
@@ -140,12 +140,12 @@ export const unterhalt: ServiceContent = {
     },
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
-      answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
+      answer: "Das klären wir vor dem Angebot. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
       question: "Wie wechseln wir die Reinigungsfirma ohne Lücke?",
       answer:
-        "Sehen Sie zuerst in Ihrem Vertrag nach, bis wann Sie kündigen können. Wir sehen uns die Räume schon vorher an. Schlüssel, Zeiten und Meldewege klären wir vor dem Start. Alle Schritte stehen im Ratgeber [Reinigungsfirma wechseln](/wissen/reinigungsfirma-wechseln).",
+        "Sehen Sie zuerst in Ihrem Vertrag nach, bis wann Sie kündigen können. Das Angebot können Sie schon vorher anfragen. Schlüssel, Zeiten und Meldewege klären wir vor dem Start. Alle Schritte stehen im Ratgeber [Reinigungsfirma wechseln](/wissen/reinigungsfirma-wechseln).",
     },
     {
       question: "Wie lange läuft der Vertrag?",
@@ -163,6 +163,6 @@ export const unterhalt: ServiceContent = {
       { href: "/leistungen/grundreinigung", title: "Grundreinigung", line: "Der gründliche Start, bevor die regelmäßige Reinigung beginnt." },
     ],
   },
-  cta: { title: "Wie oft sollen wir kommen?", text: "Wir sehen uns die Räume an und schlagen einen Plan vor. Kostenlos und unverbindlich.", photo: "glasfassade" },
-  updatedAt: "2027-01-01",
+  cta: { title: "Wie oft sollen wir kommen?", text: "Nennen Sie uns Fläche und Räume. Wir schlagen einen Plan vor. Kostenlos und unverbindlich.", photo: "glasfassade" },
+  updatedAt: "2027-01-02",
 };

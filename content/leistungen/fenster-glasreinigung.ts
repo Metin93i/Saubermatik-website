@@ -55,7 +55,7 @@ export const fenster: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Viele hohe Flächen reinigen wir mit der Teleskopstange vom Boden aus. Ob das bei Ihrem Gebäude geht, sehen wir bei der Besichtigung. Es hängt von der Höhe, vom Zugang und vom Untergrund ab.",
+            "Viele hohe Flächen reinigen wir mit der Teleskopstange vom Boden aus. Ob das bei Ihrem Gebäude geht, sehen wir oft schon auf Fotos. Es hängt von der Höhe, vom Zugang und vom Untergrund ab.",
             "Arbeiten in der Höhe führen wir mit persönlicher Schutzausrüstung gegen Absturz aus. Dafür sind wir geschult nach DGUV 112-198 und DGUV 112-199.",
           ],
         },
@@ -69,7 +69,7 @@ export const fenster: ServiceContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Ansehen", text: "Wir klären Höhe, Zugang und Zustand der Fenster. Danach bekommen Sie ein schriftliches Angebot." },
+            { title: "Anfragen", text: "Sie schicken Fotos. Wir klären Höhe, Zugang und Zustand der Fenster. Danach bekommen Sie ein schriftliches Angebot." },
             { title: "Termin", text: "Wir legen eine Zeit fest, die zu Ihrem Betrieb oder zu Ihrem Haus passt." },
             { title: "Reinigen", text: "Erst Rahmen und Falze, wenn sie dazugehören. Dann das Glas, zum Schluss die Fensterbänke." },
             { title: "Nachsehen", text: "Streifenfreiheit prüfen wir selbst und arbeiten nach. Eine Garantiezusage geben wir nicht." },
@@ -150,7 +150,7 @@ export const fenster: ServiceContent = {
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",
       answer:
-        "Oft ja, wenn Sie selbst in dem Haus oder in der Wohnung leben. Fensterputzen zählt zu den haushaltsnahen Dienstleistungen. Sie können 20 Prozent der Arbeitskosten abziehen, höchstens 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen. Im Zweifel hilft Ihr Steuerbüro.",
+        "Oft ja, wenn Sie selbst in dem Haus oder in der Wohnung leben. Fensterputzen zählt zu den haushaltsnahen Dienstleistungen. Ihre Steuer sinkt um 20 Prozent der Arbeitskosten, höchstens um 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen. Im Zweifel hilft Ihr Steuerbüro.",
     },
     {
       question: "Reinigen Sie auch Raffstores und Jalousien?",
@@ -165,6 +165,6 @@ export const fenster: ServiceContent = {
       { href: "/zielgruppen/buero-gewerbe", title: "Büroreinigung und Gewerbereinigung", line: "Glas und laufende Reinigung aus einer Hand." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Fenster ansehen?", photo: "raffstoreEinsatz" },
+  cta: { title: "Wie viele Fenster sind es?", photo: "raffstoreEinsatz" },
   updatedAt: "2027-01-02",
 };

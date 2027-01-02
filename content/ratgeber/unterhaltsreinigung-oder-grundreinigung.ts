@@ -148,6 +148,6 @@ export const unterhaltOderGrund: GuideContent = {
       { href: "/qualitaetsmanagement", title: "So arbeiten wir", line: "Plan, Kontrolle und klare Meldewege." },
     ],
   },
-  cta: { title: "Nicht sicher, was Sie brauchen?", text: "Wir sehen uns die Räume an und sagen es Ihnen. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Nicht sicher, was Sie brauchen?", text: "Schicken Sie uns Fotos vom Boden. Wir sagen Ihnen, was passt. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

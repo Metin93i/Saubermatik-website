@@ -96,7 +96,7 @@ export const sigmaringen: CityContent = {
     },
     {
       question: "Reicht eine Reinigung alle zwei Wochen?",
-      answer: "Im Treppenhaus oft ja. Büros und Praxen reinigen wir meist öfter. Nach der kostenlosen Besichtigung schlagen wir einen Abstand vor.",
+      answer: "Im Treppenhaus oft ja. Büros und Praxen reinigen wir meist öfter. Im Angebot schlagen wir einen Abstand vor.",
     },
     {
       question: "Kann ich Sie auch für meine Wohnung beauftragen?",
@@ -115,6 +115,6 @@ export const sigmaringen: CityContent = {
       { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Rechenbeispiel mit Marktwerten und Quellen." },
     ],
   },
-  cta: { title: "Um welches Haus in Sigmaringen geht es?", text: "Schreiben Sie uns kurz, was zu tun ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Um welches Haus in Sigmaringen geht es?", text: "Schreiben Sie uns kurz, was zu tun ist. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

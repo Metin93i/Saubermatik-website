@@ -88,7 +88,7 @@ export const gruen: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Wir gehen mit Ihnen durch den Garten oder über die Anlage und nehmen Flächen, Hecken und Beete auf. Danach bekommen Sie ein Angebot für das ganze Jahr oder für den einzelnen Termin. Bei einem Jahresplan kommen wir in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage.",
+            "Schicken Sie uns Fotos von Rasen, Hecken und Beeten und die ungefähre Größe. Danach bekommen Sie ein Angebot für das ganze Jahr oder für den einzelnen Termin. Bei einem Jahresplan kommen wir in den vereinbarten Abständen. Je nach Wetter verschieben wir einen Termin um ein paar Tage.",
             "Auf Wunsch besprechen wir einmal im Jahr, was gut lief und was sich ändern soll. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
@@ -153,8 +153,8 @@ export const gruen: ServiceContent = {
     ],
   },
   cta: {
-    title: "Sollen wir uns Ihren Garten ansehen?",
-    text: "Privathaus, Wohnanlage oder Firma: Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    title: "Was soll in Ihrem Garten gemacht werden?",
+    text: "Privathaus, Wohnanlage oder Firma: Das Angebot ist kostenlos und unverbindlich.",
     photo: false,
   },
   updatedAt: "2027-01-02",

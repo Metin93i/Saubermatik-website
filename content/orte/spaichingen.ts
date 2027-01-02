@@ -31,7 +31,7 @@ export const spaichingen: CityContent = {
       blocks: [
         {
           kind: "text",
-          text: "Wir reinigen in Spaichingen Büros, Kanzleien, Praxen, Ausstellungsräume und Treppenhäuser. In Betrieben mit Produktion übernehmen wir Büro, Empfang, Pausenraum und Sanitärräume. Was in der Halle gilt, klären wir bei der Besichtigung.",
+          text: "Wir reinigen in Spaichingen Büros, Kanzleien, Praxen, Ausstellungsräume und Treppenhäuser. In Betrieben mit Produktion übernehmen wir Büro, Empfang, Pausenraum und Sanitärräume. Was in der Halle gilt, klären wir vor dem Angebot.",
         },
         {
           kind: "links",
@@ -109,6 +109,6 @@ export const spaichingen: CityContent = {
       { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernehmen darf." },
     ],
   },
-  cta: { title: "Was sollen wir in Spaichingen übernehmen?", text: "Schreiben Sie uns, um welches Gebäude es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was sollen wir in Spaichingen übernehmen?", text: "Schreiben Sie uns, um welches Gebäude es geht. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

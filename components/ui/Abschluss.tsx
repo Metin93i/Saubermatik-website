@@ -14,8 +14,8 @@ const AUSSCHNITT: Partial<Record<PhotoId, string>> = {
 
 /** Letzter Abschnitt jeder Seite: eine Frage, zwei Wege, ein echtes Foto. Die Kante zwischen Orange und Foto ist die des Abziehers. */
 export function Abschluss({
-  title = "Sollen wir uns Ihr Objekt ansehen?",
-  text = "Besichtigung und Angebot sind kostenlos und unverbindlich.",
+  title = "Was sollen wir für Sie reinigen?",
+  text = "Das Angebot ist kostenlos und unverbindlich.",
   href = REQUEST_HREF,
   photo = "gruenpflege",
 }: {

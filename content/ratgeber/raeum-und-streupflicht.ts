@@ -213,6 +213,6 @@ export const raeumpflicht: GuideContent = {
       { href: "/wissen/kosten-treppenhausreinigung", title: "Ratgeber: Kosten der Treppenhausreinigung", line: "Was den Preis bestimmt." },
     ],
   },
-  cta: { title: "Was sollen wir an Ihrem Haus übernehmen?", text: "Nennen Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was sollen wir an Ihrem Haus übernehmen?", text: "Nennen Sie uns Ort und Aufgabe. Das Angebot ist kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-02",
 };

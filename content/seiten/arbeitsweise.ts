@@ -5,7 +5,7 @@ export const ARBEITSWEISE: PageContent = {
   meta: {
     title: "So arbeiten wir: Qualität in der Reinigung",
     description:
-      "Schriftlicher Plan, eigene Kontrolle in Anlehnung an DIN EN 13549 und klare Meldewege: So arbeitet Saubermatik vom ersten Gespräch bis zum laufenden Betrieb.",
+      "Schriftlicher Plan, eigene Kontrolle und klare Meldewege: So arbeitet Saubermatik vom ersten Gespräch bis zum laufenden Betrieb.",
   },
   crumb: "So arbeiten wir",
   h1: "So arbeiten wir",
@@ -21,7 +21,7 @@ export const ARBEITSWEISE: PageContent = {
           kind: "schritte",
           items: [
             { title: "Anfrage", text: "Sie beschreiben kurz, worum es geht. Wir antworten in der Regel innerhalb eines Werktags." },
-            { title: "Besichtigung", text: "Wir sehen uns das Objekt an, notieren Flächen und hören zu. Das ist kostenlos." },
+            { title: "Fotos und Angaben", text: "Sie schicken uns Fotos und die ungefähre Größe. Fehlt uns etwas, fragen wir nach." },
             { title: "Angebot", text: "Sie bekommen ein schriftliches Angebot. Darin steht, was wir tun, wie oft und was es kostet." },
             { title: "Start", text: "Schlüssel, Zeiten und Meldewege klären wir vorher. Vor dem Start halten wir schriftlich fest, wie es bei Urlaub oder Krankheit weitergeht." },
             { title: "Laufender Betrieb", text: "Wir arbeiten nach Plan, prüfen uns selbst und passen den Plan an, wenn sich Ihr Bedarf ändert." },
@@ -37,7 +37,7 @@ export const ARBEITSWEISE: PageContent = {
           kind: "angaben",
           items: [
             { term: "Am Plan", text: "Der Plan sagt, was sauber sein soll. In der Branche heißt er Leistungsverzeichnis. Ohne ihn gibt es nur Meinungen." },
-            { term: "An der Kontrolle", text: "Wir prüfen die Ergebnisse in Anlehnung an DIN EN 13549. Die Norm beschreibt, wie man Reinigung nachvollziehbar bewertet." },
+            { term: "An der Kontrolle", text: "Wir vergleichen das Ergebnis mit dem Plan. Was fehlt, holen wir nach." },
             { term: "Am Glas", text: "Streifenfreiheit prüfen wir selbst und arbeiten nach. Eine Garantiezusage geben wir nicht." },
             { term: "Am Protokoll", text: "Auf Wunsch halten wir Einsätze als Protokoll (PDF) fest. Den Umfang vereinbaren wir je Objekt." },
           ],
@@ -92,7 +92,7 @@ export const ARBEITSWEISE: PageContent = {
       blocks: [
         {
           kind: "text",
-          text: "Arbeiten in der Höhe führen wir mit persönlicher Schutzausrüstung gegen Absturz aus. Dafür sind wir geschult nach DGUV 112-198 und DGUV 112-199. Viele Glasflächen reinigen wir vom Boden aus mit der Teleskopstange. Was am Gebäude nötig ist, klären wir bei der Besichtigung.",
+          text: "Arbeiten in der Höhe führen wir mit persönlicher Schutzausrüstung gegen Absturz aus. Dafür sind wir geschult nach DGUV 112-198 und DGUV 112-199. Viele Glasflächen reinigen wir vom Boden aus mit der Teleskopstange. Was am Gebäude nötig ist, klären wir vor dem Angebot.",
         },
       ],
     },
@@ -111,14 +111,10 @@ export const ARBEITSWEISE: PageContent = {
       answer: "Nein, eine Garantiezusage geben wir nicht. Wir prüfen unsere Arbeit selbst und bessern nach, wenn etwas nicht passt.",
     },
     {
-      question: "Sind Sie nach DIN EN 13549 zertifiziert?",
-      answer: "Nein. Wir orientieren uns an dieser Norm, wenn wir Ergebnisse prüfen. Ein Zertifikat ist damit nicht verbunden.",
-    },
-    {
       question: "Wie bekomme ich Nachweise?",
       answer: "Auf Wunsch halten wir die Einsätze in einem Protokoll fest. Sie bekommen es als PDF.",
     },
   ],
-  cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was ist Ihnen wichtig?", text: "Erzählen Sie es uns. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

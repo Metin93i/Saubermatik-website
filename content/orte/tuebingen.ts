@@ -30,7 +30,7 @@ export const tuebingen: CityContent = {
       blocks: [
         {
           kind: "text",
-          text: "In der Altstadt sind die Gassen eng und Parkplätze knapp. Sagen Sie uns bei der Besichtigung, wo wir halten können und wo es einen Wasseranschluss gibt. Dann klappt auch die Glasreinigung ohne Umwege.",
+          text: "In der Altstadt sind die Gassen eng und Parkplätze knapp. Sagen Sie uns vor dem ersten Termin, wo wir halten können und wo es einen Wasseranschluss gibt. Dann klappt auch die Glasreinigung ohne Umwege.",
         },
         {
           kind: "links",
@@ -74,7 +74,7 @@ export const tuebingen: CityContent = {
       blocks: [
         {
           kind: "text",
-          text: "In Tübingen reinigen wir Glasflächen und kleinere Fassaden. Auf Putz wachsen an schattigen Seiten gern Algen. Wir sehen uns die Wand an und testen zuerst an einer kleinen Stelle. Erst danach machen wir ein Angebot. Mehr dazu steht unter [Fassadenreinigung](/leistungen/fassadenreinigung).",
+          text: "In Tübingen reinigen wir Glasflächen und kleinere Fassaden. Auf Putz wachsen an schattigen Seiten gern Algen. Schicken Sie uns zuerst Fotos der Wand. Vor der Reinigung testen wir an einer kleinen Stelle. Mehr dazu steht unter [Fassadenreinigung](/leistungen/fassadenreinigung).",
         },
       ],
     },
@@ -120,6 +120,6 @@ export const tuebingen: CityContent = {
       { href: "/standorte/hechingen", title: "Gebäudereinigung in Hechingen", line: "Zwischen Tübingen und unserem Standort." },
     ],
   },
-  cta: { title: "Was sollen wir uns in Tübingen ansehen?", text: "Schreiben Sie uns, um welche Räume es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was sollen wir in Tübingen reinigen?", text: "Schreiben Sie uns, um welche Räume es geht. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

@@ -60,7 +60,7 @@ export const treppenhaus: ServiceContent = {
           kind: "schritte",
           items: [
             { title: "Regeln prüfen", text: "Sehen Sie nach, was in Hausordnung und Mietverträgen zur Reinigung steht." },
-            { title: "Umfang festlegen", text: "Wir sehen uns das Haus an und machen ein Angebot mit Plan und Turnus." },
+            { title: "Umfang festlegen", text: "Sie nennen uns Etagen, Wohnungen und Wünsche. Wir machen ein Angebot mit Plan und Turnus." },
             { title: "Entscheiden", text: "In einer Eigentümergemeinschaft entscheiden die Eigentümer. Im Mietshaus kommt es auf die Mietverträge an. Steht dort die Kehrwoche, brauchen Vermieter für die Umlage der Kosten in der Regel die Zustimmung der Mieter." },
             { title: "Bewohner informieren", text: "Oft reicht ein Aushang: wer reinigt, an welchem Tag und wohin man sich wendet. Auf Wunsch bringen wir ihn mit." },
           ],
@@ -164,6 +164,6 @@ export const treppenhaus: ServiceContent = {
       { href: "/wissen/kehrwoche", title: "Ratgeber: Kehrwoche", line: "Wer putzen muss und wann eine Firma übernehmen darf." },
     ],
   },
-  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
-  updatedAt: "2027-01-01",
+  cta: { title: "Wie viele Etagen hat Ihr Haus?", text: "Schreiben Sie uns, wie viele Etagen und Wohnungen es sind und wie oft wir kommen sollen. Das Angebot ist kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-02",
 };

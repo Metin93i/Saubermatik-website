@@ -7,7 +7,7 @@ export const angeboteVergleichen: GuideContent = {
   meta: {
     title: "Reinigungsangebote richtig vergleichen",
     description:
-      "So vergleichen Sie Angebote für Gebäudereinigung: gleiche Raumliste, Besichtigung, eingeplante Zeit und klarer Umfang. Mit Muster fürs Treppenhaus.",
+      "So vergleichen Sie Angebote für Gebäudereinigung: gleiche Raumliste, eingeplante Zeit und klarer Umfang. Mit Muster fürs Treppenhaus.",
   },
   crumb: "Angebote vergleichen",
   h1: "Reinigungsangebote vergleichen: Darauf kommt es an",
@@ -25,7 +25,7 @@ export const angeboteVergleichen: GuideContent = {
           items: [
             { title: "Räume auflisten", text: "Raum, Stockwerk, Nutzung, Quadratmeter und Boden. Eine einfache Tabelle reicht." },
             { title: "Häufigkeit festlegen", text: "Was muss jeden Tag sein, was jede Woche, was einmal im Jahr?" },
-            { title: "Besichtigen lassen", text: "Jede Firma sollte die Räume sehen, bevor sie rechnet." },
+            { title: "Räume zeigen", text: "Jede Firma sollte die Räume kennen, bevor sie rechnet. Das geht vor Ort oder mit Fotos und Maßen." },
             { title: "Gleiche Liste an alle", text: "Nur dann meinen alle Preise dieselbe Arbeit." },
             { title: "Umfang und Zeit prüfen", text: "Vergleichen Sie erst, was enthalten ist. Danach die Zeit. Zuletzt den Preis." },
           ],
@@ -144,7 +144,7 @@ export const angeboteVergleichen: GuideContent = {
       blocks: [
         {
           kind: "text",
-          text: "Saubermatik sieht sich die Räume an und hört zu. Danach bekommen Sie ein schriftliches Angebot. Darin steht, was wir tun, wie oft und was es kostet. Beides ist kostenlos und unverbindlich.",
+          text: "Sie schicken Saubermatik Reinigungsservice Ihre Raumliste und ein paar Fotos. Danach bekommen Sie ein schriftliches Angebot. Darin steht, was wir tun, wie oft und was es kostet. Es ist kostenlos und unverbindlich.",
         },
         {
           kind: "links",
@@ -216,6 +216,6 @@ export const angeboteVergleichen: GuideContent = {
       { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Unsere Leistung im Überblick." },
     ],
   },
-  cta: { title: "Dürfen wir Ihnen ein Angebot machen?", text: "Wir sehen uns die Räume an und schreiben genau auf, was enthalten ist. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Dürfen wir Ihnen ein Angebot machen?", text: "Schicken Sie uns Ihre Raumliste. Wir schreiben genau auf, was enthalten ist. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

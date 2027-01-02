@@ -6,17 +6,17 @@ export const KONTAKT = {
   meta: {
     title: "Kontakt: Angebot für Ihre Reinigung anfragen",
     description:
-      "Reinigung in Meßstetten, im Zollernalbkreis und Umgebung anfragen: per Formular, Telefon oder WhatsApp. Besichtigung und Angebot sind kostenlos.",
+      "Reinigung in Meßstetten, im Zollernalbkreis und Umgebung anfragen: per Formular, Telefon oder WhatsApp. Das Angebot ist kostenlos.",
   },
   crumb: "Kontakt",
   h1: "Angebot anfragen",
-  lead: "Beschreiben Sie kurz Ihr Gebäude. Wir melden uns in der Regel innerhalb eines Werktags. Besichtigung und Angebot sind kostenlos und unverbindlich.",
-  updatedAt: "2026-12-23",
+  lead: "Beschreiben Sie kurz Ihr Gebäude. Wir melden uns in der Regel innerhalb eines Werktags. Das Angebot ist kostenlos und unverbindlich.",
+  updatedAt: "2027-01-02",
 } as const;
 
 export const NACH_DER_ANFRAGE: readonly Schritt[] = [
   { title: "Wir melden uns", text: "In der Regel innerhalb eines Werktags. So, wie Sie es im Formular gewählt haben." },
-  { title: "Wir sehen uns das Gebäude an", text: "Der Termin ist kostenlos. Wir klären, was gemacht werden soll, wie oft und wann." },
+  { title: "Wir klären die Einzelheiten", text: "Am Telefon oder schriftlich: Was soll gemacht werden, wie oft und wann? Fotos helfen dabei." },
   { title: "Sie bekommen ein Angebot", text: "Schriftlich und unverbindlich. Darin steht genau, was enthalten ist. Dann entscheiden Sie." },
 ];
 
@@ -24,7 +24,7 @@ export const KONTAKT_FAQ: readonly FaqItem[] = [
   {
     question: "Welche Angaben brauchen Sie für ein Angebot?",
     answer:
-      "Für den Anfang reichen Leistung, Art des Gebäudes, Ort und ein Weg, wie wir Sie erreichen. Fläche, Etagen oder Anzahl der Fenster helfen uns, sind aber freiwillig. Den Rest klären wir bei der Besichtigung.",
+      "Für den Anfang reichen Leistung, Art des Gebäudes, Ort und ein Weg, wie wir Sie erreichen. Fläche, Etagen oder Anzahl der Fenster helfen uns, sind aber freiwillig. Den Rest klären wir am Telefon oder schriftlich.",
   },
   {
     question: "Kann ich vorher Fotos schicken?",

@@ -8,7 +8,7 @@ export const buero: AudienceContent = {
   meta: {
     title: "Büroreinigung im Zollernalbkreis",
     description:
-      "Büroreinigung und Gewerbereinigung in Randzeiten: fester Plan, direkte Absprache, Umfang anpassbar. Besichtigung und Angebot kostenlos.",
+      "Büroreinigung und Gewerbereinigung in Randzeiten: fester Plan, direkte Absprache, Umfang anpassbar. Angebot kostenlos.",
   },
   crumb: "Büro und Gewerbe",
   h1: "Büroreinigung und Gewerbereinigung",
@@ -101,7 +101,7 @@ export const buero: AudienceContent = {
         },
         {
           kind: "text",
-          text: "Danach sehen wir uns die Räume an. Das Angebot bekommen Sie schriftlich. Was in ein gutes Angebot gehört, steht im [Ratgeber](/wissen/reinigungsangebote-vergleichen). Wie wir starten und unsere Arbeit prüfen, lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
+          text: "Schicken Sie gern ein paar Fotos der Räume mit. Das Angebot bekommen Sie schriftlich. Was in ein gutes Angebot gehört, steht im [Ratgeber](/wissen/reinigungsangebote-vergleichen). Wie wir starten und unsere Arbeit prüfen, lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
         },
       ],
     },
@@ -118,11 +118,11 @@ export const buero: AudienceContent = {
     {
       question: "Was kostet die Büroreinigung?",
       answer:
-        "Der Preis hängt von Fläche, Sanitärräumen und Turnus ab. Ein Rechenbeispiel mit Marktwerten steht im [Ratgeber](/wissen/kosten-bueroreinigung). Unseren Preis nennen wir nach einer kostenlosen Besichtigung.",
+        "Der Preis hängt von Fläche, Sanitärräumen und Turnus ab. Ein Rechenbeispiel mit Marktwerten steht im [Ratgeber](/wissen/kosten-bueroreinigung). Unseren Preis nennen wir, wenn wir Fläche, Räume und Turnus kennen.",
     },
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
-      answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
+      answer: "Das klären wir vor dem Angebot. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
     {
       question: "Wer bekommt einen Schlüssel zu unserem Büro?",
@@ -150,6 +150,6 @@ export const buero: AudienceContent = {
       { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxisreinigung", line: "Wenn ein Hygieneplan dazukommt." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihr Büro ansehen?", photo: "glasfassade" },
+  cta: { title: "Wie groß ist Ihr Büro?", photo: "glasfassade" },
   updatedAt: "2027-01-02",
 };

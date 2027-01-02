@@ -84,7 +84,7 @@ export const hausmeister: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Wir gehen mit Ihnen durch Haus und Außenanlage. Das ist kostenlos. Aufgaben, Abstände, Meldewege und Vertretung halten wir schriftlich fest. Zum Start übernehmen wir Schlüssel und Kontakte. Die Bewohner erfahren, an wen sie sich wenden.",
+            "Sie schicken uns eine Liste der Aufgaben und ein paar Fotos. Das Angebot ist kostenlos. Aufgaben, Abstände, Meldewege und Vertretung halten wir schriftlich fest. Zum Start übernehmen wir Schlüssel und Kontakte. Die Bewohner erfahren, an wen sie sich wenden.",
             "Danach arbeiten wir nach Plan und melden, was auffällt. Auf Wunsch bekommen Sie Protokolle als PDF. Mehr dazu lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
         },
@@ -162,6 +162,6 @@ export const hausmeister: ServiceContent = {
       { href: "/leistungen/treppenhausreinigung", title: "Treppenhausreinigung", line: "Der Eingang prägt den ersten Eindruck." },
     ],
   },
-  cta: { title: "Worum sollen wir uns kümmern?", text: "Wir gehen mit Ihnen durch das Objekt und schlagen einen Plan vor. Kostenlos und unverbindlich.", photo: "glasfassade" },
+  cta: { title: "Worum sollen wir uns kümmern?", text: "Nennen Sie uns Haus und Aufgaben. Wir schlagen einen Plan vor. Kostenlos und unverbindlich.", photo: "glasfassade" },
   updatedAt: "2027-01-02",
 };

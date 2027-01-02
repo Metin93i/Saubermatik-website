@@ -94,3 +94,5 @@
 2027-01-02 · kennzeichnung · Hinweis „3D-Modell, mit KI erstellt“ steht jetzt auch in den Schaufenstern und bei „Privat oder Betrieb?“; über den Fotobändern steht „Echte Fotos von unseren Einsätzen“
 2027-01-02 · vorher-nachher · „Vorher“ zeigt Baustaub und Fußspuren statt Bauschutt, denn Schutt abfahren gehört nicht zur Reinigung
 2027-01-02 · ladezeit · Fotobänder laden passende Größen, auf einem scharfen Laptop etwa ein Drittel der früheren Menge
+2027-01-02 · texte · „Kostenlose Besichtigung“ überall durch „Fotos und ungefähre Größe schicken, Angebot kostenlos“ ersetzt, auch in Formular, Mails, llms.txt und Beschreibungen (Bitte der Kundengewinnung)
+2027-01-02 · texte · Werbung mit DIN EN 13549 entfernt, Winterdienst ohne Zusage für einen Start mitten im Winter, Steuersatz genauer, Meßstetten heißt jetzt „Gebäudereinigung in Meßstetten“

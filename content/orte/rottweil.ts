@@ -9,7 +9,7 @@ export const rottweil: CityContent = {
     title: "Gebäudereinigung Rottweil: Büro, Praxis, Treppenhaus",
     absoluteTitle: true,
     description:
-      "Gebäudereinigung in Rottweil: Büros, Praxen, Treppenhäuser, Fenster und Raffstore reinigen lassen. Kostenlose Besichtigung. Telefon 0151 29860059.",
+      "Gebäudereinigung in Rottweil: Büros, Praxen, Treppenhäuser, Fenster und Raffstore reinigen lassen. Angebot kostenlos. Telefon 0151 29860059.",
   },
   crumb: "Rottweil",
   h1: "Gebäudereinigung in Rottweil",
@@ -51,7 +51,7 @@ export const rottweil: CityContent = {
             { term: "Holztreppen", text: "Nur nebelfeucht wischen. Zu viel Wasser schadet dem Holz." },
             { term: "Stufen aus Kalkstein", text: "Keine sauren Reiniger. Säure greift den Stein an." },
             { term: "Fenster mit Sprossen", text: "Von Hand reinigen. Das dauert länger als eine große Scheibe." },
-            { term: "Enge Gassen", text: "Wo wir halten können, klären wir bei der Besichtigung." },
+            { term: "Enge Gassen", text: "Wo wir halten können, klären wir vor dem ersten Termin." },
           ],
         },
         {
@@ -73,7 +73,7 @@ export const rottweil: CityContent = {
           kind: "schritte",
           items: [
             { title: "Melden", text: "Sie rufen an oder schicken ein Foto per WhatsApp." },
-            { title: "Ansehen", text: "Wir schauen uns alles an. Das kostet nichts." },
+            { title: "Nachfragen", text: "Fehlt uns etwas, rufen wir kurz an oder schreiben Ihnen." },
             { title: "Angebot", text: "Sie bekommen ein schriftliches Angebot. Es ist unverbindlich." },
             { title: "Reinigen", text: "Wir vereinbaren einen Termin und reinigen." },
           ],
@@ -84,11 +84,11 @@ export const rottweil: CityContent = {
   faq: [
     { question: "Was kostet die Reinigung in Rottweil?", answer: "Das hängt von Größe, Häufigkeit und Höhe ab. Sie kennen den Preis, bevor wir anfangen." },
     { question: "Wie schnell bekomme ich Antwort?", answer: "Meist innerhalb eines Werktags. Sie erreichen uns Montag bis Samstag von 8 bis 22 Uhr." },
-    { question: "Haben Sie ein Büro in Rottweil?", answer: "Nein. Unser Sitz ist in Meßstetten. Zur Besichtigung und zur Arbeit kommen wir zu Ihnen." },
+    { question: "Haben Sie ein Büro in Rottweil?", answer: "Nein. Unser Sitz ist in Meßstetten. Zum Reinigen kommen wir zu Ihnen." },
   ],
   cta: {
     title: "Fragen Sie jetzt an",
     text: "Schreiben Sie uns kurz: Was soll sauber werden? Wie groß ist es? Wo in Rottweil? Ein Foto hilft uns sehr.",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

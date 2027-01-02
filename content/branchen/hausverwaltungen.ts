@@ -11,7 +11,6 @@ export const hausverwaltungen: AudienceContent = {
     description:
       "Treppenhaus, Hausmeisterservice, Fenster und Grünpflege für Hausverwaltungen und WEG. Alles von einem Betrieb, Kosten je Objekt, Protokoll auf Wunsch.",
   },
-  knopfText: "Besichtigung vereinbaren",
   crumb: "Hausverwaltungen und WEG",
   h1: "Gebäudereinigung für Hausverwaltungen",
   lead:
@@ -105,7 +104,7 @@ export const hausverwaltungen: AudienceContent = {
         {
           kind: "text",
           text: [
-            "Schicken Sie uns eine Liste mit Adressen, Etagen, Wohnungen und dem, was übernommen werden soll, zum Beispiel als PDF. Stichworte reichen. Danach gehen wir gemeinsam durch die Häuser. Das ist kostenlos und unverbindlich. Sie bekommen für jedes Haus ein eigenes Angebot.",
+            "Schicken Sie uns eine Liste mit Adressen, Etagen, Wohnungen und dem, was übernommen werden soll, zum Beispiel als PDF. Stichworte reichen. Fotos von Eingang, Treppe und Außenanlage helfen uns. Danach bekommen Sie für jedes Haus ein eigenes Angebot. Das ist kostenlos und unverbindlich.",
             "Zum Start übernehmen wir Schlüssel und Kontakte. Auf Wunsch bringen wir einen Aushang für die Bewohner mit.",
             "Sie holen mehrere Angebote ein? Ein [Muster für das Leistungsverzeichnis](/wissen/reinigungsangebote-vergleichen#muster) steht im Ratgeber. Wie es danach weitergeht, lesen Sie unter [So arbeiten wir](/qualitaetsmanagement).",
           ],
@@ -148,6 +147,6 @@ export const hausverwaltungen: AudienceContent = {
       { href: "/secureops", title: "Kundenportal SecureOps", line: "Meldungen und ihr Status an einem Ort." },
     ],
   },
-  cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasStange" },
+  cta: { title: "Welches Haus macht Ihnen die meiste Arbeit?", text: "Fangen wir damit an. Das Angebot ist kostenlos und unverbindlich.", photo: "glasStange" },
   updatedAt: "2027-01-02",
 };

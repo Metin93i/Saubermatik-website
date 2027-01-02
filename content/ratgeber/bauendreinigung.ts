@@ -180,7 +180,7 @@ export const bauendreinigung: GuideContent = {
         },
         {
           kind: "text",
-          text: "Saubermatik Reinigungsservice arbeitet im Zollernalbkreis, in Rottweil und Umgebung, auch für private Bauherren. Wir sehen uns die Räume an. Im schriftlichen Angebot steht dann, welche Arbeiten enthalten sind.",
+          text: "Saubermatik Reinigungsservice arbeitet im Zollernalbkreis, in Rottweil und Umgebung, auch für private Bauherren. Schicken Sie uns Fotos und die Angaben aus der Liste. Im schriftlichen Angebot steht dann, welche Arbeiten enthalten sind.",
         },
         {
           kind: "links",
@@ -254,8 +254,8 @@ export const bauendreinigung: GuideContent = {
   },
   cta: {
     title: "Wann sind Ihre Handwerker fertig?",
-    text: "Nennen Sie uns Ort, Fläche und den geplanten Einzug. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Nennen Sie uns Ort, Fläche und den geplanten Einzug. Das Angebot ist kostenlos und unverbindlich.",
     photo: "glasfassade",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

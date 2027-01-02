@@ -23,7 +23,7 @@ export function GET() {
 - Anschrift: ${SITE_OFFICE.streetAddress}, ${SITE_OFFICE.postalCode} ${SITE_OFFICE.locality}, ${SITE_OFFICE.country}
 - Telefon und WhatsApp: ${getBusinessPhone().display}
 - Erreichbar: ${SITE_HOURS.text.replaceAll("\u00a0", " ")}
-- Preis: schriftliches, unverbindliches Angebot nach kostenloser Besichtigung. Es gibt keine öffentliche Preisliste.
+- Preis: schriftliches Angebot, kostenlos und unverbindlich, nach Fotos und Angaben zur Größe. Es gibt keine öffentliche Preisliste.
 - Der einzige Standort ist ${SITE_OFFICE.locality}. Es gibt keine Niederlassungen in anderen Städten und keinen Notdienst.
 - SecureOps ist das Kundenportal von Saubermatik. Es gehört zur Reinigungsleistung und ist keine Software zum Kauf.
 

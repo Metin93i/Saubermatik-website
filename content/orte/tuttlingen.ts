@@ -137,6 +137,6 @@ export const tuttlingen: CityContent = {
       { href: "/standorte/spaichingen", title: "Gebäudereinigung in Spaichingen", line: "Die Nachbarstadt Richtung Rottweil." },
     ],
   },
-  cta: { title: "Was sollen wir in Tuttlingen sauber machen?", text: "Büro, Praxis oder Wohnhaus: Schreiben Sie uns kurz, worum es geht. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was sollen wir in Tuttlingen sauber machen?", text: "Büro, Praxis oder Wohnhaus: Schreiben Sie uns kurz, worum es geht. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

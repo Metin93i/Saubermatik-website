@@ -9,7 +9,7 @@ export const entruempelung: ServiceContent = {
     title: "Entrümpelung und Haushaltsauflösung im Zollernalbkreis",
     absoluteTitle: true,
     description:
-      "Entrümpelung von Wohnung, Haus, Keller und Gewerbe: vorher ansehen, sortieren, räumen und besenrein übergeben. Zollernalbkreis und Umgebung. Angebot kostenlos.",
+      "Entrümpelung von Wohnung, Haus, Keller und Gewerbe: sortieren, räumen und besenrein übergeben. Zollernalbkreis und Umgebung. Angebot kostenlos.",
   },
   crumb: "Entrümpelung",
   h1: "Entrümpelung und Haushaltsauflösung",
@@ -20,7 +20,7 @@ export const entruempelung: ServiceContent = {
     { term: "Entsorgung", text: "Getrennt nach Wertstoffen, Sperrmüll und Restmüll" },
     { term: "Ergebnis", text: "Besenreine Übergabe" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung, größere Aufträge auch weiter weg" },
-    { term: "Angebot", text: "Nach kostenloser Besichtigung" },
+    { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
   sections: [
     {
@@ -47,7 +47,7 @@ export const entruempelung: ServiceContent = {
         {
           kind: "schritte",
           items: [
-            { title: "Durchgehen", text: "Wir sehen uns die Räume mit Ihnen an. Sie sagen, was bleibt." },
+            { title: "Fotos schicken", text: "Fotografieren Sie jeden Raum, auch offene Schränke. Sie sagen, was bleibt." },
             { title: "Angebot", text: "Sie bekommen ein schriftliches Angebot mit Termin und Umfang." },
             { title: "Sortieren", text: "Wir trennen, was Sie behalten, was andere noch brauchen können und was entsorgt wird." },
             { title: "Räumen", text: "Wir tragen alles heraus und stimmen Container und Entsorger ab." },
@@ -92,7 +92,7 @@ export const entruempelung: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis einer Entrümpelung hängt von der Menge, den Stoffen und dem Weg nach draußen ab. Das sehen wir erst vor Ort. Ein Foto reicht selten, weil viel in Schränken steckt.",
+          text: "Der Preis einer Entrümpelung hängt von der Menge, den Stoffen und dem Weg nach draußen ab. Schicken Sie uns Fotos von jedem Raum, auch von offenen Schränken. Ein kurzes Video geht auch.",
         },
         {
           kind: "tabelle",
@@ -117,7 +117,7 @@ export const entruempelung: ServiceContent = {
     },
     {
       question: "Muss ich dabei sein?",
-      answer: "Bei der Besichtigung und bei der Übergabe ist es gut. Dazwischen reicht ein Schlüssel.",
+      answer: "Bei der Übergabe ist es gut. Davor reicht ein Schlüssel.",
     },
     {
       question: "Was passiert mit Dingen, die noch gut sind?",
@@ -136,6 +136,6 @@ export const entruempelung: ServiceContent = {
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kleine Arbeiten und Kontrollgänge am Objekt." },
     ],
   },
-  cta: { title: "Was soll weg?", text: "Beschreiben Sie kurz Räume und Termin. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
-  updatedAt: "2027-01-01",
+  cta: { title: "Was soll weg?", text: "Beschreiben Sie kurz Räume und Termin. Das Angebot ist kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-02",
 };

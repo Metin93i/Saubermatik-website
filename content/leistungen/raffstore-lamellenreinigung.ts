@@ -159,7 +159,7 @@ export const raffstore: ServiceContent = {
     {
       question: "Reinigen Sie Raffstores auch in Balingen, Albstadt und Rottweil?",
       answer:
-        "Ja. Wir kommen von Meßstetten aus nach [Balingen](/standorte/balingen), [Albstadt](/standorte/albstadt), [Rottweil](/standorte/rottweil) und in die Orte dazwischen. Besichtigung und Angebot sind kostenlos.",
+        "Ja. Wir kommen von Meßstetten aus nach [Balingen](/standorte/balingen), [Albstadt](/standorte/albstadt), [Rottweil](/standorte/rottweil) und in die Orte dazwischen. Das Angebot ist kostenlos.",
     },
     {
       question: "Haben Sie Erfahrung mit Raffstores?",
@@ -201,7 +201,7 @@ export const raffstore: ServiceContent = {
     {
       question: "Kann ich die Kosten von der Steuer absetzen?",
       answer:
-        "Oft ja, wenn Sie selbst in dem Haus wohnen. Reinigung im eigenen Haushalt zählt zu den haushaltsnahen Dienstleistungen. Sie können 20 Prozent der Arbeitskosten abziehen, höchstens 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen. Im Zweifel hilft Ihr Steuerbüro.",
+        "Oft ja, wenn Sie selbst in dem Haus wohnen. Reinigung im eigenen Haushalt zählt zu den haushaltsnahen Dienstleistungen. Ihre Steuer sinkt um 20 Prozent der Arbeitskosten, höchstens um 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und müssen überweisen. Im Zweifel hilft Ihr Steuerbüro.",
     },
   ],
   related: {
@@ -213,7 +213,7 @@ export const raffstore: ServiceContent = {
   },
   cta: {
     title: "Wie viele Raffstores sind es?",
-    text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Schreiben Sie uns Anzahl und Stockwerk. Das Angebot ist kostenlos und unverbindlich.",
     photo: "raffstoreBuero",
   },
   updatedAt: "2027-01-02",

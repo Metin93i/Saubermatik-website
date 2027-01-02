@@ -188,7 +188,7 @@ export const kehrwoche: GuideContent = {
         },
         {
           kind: "text",
-          text: "Saubermatik Reinigungsservice sieht sich das Haus an und macht ein schriftliches Angebot. Beides ist kostenlos und unverbindlich.",
+          text: "Saubermatik Reinigungsservice macht Ihnen danach ein schriftliches Angebot. Es ist kostenlos und unverbindlich.",
         },
         {
           kind: "links",
@@ -263,7 +263,7 @@ export const kehrwoche: GuideContent = {
   },
   cta: {
     title: "Möchten Sie die Kehrwoche abgeben?",
-    text: "Schreiben Sie uns, wie viele Etagen und Wohnungen Ihr Haus hat. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+    text: "Schreiben Sie uns, wie viele Etagen und Wohnungen Ihr Haus hat. Das Angebot ist kostenlos und unverbindlich.",
   },
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 };

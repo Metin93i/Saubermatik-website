@@ -63,7 +63,7 @@ export const reinwasser: GuideContent = {
           kind: "text",
           text: [
             "Leitern sind bei der Glasreinigung nur die Ausnahme. Sie dürfen laut BG BAU nur benutzt werden, wenn andere Arbeitsmittel nicht verhältnismäßig sind. Die BG BAU ist die Berufsgenossenschaft für das Bauen und das Reinigen von Gebäuden.",
-            "Die Regeln der gesetzlichen Unfallversicherung nennen Teleskopstangen als Verfahren ohne Absturzgefahr. Wie weit man damit an Ihrem Gebäude kommt, sehen wir bei der Besichtigung.",
+            "Die Regeln der gesetzlichen Unfallversicherung nennen Teleskopstangen als Verfahren ohne Absturzgefahr. Wie weit man damit an Ihrem Gebäude kommt, klären wir vorher, zum Beispiel mit Fotos.",
           ],
         },
       ],
@@ -147,6 +147,6 @@ export const reinwasser: GuideContent = {
       { href: "/leistungen/fassadenreinigung", title: "Fassadenreinigung", line: "Wenn auch die Flächen dazwischen dran sind." },
     ],
   },
-  cta: { title: "Wie hoch sind Ihre Fenster?", text: "Wir sehen uns an, welches Verfahren passt. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasStange" },
-  updatedAt: "2026-12-27",
+  cta: { title: "Wie hoch sind Ihre Fenster?", text: "Schicken Sie uns ein Foto. Wir sagen Ihnen, welches Verfahren passt. Das Angebot ist kostenlos und unverbindlich.", photo: "glasStange" },
+  updatedAt: "2027-01-02",
 };

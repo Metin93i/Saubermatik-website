@@ -75,7 +75,7 @@ export const privat: AudienceContent = {
           kind: "text",
           text: [
             "Schreiben Sie uns kurz, worum es geht. Fotos helfen, zum Beispiel eines vom ganzen Haus und eines aus der Nähe. Bei Raffstores brauchen wir die Anzahl und das Stockwerk, beim Garten ein Foto von Rasen und Hecke.",
-            "Danach sehen wir uns alles vor Ort an. Das ist kostenlos. Sie bekommen ein schriftliches Angebot und entscheiden in Ruhe.",
+            "Fehlt uns etwas, fragen wir nach. Danach bekommen Sie ein schriftliches Angebot. Das ist kostenlos und Sie entscheiden in Ruhe.",
           ],
         },
       ],
@@ -148,6 +148,6 @@ export const privat: AudienceContent = {
       { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten." },
     ],
   },
-  cta: { title: "Was sollen wir für Sie übernehmen?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
+  cta: { title: "Was sollen wir für Sie übernehmen?", text: "Schreiben Sie uns Ort und Aufgabe. Das Angebot ist kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
   updatedAt: "2027-01-02",
 };

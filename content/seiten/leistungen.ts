@@ -20,12 +20,12 @@ export const LEISTUNGEN: PageContent = {
   meta: {
     title: "Gebäudereinigung: Alle Leistungen im Überblick",
     description:
-      "Büro, Praxis, Treppenhaus, Fenster, Fassade, Garten und Hausmeister: zehn Leistungen von einem Betrieb. Besichtigung und Angebot sind kostenlos.",
+      "Büro, Praxis, Treppenhaus, Fenster, Fassade, Garten und Hausmeister: zehn Leistungen von einem Betrieb. Das Angebot ist kostenlos.",
   },
   crumb: "Leistungen",
   h1: "Reinigung innen, außen und rund ums Haus",
   lead:
-    "Saubermatik Reinigungsservice reinigt und betreut Gebäude im Zollernalbkreis, in Rottweil und Umgebung. Sie können eine einzelne Leistung wählen oder mehrere verbinden. Besichtigung und Angebot sind kostenlos.",
+    "Saubermatik Reinigungsservice reinigt und betreut Gebäude im Zollernalbkreis, in Rottweil und Umgebung. Sie können eine einzelne Leistung wählen oder mehrere verbinden. Das Angebot ist kostenlos.",
   bild: { modell: "haus" },
   fotos: ["glasfassade", "raffstoreEinsatz", "gruenpflege"],
   sections: [
@@ -66,8 +66,8 @@ export const LEISTUNGEN: PageContent = {
       answer: "Beschreiben Sie uns kurz, worum es geht. Wir sagen Ihnen, ob wir es übernehmen können.",
     },
     {
-      question: "Was kostet eine Besichtigung?",
-      answer: "Nichts. Besichtigung und Angebot sind kostenlos und unverbindlich.",
+      question: "Was kostet ein Angebot?",
+      answer: "Nichts. Es ist kostenlos und unverbindlich. Fotos und die ungefähre Größe helfen uns dabei.",
     },
   ],
   cta: { title: "Was sollen wir für Sie reinigen?", photo: "glasStange" },

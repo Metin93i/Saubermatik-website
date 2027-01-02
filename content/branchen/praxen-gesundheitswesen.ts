@@ -9,7 +9,7 @@ export const praxen: AudienceContent = {
     title: "Praxisreinigung im Zollernalbkreis und in Tübingen",
     absoluteTitle: true,
     description:
-      "Praxisreinigung nach Ihrem Hygieneplan: Wartezimmer, Behandlungsräume und Sanitär, in der Regel außerhalb der Sprechzeiten. Besichtigung und Angebot kostenlos.",
+      "Praxisreinigung nach Ihrem Hygieneplan: Wartezimmer, Behandlungsräume und Sanitär, in der Regel außerhalb der Sprechzeiten. Angebot kostenlos.",
   },
   crumb: "Praxen und Gesundheitswesen",
   h1: "Praxisreinigung",
@@ -121,7 +121,7 @@ export const praxen: AudienceContent = {
     },
     {
       question: "Was kostet die Praxisreinigung?",
-      answer: "Das hängt von Fläche, Zahl der Räume, Turnus und Ihrem Hygieneplan ab. Nach einer kostenlosen Besichtigung bekommen Sie ein schriftliches Angebot.",
+      answer: "Das hängt von Fläche, Zahl der Räume, Turnus und Ihrem Hygieneplan ab. Nennen Sie uns diese Angaben. Danach bekommen Sie kostenlos ein schriftliches Angebot.",
     },
     {
       question: "Wie lange läuft der Vertrag?",
@@ -133,7 +133,7 @@ export const praxen: AudienceContent = {
     },
     {
       question: "Wer stellt Putzmittel, Geräte, Seife und Papier?",
-      answer: "Das klären wir bei der Besichtigung. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
+      answer: "Das klären wir vor dem Angebot. Im Angebot steht, was enthalten ist und was nach Verbrauch abgerechnet wird.",
     },
   ],
   related: {
@@ -143,6 +143,6 @@ export const praxen: AudienceContent = {
       { href: "/leistungen/grundreinigung", title: "Grundreinigung", line: "Vor der Eröffnung oder nach einem Umbau." },
     ],
   },
-  cta: { title: "Sollen wir uns Ihre Praxis ansehen?", text: "Gern außerhalb der Sprechzeiten. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "glasfassade" },
-  updatedAt: "2027-01-01",
+  cta: { title: "Wie viele Räume hat Ihre Praxis?", text: "Schreiben Sie uns Fläche, Räume und gewünschte Tage. Das Angebot ist kostenlos und unverbindlich.", photo: "glasfassade" },
+  updatedAt: "2027-01-02",
 };

@@ -91,7 +91,7 @@ export const EINSATZGEBIET: PageContent = {
           kind: "links",
           items: [
             { href: "/leistungen/raffstore-lamellenreinigung", title: "Raffstores und Lamellen", line: "Für viele Raffstores an einem Termin lohnt sich die Anfahrt." },
-            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten. Wie wir herankommen, sehen wir bei der Besichtigung." },
+            { href: "/leistungen/fenster-glasreinigung", title: "Fenster und Glas", line: "Auch Glasfronten. Wie wir herankommen, klären wir vorher, zum Beispiel mit Fotos." },
             { href: "/leistungen/fassadenreinigung", title: "Fassaden", line: "Schonend und passend zum Material." },
           ],
         },
@@ -105,7 +105,7 @@ export const EINSATZGEBIET: PageContent = {
     },
     {
       question: "Haben Sie Niederlassungen in den Städten?",
-      answer: "Nein. Unser einziger Standort ist Meßstetten. Zur Besichtigung und zur Arbeit kommen wir zu Ihnen.",
+      answer: "Nein. Unser einziger Standort ist Meßstetten. Zum Reinigen kommen wir zu Ihnen.",
     },
     {
       question: "Warum übernehmen Sie in Stuttgart nur größere Aufträge?",
@@ -120,6 +120,6 @@ export const EINSATZGEBIET: PageContent = {
       { href: "/ueber-uns", title: "Über uns", line: "Ein Betrieb aus Meßstetten." },
     ],
   },
-  cta: { title: "Wo steht Ihr Gebäude?", text: "Schreiben Sie uns Ort und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Wo steht Ihr Gebäude?", text: "Schreiben Sie uns Ort und Aufgabe. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

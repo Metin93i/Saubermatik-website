@@ -8,7 +8,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Was kostet die Gebäudereinigung?",
     answer:
-      "Der Preis einer Gebäudereinigung hängt von Fläche, Häufigkeit und Zustand ab. Wir sehen uns alles kostenlos an. Danach bekommen Sie ein schriftliches, unverbindliches Angebot. Rechenbeispiele mit Marktwerten stehen in den Ratgebern zur [Büroreinigung](/wissen/kosten-bueroreinigung) und zur [Treppenhausreinigung](/wissen/kosten-treppenhausreinigung).",
+      "Der Preis einer Gebäudereinigung hängt von Fläche, Häufigkeit und Zustand ab. Schicken Sie uns Fotos und die ungefähre Größe. Danach bekommen Sie ein schriftliches Angebot. Es ist kostenlos und unverbindlich. Rechenbeispiele mit Marktwerten stehen in den Ratgebern zur [Büroreinigung](/wissen/kosten-bueroreinigung) und zur [Treppenhausreinigung](/wissen/kosten-treppenhausreinigung).",
   },
   {
     question: "Wie schnell bekomme ich eine Antwort?",
@@ -17,7 +17,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   },
   {
     question: "Beauftrage ich die Reinigungsfirma direkt?",
-    answer: "Ja. Saubermatik Reinigungsservice aus Meßstetten sieht sich das Gebäude an, schreibt das Angebot und reinigt. Wir sind kein Vermittlungsportal.",
+    answer: "Ja. Saubermatik Reinigungsservice aus Meßstetten schreibt das Angebot und reinigt auch selbst. Wir sind kein Vermittlungsportal.",
   },
   {
     question: "Wo sind Sie im Einsatz?",
@@ -27,7 +27,7 @@ export const STARTSEITE_FRAGEN: readonly FaqItem[] = [
   {
     question: "Reinigen Sie auch bei Privatleuten?",
     answer:
-      "Ja. Wir putzen Fenster, pflegen Gärten, reinigen Raffstores, machen die Grundreinigung beim Umzug und entrümpeln. Besichtigung und Angebot sind kostenlos.",
+      "Ja. Wir putzen Fenster, pflegen Gärten, reinigen Raffstores, machen die Grundreinigung beim Umzug und entrümpeln. Das Angebot ist kostenlos.",
   },
   {
     question: "Was ist SecureOps?",

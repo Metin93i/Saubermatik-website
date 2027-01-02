@@ -187,6 +187,6 @@ export const raffstoreReinigen: GuideContent = {
       { href: "/wissen/reinigungsangebote-vergleichen", title: "Ratgeber: Angebote vergleichen", line: "Worauf Sie außer dem Preis achten sollten." },
     ],
   },
-  cta: { title: "Zu hoch oder zu viele?", text: "Schreiben Sie uns Anzahl und Stockwerk. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
-  updatedAt: "2027-01-01",
+  cta: { title: "Zu hoch oder zu viele?", text: "Schreiben Sie uns Anzahl und Stockwerk. Das Angebot ist kostenlos und unverbindlich.", photo: "raffstoreEinsatz" },
+  updatedAt: "2027-01-02",
 };

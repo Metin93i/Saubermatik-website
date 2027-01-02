@@ -35,6 +35,8 @@
 - Firmenname ist **„Saubermatik Reinigungsservice“**, nie „Gebäudereinigung“ als Name.
 - In Werbetexten kein Name des Inhabers und kein „Inhaber“. Impressum, Datenschutz und Mail-Signatur behalten den Namen.
 - Keine Aussagen über Ansprechpartner, feste Personen oder „kein Callcenter“ (Stand 01.01.2027).
+- Keine „kostenlose Besichtigung“ versprechen (Kundengewinnung, 02.01.2027). Der Weg ist: Fotos und ungefähre Größe schicken, fehlt etwas, fragen wir nach, dann kommt das kostenlose Angebot.
+- Nicht mit DIN EN 13549 werben. Die Norm darf nur neutral in Ratgebern stehen.
 - Winterdienst nicht bewerben (Wunsch des Inhabers, 01.01.2027). Er hat eine eigene Seite und steht in den Listen am Ende. In Bildern und Beispielen steht stattdessen Grünpflege.
 - Alle Leistungen gleichwertig. Unterhaltsreinigung steht zuerst. Raffstore ist keine Spezialität. Bei Fassade keine große Erfahrung behaupten.
 - Portal-Bilder nur mit erfundenen Daten.
@@ -91,7 +93,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 - Startseite unter dem Film: zuerst echte Fotos als Band, dann die Leistungen als Felder in verschiedenen Größen mit den 3D-Modellen, „Vorher und nachher“, „Privat oder Betrieb“, drei Schritte mit großen Ziffern, ein dunkles Kurzprofil mit Foto, SecureOps, Karte, Fragen. Große Ziffern gibt es nur dort.
 - Jede Seite endet mit dem orangen Abschluss (`Abschluss.tsx`): links die Frage, rechts ein echtes Foto mit schräger Kante wie beim Abzieher. Steht dasselbe Foto schon oben, bekommt der Abschluss ein anderes oder keines.
 - Lange Wörter dürfen in Überschriften nicht umbrechen. Nach einer Änderung an Größe oder Spalte bei 320, 1024 und 1920 Pixeln prüfen, zum Beispiel mit „Treppenhausreinigung“.
-- Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt **„Angebot anfragen“**. Ausnahmen laut Auftrag vom 27.12.2026: Startseite und die Ortsseiten Rottweil, Balingen, Albstadt beginnen mit „Jetzt anrufen“, die Raffstore-Seite hat „Preis für meine Raffstore anfragen“, Hausverwaltungen „Besichtigung vereinbaren“.
+- Knöpfe kommen aus `components/ui/Button.tsx`. `orange` ist die eine Hauptaktion und heißt **„Angebot anfragen“**. Ausnahmen laut Auftrag vom 27.12.2026: Startseite und die Ortsseiten Rottweil, Balingen, Albstadt beginnen mit „Jetzt anrufen“, die Raffstore-Seite hat „Preis für meine Raffstore anfragen“.
 
 ### 3D und Bewegung
 

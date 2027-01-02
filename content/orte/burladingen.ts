@@ -105,7 +105,7 @@ export const burladingen: CityContent = {
     },
     {
       question: "Wie schnell bekomme ich ein Angebot?",
-      answer: "Auf Ihre Anfrage antworten wir in der Regel innerhalb eines Werktags. Das Angebot schreiben wir nach der Besichtigung.",
+      answer: "Auf Ihre Anfrage antworten wir in der Regel innerhalb eines Werktags. Das Angebot schreiben wir, sobald wir alle Angaben haben.",
     },
   ],
   related: {
@@ -115,6 +115,6 @@ export const burladingen: CityContent = {
       { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Ablauf und Kosten der regelmäßigen Reinigung." },
     ],
   },
-  cta: { title: "Worum geht es in Burladingen?", text: "Nennen Sie uns Stadtteil und Aufgabe. Besichtigung und Angebot sind kostenlos und unverbindlich." },
-  updatedAt: "2027-01-01",
+  cta: { title: "Worum geht es in Burladingen?", text: "Nennen Sie uns Stadtteil und Aufgabe. Das Angebot ist kostenlos und unverbindlich." },
+  updatedAt: "2027-01-02",
 };

@@ -43,7 +43,7 @@ const SEITEN: readonly Seite[] = [
       { href: "/zielgruppen/hausverwaltungen", title: "Hausverwaltungen und WEG", line: "Treppenhaus, Hausmeister und Grünpflege" },
       { href: "/leistungen/grundreinigung", title: "Bauendreinigung", line: "Nach Neubau, Umbau oder Renovierung" },
     ],
-    knopf: { href: REQUEST_HREF, title: "Besichtigung vereinbaren" },
+    knopf: { href: REQUEST_HREF, title: "Angebot anfragen" },
     mehr: { href: "/zielgruppen", title: "Für wen wir arbeiten" },
   },
 ];

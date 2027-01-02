@@ -67,7 +67,7 @@ export const winter: ServiceContent = {
         {
           kind: "text",
           text: [
-            "Fragen Sie am besten im Spätsommer oder Herbst an. Nennen Sie uns Adresse und Flächen. Wir sehen uns Wege, Gefälle, Engstellen und den Platz für den Schnee an.",
+            "Fragen Sie am besten im Spätsommer oder Herbst an. Nennen Sie uns Adresse und Flächen. Ein Lageplan oder Fotos zeigen uns Wege, Gefälle, Engstellen und den Platz für den Schnee.",
             "Plan, Kriterien, Zeiten und Vertretung halten wir schriftlich fest. Bei Schnee und Glätte arbeiten wir danach. Auf Wunsch bekommen Sie ein Protokoll als PDF.",
           ],
         },
@@ -110,7 +110,7 @@ export const winter: ServiceContent = {
     {
       question: "Räumen Sie auch an Sonn- und Feiertagen?",
       answer:
-        "Die Räumpflicht gilt auch an diesen Tagen. Der Gehweg muss dann meist etwas später frei sein, je nach Stadt bis 8, 8.30 oder 9 Uhr. Ob und wann wir dann kommen, legen wir in den Einsatzfenstern fest. Sagen Sie uns gleich in der Anfrage, was Sie brauchen.",
+        "Nur wenn wir es vorher schriftlich vereinbaren. Die Räumpflicht gilt auch an diesen Tagen. Der Gehweg muss dann meist etwas später frei sein, je nach Stadt bis 8, 8.30 oder 9 Uhr. Sagen Sie uns gleich in der Anfrage, was Sie brauchen.",
     },
     {
       question: "Was ist, wenn jemand krank wird?",
@@ -118,7 +118,7 @@ export const winter: ServiceContent = {
     },
     {
       question: "Kann ich auch mitten im Winter anfragen?",
-      answer: "Ja. Ob es klappt, hängt von Lage und freier Kapazität ab. Das sagen wir Ihnen gleich.",
+      answer: "Anfragen können Sie jederzeit. Planen sollte man den Winterdienst aber im Sommer oder Herbst davor. Deshalb können wir einen Start mitten im Winter nicht zusagen.",
     },
     {
       question: "Womit wird gestreut?",
@@ -137,6 +137,6 @@ export const winter: ServiceContent = {
       { href: "/leistungen/hausmeisterservice", title: "Hausmeisterservice", line: "Kontrollgänge und kleine Arbeiten am Objekt." },
     ],
   },
-  cta: { title: "Welche Wege müssen frei sein?", text: "Nennen Sie uns Adresse und Flächen. Besichtigung und Angebot sind kostenlos und unverbindlich.", photo: false },
-  updatedAt: "2027-01-01",
+  cta: { title: "Welche Wege müssen frei sein?", text: "Nennen Sie uns Adresse und Flächen. Das Angebot ist kostenlos und unverbindlich.", photo: false },
+  updatedAt: "2027-01-02",
 };
