@@ -106,3 +106,4 @@
 2027-01-02 · design · Kurzprofil der Startseite auf dem Tablet: Text links, Foto rechts
 2027-01-02 · texte · Sätze zu Besichtigung und WhatsApp angepasst, die nicht mehr zum Formular oder zum Ablauf passten
 2027-01-02 · anfrage · Ohne `LEAD_DATA_DIR` nutzt die Website auf dem Server den gesicherten Ordner `/var/lib/saubermatik-web/daten`; vorher hätte dort das Speichern an fehlenden Rechten scheitern können
+2027-01-02 · fotos · Zwei Nahaufnahmen vom Gebäude mit dem roten Sockel herausgenommen (Flechten, Wassertropfen), bis der Kunde zugestimmt hat; die Raffstore-Seite zeigt dort das Video und ein Einsatzfoto

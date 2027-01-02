@@ -11,7 +11,7 @@
 | Technik | Next.js 16.5.3, React 19.2.4, TypeScript 5, Tailwind CSS 4, npm |
 | Schrift | Archivo, selbst gehostet (`app/fonts`) |
 | 3D | 14 Bilder vom eigenen 3D-Modell, mit KI realistisch gemacht und gekennzeichnet (`lib/config/modelle.ts`). Dazu zwei Bilder für den Vergleich „vorher und nachher“. Kein bewegtes 3D im Browser. Auf `/` läuft oben der Film. |
-| Echte Fotos | 8 eigene Fotos und ein Video. Das Gebäude mit dem roten Sockel ist nicht dabei, solange die Zustimmung des Kunden fehlt. Auf `/` direkt nach dem Film, auf passenden Leistungs- und Zielgruppenseiten als Band unter dem Seitenkopf. |
+| Echte Fotos | 6 eigene Fotos und ein Video. Das Gebäude mit dem roten Sockel ist nicht dabei, auch nicht als Nahaufnahme, solange die Zustimmung des Kunden fehlt. Auf `/` direkt nach dem Film, auf passenden Leistungs- und Zielgruppenseiten als Band unter dem Seitenkopf. |
 | E-Mail | Resend 6 |
 | Seiten in der Sitemap | 46 |
 | Fertig gebaut | alle Seiten bis auf `/kontakt/danke` |

@@ -26,8 +26,7 @@ export const raffstore: ServiceContent = {
     {
       id: "einsatz",
       title: "Aus unseren Einsätzen",
-      layout: "breit",
-      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz", "raffstoreFlechten", "raffstoreTropfen"] }],
+      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz"] }],
     },
     {
       id: "ablauf",

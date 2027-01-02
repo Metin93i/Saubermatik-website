@@ -33,8 +33,6 @@ const fotos = [
   { datei: "einsatz-glasfassade-hoehe.jpg" },
   { datei: "einsatz-gruenanlagenpflege.jpg" },
   { datei: "einsatz-raffstore-im-einsatz.jpg" },
-  { datei: "einsatz-raffstore-tropfen.jpg" },
-  { datei: "einsatz-raffstore-flechten.jpg" },
   { datei: "einsatz-glas-stange.jpg" },
   { datei: "einsatz-rasenpflege.jpg", qualitaet: 48 },
 ].map(({ datei, ...rest }) => ({ src: `/images/${datei}`, ...FOTOS, ...rest }));

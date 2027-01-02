@@ -250,29 +250,6 @@
     ],
     "webp": 1024
   },
-  "/images/einsatz-raffstore-tropfen.jpg": {
-    "name": "einsatz-raffstore-tropfen-d21b7345",
-    "width": 1512,
-    "height": 2016,
-    "avif": [
-      480,
-      768,
-      1100,
-      1512
-    ],
-    "webp": 1024
-  },
-  "/images/einsatz-raffstore-flechten.jpg": {
-    "name": "einsatz-raffstore-flechten-031bf731",
-    "width": 864,
-    "height": 1152,
-    "avif": [
-      480,
-      768,
-      864
-    ],
-    "webp": 864
-  },
   "/images/einsatz-glas-stange.jpg": {
     "name": "einsatz-glas-stange-27d77fa3",
     "width": 1600,

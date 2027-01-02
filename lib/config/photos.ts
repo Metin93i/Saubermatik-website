@@ -4,7 +4,8 @@
  *
  * `width` und `height` gelten für das fertige Bild. `fensterfront` ist ein Ausschnitt, siehe `scripts/bilder.mjs`.
  * Ein früheres Foto zur Fensterreinigung mit einer fremden Werbetafel ist gelöscht. Seine alte Adresse leitet um, siehe `lib/seo/redirects.ts`.
- * Das Gebäude mit dem roten Sockel zeigen wir nicht, bis der Kunde zugestimmt hat. `raffstoreFlechten` ist deshalb ein Ausschnitt ohne Gebäude.
+ * Das Gebäude mit dem roten Sockel zeigen wir nicht, bis der Kunde zugestimmt hat.
+ * Auch Nahaufnahmen von dort fehlen deshalb. Sie liegen im Projektordner unter `website/fotos-nicht-oeffentlich`.
  * In `fensterfront` ist das Gesicht im Spiegelbild unkenntlich gemacht.
  */
 export const PHOTOS = {
@@ -35,20 +36,6 @@ export const PHOTOS = {
     height: 2200,
     alt: "Eine Person mit Saubermatik-Pullover reinigt einen Raffstore mit einer Bürste, daneben steht der Wasserfilter.",
     caption: "Raffstore-Reinigung mit Bürste und gefiltertem Wasser.",
-  },
-  raffstoreTropfen: {
-    src: "/images/einsatz-raffstore-tropfen.jpg",
-    width: 1512,
-    height: 2016,
-    alt: "Raffstore-Lamellen und Fenster mit frischen Wassertropfen.",
-    caption: "Raffstore mit Wasser auf Lamellen und Glas.",
-  },
-  raffstoreFlechten: {
-    src: "/images/einsatz-raffstore-flechten.jpg",
-    width: 864,
-    height: 1152,
-    alt: "Gelbe Flechten wachsen an den Seilen eines Raffstores.",
-    caption: "Flechten an den Seilen. So etwas sammelt sich mit der Zeit.",
   },
   glasStange: {
     src: "/images/einsatz-glas-stange.jpg",

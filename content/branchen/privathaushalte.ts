@@ -24,7 +24,7 @@ export const privat: AudienceContent = {
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
     { term: "Angebot", text: "Kostenlos und unverbindlich" },
   ],
-  fotos: ["glasStange", "gruenpflege", "raffstoreTropfen"],
+  fotos: ["glasStange", "gruenpflege"],
   sections: [
     {
       id: "leistungen",
