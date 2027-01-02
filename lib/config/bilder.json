@@ -208,7 +208,7 @@
     "webp": 1280
   },
   "/images/einsatz-fensterreinigung-hero.jpg": {
-    "name": "einsatz-fensterreinigung-hero-278d6d88",
+    "name": "einsatz-fensterreinigung-hero-98c6c9bb",
     "width": 512,
     "height": 800,
     "avif": [
@@ -250,30 +250,6 @@
     ],
     "webp": 1024
   },
-  "/images/einsatz-raffstore-lamellen.jpg": {
-    "name": "einsatz-raffstore-lamellen-82914882",
-    "width": 1600,
-    "height": 2133,
-    "avif": [
-      480,
-      768,
-      1100,
-      1600
-    ],
-    "webp": 1024
-  },
-  "/images/einsatz-raffstore-buero.jpg": {
-    "name": "einsatz-raffstore-buero-b8d5e740",
-    "width": 1600,
-    "height": 2133,
-    "avif": [
-      480,
-      768,
-      1100,
-      1600
-    ],
-    "webp": 1024
-  },
   "/images/einsatz-raffstore-tropfen.jpg": {
     "name": "einsatz-raffstore-tropfen-d21b7345",
     "width": 1512,
@@ -287,16 +263,15 @@
     "webp": 1024
   },
   "/images/einsatz-raffstore-flechten.jpg": {
-    "name": "einsatz-raffstore-flechten-1766bcc4",
-    "width": 1600,
-    "height": 2133,
+    "name": "einsatz-raffstore-flechten-031bf731",
+    "width": 864,
+    "height": 1152,
     "avif": [
       480,
       768,
-      1100,
-      1600
+      864
     ],
-    "webp": 1024
+    "webp": 864
   },
   "/images/einsatz-glas-stange.jpg": {
     "name": "einsatz-glas-stange-27d77fa3",

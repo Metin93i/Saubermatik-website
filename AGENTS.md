@@ -106,7 +106,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 
 ### Bilder
 
-- **Echte Fotos sind immer echt:** nur eigene Aufnahmen mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken, keine mit KI veränderten oder erfundenen Einsatzfotos.
+- **Echte Fotos sind immer echt:** nur eigene Aufnahmen mit sachlicher Bildzeile. Keine Bilder aus Bilddatenbanken, keine mit KI veränderten oder erfundenen Einsatzfotos. Erkennbare Gesichter werden unkenntlich gemacht. Ein Kundengebäude, für das die Zustimmung offen ist, zeigen wir nicht (Gebäude mit dem roten Sockel).
 - Mit KI erstellt sind nur zwei Dinge, beide auf Wunsch des Inhabers und beide mit sichtbarem Hinweis: der Film oben auf der Startseite und die 3D-Modelle. Sie stehen nie als Beleg für einen echten Auftrag. Der Film läuft als Bildfolge (`public/film`), nicht als Video, weil Videos beim Scrollen am iPhone ruckeln.
 - Echte Fotos stehen als Band (`Fotoreihe.tsx`) direkt unter dem Seitenkopf, wenn sie zur Seite passen. Die Zeile „Echte Fotos von unseren Einsätzen“ gehört dazu. Gibt es zu einer Leistung kein passendes Foto, fehlt das Band.
 - Neue oder geänderte Bilder: `node scripts/bilder.mjs` ausführen und die Dateien in `public/bild` mit einchecken. Mehr dazu in `docs/architecture.md`.

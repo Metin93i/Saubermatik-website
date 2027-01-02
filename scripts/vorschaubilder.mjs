@@ -22,7 +22,7 @@ const FOTOS = {
   "foto-glasfassade": { datei: "einsatz-glasfassade-hoehe.jpg", position: "50% 96%" },
   "foto-gruenpflege": { datei: "einsatz-gruenanlagenpflege.jpg", position: "50% 47%" },
   "foto-glasStange": { datei: "einsatz-glas-stange.jpg", position: "50% 40%" },
-  "foto-raffstoreBuero": { datei: "einsatz-raffstore-buero.jpg", position: "50% 50%" },
+  "foto-raffstoreEinsatz": { datei: "einsatz-raffstore-im-einsatz.jpg", position: "50% 30%" },
 };
 
 /** Hier säße die Person sonst am Bildrand. */

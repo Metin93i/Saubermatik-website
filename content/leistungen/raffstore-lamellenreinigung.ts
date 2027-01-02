@@ -27,7 +27,7 @@ export const raffstore: ServiceContent = {
       id: "einsatz",
       title: "Aus unseren Einsätzen",
       layout: "breit",
-      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz", "raffstoreFlechten", "raffstoreLamellen"] }],
+      blocks: [{ kind: "galerie", film: true, photos: ["raffstoreEinsatz", "raffstoreFlechten", "raffstoreTropfen"] }],
     },
     {
       id: "ablauf",
@@ -214,7 +214,7 @@ export const raffstore: ServiceContent = {
   cta: {
     title: "Wie viele Raffstores sind es?",
     text: "Schreiben Sie uns Anzahl und Stockwerk. Das Angebot ist kostenlos und unverbindlich.",
-    photo: "raffstoreBuero",
+    photo: "glasStange",
   },
   updatedAt: "2027-01-02",
 };

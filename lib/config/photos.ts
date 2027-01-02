@@ -5,6 +5,8 @@
  * `width` und `height` gelten für das fertige Bild. `fensterfront` ist ein Ausschnitt, siehe `scripts/bilder.mjs`.
  * `einsatz-fensterreinigung-reinwasser.jpg` nicht verwenden: Dort ist eine fremde Werbetafel lesbar.
  * Die alte Adresse des Fotos leitet deshalb um, siehe `lib/seo/redirects.ts`.
+ * Das Gebäude mit dem roten Sockel zeigen wir nicht, bis der Kunde zugestimmt hat. `raffstoreFlechten` ist deshalb ein Ausschnitt ohne Gebäude.
+ * In `fensterfront` ist das Gesicht im Spiegelbild unkenntlich gemacht.
  */
 export const PHOTOS = {
   glasfassade: {
@@ -35,20 +37,6 @@ export const PHOTOS = {
     alt: "Eine Person mit Saubermatik-Pullover reinigt einen Raffstore mit einer Bürste, daneben steht der Wasserfilter.",
     caption: "Raffstore-Reinigung mit Bürste und gefiltertem Wasser.",
   },
-  raffstoreLamellen: {
-    src: "/images/einsatz-raffstore-lamellen.jpg",
-    width: 1600,
-    height: 2133,
-    alt: "Nahaufnahme von grauen Raffstore-Lamellen an einer roten Fassade, mit Wassertropfen.",
-    caption: "Lamellen aus der Nähe.",
-  },
-  raffstoreBuero: {
-    src: "/images/einsatz-raffstore-buero.jpg",
-    width: 1600,
-    height: 2133,
-    alt: "Lange Raffstore-Front an einem Gebäude mit rotem Sockel.",
-    caption: "Raffstore-Front an einem Gebäude.",
-  },
   raffstoreTropfen: {
     src: "/images/einsatz-raffstore-tropfen.jpg",
     width: 1512,
@@ -58,8 +46,8 @@ export const PHOTOS = {
   },
   raffstoreFlechten: {
     src: "/images/einsatz-raffstore-flechten.jpg",
-    width: 1600,
-    height: 2133,
+    width: 864,
+    height: 1152,
     alt: "Gelbe Flechten wachsen an den Seilen eines Raffstores.",
     caption: "Flechten an den Seilen. So etwas sammelt sich mit der Zeit.",
   },
