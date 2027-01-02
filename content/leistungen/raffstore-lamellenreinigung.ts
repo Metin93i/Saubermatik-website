@@ -163,7 +163,7 @@ export const raffstore: ServiceContent = {
     },
     {
       question: "Haben Sie Erfahrung mit Raffstores?",
-      answer: "Ja. Dieses Verfahren haben wir bereits bei mehreren Objekten eingesetzt.",
+      answer: "Ja. Wir haben Raffstores schon an mehreren Objekten mit weichen Bürsten und reinem Wasser gereinigt.",
     },
     {
       question: "Müssen die Raffstores abgebaut werden?",

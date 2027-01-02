@@ -4,7 +4,7 @@ import { Bild } from "@/components/ui/Bild";
 import { Button } from "@/components/ui/Button";
 import { Bewertungszeile, Direktwege } from "@/components/ui/Direkt";
 import { Gebietskarte } from "@/components/ui/Gebietskarte";
-import { Hinweis3D } from "@/components/ui/Hinweis3D";
+import { Hinweis3D, HinweisFoto } from "@/components/ui/Hinweis3D";
 import { Satz } from "@/components/ui/Satz";
 import { Seitenpfad } from "@/components/ui/Seitenpfad";
 import type { Angabe, Bild as BildAngabe } from "@/content/types";
@@ -29,6 +29,7 @@ function Fenster({ bild }: { bild: BildAngabe }) {
     return (
       <div className="skopf__bild">
         <Bild src={p.src} alt={p.alt} sizes={SIZES} vorrang className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: bild.position }} />
+        <HinweisFoto />
       </div>
     );
   }

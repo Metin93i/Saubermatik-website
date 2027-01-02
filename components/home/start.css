@@ -31,6 +31,34 @@
   height: 100lvh;
 }
 
+/*
+ * Der Platz für den Film ist da, bevor das Skript startet. Sonst stimmt nach der Zurück-Taste die Stelle auf der Seite nicht.
+ * Kommt das Skript nach zehn Sekunden nicht an, geht die Seite gleich unter dem Standbild weiter.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .fahrt:not([data-standbild]) {
+    height: 640vh;
+    height: 640lvh;
+  }
+
+  .fahrt:not([data-standbild]) .fahrt__buehne {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  .fahrt:not([data-lauf], [data-standbild]) {
+    animation: film-fehlt 0s 10s forwards;
+  }
+}
+
+@keyframes film-fehlt {
+  to {
+    height: auto;
+  }
+}
+
 /* Schrift und Knöpfe bleiben im Teil, der auch mit Adressleiste zu sehen ist. */
 .fahrt__rahmen {
   position: absolute;
@@ -311,7 +339,7 @@
   }
 
   .fahrt__ziele a {
-    padding-inline: 0.75rem;
+    padding-inline: 0.625rem;
     font-size: 0.875rem;
   }
 }

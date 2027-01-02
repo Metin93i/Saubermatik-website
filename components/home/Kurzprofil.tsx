@@ -43,7 +43,7 @@ export function Kurzprofil() {
           </dl>
         </div>
         <figure>
-          <Bild src={foto.src} alt={foto.alt} sizes="(min-width: 64rem) 26rem, (min-width: 40rem) 24rem, 100vw" />
+          <Bild src={foto.src} alt={foto.alt} sizes="(min-width: 64rem) 26rem, (min-width: 40rem) 40vw, 100vw" />
           <figcaption>Echtes Foto: {foto.caption}</figcaption>
         </figure>
       </div>

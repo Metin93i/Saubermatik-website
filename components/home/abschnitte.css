@@ -182,27 +182,11 @@
 }
 
 @media (min-width: 40rem) {
-  .profil dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .profil figure {
-    max-width: 24rem;
-  }
-}
-
-@media (min-width: 64rem) {
   .profil__raster {
     display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 1.5rem clamp(2.5rem, 6vw, 7rem);
     align-items: center;
-  }
-
-  .profil dl {
-    gap: 2rem;
-    margin-top: 3rem;
-    padding-top: 2rem;
   }
 
   .profil figure {
@@ -211,5 +195,25 @@
 
   .profil img {
     aspect-ratio: 512 / 800;
+  }
+}
+
+/* Die Spalte ist hier schmal. „Reinigungsfirma“ muss ohne Umbruch hineinpassen. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .profil h2 {
+    font-size: clamp(2.5rem, 5vw, 3.125rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .profil__raster {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+
+  .profil dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
   }
 }

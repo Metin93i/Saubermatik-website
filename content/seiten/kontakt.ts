@@ -15,7 +15,7 @@ export const KONTAKT = {
 } as const;
 
 export const NACH_DER_ANFRAGE: readonly Schritt[] = [
-  { title: "Wir melden uns", text: "In der Regel innerhalb eines Werktags. So, wie Sie es im Formular gewählt haben." },
+  { title: "Wir melden uns", text: "In der Regel innerhalb eines Werktags, am Telefon oder per E-Mail." },
   { title: "Wir klären die Einzelheiten", text: "Am Telefon oder schriftlich: Was soll gemacht werden, wie oft und wann? Fotos helfen dabei." },
   { title: "Sie bekommen ein Angebot", text: "Schriftlich und unverbindlich. Darin steht genau, was enthalten ist. Dann entscheiden Sie." },
 ];

@@ -8,6 +8,9 @@ type Props = {
   labelledBy?: string;
 };
 
+/** Welcher Ausschnitt im Band zu sehen ist. Ohne Eintrag die Mitte. Bei der Glasfassade sollen Person und Bürste zu sehen sein. */
+const AUSSCHNITT: Partial<Record<PhotoId, string>> = { glasfassade: "50% 70%" };
+
 const format = (id: PhotoId) => PHOTOS[id].width / PHOTOS[id].height;
 
 /** Echte Fotos von Einsätzen als Band. Alle sind sofort zu sehen, niemand muss wischen. */
@@ -24,7 +27,7 @@ export function Fotoreihe({ photos, labelledBy }: Props) {
           <li key={id} style={{ flexGrow: format(id) }}>
             <figure>
               <div className="fotoreihe__bild wisch">
-                <Bild src={p.src} alt={p.alt} sizes={`(min-width: 40rem) ${zeile}, ${i % 3 === 0 && photos.length > 2 ? 100 : 50}vw`} />
+                <Bild src={p.src} alt={p.alt} sizes={`(min-width: 40rem) ${zeile}, ${i % 3 === 0 && photos.length > 2 ? 100 : 50}vw`} style={{ objectPosition: AUSSCHNITT[id] }} />
               </div>
               <figcaption>{p.caption}</figcaption>
             </figure>

@@ -204,6 +204,8 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
  */
 export function Startfilm({ children }: { children: ReactNode }) {
   const [lauf, setLauf] = useState(false);
+  /** Datensparen ist an oder der Browser ist zu alt. Dann bleibt es beim Standbild. */
+  const [standbild, setStandbild] = useState(false);
   const [hoch, setHoch] = useState(false);
   const [kapitel, setKapitel] = useState(0);
   const [fertig, setFertig] = useState(false);
@@ -217,7 +219,9 @@ export function Startfilm({ children }: { children: ReactNode }) {
     const hochkant = window.matchMedia("(orientation: portrait)");
     const sparen = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     const lesen = () => {
-      setLauf(!ruhig.matches && !sparen && typeof createImageBitmap === "function");
+      const geht = !sparen && typeof createImageBitmap === "function";
+      setLauf(geht && !ruhig.matches);
+      setStandbild(!geht);
       setHoch(hochkant.matches);
     };
     lesen();
@@ -265,8 +269,8 @@ export function Startfilm({ children }: { children: ReactNode }) {
     const el = abschnitt.current;
     if (!el || !buehne.current) return;
     const weg = el.offsetHeight - buehne.current.offsetHeight;
-    // Ein Stück ins Kapitel hinein, damit man sieht, worum es geht.
-    const t = i === 0 ? 0 : i + 0.4;
+    // Ein Stück ins Kapitel hinein, damit man sieht, worum es geht. Im letzten kommt der Rasenmäher erst gegen Ende ganz ins Bild.
+    const t = i === 0 ? 0 : i === KAPITEL.length - 1 ? i + 0.85 : i + 0.4;
     window.scrollTo({ top: el.offsetTop + (t / KAPITEL.length) * weg, behavior: "smooth" });
   }
 
@@ -275,6 +279,7 @@ export function Startfilm({ children }: { children: ReactNode }) {
       ref={abschnitt}
       className="fahrt"
       data-lauf={lauf || undefined}
+      data-standbild={standbild || undefined}
       data-fertig={(lauf && fertig) || undefined}
       aria-labelledby="start-titel"
     >

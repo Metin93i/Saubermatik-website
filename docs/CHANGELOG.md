@@ -101,3 +101,8 @@
 2027-01-02 · startfilm · Neuer Film aus eigener 3D-Vorlage und KI, echt wirkend: Hochdruckreiniger, Flug durch das Glas, Abzieher, Halle mit Scheuersaugmaschine, Garten, Schwenk zurück und Aufsitzmäher; 337 Bilder je Format, im Stand immer ein ganzes Bild, hellerer Verlauf unter dem Text
 2027-01-02 · startfilm · „Film überspringen“ und die Leiste mit den Kapiteln haben ihren Platz von Anfang an, am Handy springt nichts mehr
 2027-01-02 · startfilm · Die Bilder des Films laden nur, solange er zu sehen ist; wer ihn überspringt, bekommt sofort die Bilder der Seite
+2027-01-02 · startfilm · Der Platz für den Film ist schon vor dem Skript da: Zurück-Taste und Sprungziele stimmen jetzt auch in Firefox und WebKit; kommt das Skript nicht an, geht die Seite nach zehn Sekunden unter dem Standbild weiter; das Kapitel „Grünpflege“ hält beim Rasenmäher
+2027-01-02 · fotos · Große Fotos auf Orts- und Ratgeberseiten tragen „Echtes Foto von unserem Einsatz“; bei der Glasfassade sind Person und Bürste im Bild; das Foto mit der fremden Werbetafel ist gelöscht
+2027-01-02 · design · Kurzprofil der Startseite auf dem Tablet: Text links, Foto rechts
+2027-01-02 · texte · Sätze zu Besichtigung und WhatsApp angepasst, die nicht mehr zum Formular oder zum Ablauf passten
+2027-01-02 · anfrage · Ohne `LEAD_DATA_DIR` nutzt die Website auf dem Server den gesicherten Ordner `/var/lib/saubermatik-web/daten`; vorher hätte dort das Speichern an fehlenden Rechten scheitern können

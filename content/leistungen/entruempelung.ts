@@ -92,7 +92,7 @@ export const entruempelung: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Der Preis einer Entrümpelung hängt von der Menge, den Stoffen und dem Weg nach draußen ab. Schicken Sie uns Fotos von jedem Raum, auch von offenen Schränken. Ein kurzes Video geht auch.",
+          text: "Der Preis einer Entrümpelung hängt von der Menge, den Stoffen und dem Weg nach draußen ab. Schicken Sie uns Fotos von jedem Raum, auch von offenen Schränken. Ein kurzes Video können Sie uns per WhatsApp schicken.",
         },
         {
           kind: "tabelle",

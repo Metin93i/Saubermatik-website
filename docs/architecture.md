@@ -76,7 +76,7 @@ flowchart LR
 
 - **Eine Schnittstelle für alles:** `app/api/lead/route.ts`. Das Feld `art` unterscheidet `anfrage`, `rueckruf` und `bewerbung`.
 - **Erst speichern, dann verschicken.** Fällt der Mailversand aus, geht keine Anfrage verloren. Lehnt der Mail-Dienst eine Nachricht ab, geht sie noch einmal ohne Antwortadresse und dann ohne Anhänge hinaus. Eine vertippte Adresse oder ein kaputtes Foto hält so keine Anfrage auf.
-- **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet`, `defekt` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
+- **Ablage:** Ordner aus `LEAD_DATA_DIR`, sonst `/var/lib/saubermatik-web/daten` auf dem Server, sonst `~/saubermatik-daten`. Unterordner `versand`, `offen`, `gesendet`, `defekt` und `dateien`. Löschung nach 180 Tagen (`AUFBEWAHRUNG_TAGE` in `lib/anfrage/felder.ts`). Die Zahl steht auch in der Datenschutzerklärung.
 - **Fragen passen zur Leistung:** Schritt 2 zeigt nur, was zur Auswahl gehört. Beispiel: Beim Winterdienst fragt das Formular nach den Flächen draußen und nicht nach der Häufigkeit. Die Zuordnung steht oben in `Anfrageformular.tsx` (`FUER`).
 - **Vorauswahl:** Wer von einer Seite zu einer Leistung, Branche oder einem Ort kommt, findet das im Formular schon ausgewählt (`anfrageLink` in `lib/config/navigation.ts`). Jede Adresse trägt ihre Vorauswahl nur einmal ein. Was jemand selbst wählt, einträgt oder abwählt, bleibt.
 - **Herkunft:** Die Mail an das Büro nennt die Seite, von der aus jemand das Formular geöffnet hat (`herkunft.ts`). Rechtstexte zählen nicht mit.
@@ -116,7 +116,7 @@ Der Bilddienst von Next.js ist aus. In Version 16.2.6 blieb ein Bild für alle B
 |--------|-------|------|
 | `public/3d` | Originale der 3D-Modelle, siehe unten. | Von Hand |
 | `public/video` | Kurze stumme Videos von Einsätzen, ohne Ton und ohne Standortdaten. Gezeigt mit `components/ui/Film.tsx`. | Von Hand mit ffmpeg |
-| `public/film/v2` | Startfilm als Bildfolge: 337 Bilder quer (1600 × 900) und 337 hoch (810 × 1728), vier gleich lange Kapitel mit je 84 Bildern. `components/home/Startfilm.tsx` malt sie beim Scrollen auf eine Leinwand. Neue Bilder kommen in einen neuen Ordner (`v3`), weil Browser die alten ein Jahr behalten. | Eigene 3D-Vorlage aus Blender, daraus ein KI-Film (Seedance), Schnitt mit Python. Quellen und Anleitung im Projektordner unter `website/film/neu/quelle/v2` |
+| `public/film/v2` | Startfilm als Bildfolge: 337 Bilder quer (1600 × 900) und 337 hoch (810 × 1728), vier gleich lange Kapitel mit je 84 Bildern. `components/home/Startfilm.tsx` malt sie beim Scrollen auf eine Leinwand. Die Höhe der Strecke steht in `start.css` und gilt schon vor dem Start des Skripts, sonst stimmt die Zurück-Taste nicht. Neue Bilder kommen in einen neuen Ordner (`v3`), weil Browser die alten ein Jahr behalten. | Eigene 3D-Vorlage aus Blender, daraus ein KI-Film (Seedance), Schnitt mit Python. Quellen und Anleitung im Projektordner unter `website/film/neu/quelle/v2` |
 | `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). Mit `schnitt` zeigt die Seite nur einen Teil eines Fotos. Das Original bleibt, wie es ist. | Nach jeder Änderung an `public/3d` oder an einem Foto |
 | `scripts/vorschaubilder.mjs` | Baut die Vorschaubilder für geteilte Links (`public/og`). Braucht Playwright. | Nach einer Änderung an Motiven oder Logo |
 
@@ -131,7 +131,7 @@ Das wichtigste Bild einer Seite lädt mit Vorrang (`vorrang` in `Bild.tsx`). Das
 - Neues Modell: Bild als WebP nach `public/3d` legen, in `modelle.ts` eintragen, dann `bilder.mjs` und `vorschaubilder.mjs` ausführen. `blick` hält die Person in schmalen Ausschnitten im Bild. `nah` ist die Nahaufnahme für die kleinen Felder der Startseite. Auf Tablet und Rechner rückt der Blick höchstens 1,45-fach heran, damit das Gebäude zu erkennen bleibt.
 - Erstellt am 02.01.2027 mit Higgsfield, Modell `nano_banana_3`, 2k, 3 zu 2. Texte, Vorlagen und Originale liegen im Projektordner unter `website/bilder-leistungen/nach-vorlage`. Für Außenansichten bekommt die KI die Vorlage und das fertige Bild `haus` für die Materialien. Für Innenansichten bekommt sie nur die Vorlage, sonst übernimmt sie den falschen Blickwinkel. Automarken sind von Hand entfernt.
 - `vorher` und `nachher` gehören nur zum Vergleich (`Vergleich.tsx`). Sie sind aus dem Bild `grund` entstanden und liegen genau übereinander.
-- `Hinweis3D.tsx` schreibt „3D-Modell, mit KI erstellt“ an jedes große Modell. Bei den kleinen Feldern auf der Startseite steht derselbe Hinweis im Satz darüber.
+- `Hinweis3D.tsx` schreibt „3D-Modell, mit KI erstellt“ an jedes große Modell. Bei den kleinen Feldern auf der Startseite steht derselbe Hinweis im Satz darüber. `HinweisFoto` in derselben Datei sagt an großen Fotos, dass sie echt sind.
 
 ## Orange beim Scrollen
 

@@ -694,8 +694,8 @@
   }
 }
 
-/* Steht an jedem 3D-Modell, das groß zu sehen ist. Gehört zu Hinweis3D.tsx. */
-.hinweis3d {
+/* Sagt an großen Bildern, ob es ein 3D-Modell oder ein echtes Foto ist. Gehört zu Hinweis3D.tsx. */
+.bildhinweis {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -704,4 +704,9 @@
   background: var(--color-modell);
   color: var(--color-tinte);
   font-size: 0.8125rem;
+}
+
+.bildhinweis--foto {
+  right: auto;
+  left: 0;
 }

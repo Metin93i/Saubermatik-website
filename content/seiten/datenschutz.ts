@@ -148,7 +148,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
       {
         kind: "text",
         text: [
-          "Sie können uns auch über WhatsApp schreiben. Das ist freiwillig. Auf unserer Website steht nur ein Link. Daten gehen erst an WhatsApp, wenn Sie ihn öffnen. Wählen Sie im Formular WhatsApp als Antwortweg, schreiben wir Ihnen dort unter Ihrer Nummer.",
+          "Sie können uns auch über WhatsApp schreiben. Das ist freiwillig. Auf unserer Website steht nur ein Link. Daten gehen erst an WhatsApp, wenn Sie ihn öffnen.",
           "WhatsApp gehört zu Meta. Anbieter in der EU ist die WhatsApp Ireland Limited. Daten können auch außerhalb der EU verarbeitet werden, zum Beispiel in den USA. Dort gelten die Datenschutzregeln von WhatsApp.",
           "Wir verwenden Ihre Nummer, Ihren Namen und Ihre Nachricht, um Ihnen zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO). Telefon, E-Mail und Formular stehen Ihnen genauso offen.",
         ],
@@ -223,7 +223,7 @@ export const DATENSCHUTZ_ABSCHNITTE: readonly Abschnitt[] = [
           { term: "Resend", text: "Versand der E-Mails, Verarbeitung auch in den USA" },
           // TODO Inhaber: Bei welchem Anbieter liegt das Postfach? Dann hier den Namen nennen.
           { term: "Anbieter unseres Postfachs", text: "Dort kommen Ihre Anfragen und E-Mails an" },
-          { term: "WhatsApp", text: "Nur wenn Sie uns dort schreiben oder im Formular WhatsApp wählen" },
+          { term: "WhatsApp", text: "Nur wenn Sie uns dort schreiben" },
         ],
       },
       { kind: "text", text: "Sonst geben wir Ihre Daten nur weiter, wenn Sie einwilligen, wenn es für Ihren Auftrag nötig ist oder wenn ein Gesetz es verlangt. Wir verkaufen keine Daten." },

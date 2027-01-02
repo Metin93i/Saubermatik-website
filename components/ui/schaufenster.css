@@ -8,7 +8,7 @@
   border-radius: var(--radius-feld);
 }
 
-.schaufenster .hinweis3d {
+.schaufenster .bildhinweis {
   z-index: 2;
 }
 

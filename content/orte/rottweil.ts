@@ -15,7 +15,7 @@ export const rottweil: CityContent = {
   h1: "Gebäudereinigung in Rottweil",
   lead:
     "Saubermatik Reinigungsservice ist eine Reinigungsfirma aus Meßstetten. In Rottweil übernehmen wir die Gebäudereinigung für Büros, Praxen und Hausverwaltungen. Fenster, Raffstore und Garten übernehmen wir auch für Privatleute.",
-  bild: { photo: "glasfassade" },
+  bild: { photo: "glasfassade", position: "50% 100%" },
   direkt: true,
   sections: [
     {

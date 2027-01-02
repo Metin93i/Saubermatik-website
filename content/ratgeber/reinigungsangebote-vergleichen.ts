@@ -118,7 +118,7 @@ export const angeboteVergleichen: GuideContent = {
         {
           kind: "liste",
           items: [
-            "Niemand wollte die Räume vorher sehen.",
+            "Niemand hat nach Fotos, Maßen oder einem Blick in die Räume gefragt.",
             "Es gibt einen Monatspreis, aber keine Liste der Arbeiten.",
             "Die eingeplante Zeit passt nicht zur Fläche.",
             "Was extra kostet, steht nicht dabei.",
@@ -200,7 +200,7 @@ export const angeboteVergleichen: GuideContent = {
     },
     {
       question: "Wie viele Angebote sollte ich einholen?",
-      answer: "Für kleinere Objekte reichen meist zwei bis drei. Wichtiger als die Zahl ist, dass alle dieselbe Raumliste bekommen und die Räume gesehen haben.",
+      answer: "Für kleinere Objekte reichen meist zwei bis drei. Wichtiger als die Zahl ist, dass alle dieselbe Raumliste bekommen und die Räume kennen, vor Ort oder durch Fotos.",
     },
     {
       question: "Wie prüft man später die Qualität?",

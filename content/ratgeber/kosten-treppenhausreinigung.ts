@@ -159,7 +159,7 @@ export const kostenTreppenhaus: GuideContent = {
         },
         {
           kind: "text",
-          text: "Unser eigener Preis steht hier nicht, weil jedes Haus anders ist. Saubermatik Reinigungsservice sieht es sich an und macht dann ein schriftliches Angebot. Beides ist kostenlos und unverbindlich.",
+          text: "Unser eigener Preis steht hier nicht, weil jedes Haus anders ist. Schicken Sie Saubermatik Reinigungsservice diese Angaben und ein paar Fotos. Fehlt etwas, fragen wir nach. Danach bekommen Sie ein schriftliches Angebot. Es ist kostenlos und unverbindlich.",
         },
         {
           kind: "links",

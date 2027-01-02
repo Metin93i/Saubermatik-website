@@ -3,6 +3,7 @@ import { Bild } from "@/components/ui/Bild";
 import { Fakten } from "@/components/ui/Fakten";
 import { Foto } from "@/components/ui/Foto";
 import { Galerie } from "@/components/ui/Galerie";
+import { HinweisFoto } from "@/components/ui/Hinweis3D";
 import { Satz } from "@/components/ui/Satz";
 import { Schritte } from "@/components/ui/Schritte";
 import { Tabelle } from "@/components/ui/Tabelle";
@@ -66,6 +67,7 @@ function Baustein({ block, breit }: { block: Block; breit: boolean }) {
           {block.photo ? (
             <div className="bereiche__foto">
               <Bild src={PHOTOS[block.photo].src} alt={PHOTOS[block.photo].alt} sizes="(min-width: 64rem) 34rem, 100vw" style={{ objectPosition: block.position }} />
+              <HinweisFoto />
             </div>
           ) : null}
           <ul className="bereiche__liste linie-oben">

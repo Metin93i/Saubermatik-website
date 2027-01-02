@@ -98,7 +98,7 @@ Alle Werte stehen in `app/globals.css` im Block `@theme`. Die Farben von Tailwin
 ### 3D und Bewegung
 
 - **3D-Modelle** sind fertige Bilder, alle am selben Gebäude: weißer Putz, dunkle Rahmen, gläserner Treppenturm, warmes Licht, hellgrauer Grund. Vorlage ist das eigene 3D-Modell. Eine KI hat nur Material und Licht ergänzt. In jedem Bild arbeitet höchstens eine Person in oranger Arbeitskleidung, klein im Bild und nicht erkennbar. Orange ist die Stelle, um die es geht, zum Beispiel die Treppe, die Lamellen oder die Fassade. Keine Schrift, keine Logos, keine Automarken.
-- Jedes große Modell trägt den Hinweis „3D-Modell, mit KI erstellt“ (`Hinweis3D.tsx`). Formulare bekommen kein Modell.
+- Jedes große Modell trägt den Hinweis „3D-Modell, mit KI erstellt“ (`Hinweis3D.tsx`). Große Fotos ohne Bildzeile tragen „Echtes Foto von unserem Einsatz“ (`HinweisFoto`, gleiche Datei). Formulare bekommen kein Modell.
 - **Orange beim Scrollen** (Wunsch des Inhabers, 02.01.2027): Die Fläche zieht sich schräg von links nach rechts auf und beim Hochscrollen zurück. Erlaubt am Seitenende, hinter Schritten, in den Feldern der Leistungen und im Vergleich „vorher und nachher“. Höchstens zwei große orange Flächen je Seite. Details in `docs/architecture.md`.
 - **Bewegt** ist sonst nur der Film oben auf der Startseite und das kurze Video auf der Raffstore-Seite.
 - Bewegung läuft über CSS, ohne Animationsbibliothek. Alles ist auch ohne Animation sichtbar und nur innerhalb von `prefers-reduced-motion: no-preference` bewegt.
