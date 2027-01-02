@@ -8,7 +8,7 @@ export const unterhalt: ServiceContent = {
   meta: {
     title: "Unterhaltsreinigung im Zollernalbkreis",
     description:
-      "Unterhaltsreinigung für Büro, Praxis und Gewerbe: fester Plan, feste Zeiten und vier Tuchfarben für vier Bereiche. Angebot kostenlos.",
+      "Unterhaltsreinigung für Büro, Praxis und Gewerbe: fester Plan, feste Zeiten und getrennte Tücher für WC und Küche. Angebot kostenlos.",
   },
   crumb: "Unterhaltsreinigung",
   h1: "Unterhaltsreinigung",
@@ -49,26 +49,6 @@ export const unterhalt: ServiceContent = {
       ],
     },
     {
-      id: "farben",
-      title: "Vier Farben, damit nichts verschleppt wird",
-      layout: "breit",
-      blocks: [
-        {
-          kind: "text",
-          text: "Ein Tuch aus dem WC darf nie in die Küche. Deshalb hat jeder Bereich seine eigene Tuchfarbe. Das ist einfach zu merken und Sie können es jederzeit selbst prüfen.",
-        },
-        {
-          kind: "tuecher",
-          items: [
-            { farbe: "rot", title: "Rot", text: "WC und Sanitär" },
-            { farbe: "gelb", title: "Gelb", text: "Waschbecken" },
-            { farbe: "blau", title: "Blau", text: "Möbel und Flächen" },
-            { farbe: "gruen", title: "Grün", text: "Teeküche und Pausenraum" },
-          ],
-        },
-      ],
-    },
-    {
       id: "ablauf",
       title: "Von der Anfrage bis zum Alltag",
       blocks: [
@@ -85,6 +65,10 @@ export const unterhalt: ServiceContent = {
       id: "mittel",
       title: "Womit reinigen wir?",
       blocks: [
+        {
+          kind: "text",
+          text: "Ein Tuch aus dem WC darf nie in die Küche. Deshalb nehmen wir für beide Bereiche getrennte Tücher. So wird nichts verschleppt.",
+        },
         {
           kind: "text",
           text: "Wir stimmen die Mittel auf Ihre Böden und Flächen ab. Wo eine Desinfektion nötig ist, legen wir Flächen und Mittel vorher mit Ihnen fest.",

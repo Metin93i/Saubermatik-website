@@ -58,21 +58,12 @@ export const praxen: AudienceContent = {
       ],
     },
     {
-      id: "farben",
+      id: "tuecher",
       title: "Getrennte Tücher für getrennte Bereiche",
       blocks: [
         {
           kind: "text",
-          text: "Damit nichts verschleppt wird, hat jeder Bereich seine eigene Tuchfarbe. Was in Behandlungsräumen zusätzlich gilt, richtet sich nach Ihrem Hygieneplan.",
-        },
-        {
-          kind: "tuecher",
-          items: [
-            { farbe: "rot", title: "Rot", text: "WC und Sanitär" },
-            { farbe: "gelb", title: "Gelb", text: "Waschbecken" },
-            { farbe: "blau", title: "Blau", text: "Möbel und Flächen" },
-            { farbe: "gruen", title: "Grün", text: "Küche und Pausenraum" },
-          ],
+          text: "Für WC und Küche nehmen wir getrennte Tücher. So wird nichts verschleppt. Was in Behandlungsräumen zusätzlich gilt, richtet sich nach Ihrem Hygieneplan.",
         },
       ],
     },

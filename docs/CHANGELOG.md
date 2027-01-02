@@ -97,3 +97,4 @@
 2027-01-02 · texte · „Kostenlose Besichtigung“ überall durch „Fotos und ungefähre Größe schicken, Angebot kostenlos“ ersetzt, auch in Formular, Mails, llms.txt und Beschreibungen (Bitte der Kundengewinnung)
 2027-01-02 · texte · Werbung mit DIN EN 13549 entfernt, Winterdienst ohne Zusage für einen Start mitten im Winter, Steuersatz genauer, Meßstetten heißt jetzt „Gebäudereinigung in Meßstetten“
 2027-01-02 · fotos · Gesicht im Spiegelbild unkenntlich, Kundengebäude mit rotem Sockel nicht mehr zu sehen, Flechten als Ausschnitt; alte Bildadressen leiten um
+2027-01-02 · texte · Tuchfarben und „thermisch“ bei Wildkraut herausgenommen, bis der Inhaber beides bestätigt; der Baustein „tuecher“ bleibt im Code

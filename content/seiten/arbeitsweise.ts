@@ -65,24 +65,11 @@ export const ARBEITSWEISE: PageContent = {
     },
     {
       id: "hygiene",
-      title: "Vier Farben für vier Bereiche",
+      title: "Getrennte Tücher für WC und Küche",
       blocks: [
         {
           kind: "text",
-          text: "Damit nichts verschleppt wird, hat jeder Bereich seine eigene Tuchfarbe.",
-        },
-        {
-          kind: "tuecher",
-          items: [
-            { farbe: "rot", title: "Rot", text: "WC und Sanitär" },
-            { farbe: "gelb", title: "Gelb", text: "Waschbecken" },
-            { farbe: "blau", title: "Blau", text: "Möbel und Flächen" },
-            { farbe: "gruen", title: "Grün", text: "Küche und Pausenraum" },
-          ],
-        },
-        {
-          kind: "text",
-          text: "Reinigungs- und Desinfektionsmittel stimmen wir auf Ihre Flächen ab.",
+          text: "Für WC und Küche nehmen wir getrennte Tücher. So wird nichts verschleppt. Reinigungs- und Desinfektionsmittel stimmen wir auf Ihre Flächen ab.",
         },
       ],
     },

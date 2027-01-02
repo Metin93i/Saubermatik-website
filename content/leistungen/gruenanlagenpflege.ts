@@ -19,7 +19,7 @@ export const gruen: ServiceContent = {
   facts: [
     { term: "Für wen", text: "Privathäuser, Wohnanlagen, Hausverwaltungen und Firmen" },
     { term: "Gebiet", text: "Zollernalbkreis, Rottweil und Umgebung" },
-    { term: "Wildkraut", text: "Mechanisch oder thermisch, ohne Herbizide" },
+    { term: "Wildkraut", text: "Mechanisch, ohne Herbizide" },
     { term: "Zeitraum", text: "Nach Jahresplan oder einmalig, zum Beispiel für den Heckenschnitt" },
   ],
   fotos: ["gruenpflege", "rasenpflege"],
@@ -77,7 +77,7 @@ export const gruen: ServiceContent = {
       blocks: [
         {
           kind: "text",
-          text: "Wildkraut entfernen wir mechanisch oder thermisch, ohne Herbizide. Auf befestigten Flächen sind Herbizide ohnehin verboten (§ 12 Abs. 2 PflSchG). Das gilt auch für Hof, Weg und Garagenzufahrt.",
+          text: "Wildkraut entfernen wir mechanisch, ohne Herbizide. Auf befestigten Flächen sind Herbizide ohnehin verboten (§ 12 Abs. 2 PflSchG). Das gilt auch für Hof, Weg und Garagenzufahrt.",
         },
       ],
     },

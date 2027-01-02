@@ -89,7 +89,7 @@ export const unterhaltOderGrund: GuideContent = {
         {
           kind: "links",
           items: [
-            { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Tuchfarben und Ablauf der regelmäßigen Reinigung." },
+            { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Hygiene und Ablauf der regelmäßigen Reinigung." },
             { href: "/leistungen/grundreinigung", title: "Grund- und Bauendreinigung", line: "Nach Bau, Umbau oder Auszug." },
           ],
         },

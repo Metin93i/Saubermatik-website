@@ -145,7 +145,7 @@ export const buero: AudienceContent = {
   ],
   related: {
     items: [
-      { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Tuchfarben, Ablauf und Kosten im Detail." },
+      { href: "/leistungen/unterhaltsreinigung", title: "Unterhaltsreinigung", line: "Plan, Hygiene, Ablauf und Kosten im Detail." },
       { href: "/wissen/kosten-bueroreinigung", title: "Ratgeber: Was kostet eine Büroreinigung?", line: "Ein Rechenbeispiel mit Marktwerten und Quellen." },
       { href: "/zielgruppen/praxen-gesundheitswesen", title: "Praxisreinigung", line: "Wenn ein Hygieneplan dazukommt." },
     ],
