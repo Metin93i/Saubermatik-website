@@ -18,7 +18,7 @@ export function Startbereich() {
           </h1>
         </div>
         <div>
-          <p className="fahrt__satz">Für Firmen, Praxen, Hausverwaltungen und Privatleute. Besichtigung und Angebot sind kostenlos.</p>
+          <p className="fahrt__satz">Für Firmen, Praxen, Hausverwaltungen und Privatleute. Das Angebot ist kostenlos.</p>
           <div className="fahrt__knoepfe">
             <Button href={phone.telHref}>Jetzt anrufen</Button>
             <Button href={whatsappHref(whatsappSatz())} variant="linie-hell">

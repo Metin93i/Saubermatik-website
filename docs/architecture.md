@@ -116,7 +116,7 @@ Der Bilddienst von Next.js ist aus. In Version 16.2.6 blieb ein Bild für alle B
 |--------|-------|------|
 | `public/3d` | Originale der 3D-Modelle, siehe unten. | Von Hand |
 | `public/video` | Kurze stumme Videos von Einsätzen, ohne Ton und ohne Standortdaten. Gezeigt mit `components/ui/Film.tsx`. | Von Hand mit ffmpeg |
-| `public/film/v1` | Startfilm als Bildfolge: 301 Bilder quer (1600 × 900) und 301 hoch (720 × 1536). `components/home/Startfilm.tsx` malt sie beim Scrollen auf eine Leinwand. Neue Bilder kommen in einen neuen Ordner (`v2`), weil Browser die alten ein Jahr behalten. | Blender und Python, Quellen im Projektordner unter `website/film/neu` |
+| `public/film/v2` | Startfilm als Bildfolge: 337 Bilder quer (1600 × 900) und 337 hoch (810 × 1728), vier gleich lange Kapitel mit je 84 Bildern. `components/home/Startfilm.tsx` malt sie beim Scrollen auf eine Leinwand. Neue Bilder kommen in einen neuen Ordner (`v3`), weil Browser die alten ein Jahr behalten. | Eigene 3D-Vorlage aus Blender, daraus ein KI-Film (Seedance), Schnitt mit Python. Quellen und Anleitung im Projektordner unter `website/film/neu/quelle/v2` |
 | `scripts/bilder.mjs` | Rechnet alle Bilder auf feste Breiten (`public/bild`, `lib/config/bilder.json`). Mit `schnitt` zeigt die Seite nur einen Teil eines Fotos. Das Original bleibt, wie es ist. | Nach jeder Änderung an `public/3d` oder an einem Foto |
 | `scripts/vorschaubilder.mjs` | Baut die Vorschaubilder für geteilte Links (`public/og`). Braucht Playwright. | Nach einer Änderung an Motiven oder Logo |
 

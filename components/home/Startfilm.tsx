@@ -5,14 +5,13 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 /**
  * Der Film als Bildfolge. Quer für Rechner, hoch fürs Handy. Der Ordner trägt eine Nummer, weil der Browser die Bilder
- * ein Jahr lang behält: Bei neuen Bildern wird aus v1 der Ordner v2.
+ * ein Jahr lang behält: Bei neuen Bildern wird aus v2 der Ordner v3.
  */
-const ORDNER = "/film/v1";
-const BILDER = 301;
-const QUER = { ordner: `${ORDNER}/quer`, breite: 1600, hoehe: 900 };
-const HOCH = { ordner: `${ORDNER}/hoch`, breite: 720, hoehe: 1536 };
-/** So viele entpackte Bilder liegen vor und hinter der aktuellen Stelle bereit. Mehr kostet am Handy zu viel Speicher. */
-const FENSTER = 9;
+const ORDNER = "/film/v2";
+const BILDER = 337;
+/** „fenster“: So viele entpackte Bilder liegen vor und hinter der aktuellen Stelle bereit. Mehr kostet am Handy zu viel Speicher. */
+const QUER = { ordner: `${ORDNER}/quer`, breite: 1600, hoehe: 900, fenster: 9 };
+const HOCH = { ordner: `${ORDNER}/hoch`, breite: 810, hoehe: 1728, fenster: 7 };
 
 /** Vier Kapitel, alle gleich lang. */
 const KAPITEL = ["Außenflächen", "Glas", "Innenreinigung", "Grünpflege"] as const;
@@ -56,7 +55,7 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
   function waehle() {
     if (naechstes >= grob) {
       const mitte = Math.round(Math.max(0, stelle));
-      for (let d = 0; d <= FENSTER * 2; d++) {
+      for (let d = 0; d <= satz.fenster * 2; d++) {
         for (const i of [mitte + d, mitte - d]) if (i >= 0 && i < BILDER && !geholt.has(i)) return i;
       }
     }
@@ -128,7 +127,8 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
   function takt(jetzt: number) {
     lauf = 0;
     const p = anteil();
-    const ziel = p * (BILDER - 1);
+    // Steht das Scrollen, steht ein ganzes Bild. Sonst lägen zwei Bilder halb übereinander und Personen hätten einen Schatten.
+    const ziel = Math.round(p * (BILDER - 1));
     if (stelle < 0) stelle = ziel;
     // Zeitbasiert nachziehen: gleich schnell bei 30, 60 und 120 Bildern in der Sekunde.
     const dt = zuletzt ? Math.min(jetzt - zuletzt, 100) : 16;
@@ -139,12 +139,12 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
     melde(stelle / (BILDER - 1));
     const mitte = Math.round(stelle);
     for (const [i, bild] of fertig) {
-      if (Math.abs(i - mitte) > FENSTER + 2) {
+      if (Math.abs(i - mitte) > satz.fenster + 2) {
         bild.close();
         fertig.delete(i);
       }
     }
-    for (let d = 0; d <= FENSTER; d++) {
+    for (let d = 0; d <= satz.fenster; d++) {
       const vor = ziel >= stelle ? 1 : -1;
       entpacke(mitte + d * vor);
       entpacke(mitte - d * vor);
@@ -277,43 +277,40 @@ export function Startfilm({ children }: { children: ReactNode }) {
         </div>
         <div className="fahrt__rahmen">
           <div className="fahrt__oben">
-            {lauf ? (
-              <Link href="#nach-film" className="fahrt__weiter">
-                <span>Film überspringen</span>
-              </Link>
-            ) : null}
+            {/* Link und Leiste stehen von Anfang an im Aufbau, nur unsichtbar. So springt nichts, wenn der Film startet. */}
+            <Link href="#nach-film" className="fahrt__weiter" inert={!lauf || fertig}>
+              <span>Film überspringen</span>
+            </Link>
             <p className="fahrt__hinweis">{lauf ? "Film mit KI erstellt" : "Bild mit KI erstellt"}</p>
           </div>
           <div className="fahrt__unten">
             <div className="fahrt__text">{children}</div>
-            {lauf ? (
-              <div className="fahrt__leiste">
-                <ol className="fahrt__kapitel" aria-label="Kapitel im Film" inert={fertig}>
-                  {KAPITEL.map((titel, i) => (
-                    <li key={titel}>
-                      <button type="button" onClick={() => springe(i)} aria-current={i === kapitel ? "step" : undefined}>
-                        <span className="fahrt__balken" aria-hidden="true">
-                          <span
-                            ref={(s) => {
-                              balken.current[i] = s;
-                            }}
-                            style={{ scale: "0 1" } as CSSProperties}
-                          />
-                        </span>
-                        <span className="fahrt__titel">{titel}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-                <ul className="fahrt__ziele" inert={!fertig}>
-                  {ZIELE.map((z) => (
-                    <li key={z.href}>
-                      <Link href={z.href}>{z.text}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            <div className="fahrt__leiste" inert={!lauf}>
+              <ol className="fahrt__kapitel" aria-label="Kapitel im Film" inert={fertig}>
+                {KAPITEL.map((titel, i) => (
+                  <li key={titel}>
+                    <button type="button" onClick={() => springe(i)} aria-current={i === kapitel ? "step" : undefined}>
+                      <span className="fahrt__balken" aria-hidden="true">
+                        <span
+                          ref={(s) => {
+                            balken.current[i] = s;
+                          }}
+                          style={{ scale: "0 1" } as CSSProperties}
+                        />
+                      </span>
+                      <span className="fahrt__titel">{titel}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <ul className="fahrt__ziele" inert={!fertig}>
+                {ZIELE.map((z) => (
+                  <li key={z.href}>
+                    <Link href={z.href}>{z.text}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

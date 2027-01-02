@@ -98,3 +98,5 @@
 2027-01-02 · texte · Werbung mit DIN EN 13549 entfernt, Winterdienst ohne Zusage für einen Start mitten im Winter, Steuersatz genauer, Meßstetten heißt jetzt „Gebäudereinigung in Meßstetten“
 2027-01-02 · fotos · Gesicht im Spiegelbild unkenntlich, Kundengebäude mit rotem Sockel nicht mehr zu sehen, Flechten als Ausschnitt; alte Bildadressen leiten um
 2027-01-02 · texte · Tuchfarben und „thermisch“ bei Wildkraut herausgenommen, bis der Inhaber beides bestätigt; der Baustein „tuecher“ bleibt im Code
+2027-01-02 · startfilm · Neuer Film aus eigener 3D-Vorlage und KI, echt wirkend: Hochdruckreiniger, Flug durch das Glas, Abzieher, Halle mit Scheuersaugmaschine, Garten, Schwenk zurück und Aufsitzmäher; 337 Bilder je Format, im Stand immer ein ganzes Bild, hellerer Verlauf unter dem Text
+2027-01-02 · startfilm · „Film überspringen“ und die Leiste mit den Kapiteln haben ihren Platz von Anfang an, am Handy springt nichts mehr
