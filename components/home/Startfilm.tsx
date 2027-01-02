@@ -46,6 +46,8 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
   let zuletzt = 0;
   let lauf = 0;
   let aus = false;
+  let alles = false;
+  let helfer = 0;
 
   const anteil = () => {
     const weg = film.offsetHeight - buehne.offsetHeight;
@@ -66,16 +68,31 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
     return -1;
   }
 
+  const sichtbar = () => film.getBoundingClientRect().bottom > 0;
+
+  /** Lädt, solange der Film zu sehen ist. Wer ihn überspringt, bekommt zuerst die Bilder der Seite. */
   async function hole() {
-    for (let i = waehle(); !aus && i >= 0; i = waehle()) {
+    while (!aus && sichtbar()) {
+      const i = waehle();
+      if (i < 0) {
+        alles = true;
+        return;
+      }
       geholt.add(i);
       try {
-        const antwort = await fetch(datei(satz.ordner, i));
+        const antwort = await fetch(datei(satz.ordner, i), { priority: "low" });
         if (antwort.ok) roh[i] = await antwort.blob();
         zeichne();
       } catch {
         // Fehlt ein Bild, springt das Nachbarbild ein.
       }
+    }
+  }
+
+  function lade() {
+    while (!aus && !alles && helfer < 6 && sichtbar()) {
+      helfer++;
+      void hole().finally(() => helfer--);
     }
   }
 
@@ -126,6 +143,7 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
 
   function takt(jetzt: number) {
     lauf = 0;
+    lade();
     const p = anteil();
     // Steht das Scrollen, steht ein ganzes Bild. Sonst lägen zwei Bilder halb übereinander und Personen hätten einen Schatten.
     const ziel = Math.round(p * (BILDER - 1));
@@ -165,7 +183,7 @@ function abspieler(film: HTMLElement, buehne: HTMLElement, leinwand: HTMLCanvasE
     if (!lauf && !aus) lauf = requestAnimationFrame(takt);
   }
 
-  for (let k = 0; k < 6; k++) void hole();
+  lade();
   zeichne();
   return {
     zeichne,

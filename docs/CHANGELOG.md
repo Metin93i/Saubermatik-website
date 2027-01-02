@@ -100,3 +100,4 @@
 2027-01-02 · texte · Tuchfarben und „thermisch“ bei Wildkraut herausgenommen, bis der Inhaber beides bestätigt; der Baustein „tuecher“ bleibt im Code
 2027-01-02 · startfilm · Neuer Film aus eigener 3D-Vorlage und KI, echt wirkend: Hochdruckreiniger, Flug durch das Glas, Abzieher, Halle mit Scheuersaugmaschine, Garten, Schwenk zurück und Aufsitzmäher; 337 Bilder je Format, im Stand immer ein ganzes Bild, hellerer Verlauf unter dem Text
 2027-01-02 · startfilm · „Film überspringen“ und die Leiste mit den Kapiteln haben ihren Platz von Anfang an, am Handy springt nichts mehr
+2027-01-02 · startfilm · Die Bilder des Films laden nur, solange er zu sehen ist; wer ihn überspringt, bekommt sofort die Bilder der Seite
