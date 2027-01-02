@@ -1,0 +1,394 @@
+/* Kopfbereich und Menü. Gehört zu components/SiteHeader.tsx. */
+
+.sprung {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-ctl);
+  background: var(--color-tinte);
+  color: #fff;
+  font-weight: 650;
+  translate: 0 -200%;
+}
+
+.sprung:focus {
+  translate: 0 0;
+}
+
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--color-papier);
+  border-bottom: 1px solid var(--color-linie);
+}
+
+/* Quer gehaltenes Handy oder starke Vergrößerung: Der Kopf scrollt mit. Sonst bleibt kaum Platz zum Lesen. */
+@media (max-height: 23.99rem) {
+  .kopf {
+    position: relative;
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+  }
+}
+
+.kopf__zeile {
+  display: flex;
+  height: calc(var(--kopf) - 1px);
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Wird es im Kopf eng, zum Beispiel bei sehr großer Schrift, gibt das Logo nach und nicht das Menü. */
+.kopf__logo {
+  display: block;
+  min-width: 0;
+}
+
+.kopf__logo img,
+.menue__kopf img {
+  display: block;
+  width: auto;
+  min-width: 0;
+  height: 2rem;
+  object-fit: contain;
+  object-position: 0 50%;
+}
+
+.kopf__logo img {
+  max-width: 100%;
+}
+
+.kopf__nav {
+  display: none;
+}
+
+.kopf__aktion {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.kopf__telefon {
+  display: none;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kopf__telefon:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+}
+
+.kopf__knopf {
+  display: none;
+}
+
+.kopf__menue {
+  display: inline-flex;
+  flex: none;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  margin-right: -0.5rem;
+  padding: 0 0.5rem;
+  font-weight: 650;
+}
+
+.kopf__striche {
+  width: 1.25rem;
+  height: 0.625rem;
+  border-block: 2px solid currentColor;
+}
+
+.kopf__kreuz {
+  width: 1.125rem;
+  height: 1.125rem;
+  rotate: 45deg;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+/* ─── Menü auf kleinen Bildschirmen ──────────────────────────────────────── */
+.menue {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 30rem);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--color-weiss);
+  color: var(--color-tinte);
+  overscroll-behavior: contain;
+  /* Wer mit der Tastatur durch das Menü geht, sieht jeden Link frei zwischen Kopf und Knöpfen. */
+  scroll-padding-block: calc(var(--kopf) + 0.75rem) 6.5rem;
+}
+
+.menue::backdrop {
+  background: rgb(14 15 16 / 0.45);
+}
+
+.menue__blatt {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 0 var(--rand-seite);
+}
+
+/* „Schließen“ bleibt auch in einem langen Menü sichtbar. */
+.menue__kopf {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  height: var(--kopf);
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-weiss);
+}
+
+.menue__titel,
+.menue__seiten a {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-stretch: 104%;
+  font-weight: 740;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.menue__leistungen {
+  margin-block: 0.5rem 1.25rem;
+}
+
+.menue__leistungen a,
+.menue__zweite a {
+  display: block;
+  padding-block: 0.5rem;
+  line-height: 1.35;
+}
+
+.menue__seiten {
+  border-top: 1px solid var(--color-linie);
+  padding-top: 0.75rem;
+}
+
+.menue__seiten a {
+  display: block;
+  padding-block: 0.4375rem;
+}
+
+.menue__zweite {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--color-linie);
+  padding-top: 0.5rem;
+  color: var(--color-grau);
+}
+
+.menue a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* Die beiden wichtigsten Wege bleiben im Menü immer sichtbar. */
+.menue__kontakt {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-block: 0.875rem max(0.875rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-linie);
+  background: var(--color-weiss);
+}
+
+.menue__kontakt .btn {
+  padding-inline: 0.5rem;
+}
+
+@media (max-width: 14.99rem) {
+  .menue__kontakt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.menue__zeit {
+  padding-block: 1rem 1.5rem;
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menue {
+    translate: 100% 0;
+    transition:
+      translate 0.36s var(--ease-glide),
+      display 0.36s allow-discrete,
+      overlay 0.36s allow-discrete;
+  }
+
+  .menue[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .menue[open] {
+      translate: 100% 0;
+    }
+  }
+}
+
+@media (min-width: 40rem) {
+  .kopf__knopf {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+}
+
+/* ─── Menü am großen Bildschirm ──────────────────────────────────────────── */
+@media (min-width: 64rem) {
+  .kopf__logo img {
+    height: 2.375rem;
+  }
+
+  .kopf__menue {
+    display: none;
+  }
+
+  .kopf__nav {
+    display: block;
+    flex: none;
+    margin-left: clamp(0.75rem, 7.5vw - 4.05rem, 3rem);
+  }
+
+  .kopf__liste {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 1.8vw, 1.875rem);
+  }
+
+  .kopf__link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 500;
+    white-space: nowrap;
+    background: linear-gradient(var(--color-tinte), var(--color-tinte)) 0 calc(50% + 0.85em) / 0% 2px no-repeat;
+    transition: background-size 0.28s var(--ease-glide);
+  }
+
+  .kopf__link:hover,
+  .kopf__link[aria-current="page"] {
+    background-size: 100% 2px;
+  }
+
+  /* So hoch wie der ganze Kopf. Sonst fällt das Menü zu, wenn die Maus langsam nach unten fährt. */
+  .kopf__auf {
+    display: flex;
+    height: calc(var(--kopf) - 1px);
+    align-items: center;
+  }
+
+  .kopf__pfeil {
+    position: relative;
+    display: grid;
+    width: 1.75rem;
+    height: 2.75rem;
+    place-items: center;
+    margin-right: -0.5rem;
+    outline-offset: -4px;
+  }
+
+  .kopf__pfeil::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.125rem;
+    transition: rotate 0.28s var(--ease-glide), translate 0.28s var(--ease-glide);
+  }
+
+  .kopf__pfeil[aria-expanded="true"]::before {
+    rotate: 225deg;
+    translate: 0 0.125rem;
+  }
+
+  .kopf__feld {
+    position: absolute;
+    inset: 100% 0 auto;
+    border-bottom: 1px solid var(--color-linie);
+    background: var(--color-papier);
+    box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(14 15 16 / 0.22);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.34s var(--ease-glide),
+      visibility 0s 0.34s;
+  }
+
+  .kopf__feld[data-open="true"] {
+    visibility: visible;
+    clip-path: inset(0 0 -3rem 0);
+    transition: clip-path 0.34s var(--ease-glide);
+  }
+
+  .kopf__gruppen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+    padding-block: 2.25rem 2.75rem;
+  }
+
+  .kopf__gruppe {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-tinte);
+    font-size: 0.9375rem;
+    color: var(--color-grau);
+  }
+
+  .kopf__leistung {
+    display: block;
+    padding-block: 0.8125rem;
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  .kopf__leistung .link {
+    font-size: 1.125rem;
+    font-weight: 650;
+    text-decoration-color: transparent;
+  }
+
+  .kopf__leistung:hover .link {
+    text-decoration-color: currentColor;
+  }
+
+  .kopf__zusatz {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--color-grau);
+  }
+}
+
+@media (min-width: 75rem) {
+  .kopf__telefon {
+    display: block;
+  }
+}

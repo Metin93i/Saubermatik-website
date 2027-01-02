@@ -1,5 +1,7 @@
 # SITE-AUDIT · saubermatik-website
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: **2026-08-21** · Branch `fix/audit-top10` (Top-10-Umsetzung)  
 Methode: Unikate vollständig; Templates `standorte/[city]` und `standorte/[city]/[service]` plus Stichproben Meßstetten (radius/HQ) und Tübingen (jetzt **radius**).  
 Kategorien: **a** Widerspruch/Dopplung · **b** Claim-Verdacht · **c** Überflüssig  

@@ -1,0 +1,54 @@
+/* Abschluss: orange Fläche links, echtes Foto rechts. Gehört zu Abschluss.tsx. Farbe und Bewegung stehen in globals.css. */
+.abschluss {
+  display: grid;
+  overflow: clip;
+}
+
+.abschluss__text {
+  padding: clamp(3.5rem, 2rem + 6vw, 7rem) var(--rand-seite);
+}
+
+.abschluss__foto {
+  height: 72vw;
+  max-height: 26rem;
+  background: var(--color-stein);
+  /* Am Handy liegt die schräge Kante oben. */
+  clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
+}
+
+.abschluss__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 64rem) {
+  .abschluss__text {
+    padding-left: max(var(--rand-seite), (100% - 84rem) / 2);
+  }
+
+  /* Gleiches Raster wie im Seitenkopf: Rand, Text, Bild bis zur Kante. */
+  .abschluss[data-foto="ja"] {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .abschluss[data-foto="ja"] .abschluss__text {
+    grid-column: 2;
+    align-self: center;
+    padding-inline: 0 1rem;
+  }
+
+  .abschluss__foto {
+    position: relative;
+    height: auto;
+    max-height: none;
+    min-height: 30rem;
+    /* Dieselbe Schräge wie beim Abzieher: oben weiter rechts, unten weiter links. */
+    clip-path: polygon(6rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .abschluss__foto img {
+    position: absolute;
+    inset: 0;
+  }
+}

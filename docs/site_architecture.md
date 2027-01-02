@@ -1,5 +1,7 @@
 # Site-Architektur: Navigation & Seitenhierarchie
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: synchron mit `components/SiteHeader.tsx`, `components/SiteHeaderNav.tsx` und `components/SiteFooter.tsx`.
 
 ## Primäre Navigation (Desktop)

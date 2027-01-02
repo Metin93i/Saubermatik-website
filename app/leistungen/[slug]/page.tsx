@@ -1,46 +1,49 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ALL_DEDICATED_LEISTUNG_SLUGS } from "@/lib/seo/leistung-deep-content";
-import {
-  LEISTUNG_SLUGS,
-  LEISTUNGEN_BY_SLUG,
-  isLeistungSlug,
-} from "@/lib/routes/leistungen";
+import { Inhaltsseite } from "@/components/ui/Inhaltsseite";
+import { ortsliste } from "@/content/gebiet";
+import { SERVICE_CONTENT } from "@/content/leistungen";
+import { CITIES, REGULAR_CITIES } from "@/lib/config/cities";
+import { SERVICES, getService, isServiceSlug } from "@/lib/config/services";
+import { serviceNode } from "@/lib/seo/jsonld";
+import { contentMeta } from "@/lib/seo/meta";
 
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
 
-const DEDICATED_SET = new Set<string>(ALL_DEDICATED_LEISTUNG_SLUGS);
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LEISTUNG_SLUGS.filter((slug) => !DEDICATED_SET.has(slug)).map(
-    (slug) => ({ slug }),
+  return SERVICES.map((s) => ({ slug: s.slug }));
+}
+
+async function getContent(params: Props["params"]) {
+  const { slug } = await params;
+  const content = isServiceSlug(slug) ? SERVICE_CONTENT[slug] : undefined;
+  if (!content) notFound();
+  return content;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const content = await getContent(params);
+  return contentMeta(content);
+}
+
+export default async function LeistungPage({ params }: Props) {
+  const content = await getContent(params);
+  const { fern } = getService(content.slug);
+  return (
+    <Inhaltsseite
+      content={{ ...content, sections: [...content.sections, ortsliste(content.wo, fern)] }}
+      parents={[{ name: "Leistungen", path: "/leistungen" }]}
+      nodes={[
+        serviceNode({
+          name: content.crumb,
+          description: content.meta.description,
+          path: content.path,
+          serviceType: content.serviceType,
+          orte: fern ? CITIES : REGULAR_CITIES,
+        }),
+      ]}
+    />
   );
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  if (!isLeistungSlug(slug)) {
-    return { title: "Leistung" };
-  }
-  const content = LEISTUNGEN_BY_SLUG[slug];
-  return {
-    title: content.title,
-    description: content.summary,
-    alternates: {
-      canonical: `/leistungen/${slug}`,
-    },
-  };
-}
-
-/** Fallback nur für ungültige Slugs – alle Services haben dedizierte Deep-Content-Routen. */
-export default async function LeistungDetailPage({ params }: PageProps) {
-  const { slug } = await params;
-  if (!isLeistungSlug(slug) || DEDICATED_SET.has(slug)) {
-    notFound();
-  }
-  notFound();
 }

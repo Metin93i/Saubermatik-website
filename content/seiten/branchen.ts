@@ -1,0 +1,47 @@
+import type { Ansicht, PageContent } from "@/content/types";
+import { AUDIENCES } from "@/lib/config/audiences";
+
+const BILDER: Record<(typeof AUDIENCES)[number]["slug"], Ansicht> = {
+  hausverwaltungen: { modell: "treppenhaus" },
+  "buero-gewerbe": { modell: "etage" },
+  "praxen-gesundheitswesen": { modell: "praxis" },
+  privathaushalte: { modell: "raffstore" },
+};
+
+export const BRANCHEN: PageContent = {
+  path: "/zielgruppen",
+  meta: {
+    title: "Reinigung für Hausverwaltung, Büro, Praxis und Zuhause",
+    absoluteTitle: true,
+    description:
+      "Für wen Saubermatik arbeitet: Hausverwaltungen und WEG, Büros und Gewerbe, Arztpraxen und Privathaushalte im Zollernalbkreis, in Rottweil und Umgebung.",
+  },
+  crumb: "Für wen",
+  h1: "Für wen wir arbeiten",
+  lead:
+    "Saubermatik arbeitet für Privathaushalte, Hausverwaltungen, Firmen und Praxen. Im Wohnhaus zählen klare Kosten, in der Praxis zählt der Hygieneplan. Im Büro soll man von der Reinigung möglichst nichts merken.",
+  sections: [
+    {
+      id: "gruppen",
+      title: "Finden Sie Ihren Bereich",
+      blocks: [{ kind: "links", items: AUDIENCES.map(({ slug, href, title, line }) => ({ href, title, line, bild: BILDER[slug] })) }],
+    },
+    {
+      id: "ueberall",
+      title: "Das gilt für alle",
+      blocks: [
+        {
+          kind: "angaben",
+          items: [
+            { term: "Ein direkter Auftrag", text: "Sie beauftragen uns direkt. Wir sind kein Vermittlungsportal." },
+            { term: "Ein schriftlicher Plan", text: "Darin steht, was wir tun und wie oft. So wissen beide Seiten, was vereinbart ist." },
+            { term: "Klare Meldewege", text: "Telefon, WhatsApp oder QR-Code im Objekt. Meldungen kommen direkt bei uns an." },
+            { term: "Ehrliche Auskunft", text: "Passt ein Auftrag nicht zu uns, sagen wir es." },
+          ],
+        },
+      ],
+    },
+  ],
+  cta: { title: "Worum geht es bei Ihnen?" },
+  updatedAt: "2027-01-01",
+};

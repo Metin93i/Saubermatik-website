@@ -1,0 +1,16 @@
+/* Handybilder: am Handy zum Wischen, ab Tablet nebeneinander. */
+.portal__reihe { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-block: 2rem; padding-bottom: 0.5rem; }
+.portal__reihe > li { flex: 0 0 min(70vw, 17rem); scroll-snap-align: start; }
+.portal__bild { display: block; width: 100%; height: auto; border: 1px solid var(--color-rand); border-radius: 0.75rem; background: var(--color-weiss); }
+
+/* Am Handy und Tablet läuft die Reihe bis an den Bildschirmrand. */
+@media (max-width: 63.99rem) {
+  .portal__reihe { margin-inline: calc(-1 * var(--rand-seite)); padding-inline: var(--rand-seite); scroll-padding-inline: var(--rand-seite); }
+}
+
+/* Kurzfassung auf der Startseite: am Rechner Text und Knopf links, die Bilder rechts daneben. */
+@media (min-width: 64rem) {
+  .portal--kurz { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; gap: 2rem 4rem; }
+  .portal--kurz > .portal__reihe { grid-area: 1 / 2 / 3 / 3; margin-block: 0; }
+  .portal--kurz .portal__reihe > li { flex: 1 1 0; }
+}

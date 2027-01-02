@@ -1,0 +1,219 @@
+/* Abschnitte der Startseite unter dem Film: echte Fotos, Vorher und Nachher, zwei Wege und Kurzprofil. */
+
+/* ─── Echte Fotos ─── Die Reihe selbst steht in fotoreihe.css. */
+.einblicke {
+  padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0;
+}
+
+.einblicke__kopf {
+  display: grid;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 64rem) {
+  .einblicke__kopf {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+
+  .einblicke__kopf h2 {
+    grid-column: span 7;
+  }
+
+  .einblicke__kopf p {
+    grid-column: 8 / span 5;
+    max-width: 30rem;
+  }
+}
+
+/* ─── Vorher und nachher ─── Gleicher Aufbau wie der Seitenkopf: Text links, Bild rechts bis zum Rand. */
+.unterschied {
+  display: grid;
+  background: var(--color-weiss);
+}
+
+.unterschied__text {
+  padding: clamp(3rem, 2rem + 4vw, 5rem) var(--rand-seite) 2rem;
+}
+
+.unterschied__text p {
+  max-width: 34rem;
+}
+
+@media (min-width: 64rem) {
+  .unterschied {
+    grid-template-columns: max(var(--rand-seite), (100% - 84rem) / 2) minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+  }
+
+  .unterschied__text {
+    grid-column: 2;
+    padding: 2rem 2.5rem 2rem 0;
+  }
+}
+
+/* ─── Zuhause oder Betrieb ─── */
+.wege {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.weg {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.25rem 1.75rem;
+  overflow: clip;
+  border-radius: var(--radius-feld);
+  background: var(--color-weiss);
+}
+
+/* Das Bild reicht bis an den Rand des Feldes. */
+.weg__bild {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 0 -1.25rem 1.5rem;
+  background: var(--color-modell);
+}
+
+.weg__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.weg h3 {
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
+  font-stretch: var(--breite-titel);
+  font-weight: 740;
+  line-height: 1.1;
+}
+
+.weg > p {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+}
+
+.weg ul {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-linie);
+}
+
+.weg li a {
+  display: block;
+  padding-block: 0.8125rem;
+  border-bottom: 1px solid var(--color-linie);
+  line-height: 1.35;
+}
+
+.weg li .link {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.weg small {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--color-grau);
+  font-size: 1rem;
+}
+
+.weg__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 64rem) {
+  .wege {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .weg {
+    padding: 0 2.5rem 2.5rem;
+  }
+
+  .weg__bild {
+    margin: 0 -2.5rem 2.25rem;
+  }
+}
+
+/* ─── Kurzprofil ─── Text und Angaben links, rechts ein echtes Foto. */
+.profil dl {
+  display: grid;
+  gap: 1.75rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.profil dt {
+  color: var(--color-weiss);
+  font-weight: 700;
+}
+
+.profil dd {
+  margin-top: 0.25rem;
+}
+
+.profil figure {
+  margin-top: 2.5rem;
+}
+
+.profil img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-feld);
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.profil figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 40rem) {
+  .profil__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.5rem clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
+  }
+
+  .profil figure {
+    margin-top: 0;
+  }
+
+  .profil img {
+    aspect-ratio: 512 / 800;
+  }
+}
+
+/* Die Spalte ist hier schmal. „Reinigungsfirma“ muss ohne Umbruch hineinpassen. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .profil h2 {
+    font-size: clamp(2.5rem, 5vw, 3.125rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .profil__raster {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+
+  .profil dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
+}

@@ -1,0 +1,102 @@
+/* Vorher und nachher mit der Kante des Abziehers. Gehört zu Vergleich.tsx.
+   Oben läuft die Kante voraus, unten hinterher. Das ist dieselbe Schräge wie im Abschluss. */
+.vergleich {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  background: var(--color-modell);
+}
+
+.vergleich img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vergleich__vorher,
+.vergleich__kante {
+  position: absolute;
+  inset: 0;
+}
+
+.vergleich__vorher {
+  clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%);
+}
+
+.vergleich__kante {
+  background: var(--color-orange);
+  clip-path: polygon(53.5% 0, 56% 0, 46% 100%, 43.5% 100%);
+}
+
+/* „Nachher“ steht links und kommt mit der sauberen Fläche. „Vorher“ steht rechts und verschwindet mit dem Staub. */
+.vergleich__wort {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.3125rem 0.75rem;
+  background: var(--color-orange);
+  font-weight: 700;
+}
+
+.vergleich__vorher .vergleich__wort {
+  right: 1rem;
+  left: auto;
+  background: var(--color-kohle);
+  color: var(--color-weiss);
+}
+
+@media (min-width: 40rem) {
+  .vergleich {
+    aspect-ratio: 3 / 2;
+  }
+
+  .vergleich__wort {
+    top: 1.5rem;
+    left: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .vergleich__vorher .vergleich__wort {
+    right: 1.5rem;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .vergleich {
+      view-timeline: --vergleich block;
+    }
+
+    .vergleich__vorher {
+      animation: vergleich-vorher linear both;
+      animation-timeline: --vergleich;
+      animation-range: cover 24% cover 54%;
+    }
+
+    .vergleich__kante {
+      animation: vergleich-kante linear both;
+      animation-timeline: --vergleich;
+      animation-range: cover 24% cover 54%;
+    }
+  }
+}
+
+@keyframes vergleich-vorher {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, -10% 100%);
+  }
+  to {
+    clip-path: polygon(110% 0, 110% 0, 100% 100%, 100% 100%);
+  }
+}
+
+@keyframes vergleich-kante {
+  from {
+    clip-path: polygon(-2.5% 0, 0 0, -10% 100%, -12.5% 100%);
+  }
+  to {
+    clip-path: polygon(110% 0, 112.5% 0, 102.5% 100%, 100% 100%);
+  }
+}

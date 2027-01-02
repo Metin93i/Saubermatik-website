@@ -1,5 +1,7 @@
 # Performance-Audit (Ziel: hohe PageSpeed / Core Web Vitals)
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: dokumentiert die im Code umgesetzten Maßnahmen. Messung erfolgt extern (PageSpeed Insights, Lighthouse).
 
 ## Bilder (`next/image`)

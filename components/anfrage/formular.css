@@ -1,0 +1,474 @@
+/* Formulare für Anfrage, Rückruf und Bewerbung. Gehört zu components/anfrage. */
+.formular__titel {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+}
+
+.formular__titel:focus {
+  outline: none;
+}
+
+.formular__text {
+  max-width: 40rem;
+  color: var(--color-grau);
+}
+
+.formular__text .link {
+  color: var(--color-tinte);
+}
+
+.formular__klein {
+  margin-top: 0.75rem;
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+.formular__felder,
+.schritt {
+  display: grid;
+  gap: 1.625rem;
+}
+
+.formular__paar {
+  display: grid;
+  gap: 1.625rem 1.25rem;
+}
+
+/* Bricht eine der beiden Beschriftungen um, stehen die Felder trotzdem auf einer Höhe. */
+.formular__paar--kurz {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+
+@media (min-width: 40rem) {
+  .formular__paar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feld--schmal {
+    max-width: calc(50% - 0.625rem);
+  }
+}
+
+.formular__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.formular__meldung {
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  background: #fbeceb;
+  box-shadow: inset 0 0 0 1.5px var(--color-fehler);
+}
+
+.formular .btn[aria-disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Kurz nach einem Schrittwechsel. Siehe ruhe() in Anfrageformular.tsx. */
+.formular[data-ruht] {
+  pointer-events: none;
+}
+
+/* ── Schritte ──
+   Mit JavaScript ist immer nur ein Schritt zu sehen, ohne stehen alle untereinander.
+   Das gilt auch, wenn das Skript nicht ankommt. Dann setzt Anfrageformular.tsx data-alles. */
+.schritt + .schritt {
+  margin-top: 3.5rem;
+}
+
+.formular[data-bereit]:not([data-alles]) .schritt {
+  margin-top: 0;
+}
+
+.formular[data-bereit]:not([data-alles]) .schritt:not([data-aktiv]) {
+  display: none;
+}
+
+@media (scripting: enabled) {
+  .formular:not([data-alles]) .schritt {
+    margin-top: 0;
+  }
+
+  .formular:not([data-alles]) .schritt:not([data-aktiv]) {
+    display: none;
+  }
+}
+
+.formular[data-alles] :is(.fortschritt, .nur-js) {
+  display: none;
+}
+
+@media (scripting: none) {
+  .fortschritt,
+  .nur-js {
+    display: none;
+  }
+}
+
+.fortschritt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 16.49rem) {
+  .fortschritt {
+    font-size: 0.6875rem;
+  }
+}
+
+.fortschritt li {
+  padding-top: 0.625rem;
+  background:
+    linear-gradient(var(--color-tinte), var(--color-tinte)) no-repeat 0 0 / 0% 0.25rem,
+    linear-gradient(var(--color-linie), var(--color-linie)) no-repeat 0 0 / 100% 0.25rem;
+}
+
+.fortschritt li[data-fertig] {
+  background-size:
+    100% 0.25rem,
+    100% 0.25rem;
+}
+
+.fortschritt li[aria-current] {
+  color: var(--color-tinte);
+  font-weight: 640;
+}
+
+/* ── Felder ── */
+.feld {
+  min-width: 0;
+}
+
+.feld label:not(.taste, .btn),
+.feld legend,
+.feld__titel {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 640;
+  line-height: 1.35;
+  hyphens: none;
+}
+
+.feld__freiwillig {
+  color: var(--color-grau);
+  font-weight: 420;
+}
+
+.feld__hinweis {
+  margin-top: 0.125rem;
+  max-width: 40rem;
+  color: var(--color-grau);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.feld__eingabe {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  color: var(--color-tinte);
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  background-color: #fff;
+  border: 1.5px solid var(--color-rand);
+  border-radius: var(--radius-ctl);
+}
+
+textarea.feld__eingabe {
+  resize: vertical;
+}
+
+select.feld__eingabe {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230e0f10' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.feld__eingabe:hover {
+  border-color: var(--color-tinte);
+}
+
+.feld__eingabe:focus-visible {
+  outline: 3px solid var(--color-tinte);
+  outline-offset: 1px;
+  border-color: var(--color-tinte);
+}
+
+.feld__eingabe[aria-invalid] {
+  border-color: var(--color-fehler);
+  box-shadow: inset 0 0 0 1px var(--color-fehler);
+}
+
+.feld__fehler {
+  margin-top: 0.5rem;
+  color: var(--color-fehler);
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+/* ── Antworten als Tasten ── */
+.tasten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.taste {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 540;
+  line-height: 1.25;
+  background: var(--color-papier);
+  border-radius: var(--radius-ctl);
+  box-shadow: inset 0 0 0 1.5px var(--color-rand);
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--ease-ruhig),
+    color 0.16s var(--ease-ruhig);
+}
+
+.taste input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  background: #fff;
+  border: 1.5px solid var(--color-rand);
+  border-radius: 0.1875rem;
+  cursor: pointer;
+}
+
+.taste input[type="radio"] {
+  border-radius: 50%;
+}
+
+.taste input::before {
+  content: "";
+  width: 0.8125rem;
+  height: 0.8125rem;
+  background: var(--color-tinte);
+  clip-path: polygon(14% 47%, 3% 60%, 38% 92%, 98% 20%, 85% 8%, 37% 68%);
+  transform: scale(0);
+  transition: transform 0.18s var(--ease-glide);
+}
+
+.taste input[type="radio"]::before {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  clip-path: circle(50%);
+}
+
+.taste input:checked {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+}
+
+.taste input:checked::before {
+  transform: none;
+}
+
+.taste:has(input:checked) {
+  color: #fff;
+  background: var(--color-tinte);
+  box-shadow: inset 0 0 0 1.5px var(--color-tinte);
+}
+
+.taste:has(input:focus-visible) {
+  outline: 3px solid var(--color-tinte);
+  outline-offset: 2px;
+}
+
+.taste input:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .taste:hover:not(:has(input:checked)) {
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--color-tinte);
+  }
+}
+
+@media (forced-colors: active) {
+  .taste {
+    border: 1px solid;
+  }
+
+  .taste input {
+    appearance: auto;
+  }
+}
+
+/* Wenig Platz für lange Wörter wie „Grundreinigung“: am kleinen Handy und neben dem Text am kleinen Laptop. */
+@media (max-width: 24rem), (min-width: 64rem) and (max-width: 71.99rem) {
+  .taste {
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Sehr schmal oder sehr große Schrift: eine Antwort je Zeile. */
+@media (max-width: 21.99rem) {
+  .tasten,
+  .formular__paar--kurz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 22rem) {
+  .taste[data-breit] {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 40rem) {
+  .tasten[data-spalten="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .taste {
+    min-height: 3rem;
+  }
+}
+
+/* ── Fotos ── */
+.dateien {
+  margin-top: 0.75rem;
+}
+
+.dateien li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--color-linie);
+}
+
+.dateien li:last-child {
+  border-bottom: 1px solid var(--color-linie);
+}
+
+.dateien img,
+.dateien__pdf {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+}
+
+.dateien__pdf {
+  display: grid;
+  place-items: center;
+  font-weight: 640;
+  background: var(--color-stein);
+}
+
+.dateien__name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dateien__name small {
+  display: block;
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+}
+
+.dateien button {
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dateien__knopf {
+  position: relative;
+  margin-top: 0.75rem;
+}
+
+.dateien__knopf input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Ohne Skript zeigt der Browser sein eigenes Feld. Dort steht der Name der gewählten Datei. */
+.formular:not([data-bereit]) .dateien__knopf input {
+  position: static;
+  width: 100%;
+  height: auto;
+  min-height: 2.75rem;
+  clip-path: none;
+}
+
+.formular:not([data-bereit]) .dateien__knopf .btn {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dateien__stand:not(:empty) {
+  margin-bottom: 1.25rem;
+}
+
+.dateien__knopf input:focus-visible + .btn {
+  outline: 3px solid var(--color-tinte);
+  outline-offset: 3px;
+}
+
+.falle {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fortschritt li {
+    transition: background-size 0.5s var(--ease-glide);
+  }
+
+  .formular[data-bereit] .schritt[data-aktiv]:not(:first-of-type) {
+    animation: schritt-auf 0.35s var(--ease-glide);
+  }
+
+  @keyframes schritt-auf {
+    from {
+      opacity: 0;
+      transform: translateX(1.25rem);
+    }
+  }
+}

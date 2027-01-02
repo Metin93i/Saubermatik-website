@@ -1,5 +1,7 @@
 # Claims-Inventar · Saubermatik Website
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 **Zweck:** Neutrales Inventar überprüfbarer Tatsachenbehauptungen (Zitate + Fundorte) als Grundlage für den Abgleich mit der Geschäftsrealität außerhalb des Repos.
 
 **Stand:** Repo-Analyse 2026-07-19 · Branch `audit-claims` · Basis `main` @ HEAD

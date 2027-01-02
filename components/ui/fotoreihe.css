@@ -1,0 +1,109 @@
+/* Echte Fotos als Band. Gehört zu Fotoreihe.tsx.
+   Am Handy: ein großes Foto, zwei kleine nebeneinander, dann wieder ein großes. Auf Tablet und Rechner stehen alle in einer Zeile. */
+.fotoreihe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 0.5rem;
+}
+
+.fotoreihe__bild {
+  overflow: clip;
+}
+
+.fotoreihe__bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fotoreihe figcaption {
+  padding: 0.625rem 0.75rem 0 0;
+  color: var(--color-grau);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 39.99rem) {
+  .fotoreihe__bild {
+    aspect-ratio: 3 / 4;
+  }
+
+  .fotoreihe:not([data-n="2"]) > li:is(:first-child, :nth-child(4)) {
+    grid-column: 1 / -1;
+  }
+
+  .fotoreihe:not([data-n="2"]) > li:first-child .fotoreihe__bild {
+    aspect-ratio: 1;
+  }
+
+  .fotoreihe > li:nth-child(4) .fotoreihe__bild {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Bildzeilen am linken Rand stehen auf der Linie des übrigen Textes. */
+  .fotoreihe[data-n="2"] > li:first-child figcaption,
+  .fotoreihe:not([data-n="2"]) > li:not(:nth-child(3)) figcaption {
+    padding-left: var(--rand-seite);
+  }
+}
+
+@media (min-width: 40rem) {
+  .fotoreihe {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  /* Jedes Foto wird so breit, wie es sein Format verlangt. So fällt kaum etwas weg. */
+  .fotoreihe > li {
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .fotoreihe__bild {
+    height: clamp(18rem, 36vw, 42rem);
+  }
+
+  .fotoreihe:not([data-n="2"]) > li:first-child figcaption {
+    padding-left: var(--rand-seite);
+  }
+
+  /* Zwei Fotos wären über die ganze Breite zu groß. Sie stehen im Satzspiegel. */
+  .fotoreihe[data-n="2"] {
+    gap: 1.5rem;
+    padding-inline: max(var(--rand-seite), (100% - 84rem) / 2);
+  }
+
+  .fotoreihe[data-n="2"] .fotoreihe__bild {
+    border-radius: var(--radius-feld);
+  }
+}
+
+/* Auf sehr breiten Bildschirmen beginnt der Text weiter innen. Dann stehen alle Bildzeilen gleich unter ihrem Foto. */
+@media (min-width: 96rem) {
+  .fotoreihe:not([data-n="2"]) > li:first-child figcaption {
+    padding-left: 0.75rem;
+  }
+}
+
+/* Band direkt unter dem Seitenkopf. Die Zeile darüber trennt die echten Fotos vom 3D-Modell. */
+.fotoband {
+  padding-block: 1.5rem;
+}
+
+.fotoband__zeile {
+  margin-bottom: 0.875rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+@media (min-width: 64rem) {
+  .fotoband {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .fotoband__zeile {
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+  }
+}

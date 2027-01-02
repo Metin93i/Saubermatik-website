@@ -1,5 +1,7 @@
 # SEO-Strategie: Keywords, Silos & USPs
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: abgestimmt auf die implementierten Routen und Inhalte (`app/` + `lib/routes/`).
 
 ## Markt- & Regionsfokus

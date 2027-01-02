@@ -1,0 +1,228 @@
+/* Leistungen auf der Startseite. Gehört zu Angebot.tsx.
+   Am Handy eine kompakte Liste mit Bild, am Rechner ein großes und acht gleich große Felder. */
+.felder {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.kachel {
+  position: relative;
+  display: grid;
+  /* Das Bild gibt auf schmalen Handys so viel Platz ab, dass „Treppenhausreinigung“ in eine Zeile passt. */
+  grid-template-columns: clamp(5.25rem, 100vw - 15.375rem, 9rem) minmax(0, 1fr);
+  overflow: clip;
+  border-radius: var(--radius-feld);
+  background: var(--color-weiss);
+}
+
+.kachel__bild {
+  position: relative;
+  min-height: 9rem;
+  overflow: clip;
+  background: var(--color-modell);
+}
+
+.kachel__bild img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--blick, 50% 50%);
+}
+
+/* Im kleinen Feld rückt der Blick näher heran, damit die Arbeit zu erkennen ist. Die Werte kommen aus `modellFeld`. */
+@media (min-width: 40rem) {
+  .kachel:not(:first-child) .kachel__bild img {
+    scale: var(--weit-zoom, 1);
+    transform-origin: var(--weit-punkt, 50% 50%);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .kachel:not(:first-child) .kachel__bild img {
+    object-position: var(--nah-blick, var(--blick));
+    scale: var(--nah-zoom, 1);
+    transform-origin: var(--nah-punkt, 50% 50%);
+  }
+}
+
+.kachel__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.875rem 0.75rem;
+}
+
+.kachel h3 {
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+.kachel p {
+  margin-top: 0.25rem;
+  color: var(--color-grau);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: color 0.2s linear;
+}
+
+.kachel__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--color-rand);
+  text-underline-offset: 0.2em;
+}
+
+/* Das ganze Feld ist der Link. Die Links im Satz darunter liegen darüber. */
+.kachel__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.kachel__link:focus-visible {
+  outline: none;
+}
+
+.kachel:has(.kachel__link:focus-visible) {
+  outline: 3px solid var(--color-tinte);
+  outline-offset: 3px;
+}
+
+.kachel__mehr a {
+  position: relative;
+  z-index: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.kachel:first-child {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kachel:first-child .kachel__bild {
+  aspect-ratio: 16 / 10;
+}
+
+.kachel:first-child h3 {
+  font-size: 1.375rem;
+}
+
+/* Beim Zeigen zieht eine orange Bahn über das Textfeld, wie mit dem Abzieher. */
+@media (hover: hover) {
+  .kachel__text {
+    background-image: linear-gradient(100deg, var(--color-orange) 0 50%, transparent 50.1%);
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    transition: background-position 0.55s var(--ease-glide);
+  }
+
+  .kachel:hover .kachel__text {
+    background-position: 0 0;
+  }
+
+  .kachel:hover .kachel__link {
+    text-decoration-color: currentColor;
+  }
+
+  .kachel:hover p {
+    color: var(--color-tinte);
+  }
+}
+
+@media (min-width: 40rem) {
+  .felder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .kachel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  /* Der Text sitzt direkt am Bild. Freier Platz liegt unten, so stehen die Überschriften einer Reihe auf einer Linie. */
+  .kachel:not(:first-child) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .kachel:not(:first-child) .kachel__bild {
+    aspect-ratio: 3 / 2;
+  }
+
+  .kachel__text {
+    justify-content: start;
+    min-height: 6.75rem;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .kachel h3 {
+    font-size: 1.125rem;
+  }
+
+  .kachel:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 21.99rem) {
+  .kachel h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Vier schmale Spalten: „Treppenhausreinigung“ soll in eine Zeile passen. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .kachel:not(:first-child) h3 {
+    font-size: 1rem;
+  }
+
+  .kachel__text {
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .felder {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kachel:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .kachel:first-child .kachel__bild {
+    aspect-ratio: auto;
+  }
+
+  .kachel:first-child .kachel__text {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+
+  .kachel:first-child h3 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    font-stretch: var(--breite-titel);
+    font-weight: 740;
+  }
+
+  .kachel:first-child p {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Handy mit stark vergrößerter Schrift: Das Bild steht über dem Text, sonst zerfallen die Wörter. */
+@media (max-width: 16.49rem) {
+  .kachel:not(:first-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kachel__bild {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}

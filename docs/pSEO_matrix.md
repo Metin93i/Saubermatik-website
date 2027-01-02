@@ -1,5 +1,7 @@
 # Programmatic SEO Matrix: 16×10 Deep Content Engine
 
+> **Veraltet seit 2026-12-23.** Dieses Dokument beschreibt die frühere Website. Den heutigen Stand zeigen `docs/architecture.md` und `docs/AUDIT-WEBSEITE.md`.
+
 Stand: **`lib/seo/matrix-params.ts`**, **`lib/seo/matrix-content.ts`**, **`lib/seo/matrix-service-tech.ts`**, **`lib/seo/matrix-spin.ts`**, **`app/standorte/[city]/[service]/page.tsx`**, **`components/MatrixDeepPage.tsx`**.
 
 ## Ziel

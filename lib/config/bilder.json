@@ -1,0 +1,322 @@
+{
+  "/3d/buero.webp": {
+    "name": "buero-46dc0bba",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/etage.webp": {
+    "name": "etage-fa996f1a",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/fassade.webp": {
+    "name": "fassade-a58a4ce5",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/fenster.webp": {
+    "name": "fenster-3e65c098",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/gruen.webp": {
+    "name": "gruen-958a2093",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/grund.webp": {
+    "name": "grund-34be4130",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/haus.webp": {
+    "name": "haus-bd9e3cdd",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/hausmeister.webp": {
+    "name": "hausmeister-f2232236",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/lamellen.webp": {
+    "name": "lamellen-421e522a",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/nachher.webp": {
+    "name": "nachher-ff82f856",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/praxis.webp": {
+    "name": "praxis-35641729",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/raeumen.webp": {
+    "name": "raeumen-8ef6c3d7",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/raffstore.webp": {
+    "name": "raffstore-1bfcdde6",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/treppenhaus.webp": {
+    "name": "treppenhaus-33785eb0",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/vorher.webp": {
+    "name": "vorher-9ac49913",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/3d/winter.webp": {
+    "name": "winter-f511815f",
+    "width": 2400,
+    "height": 1600,
+    "avif": [
+      640,
+      960,
+      1280,
+      1680,
+      2240
+    ],
+    "webp": 1280
+  },
+  "/images/einsatz-fensterreinigung-hero.jpg": {
+    "name": "einsatz-fensterreinigung-hero-98c6c9bb",
+    "width": 512,
+    "height": 800,
+    "avif": [
+      480,
+      512
+    ],
+    "webp": 512
+  },
+  "/images/einsatz-glasfassade-hoehe.jpg": {
+    "name": "einsatz-glasfassade-hoehe-f33a35d5",
+    "width": 984,
+    "height": 1024,
+    "avif": [
+      480,
+      768,
+      984
+    ],
+    "webp": 984
+  },
+  "/images/einsatz-gruenanlagenpflege.jpg": {
+    "name": "einsatz-gruenanlagenpflege-86d68f4a",
+    "width": 768,
+    "height": 1024,
+    "avif": [
+      480,
+      768
+    ],
+    "webp": 768
+  },
+  "/images/einsatz-raffstore-im-einsatz.jpg": {
+    "name": "einsatz-raffstore-im-einsatz-a31a92c6",
+    "width": 1238,
+    "height": 2200,
+    "avif": [
+      480,
+      768,
+      1100,
+      1238
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-glas-stange.jpg": {
+    "name": "einsatz-glas-stange-27d77fa3",
+    "width": 1600,
+    "height": 2133,
+    "avif": [
+      480,
+      768,
+      1100,
+      1600
+    ],
+    "webp": 1024
+  },
+  "/images/einsatz-rasenpflege.jpg": {
+    "name": "einsatz-rasenpflege-0a808797",
+    "width": 1330,
+    "height": 1940,
+    "avif": [
+      480,
+      768,
+      1100,
+      1330
+    ],
+    "webp": 1024
+  },
+  "/images/portal-qr-meldung-handy.png": {
+    "name": "portal-qr-meldung-handy-3ca26938",
+    "width": 780,
+    "height": 1688,
+    "avif": [
+      480,
+      768,
+      780
+    ],
+    "webp": 780
+  },
+  "/images/portal-meldungsliste-handy.png": {
+    "name": "portal-meldungsliste-handy-4a190db2",
+    "width": 780,
+    "height": 1688,
+    "avif": [
+      480,
+      768,
+      780
+    ],
+    "webp": 780
+  },
+  "/images/portal-meldung-detail-handy.png": {
+    "name": "portal-meldung-detail-handy-80b5d7f1",
+    "width": 780,
+    "height": 1688,
+    "avif": [
+      480,
+      768,
+      780
+    ],
+    "webp": 780
+  },
+  "/images/portal-meldungsliste-rechner.png": {
+    "name": "portal-meldungsliste-rechner-a575616b",
+    "width": 2560,
+    "height": 1600,
+    "avif": [
+      480,
+      768,
+      1100,
+      1600
+    ],
+    "webp": 1024
+  }
+}
